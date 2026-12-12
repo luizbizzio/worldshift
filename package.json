@@ -16,15 +16,19 @@
     "sbom": "npm sbom --sbom-format cyclonedx > sbom.cdx.json",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
+    "lint": "eslint .",
     "test": "node --test \"tests/unit/*.test.mjs\" \"tests/unit/*.test.js\"",
     "test:e2e": "node scripts/build.mjs && node tests/e2e/run.mjs",
-    "check": "npm run validate && npm run checksums -- --check && npm test && npm run test:e2e",
+    "check": "npm run lint && npm run validate && npm run checksums -- --check && npm test && npm run test:e2e",
     "screenshots": "node scripts/build.mjs && node scripts/screenshots.mjs",
     "i18n": "node scripts/i18n.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.5",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@fontsource/ibm-plex-sans": "^5.3.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "globals": "17.15.0"
   }
 }
