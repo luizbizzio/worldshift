@@ -155,7 +155,7 @@ async function main() {
   const RELEASE = { cldr: 'cldr', tz: 'tz', naturalearth: 'naturalEarth', libphonenumber: 'libphonenumber', address: 'libaddressinput', holidays: 'holidays', flags: 'flagIcons', celestial: 'celestial', cliopatria: 'cliopatria' };
   const sources = {};
   for (const [key, s] of Object.entries(SOURCES)) {
-    const files = Object.entries(manifest).filter(([k]) => s.files.some((pat) => new RegExp('^' + pat.replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$').test(k)));
+    const files = Object.entries(manifest).filter(([k]) => s.files.some((pat) => new RegExp('^' + pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(k)));
     const dates = files.map(([, v]) => v.retrieved.slice(0, 10)).sort();
     const retrieved = dates.length ? dates[dates.length - 1] : null;
     const day = retrieved ? new Date(`${retrieved}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';

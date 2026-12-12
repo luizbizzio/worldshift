@@ -169,17 +169,74 @@ export function sig(x, digits = 4) {
   return Number(r.toPrecision(digits));
 }
 
+// The three functions below take markup out of text by reading it from left to right, not with a
+// pattern: a pattern applied once can leave the very thing it removes (the text "<scr<b>ipt>" after
+// taking out "<b>"), and this way what remains is always whole.
+
+/** The text without its `<…>` tags; `replacement` takes the place of each one. */
+export function stripTags(s, replacement = '') {
+  s = String(s ?? '');
+  let out = '', i = 0;
+  for (;;) {
+    const a = s.indexOf('<', i);
+    if (a < 0) break;
+    const b = s.indexOf('>', a + 1);
+    if (b < 0) break;
+    if (b === a + 1) { out += s.slice(i, a + 1); i = a + 1; continue; } // "<>" is not a tag
+    out += s.slice(i, a) + replacement;
+    i = b + 1;
+  }
+  return out + s.slice(i);
+}
+
+/** The text without its `<!-- … -->` comments (a comment may also end with `--!>`). */
+export function stripComments(s) {
+  s = String(s ?? '');
+  for (let again = true; again;) {
+    again = false;
+    let out = '', i = 0;
+    for (;;) {
+      const a = s.indexOf('<!--', i);
+      if (a < 0) break;
+      const ends = [s.indexOf('-->', a + 4), s.indexOf('--!>', a + 4)].filter((x) => x >= 0);
+      if (!ends.length) break;
+      const e = Math.min(...ends);
+      out += s.slice(i, a);
+      i = e + (s.startsWith('--!>', e) ? 4 : 3);
+      again = true;
+    }
+    s = out + s.slice(i);
+  }
+  return s;
+}
+
+/** The wikitext without its `<ref …/>` and `<ref …> … </ref>` references. */
+export function stripRefs(s) {
+  s = String(s ?? '');
+  let out = '', i = 0;
+  for (;;) {
+    const a = s.indexOf('<ref', i);
+    if (a < 0) break;
+    const gt = s.indexOf('>', a);
+    if (gt < 0) break;
+    if (s[gt - 1] === '/') { out += s.slice(i, a); i = gt + 1; continue; }
+    const end = s.indexOf('</ref>', gt + 1);
+    if (end < 0) { out += s.slice(i, gt + 1); i = gt + 1; continue; }
+    out += s.slice(i, a);
+    i = end + 6;
+  }
+  return out + s.slice(i);
+}
+
 export function stripHTML(s) {
-  return String(s || '')
-    .replace(/<br\s*\/?>/gi, '; ')
-    .replace(/<[^>]+>/g, '')
+  return stripTags(String(s || '').replace(/<br\s*\/?>/gi, '; '))
     .replace(/&([a-z])(acute|grave|circ|tilde|uml|cedil|ring);/gi, (m, c, k) => (c + ({ acute: '́', grave: '̀', circ: '̂', tilde: '̃', uml: '̈', cedil: '̧', ring: '̊' }[k.toLowerCase()])).normalize('NFC'))
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&') // last, so that "&amp;lt;" stays the text "&lt;"
     .replace(/\s+/g, ' ')
     .replace(/(;\s*)+$/, '')
     .trim();

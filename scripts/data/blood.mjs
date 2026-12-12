@@ -2,7 +2,7 @@
 // the shares of the eight ABO and Rh types from studies of different years.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, log } from '../lib/util.mjs';
+import { RAW, readJSON, log, stripComments, stripRefs } from '../lib/util.mjs';
 import { nameKey } from './extras.mjs';
 
 const FILE = 'wikitables/Blood_type_distribution_by_country.json';
@@ -14,7 +14,7 @@ const OTHER_NAMES = { 'Bosnia and Herzegovina': 'BA', 'Czech Republic': 'CZ', 'D
 
 /** The cells of a row of the table, without references, templates and styles. */
 function cells(row) {
-  const clean = row.replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const clean = stripComments(stripRefs(row));
   return clean.split(/\n\s*[|!](?![-}+])|\|\|/).map((c) => {
     // a cell may start with its style: style="…" | value
     const t = c.replace(/\{\{(?!flag)[^{}]*\}\}/gi, '').trim();
