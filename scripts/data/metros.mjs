@@ -19,7 +19,7 @@ const firstNumber = (s) => { const m = /\d[\d,]*(?:\.\d+)?/.exec(plain(s)); retu
 /** The cells of a row, as { text, rows }: lines that start with "|", the attributes before a "|" dropped (rowspan kept). */
 function cells(row) {
   return row.split(/\n\|(?![-}+])/).slice(1).map((c) => {
-    const attrs = /^\s*((?:[a-z-]+\s*=\s*(?:"[^"]*"|\S+)\s*)+)\|(?!\|)/i.exec(c);
+    const attrs = /^\s*((?:[a-z-]+\s*=\s*(?:"[^"]*"|[^\s"|]+)(?:\s+|(?=\|)))+)\|(?!\|)/i.exec(c);
     return { text: (attrs ? c.slice(attrs[0].length) : c).trim(), rows: Number((/rowspan\s*=\s*"?(\d+)/i.exec(attrs?.[1] || '') || [])[1]) || 1 };
   });
 }

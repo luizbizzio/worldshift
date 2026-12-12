@@ -35,7 +35,7 @@ export const stripWiki = (s) => s
 
 /** Removes a leading cell-attribute block such as `style="…" |` */
 const cellValue = (c) => {
-  const m = /^\s*((?:[a-z-]+\s*=\s*("[^"]*"|\S+)\s*)+)\|(?!\|)/i.exec(c);
+  const m = /^\s*((?:[a-z-]+\s*=\s*("[^"]*"|[^\s"|]+)(?:\s+|(?=\|)))+)\|(?!\|)/i.exec(c);
   return m ? c.slice(m[0].length) : c;
 };
 

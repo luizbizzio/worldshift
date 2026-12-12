@@ -14,7 +14,7 @@ function cells(row) {
   }
   if (cell !== null) out.push(cell);
   // "align=left |value": the attributes go
-  return out.map((c) => c.replace(/^\s*(?:(?:align|style|data-sort-value|class|colspan|rowspan)\s*=\s*(?:"[^"]*"|\S+)\s*)+\|(?!\|)/, '').trim());
+  return out.map((c) => c.replace(/^\s*(?:(?:align|style|data-sort-value|class|colspan|rowspan)\s*=\s*(?:"[^"]*"|[^\s"|]+)(?:\s+|(?=\|)))+\|(?!\|)/, '').trim());
 }
 
 const SINCE = 2020; // older figures say little about a port today
