@@ -1182,6 +1182,8 @@ const SOURCES = {
 async function main() {
   const wanted = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const names = wanted.length ? wanted : Object.keys(SOURCES);
+  // the place photos are looked up for the places `places` downloads, so they go after it
+  if (names.includes('placephotos') && names.includes('places')) names.splice(names.indexOf('placephotos'), 1), names.splice(names.indexOf('places') + 1, 0, 'placephotos');
   for (const name of names) {
     if (!SOURCES[name]) throw new Error(`Unknown source: ${name}`);
     log(`== ${name}`);

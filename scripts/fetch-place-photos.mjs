@@ -45,7 +45,7 @@ export async function fetchPlacePhotos({ force = false } = {}) {
   const metaFile = path.join(dir, 'meta.json');
   const meta = fs.existsSync(metaFile) && !force ? readJSON(metaFile) : {};
   const wanted = places().filter((q) => !(q in meta));
-  if (!wanted.length) { log(`place photos: nothing new (${Object.values(meta).filter(Boolean).length} kept)`); return; }
+  if (!wanted.length) { if (!fs.existsSync(metaFile)) fs.writeFileSync(metaFile, '{}\n'); log(`place photos: nothing new (${Object.values(meta).filter(Boolean).length} kept)`); return; }
 
   // 2. the image of each item
   const image = {};
