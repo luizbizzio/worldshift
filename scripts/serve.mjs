@@ -67,7 +67,7 @@ async function devHandler(req, res) {
     res.end(html);
   } catch (err) {
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(String(err.stack || err));
+    res.end('The page could not be built: see the terminal that runs this server.');
     console.error(err);
   }
 }

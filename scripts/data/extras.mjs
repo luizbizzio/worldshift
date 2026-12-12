@@ -2,7 +2,7 @@
 // U.S. travel advisories (U.S. Department of State) and visa requirements (Wikipedia).
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, log } from '../lib/util.mjs';
+import { RAW, readJSON, log, stripTags, stripRefs } from '../lib/util.mjs';
 import zlib from 'node:zlib';
 import { openZip } from '../lib/zip.mjs';
 
@@ -129,9 +129,8 @@ export function classifyVisa(text) {
   return null;
 }
 
-const stripWiki = (s) => s
-  .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
-  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').trim();
+const stripWiki = (s) => stripTags(stripRefs(s)
+  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '')).trim();
 
 /** Normalised country-name key: "St. Vincent & the Grenadines" and "Saint Vincent and the Grenadines" match. */
 export const nameKey = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

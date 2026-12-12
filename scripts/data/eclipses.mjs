@@ -3,14 +3,14 @@
 // from its northern to its southern limit, inside which it is total or annular.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW } from '../lib/util.mjs';
+import { RAW, stripTags } from '../lib/util.mjs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const ECLIPSE_CATALOG = 'https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html';
 /** The path tables the catalogue of the century links to: ['SEpath2001/SE2027Aug02Tpath.html', …]. */
 export const eclipseTables = (catalogue) => [...new Set([...catalogue.matchAll(/SEpath\/(SEpath\d{4}\/SE\d{4}[A-Z][a-z]{2}\d{2}[A-Za-z+-]*path\.html)/g)].map((m) => m[1]))];
 
-const text = (html) => html.replace(/<[^>]+>/g, '').replace(/[<>]/g, '');
+const text = (html) => stripTags(html);
 const POINT = /(\d{1,2}) (\d{2}\.\d)([NS]) (\d{3}) (\d{2}\.\d)([EW])/y;
 const TIME = /^\s*(\d{2}:\d{2}|Limits)\s+/;
 

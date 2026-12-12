@@ -8,7 +8,7 @@
 // and files to use instead. Thumbnails (260 px wide) go to data/raw/passport-photos/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, ROOT, readJSON, writeJSON, log } from './lib/util.mjs';
+import { RAW, ROOT, readJSON, writeJSON, log, stripTags } from './lib/util.mjs';
 
 const UA = { 'User-Agent': 'WorldShiftBuild/1.0 (open data pipeline; https://worldshift.org)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -95,7 +95,7 @@ export async function fetchPassportPhotos({ force = false } = {}) {
         return {
           file: p.title, page: i.descriptionurl, thumb: i.thumburl, ratio: +ratio.toFixed(2), score,
           licence: (m.LicenseShortName?.value || '').trim(), licenceUrl: m.LicenseUrl?.value || '',
-          author: (m.Artist?.value || '').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Unknown author',
+          author: stripTags(m.Artist?.value || '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Unknown author',
         };
       }).filter((c) => FREE_LICENCE.test(c.licence) && c.score > -1).sort((a, b) => b.score - a.score);
       const best = cands[0];
