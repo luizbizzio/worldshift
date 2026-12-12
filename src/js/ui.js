@@ -223,6 +223,7 @@ const P = {
   // a drop with a plus
   blood: '<path d="M12 3.500c3.800 4.800 6.500 8.200 6.500 11.500a6.500 6.500 0 0 1-13 0c0-3.300 2.700-6.700 6.500-11.500zM12 12v6M9 15h6"/>',
 };
+P.passports = P.passport; // the section is called "passports", its icon "passport"
 export function icon(name, cls = '') {
   return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 }

@@ -180,7 +180,7 @@ function renderFooter() {
 function morePage(main) {
   setTitle(LABEL.more);
   main.appendChild(h('div.page', h('h1', tr('All sections')), h('div.grid.grid-auto', { style: { marginTop: '20px' } },
-    NAV.map(([v, ic]) => h('a.card.card-link', { href: `#/${v}` }, h('div.row', h('span.cat-icon', { html: icon(ic) }), h('h3', { style: { margin: 0 } }, LABEL[v])))))));
+    NAV.map(([v, ic]) => h('a.card.card-link', { href: `#/${v}`, dataset: { view: v } }, h('div.row', h('span.cat-icon', { html: icon(ic) }), h('h3', { style: { margin: 0 } }, LABEL[v])))))));
 }
 
 function notFound(main) {

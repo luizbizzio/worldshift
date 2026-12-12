@@ -26,6 +26,17 @@
 .nav a[aria-current="page"] svg { color: var(--nav-c, var(--pa)); opacity: 1; }
 .tabbar a svg { color: var(--nav-c, currentColor); }
 .cmp2-group svg { color: var(--cat, var(--pa-text)); }
+/* The page of all sections: each card wears its section colour, as the navigation does */
+.card-link[data-view="shift"] { --cat: #4d9bff; }
+.card-link[data-view="explore"] { --cat: #3fbf9f; }
+.card-link[data-view="passports"] { --cat: #a98bff; }
+.card-link[data-view="map"] { --cat: #2fb7d6; }
+.card-link[data-view="compare"] { --cat: #f2a65a; }
+.card-link[data-view="rankings"] { --cat: #e3b94f; }
+.card-link[data-view="timeline"] { --cat: #ff8a7a; }
+.card-link[data-view="twin"] { --cat: #e57fd0; }
+.card-link[data-view="quiz"] { --cat: #c6dd5c; }
+.card-link[data-view="sources"] { --cat: #a3b1c6; }
 .cat-icon { color: var(--cat, var(--pa-text)) !important; background: color-mix(in srgb, var(--cat, var(--pa)) 14%, transparent) !important; }
 
 /* Section pages share one header: icon in the section colour, title, description, actions */
