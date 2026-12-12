@@ -144,6 +144,7 @@ export function minifySVG(svg) {
   return svg
     .replace(/<\?xml[^>]*>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<!--|-->/g, '')
     .replace(/<metadata[\s\S]*?<\/metadata>/g, '')
     .replace(/<path\b[^>]*\/>/g, (tag) => {
       const sw = /stroke-width="([\d.]+)"/.exec(tag);

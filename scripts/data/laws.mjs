@@ -31,7 +31,7 @@ export const stripWiki = (s) => s
   .replace(/\{\{(?:refn|efn|sfn|citation needed|cn|notetag)[\s\S]*?\}\}/gi, '')
   .replace(/\{\{(?:nowrap|nobr)\|([^{}]*)\}\}/gi, '$1')
   .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1')
-  .replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/<!--|-->/g, '').replace(/&nbsp;|&thinsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Removes a leading cell-attribute block such as `style="…" |` */
 const cellValue = (c) => {
@@ -76,7 +76,7 @@ function parseTreaty(file, idx) {
   const html = fs.readFileSync(f, 'utf8');
   const set = new Set();
   for (const m of html.matchAll(/<tr class="trB(?:White|GGrey)">\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>/g)) {
-    const name = m[1].replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const name = m[1].replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
     const ratified = /\d{4}/.test(m[3]);
     const id = idx[name];
     if (id && ratified) set.add(id);

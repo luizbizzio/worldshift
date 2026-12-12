@@ -173,13 +173,14 @@ export function stripHTML(s) {
   return String(s || '')
     .replace(/<br\s*\/?>/gi, '; ')
     .replace(/<[^>]+>/g, '')
+    .replace(/[<>]/g, '')
     .replace(/&([a-z])(acute|grave|circ|tilde|uml|cedil|ring);/gi, (m, c, k) => (c + ({ acute: '́', grave: '̀', circ: '̂', tilde: '̃', uml: '̈', cedil: '̧', ring: '̊' }[k.toLowerCase()])).normalize('NFC'))
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&') // last, so that "&amp;lt;" stays the text "&lt;"
     .replace(/\s+/g, ' ')
     .replace(/(;\s*)+$/, '')
     .trim();

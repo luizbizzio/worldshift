@@ -70,7 +70,7 @@ const LOCAL_GROUP = /(languages|dialects|vernaculars|language groups)\b/i;
 const PARTIAL = /locally|minorit|\bsmall\b|\bsome\b|\bin (the )?[A-Z]|parts? of|second language|understood|foreign language|among|regional|predominantly|commerce|government officials|educated/;
 const SAYS_MOST = /most widely spoken language|the language generally used|\(dominant\)|official, most widely spoken\)/i;
 
-const decode = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ccedil;/g, 'ç').replace(/&eacute;/g, 'é').replace(/&aacute;/g, 'á').replace(/&iacute;/g, 'í').replace(/&oacute;/g, 'ó').replace(/&uacute;/g, 'ú').replace(/&ntilde;/g, 'ñ').replace(/&atilde;/g, 'ã').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
+const decode = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ccedil;/g, 'ç').replace(/&eacute;/g, 'é').replace(/&aacute;/g, 'á').replace(/&iacute;/g, 'í').replace(/&oacute;/g, 'ó').replace(/&uacute;/g, 'ú').replace(/&ntilde;/g, 'ñ').replace(/&atilde;/g, 'ã').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
 
 /** Splits at commas and semicolons that are not inside brackets. */
 function pieces(text) {
@@ -106,7 +106,7 @@ export function readLanguages(text) {
     const m = /(<|less than )?\s*(\d+(?:\.\d+)?)\s*%/.exec(out) || (/^[A-Z][\p{L}’' -]+ \d+\.\d+$/u.test(out) ? /()(\d+\.\d+)$/.exec(out) : null);
     const small = under || !!m?.[1];
     let name = (m ? out.slice(0, m.index) : out).replace(/<.*$/, '').replace(/\b(widely (spoken|understood).*|commonly used.*|spoken.*|\(.*)$/i, '').replace(/\s+/g, ' ').trim();
-    if (!m && /\bonly\b/.test(name)) name = name.replace(/\s*\bonly\b/, '');
+    if (!m && /\bonly\b/.test(name)) name = name.replace(/\s*\bonly\b/g, '');
     name = name.replace(/\s+(only|%)$/i, '').replace(/\.$/, '').trim();
     if (!name) { if (LOCAL_GROUP.test(out) && !/^(other|unspecified)/i.test(out)) group = Math.max(group ?? 0, m ? Number(m[2]) : 0); continue; }
     const known = CANON[name.toLowerCase()];

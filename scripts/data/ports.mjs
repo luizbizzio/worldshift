@@ -1,7 +1,7 @@
 // Container traffic of the busiest ports: the tables of the English Wikipedia article "List of
 // busiest container ports" (CC BY-SA 4.0), in thousands of twenty-foot containers (TEU) a year.
 
-const clean = (s) => s.replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+const clean = (s) => s.replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--|-->/g, '').replace(/<\/?ref\b[^>]*>/g, '');
 
 /** The cells of a table row, without their formatting. */
 function cells(row) {

@@ -14,7 +14,7 @@ const OTHER_NAMES = { 'Bosnia and Herzegovina': 'BA', 'Czech Republic': 'CZ', 'D
 
 /** The cells of a row of the table, without references, templates and styles. */
 function cells(row) {
-  const clean = row.replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const clean = row.replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--|-->/g, '').replace(/<\/?ref\b[^>]*>/g, '');
   return clean.split(/\n\s*[|!](?![-}+])|\|\|/).map((c) => {
     // a cell may start with its style: style="…" | value
     const t = c.replace(/\{\{(?!flag)[^{}]*\}\}/gi, '').trim();

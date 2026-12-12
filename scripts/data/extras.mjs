@@ -131,7 +131,7 @@ export function classifyVisa(text) {
 
 const stripWiki = (s) => s
   .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
-  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/<[^>]+>/g, '').trim();
+  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').trim();
 
 /** Normalised country-name key: "St. Vincent & the Grenadines" and "Saint Vincent and the Grenadines" match. */
 export const nameKey = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

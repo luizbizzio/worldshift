@@ -8,7 +8,7 @@ const IDS = {
   'United States': 'US', Russia: 'RU', 'Russian Federation': 'RU', 'United Kingdom': 'GB', France: 'FR', China: 'CN', India: 'IN', Pakistan: 'PK',
   'North Korea': 'KP', Israel: 'IL', 'South Africa': 'ZA', Kazakhstan: 'KZ', Ukraine: 'UA', Belarus: 'BY', Lithuania: 'LT',
 };
-const clean = (s) => s.replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+const clean = (s) => s.replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--|-->/g, '').replace(/<\/?ref\b[^>]*>/g, '');
 const table = (text, from) => { const a = text.indexOf('{|', Math.max(0, from)); return text.slice(a, text.indexOf('\n|}', a)); };
 const cellsOf = (row) => row.split(/\n\s*[|!]|\|\||!!/).slice(1).map((c) => c.replace(/^\s*(?:style|align|class|rowspan|colspan)\s*=\s*(?:"[^"]*"|'[^']*'|[^|\s]+)[^|[{]*\|/, '').trim());
 /** The country a cell names: the label of its links, whichever is a country of the list. */

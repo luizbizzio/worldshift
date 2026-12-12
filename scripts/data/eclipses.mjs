@@ -10,7 +10,7 @@ export const ECLIPSE_CATALOG = 'https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100
 /** The path tables the catalogue of the century links to: ['SEpath2001/SE2027Aug02Tpath.html', …]. */
 export const eclipseTables = (catalogue) => [...new Set([...catalogue.matchAll(/SEpath\/(SEpath\d{4}\/SE\d{4}[A-Z][a-z]{2}\d{2}[A-Za-z+-]*path\.html)/g)].map((m) => m[1]))];
 
-const text = (html) => html.replace(/<[^>]+>/g, '');
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/[<>]/g, '');
 const POINT = /(\d{1,2}) (\d{2}\.\d)([NS]) (\d{3}) (\d{2}\.\d)([EW])/y;
 const TIME = /^\s*(\d{2}:\d{2}|Limits)\s+/;
 

@@ -61,7 +61,7 @@ function xmlAttr(tag, name) {
 const squash = (s) => (s || '').replace(/\s+/g, '');
 
 function parsePhoneMetadata() {
-  const xml = fs.readFileSync(path.join(RAW, 'libphonenumber', 'PhoneNumberMetadata.xml'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const xml = fs.readFileSync(path.join(RAW, 'libphonenumber', 'PhoneNumberMetadata.xml'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--|-->/g, '');
   const out = {};
   for (const m of xml.matchAll(/<territory\b([^>]*)>([\s\S]*?)<\/territory>/g)) {
     const attrs = m[1];
@@ -134,7 +134,7 @@ export function formatPhone(meta, number) {
 }
 
 function parseEmergencyPatterns() {
-  const xml = fs.readFileSync(path.join(RAW, 'libphonenumber', 'ShortNumberMetadata.xml'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const xml = fs.readFileSync(path.join(RAW, 'libphonenumber', 'ShortNumberMetadata.xml'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<!--|-->/g, '');
   const out = {};
   for (const m of xml.matchAll(/<territory\b([^>]*)>([\s\S]*?)<\/territory>/g)) {
     const e = /<emergency>([\s\S]*?)<\/emergency>/.exec(m[2]);

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { RAW, readJSON, log } from '../lib/util.mjs';
 
 const clean = (s) => {
-  let t = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<br\s*\/?>/gi, ' ');
+  let t = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<!--|-->/g, '').replace(/<\/?ref\b[^>]*>/g, '');
   // {{cvt|18.5|km|mi}} is its first number, {{flag|Algeria}} the name of the country; any other template goes, the innermost first
   t = t.replace(/\{\{\s*(?:cvt|convert)\s*\|\s*([\d.,]+)[^{}]*\}\}/gi, '$1').replace(/\{\{\s*flag(?:icon)?\s*\|\s*([^{}|]+)[^{}]*\}\}/gi, '$1')
   t = t.replace(/\{\{\s*sort\s*\|[^{}|]*\|([^{}]*)\}\}/gi, '$1'); // {{sort|Korea, South| South Korea}}
@@ -13,7 +13,7 @@ const clean = (s) => {
   return t;
 };
 const link = (s) => { const m = /\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/.exec(s || ''); return m ? { title: m[1].trim().replace(/^./, (x) => x.toUpperCase()), text: (m[2] || m[1]).trim() } : null; };
-const plain = (s) => String(s || '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').trim();
+const plain = (s) => String(s || '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').trim();
 const firstNumber = (s) => { const m = /\d[\d,]*(?:\.\d+)?/.exec(plain(s)); return m ? Number(m[0].replace(/,/g, '')) : null; };
 
 /** The cells of a row, as { text, rows }: lines that start with "|", the attributes before a "|" dropped (rowspan kept). */

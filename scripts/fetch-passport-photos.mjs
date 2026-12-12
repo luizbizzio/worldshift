@@ -95,7 +95,7 @@ export async function fetchPassportPhotos({ force = false } = {}) {
         return {
           file: p.title, page: i.descriptionurl, thumb: i.thumburl, ratio: +ratio.toFixed(2), score,
           licence: (m.LicenseShortName?.value || '').trim(), licenceUrl: m.LicenseUrl?.value || '',
-          author: (m.Artist?.value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Unknown author',
+          author: (m.Artist?.value || '').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Unknown author',
         };
       }).filter((c) => FREE_LICENCE.test(c.licence) && c.score > -1).sort((a, b) => b.score - a.score);
       const best = cands[0];

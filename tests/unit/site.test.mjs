@@ -36,6 +36,6 @@ test('built site has a sitemap that matches the generated pages', { skip: !fs.ex
   assert.ok(locs.length <= 50000 && xml.length < 25 * 1024 * 1024, 'within the limits of a sitemap and of a Pages file');
   assert.match(page, /<script src="\/assets\/app\.[0-9a-f]+\.js" integrity="sha384-[A-Za-z0-9+/=]+" defer><\/script>/);
   assert.match(page, /<meta name="description" content="[^"]{60,}">/);
-  assert.ok(!/[—]/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'no em dashes');
+  assert.ok(!/[—]/.test(page.replace(/<script[\s\S]*?<\/script\s*>/gi, '')), 'no em dashes');
   assert.match(fs.readFileSync(path.join(ROOT, 'dist', 'robots.txt'), 'utf8'), /Sitemap: https:\/\/worldshift\.org\/sitemap\.xml/);
 });
