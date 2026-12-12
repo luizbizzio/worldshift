@@ -1,7 +1,9 @@
 // Container traffic of the busiest ports: the tables of the English Wikipedia article "List of
 // busiest container ports" (CC BY-SA 4.0), in thousands of twenty-foot containers (TEU) a year.
 
-const clean = (s) => s.replace(/<ref[^>]*\/>/g, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+import { stripComments, stripRefs } from '../lib/util.mjs';
+
+const clean = (s) => stripComments(stripRefs(s));
 
 /** The cells of a table row, without their formatting. */
 function cells(row) {
@@ -14,7 +16,7 @@ function cells(row) {
   }
   if (cell !== null) out.push(cell);
   // "align=left |value": the attributes go
-  return out.map((c) => c.replace(/^\s*(?:(?:align|style|data-sort-value|class|colspan|rowspan)\s*=\s*(?:"[^"]*"|\S+)\s*)+\|(?!\|)/, '').trim());
+  return out.map((c) => c.replace(/^\s*(?:(?:align|style|data-sort-value|class|colspan|rowspan)\s*=\s*(?:"[^"]*"|[^\s"|]+)(?:\s+|(?=\|)))+\|(?!\|)/, '').trim());
 }
 
 const SINCE = 2020; // older figures say little about a port today

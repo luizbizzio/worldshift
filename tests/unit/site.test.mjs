@@ -7,6 +7,20 @@ import { slug } from '../../src/js/slug.js';
 import { stripLanguage, prefixOf, LANGUAGES } from '../../src/js/i18n.js';
 import { SITE } from '../../scripts/lib/site-meta.mjs';
 
+/** The page without its scripts (found by reading, not by a pattern). */
+function withoutScripts(html) {
+  let out = '', i = 0;
+  for (;;) {
+    const a = html.indexOf('<script', i);
+    const b = a < 0 ? -1 : html.indexOf('</script', a);
+    const c = b < 0 ? -1 : html.indexOf('>', b);
+    if (c < 0) break;
+    out += html.slice(i, a);
+    i = c + 1;
+  }
+  return out + html.slice(i);
+}
+
 test('static page slugs are unique, readable and URL-safe', () => {
   const entities = readJSON(path.join(PROCESSED, 'entities.json'));
   const slugs = entities.map((e) => slug(e.name));
@@ -36,6 +50,6 @@ test('built site has a sitemap that matches the generated pages', { skip: !fs.ex
   assert.ok(locs.length <= 50000 && xml.length < 25 * 1024 * 1024, 'within the limits of a sitemap and of a Pages file');
   assert.match(page, /<script src="\/assets\/app\.[0-9a-f]+\.js" integrity="sha384-[A-Za-z0-9+/=]+" defer><\/script>/);
   assert.match(page, /<meta name="description" content="[^"]{60,}">/);
-  assert.ok(!/[—]/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'no em dashes');
+  assert.ok(!/[—]/.test(withoutScripts(page)), 'no em dashes');
   assert.match(fs.readFileSync(path.join(ROOT, 'dist', 'robots.txt'), 'utf8'), /Sitemap: https:\/\/worldshift\.org\/sitemap\.xml/);
 });
