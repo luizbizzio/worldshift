@@ -20,7 +20,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # The daily weather of every capital (Open-Meteo) is asked at one capital every 23 seconds, to stay
+    # within the free limits: about 85 minutes on a clean machine, on top of all other sources.
+    timeout-minutes: 180
     permissions:
       contents: write # push the data-update branch
       pull-requests: write # open the pull request
