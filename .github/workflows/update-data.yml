@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          pip install -r scripts/python/requirements.txt
+          pip install --require-hashes -r scripts/python/requirements.lock
 
       - name: Download all sources
         run: node scripts/fetch.mjs --force
