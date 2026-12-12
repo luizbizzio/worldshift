@@ -3,7 +3,7 @@
 // Collection) and main international airports (OurAirports, public domain).
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, parseCSVObjects, log } from '../lib/util.mjs';
+import { RAW, readJSON, parseCSVObjects, log, stripTags, stripComments, stripRefs } from '../lib/util.mjs';
 
 const ALIASES = {
   'ivory coast': 'CI', "côte d'ivoire": 'CI', 'east timor': 'TL', 'timor-leste': 'TL', 'the gambia': 'GM', 'gambia': 'GM', 'the bahamas': 'BS', 'bahamas': 'BS',
@@ -26,16 +26,15 @@ export function nameIndex(entities) {
   return idx;
 }
 
-export const stripWiki = (s) => s
-  .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
+export const stripWiki = (s) => stripTags(stripComments(stripRefs(s))
   .replace(/\{\{(?:refn|efn|sfn|citation needed|cn|notetag)[\s\S]*?\}\}/gi, '')
   .replace(/\{\{(?:nowrap|nobr)\|([^{}]*)\}\}/gi, '$1')
   .replace(/\{\{[^{}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1')
-  .replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ')).replace(/&nbsp;|&thinsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Removes a leading cell-attribute block such as `style="…" |` */
 const cellValue = (c) => {
-  const m = /^\s*((?:[a-z-]+\s*=\s*("[^"]*"|\S+)\s*)+)\|(?!\|)/i.exec(c);
+  const m = /^\s*((?:[a-z-]+\s*=\s*("[^"]*"|[^\s"|]+)(?:\s+|(?=\|)))+)\|(?!\|)/i.exec(c);
   return m ? c.slice(m[0].length) : c;
 };
 
@@ -76,7 +75,7 @@ function parseTreaty(file, idx) {
   const html = fs.readFileSync(f, 'utf8');
   const set = new Set();
   for (const m of html.matchAll(/<tr class="trB(?:White|GGrey)">\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>/g)) {
-    const name = m[1].replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const name = stripTags(m[1].replace(/<sup[\s\S]*?<\/sup>/gi, '')).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
     const ratified = /\d{4}/.test(m[3]);
     const id = idx[name];
     if (id && ratified) set.add(id);

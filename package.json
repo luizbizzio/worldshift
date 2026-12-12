@@ -16,7 +16,7 @@
     "sbom": "npm sbom --sbom-format cyclonedx > sbom.cdx.json",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/unit/*.test.js\"",
     "test:e2e": "node scripts/build.mjs && node tests/e2e/run.mjs",
     "check": "npm run validate && npm run checksums -- --check && npm test && npm run test:e2e",
     "screenshots": "node scripts/build.mjs && node scripts/screenshots.mjs",
