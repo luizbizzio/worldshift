@@ -40,8 +40,9 @@ let built = null; // { at: stamp, html }
 let building = Promise.resolve();
 /** One build at a time, each in a thread of its own, so edits to any build script apply without a restart. */
 const buildPage = () => (building = building.catch(() => {}).then(() => new Promise((ok, fail) => {
-  const code = `import(${JSON.stringify(builder)}).then((b) => b.buildDev(${JSON.stringify(dev)})).then((html) => require('node:worker_threads').parentPort.postMessage(html))`;
-  new Worker(code, { eval: true, argv: [] }).once('message', ok).once('error', fail);
+  // the two paths travel as data, never written into the code of the thread
+  const code = "const { workerData, parentPort } = require('node:worker_threads'); import(workerData.builder).then((b) => b.buildDev(workerData.dev)).then((html) => parentPort.postMessage(html))";
+  new Worker(code, { eval: true, argv: [], workerData: { builder, dev } }).once('message', ok).once('error', fail);
 })));
 
 async function devHandler(req, res) {

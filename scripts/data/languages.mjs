@@ -106,7 +106,7 @@ export function readLanguages(text) {
     const m = /(<|less than )?\s*(\d+(?:\.\d+)?)\s*%/.exec(out) || (/^[A-Z][\p{L}’' -]+ \d+\.\d+$/u.test(out) ? /()(\d+\.\d+)$/.exec(out) : null);
     const small = under || !!m?.[1];
     let name = (m ? out.slice(0, m.index) : out).replace(/<.*$/, '').replace(/\b(widely (spoken|understood).*|commonly used.*|spoken.*|\(.*)$/i, '').replace(/\s+/g, ' ').trim();
-    if (!m && /\bonly\b/.test(name)) name = name.replace(/\s*\bonly\b/g, () => '');
+    if (!m && /\bonly\b/.test(name)) name = name.split(/\s+/).filter((word) => word !== 'only').join(' ');
     name = name.replace(/\s+(only|%)$/i, '').replace(/\.$/, '').trim();
     if (!name) { if (LOCAL_GROUP.test(out) && !/^(other|unspecified)/i.test(out)) group = Math.max(group ?? 0, m ? Number(m[2]) : 0); continue; }
     const known = CANON[name.toLowerCase()];
