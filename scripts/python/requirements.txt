@@ -1,5 +1,5 @@
 holidays==0.109
-Pillow==12.1.1
+Pillow==13.0.0
 numpy==2.4.2
 h5py==3.16.0
 pyogrio==0.13.0
