@@ -23,8 +23,8 @@
     "i18n": "node scripts/i18n.mjs"
   },
   "devDependencies": {
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "esbuild": "0.28.2"
   }
 }
