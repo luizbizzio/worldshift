@@ -1,0 +1,1298 @@
+{
+ "openmeteo/AD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.507&longitude=1.522&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:15:05.955Z",
+  "bytes": 33380,
+  "sha256": "255c5cc8ff2602601275d761012330355446b14bf469b3c8b185f68ab7608466"
+ },
+ "openmeteo/AE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=24.451&longitude=54.397&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:15:29.139Z",
+  "bytes": 33929,
+  "sha256": "63f5259dd2abb1e9f297eae2bffb8cb96ede10bbd4ae01dc0e7643ca2e3fdb6d"
+ },
+ "openmeteo/AF.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.533&longitude=69.166&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:15:52.315Z",
+  "bytes": 33535,
+  "sha256": "b41e7a3aa396adb3f80cd86fa7ef43fed171276c8a6528618c52bb4e19f436f5"
+ },
+ "openmeteo/AG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.121&longitude=-61.845&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:16:15.455Z",
+  "bytes": 33980,
+  "sha256": "1cbecc06d107a2966362c59ab1f66ec9e80e982fe177a2dea7a43d6d43e72d77"
+ },
+ "openmeteo/AL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.328&longitude=19.818&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:16:38.573Z",
+  "bytes": 33775,
+  "sha256": "5ee7d9f41f66ccb6d46a0c9b7f129943884c2854464405467936c81516af91ca"
+ },
+ "openmeteo/AM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.181&longitude=44.514&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:17:01.711Z",
+  "bytes": 33524,
+  "sha256": "760720507bc15f390bdc28613014ff053ee12dc6cc82f5de9d9bf60cf4bac60e"
+ },
+ "openmeteo/AO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-8.815&longitude=13.230&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:17:24.820Z",
+  "bytes": 34035,
+  "sha256": "879b25b1cb7c1f8451b24b495a1d15bf7220f1be6d1d08b36607269ad8a234d0"
+ },
+ "openmeteo/AR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.600&longitude=-58.382&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:17:47.929Z",
+  "bytes": 33898,
+  "sha256": "1680e16671ffd2f1252958d5f74388617a452825a2a98faf778dbe1b5fcb15a1"
+ },
+ "openmeteo/AS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-14.279&longitude=-170.701&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:18:11.371Z",
+  "bytes": 34253,
+  "sha256": "96b27827ae3741a511b5aadcf0306bda203535ee11abd75fa91bb9cfa97d9f22"
+ },
+ "openmeteo/AT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.208&longitude=16.372&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:18:34.477Z",
+  "bytes": 33443,
+  "sha256": "c68124ea43b300f52abb696823b09f8baf3da7a34b5f3a2fd094ea34c1abce1e"
+ },
+ "openmeteo/AU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.293&longitude=149.127&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:18:57.615Z",
+  "bytes": 33503,
+  "sha256": "bba17e6a1ba11da50b8a54767e237709a46cf196451ded2cfc194f7352177a83"
+ },
+ "openmeteo/AW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.519&longitude=-70.036&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:19:20.729Z",
+  "bytes": 33945,
+  "sha256": "e817ceb9543515cc996dcdd61808b0a74368bf2cc2ac8b63c444171682a41009"
+ },
+ "openmeteo/AZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.367&longitude=49.835&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:19:43.850Z",
+  "bytes": 33471,
+  "sha256": "20f8c64588addb3191ba46f714dc39bebee3ad8f430b978b4c5bc68bba1990ce"
+ },
+ "openmeteo/BA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.856&longitude=18.413&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:20:06.995Z",
+  "bytes": 33519,
+  "sha256": "df6512222f085114ebfc41b92019e208d8a7561961772540d1edd1d4eccc9b4f"
+ },
+ "openmeteo/BB.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.098&longitude=-59.617&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:20:30.132Z",
+  "bytes": 33999,
+  "sha256": "da8af205f52f541747cdb2e855c9d3f811888605182b4b6407dda5d010d2a3f4"
+ },
+ "openmeteo/BD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.729&longitude=90.394&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:20:53.363Z",
+  "bytes": 34150,
+  "sha256": "668fd5fd15fe1714bab56ddfe2f83d69727b36a6222b9005dec1ef651626f4fd"
+ },
+ "openmeteo/BE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.847&longitude=4.352&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:05:04.212Z",
+  "bytes": 114228,
+  "sha256": "7c22585f1f60d5c3ec7583aa10e16214d237f1185a5cb7cee55a87566e96d5ce"
+ },
+ "openmeteo/BF.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.369&longitude=-1.527&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:07:24.222Z",
+  "bytes": 47183,
+  "sha256": "2cadaef92917f73df70bddbfc7557f9e76d90baaeb48c75b3652c75d816859af"
+ },
+ "openmeteo/BG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.698&longitude=23.322&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:05:59.297Z",
+  "bytes": 115290,
+  "sha256": "910f8b22fe1ed635d4a5cf673b1772650deb7517ba71126298e265ab12590812"
+ },
+ "openmeteo/BH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.217&longitude=50.583&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:00.382Z",
+  "bytes": 117227,
+  "sha256": "87a6eb8aefcdaa452db42c5d6710bf721537ebc924986a88eb9afe3fbd3bedf2"
+ },
+ "openmeteo/BI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-3.428&longitude=29.925&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:01.234Z",
+  "bytes": 117504,
+  "sha256": "dc96c0b36584dc496a11be2a9d52b0a6280d14ce7f572d6618e417cc1ec37d84"
+ },
+ "openmeteo/BJ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.483&longitude=2.617&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:02.213Z",
+  "bytes": 117479,
+  "sha256": "f777d3e4062d30ccf8cec775c1c914c743e85b00e919b72b1d185680d2bfbacc"
+ },
+ "openmeteo/BM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.295&longitude=-64.783&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:04.025Z",
+  "bytes": 117230,
+  "sha256": "00284fda0339ade6fc2dd2579b6a683b93b211c06efd92a4fc37d0d4e6cb06cb"
+ },
+ "openmeteo/BN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.917&longitude=114.917&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:05.760Z",
+  "bytes": 118162,
+  "sha256": "7d19db309cd13437a97fa3c5f5366b525a1614eb1fb4c3c94ac53899c117d33a"
+ },
+ "openmeteo/BO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-16.496&longitude=-68.133&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:07.006Z",
+  "bytes": 115541,
+  "sha256": "eed1a26f5a60b9c5d560045bccfdcf708d5fbc2b22df6f842a875eed90f4c8b8"
+ },
+ "openmeteo/BR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-15.794&longitude=-47.883&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:06:07.802Z",
+  "bytes": 117531,
+  "sha256": "58b6b5869cf6e795d3a2076ff736e72aa3008e128d73a3127c3accfd3f1ffa46"
+ },
+ "openmeteo/BS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.078&longitude=-77.339&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:19:23.414Z",
+  "bytes": 47138,
+  "sha256": "80be8fcb939abf47dc2dbb6c6eb0f463e2e4b1a8339b865e3f20aff5660ccf2d"
+ },
+ "openmeteo/BT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.471&longitude=89.634&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:19:46.615Z",
+  "bytes": 46966,
+  "sha256": "224aee82e1bf695b9bf197a62b03b8226088f45426b99f09d13bd4c97ff6e392"
+ },
+ "openmeteo/BW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-24.657&longitude=25.909&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:20:10.087Z",
+  "bytes": 47100,
+  "sha256": "9439bb32c8d81285ab1296f64c1623a0903a480a7be044d93b0dd8081a41a3c9"
+ },
+ "openmeteo/BY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.902&longitude=27.562&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:20:33.215Z",
+  "bytes": 45387,
+  "sha256": "b137c71554a5fe91d8eed7e9674fb9bd9ecadff70b5bf704649b89601005aac2"
+ },
+ "openmeteo/BZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.250&longitude=-88.767&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:20:57.457Z",
+  "bytes": 47232,
+  "sha256": "347bc4c76a6ccb9bf3fb3d3624b8a4f7107e85484ca44f617b3c45f361287bf0"
+ },
+ "openmeteo/CA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.425&longitude=-75.695&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:21:20.658Z",
+  "bytes": 46310,
+  "sha256": "92e1e9291609451784a4acb54259d4002715d0e78dad87636f700450c4ee5d2b"
+ },
+ "openmeteo/CD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-4.322&longitude=15.312&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:21:43.826Z",
+  "bytes": 47232,
+  "sha256": "4ccf4a0bb0beb7478f62d3d423c62a53cfcf7a434813ef6d8ff69954ea4f2088"
+ },
+ "openmeteo/CF.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.373&longitude=18.563&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:22:07.211Z",
+  "bytes": 47218,
+  "sha256": "1a7fba6136aaf8716dfa84b0295912f1d9cd0ca1ea7fbae775d50e9dff76e1e9"
+ },
+ "openmeteo/CG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-4.269&longitude=15.271&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:22:30.340Z",
+  "bytes": 47253,
+  "sha256": "44c56ddac2bcf627d9519af643e08ea8a0cd631c6df779bad50cdf0254fd7d6f"
+ },
+ "openmeteo/CH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=46.948&longitude=7.447&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:22:53.748Z",
+  "bytes": 46171,
+  "sha256": "da91ef3538d68ef3ed49ba7214abddcab75f15d025f8c9ba6070361ade583ca4"
+ },
+ "openmeteo/CI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.816&longitude=-5.274&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:23:17.420Z",
+  "bytes": 47227,
+  "sha256": "375a01c63f53d60b47ae24130cb9747d95b9d57cbe9a7a5a6d31f2906ab06d3e"
+ },
+ "openmeteo/CL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.437&longitude=-70.650&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:23:40.797Z",
+  "bytes": 46784,
+  "sha256": "b2fd23563d8f0e524528ac546f4446c447db5598a2c2b3c3335c294d8f45fd9a"
+ },
+ "openmeteo/CM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=3.858&longitude=11.518&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:24:04.179Z",
+  "bytes": 47263,
+  "sha256": "f32a3a8c6773d76d09ca2cf486ba89df05bb73b2dba08693365e5fa357bea16a"
+ },
+ "openmeteo/CN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.904&longitude=116.408&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:24:27.558Z",
+  "bytes": 46622,
+  "sha256": "3659c5e0cfeb8e9f428d881db6ada41c0792c5beea43405907c331115e815b64"
+ },
+ "openmeteo/CO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.610&longitude=-74.082&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:24:51.056Z",
+  "bytes": 47200,
+  "sha256": "657f2e8f11591c976b51cb35474dce38efe5ee025bf890fd8778f28be8e533cb"
+ },
+ "openmeteo/CR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.933&longitude=-84.080&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:25:14.517Z",
+  "bytes": 47543,
+  "sha256": "f1d66e581cfe7f1854f94f4678023b9b6982e9ef86650410694119e77bd0ae9c"
+ },
+ "openmeteo/CU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.137&longitude=-82.359&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:25:37.851Z",
+  "bytes": 47137,
+  "sha256": "1a4c41dcf1f5a6cdb16f01bf8cd57ea109edc67a4019dc93c51c4c2af9a5a9de"
+ },
+ "openmeteo/CV.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.918&longitude=-23.509&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:26:01.292Z",
+  "bytes": 47110,
+  "sha256": "8d39e13e7693acbf18a15b309cb280ad03810fcc6913b0d4af385c2ebffabc2f"
+ },
+ "openmeteo/CW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.108&longitude=-68.935&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:26:24.677Z",
+  "bytes": 47138,
+  "sha256": "8b0b12cc747ed7d84bc35b04bad8768b0c0ba38a1ab5142f5693ff09981a2e76"
+ },
+ "openmeteo/CY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.173&longitude=33.365&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:26:48.058Z",
+  "bytes": 47018,
+  "sha256": "50cdb045cf1403aa5c73636e533df358fb5bd98f6e544c02ec8421631642afff"
+ },
+ "openmeteo/CZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.088&longitude=14.421&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:27:11.487Z",
+  "bytes": 45990,
+  "sha256": "ad084bb22ef4c3131e1cf525932bf3cc8948f3a609f2851fd311e5ae6ef35298"
+ },
+ "openmeteo/DE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.517&longitude=13.383&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:27:34.873Z",
+  "bytes": 45748,
+  "sha256": "b23a93bf37eb2960fe095e770bc968c768de7cea584818f895dd2559f44ada4f"
+ },
+ "openmeteo/DJ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.595&longitude=43.148&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:27:58.431Z",
+  "bytes": 47134,
+  "sha256": "5336f82488e0314ee00c40c2b078d4d97d7420e8159e3e37d092d504dd9547bf"
+ },
+ "openmeteo/DK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=55.676&longitude=12.569&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:28:21.790Z",
+  "bytes": 45590,
+  "sha256": "b7244b7d3948b3104f39f412ec04cbaf3a4813f483e41c16cadcef40250859e2"
+ },
+ "openmeteo/DM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.300&longitude=-61.383&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:28:45.395Z",
+  "bytes": 47156,
+  "sha256": "43e00a18cd995b8b54b6aa3fb520f179db3994c78bb5dbc5bd422b72be43c0ed"
+ },
+ "openmeteo/DO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.463&longitude=-69.936&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:29:08.741Z",
+  "bytes": 47245,
+  "sha256": "58cb6f1b48bfc61b79586ae0356ccf330febcebb223c2112ce6568b95275041e"
+ },
+ "openmeteo/DZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.776&longitude=3.059&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:29:32.137Z",
+  "bytes": 47049,
+  "sha256": "5833a3b92d5ff9f288211bdaffc09e887280b821e7a870ee25b7510d4610a63c"
+ },
+ "openmeteo/EC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-0.220&longitude=-78.512&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:29:55.601Z",
+  "bytes": 47418,
+  "sha256": "e307efcf0c1d7d34e145b6a5dff67bf7ee4c47091c21a28d3dc7a2cabbf0cecd"
+ },
+ "openmeteo/EE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=59.437&longitude=24.745&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:30:19.022Z",
+  "bytes": 45257,
+  "sha256": "d114553abdf9af0a8177e0c747b8a303f56eeaa0a6f8ac04ab2b1042a4cc7e7d"
+ },
+ "openmeteo/EG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.044&longitude=31.236&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:30:42.450Z",
+  "bytes": 47113,
+  "sha256": "bdabbbff87a962191276a7f14e9d9541b0226409306717e53cdf98466839821e"
+ },
+ "openmeteo/ER.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.333&longitude=38.917&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:31:05.993Z",
+  "bytes": 47153,
+  "sha256": "aab1521c6e91eec564f973e1e90dfe380d3297c2b6c82a966c97236f95ed2c21"
+ },
+ "openmeteo/ES.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.417&longitude=-3.703&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:31:29.339Z",
+  "bytes": 46588,
+  "sha256": "4f5ff2d62e8a683997ff95f136f2c1e745023bc42f36aba717fc55b79ccadee3"
+ },
+ "openmeteo/ET.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.036&longitude=38.753&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:31:52.837Z",
+  "bytes": 47306,
+  "sha256": "1c18c64e251857b947ae94ddfcfe6488ad5649aaa1e37e9f060103d0e1a160ce"
+ },
+ "openmeteo/FI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=60.171&longitude=24.938&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:32:16.190Z",
+  "bytes": 45396,
+  "sha256": "451b995df802a658759c60d89436dc69d2f76434251ebbcce7086f16189d6800"
+ },
+ "openmeteo/FJ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-18.127&longitude=178.440&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:32:39.592Z",
+  "bytes": 47288,
+  "sha256": "b709c43b4caf7f9c1bf3f7966c84b4482984820badb3269e4731361a485cec55"
+ },
+ "openmeteo/FM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.918&longitude=158.185&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:33:02.983Z",
+  "bytes": 47632,
+  "sha256": "0edde7b5e1caba2499d055a04febf9e6852f963a2f3537bb521594abbfa09bf6"
+ },
+ "openmeteo/FO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=62.010&longitude=-6.771&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:33:26.371Z",
+  "bytes": 44637,
+  "sha256": "38fabd78fb28ca4acfbf657f8c5f4e833e09de4019e427854ea85d75ef6b516a"
+ },
+ "openmeteo/FR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.857&longitude=2.352&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:33:50.012Z",
+  "bytes": 46027,
+  "sha256": "ee7bf6c9c94190aee94644ad6a214dbfd8582fbae25b8b5510c45a092761e458"
+ },
+ "openmeteo/GA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=0.408&longitude=9.440&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:34:13.860Z",
+  "bytes": 47471,
+  "sha256": "070c8b51091dc4a2856168ee720a7451b7c56d8e32684a2e84b4efcd7bb3f636"
+ },
+ "openmeteo/GB.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.507&longitude=-0.127&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:34:37.817Z",
+  "bytes": 45999,
+  "sha256": "ee49bedc6af0d3b68ab1233dc4e44829133051210646345c981d7adbd576807f"
+ },
+ "openmeteo/GD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.053&longitude=-61.753&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:35:02.326Z",
+  "bytes": 47161,
+  "sha256": "0b78e5e780cf89a0f83a2a3351197c6389db8bead4df5b0065e5455eb21cfaed"
+ },
+ "openmeteo/GE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.723&longitude=44.793&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:35:25.745Z",
+  "bytes": 46341,
+  "sha256": "e88fa39d2fa59382c4a89ad279bb8312bcbd7e4c154739895ec312600a02c80c"
+ },
+ "openmeteo/GH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=5.556&longitude=-0.197&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:35:49.136Z",
+  "bytes": 47171,
+  "sha256": "e25244359c7595afc2f3547e1326e5a5ef93ceba315fef803110d6f80bec2821"
+ },
+ "openmeteo/GI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.140&longitude=-5.350&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:36:12.580Z",
+  "bytes": 47069,
+  "sha256": "eea5b38927771f746019339309a76f496004566dc10d7661a4311a7735dc4d83"
+ },
+ "openmeteo/GL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=64.175&longitude=-51.733&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:36:36.241Z",
+  "bytes": 45064,
+  "sha256": "b731376918cb8c7a7eb65983ce8bb51515a6d6eeb4bdaffa987b0665b5c1fc9e"
+ },
+ "openmeteo/GM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.453&longitude=-16.577&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:36:59.654Z",
+  "bytes": 47165,
+  "sha256": "8fcabc06e4f5435a3a3cec7666ee768b265e666df2a80754860a63b076cebda6"
+ },
+ "openmeteo/GN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.509&longitude=-13.712&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:37:23.128Z",
+  "bytes": 47286,
+  "sha256": "0a61f6c4c33dfd8c4869ff65e065437b1719c5121e99fb9b7697259da13ea19d"
+ },
+ "openmeteo/GQ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=1.592&longitude=10.822&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:37:46.559Z",
+  "bytes": 47465,
+  "sha256": "db94a19bd3492fad7287f9a8f672ebaa436a8edd8b9de8f8a1d1915a25556906"
+ },
+ "openmeteo/GR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.984&longitude=23.728&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:38:10.003Z",
+  "bytes": 46871,
+  "sha256": "55de9c3022771c20dbced31e92e53e37b905e26561bb0ac580fd5408aa1c2750"
+ },
+ "openmeteo/GT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.642&longitude=-90.513&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:38:33.490Z",
+  "bytes": 47286,
+  "sha256": "21e6f0e600692961d4144b8ef71415fb3acca401bd48495e8639b075ad4e48ed"
+ },
+ "openmeteo/GU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.483&longitude=144.750&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:38:57.047Z",
+  "bytes": 47387,
+  "sha256": "2aae9a0dce113028d1d09c0a95adfe63147924d4490b015e76184ceb1208f51c"
+ },
+ "openmeteo/GW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.860&longitude=-15.583&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:39:20.412Z",
+  "bytes": 47240,
+  "sha256": "ac07cbeedfee1b6bb8fb38ca0626727b72b68e0419b4122b519ba9721a1cd967"
+ },
+ "openmeteo/GY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.806&longitude=-58.151&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:39:44.406Z",
+  "bytes": 47462,
+  "sha256": "175856780d9e540ac4cba0878fdd733137537d67b285e9fed9500a3da5458642"
+ },
+ "openmeteo/HN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.106&longitude=-87.205&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:40:08.031Z",
+  "bytes": 47277,
+  "sha256": "57de967a567e503f50fdc7154b60cf2dabefa9d4fbba8057bdc59f362af202dd"
+ },
+ "openmeteo/HR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.813&longitude=15.977&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:40:31.399Z",
+  "bytes": 46190,
+  "sha256": "805c9ce6726d61b7529750958733e427ffff7b01bda4af515d75815de56c5425"
+ },
+ "openmeteo/HT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.547&longitude=-72.340&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:40:54.850Z",
+  "bytes": 47143,
+  "sha256": "70383c010094431393d8935bec8282f905cff7e1e9e677bf94dc9a02e7b4ff46"
+ },
+ "openmeteo/HU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.498&longitude=19.041&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:41:18.248Z",
+  "bytes": 46160,
+  "sha256": "f76f56498e90de3a2686c53213a24ad125a8a97e67d0af29e58bda7a57f57328"
+ },
+ "openmeteo/ID.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-6.175&longitude=106.827&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:41:41.744Z",
+  "bytes": 47320,
+  "sha256": "c1e267cc0844d7007359a89ad9ed52ddd4b7b2a5472965da541457749cd3b15d"
+ },
+ "openmeteo/IE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.350&longitude=-6.260&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:42:05.113Z",
+  "bytes": 46006,
+  "sha256": "72eaa77e44cee6b3d66d87a827be63143e71d097013d7e0641477a9b9e655381"
+ },
+ "openmeteo/IL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.777&longitude=35.234&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:42:28.484Z",
+  "bytes": 46921,
+  "sha256": "fd7bc1917eee7390aca941ae70db5b3863423c9c0db107dd41f8a0b420ca1e62"
+ },
+ "openmeteo/IM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.150&longitude=-4.477&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:42:51.846Z",
+  "bytes": 45941,
+  "sha256": "941b56a1fe41fbdc4eb49b415b5de0fe322840bbe1058df30d79d4404c9c9440"
+ },
+ "openmeteo/IN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.614&longitude=77.209&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:43:15.233Z",
+  "bytes": 47136,
+  "sha256": "2c47aec8a1596ff3e572d9c70e6295fe6654fddabb322e083779fff3f6ab1b50"
+ },
+ "openmeteo/IQ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.315&longitude=44.366&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:43:38.725Z",
+  "bytes": 47051,
+  "sha256": "eaedf1b4b94aa82cfe4983b8288fc3c4822b05684497297d49847349e6f4354a"
+ },
+ "openmeteo/IR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.689&longitude=51.390&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:44:02.142Z",
+  "bytes": 46692,
+  "sha256": "e7d828a4984583af5b16b0ddc24bef7e88bf7f93fd7f97f28854c317e33aab4d"
+ },
+ "openmeteo/IS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=64.147&longitude=-21.935&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:44:25.492Z",
+  "bytes": 44704,
+  "sha256": "4123ce08966c0175178bb296b20fbe9a04f5f47598900f1d71a67d2a1bac199a"
+ },
+ "openmeteo/IT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.893&longitude=12.483&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:44:48.862Z",
+  "bytes": 46799,
+  "sha256": "2e96c8c4a1381960c827865d995f91b25e84eb705f79d21a30a4311ce4df86f5"
+ },
+ "openmeteo/JM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.971&longitude=-76.793&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:45:12.244Z",
+  "bytes": 47140,
+  "sha256": "a52d1594424152ba99eafcd27d6227a1bf3f018c31cbea6caff523e71f7bbb62"
+ },
+ "openmeteo/JO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.931&longitude=35.926&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:45:35.596Z",
+  "bytes": 46816,
+  "sha256": "3fd9b840b9497b1600a7d13178946fc016466ea35b3e28f55f36dedbc3c0ce46"
+ },
+ "openmeteo/JP.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.689&longitude=139.692&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:45:58.962Z",
+  "bytes": 46539,
+  "sha256": "ea30b012016799146cc77166b802acf2f5b38137da7bbf970b20fd75363c47b7"
+ },
+ "openmeteo/KE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.286&longitude=36.817&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:46:22.322Z",
+  "bytes": 47153,
+  "sha256": "2e4140e986bdd8d9b65d99c163b98fdd8ece53ecad635c7005d36177c42bff28"
+ },
+ "openmeteo/KG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.867&longitude=74.567&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:46:45.683Z",
+  "bytes": 46415,
+  "sha256": "772873ccdb7b9bc244225d55fb0503d9d5583fc493e36d9869cecb61f2523b0e"
+ },
+ "openmeteo/KH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.570&longitude=104.921&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:47:09.121Z",
+  "bytes": 47384,
+  "sha256": "bbe67cb43da339d09ebf495891acaccf399cb72864048b21f423a32442e15872"
+ },
+ "openmeteo/KI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=1.333&longitude=172.967&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:47:32.730Z",
+  "bytes": 47296,
+  "sha256": "677b7fa4d1953adaf5b543578c07da2c706b8367da948a5df415f728c8c7cbab"
+ },
+ "openmeteo/KM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-11.704&longitude=43.254&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:47:56.079Z",
+  "bytes": 47419,
+  "sha256": "3c6e8d79e6086f100dec5e6825a365b7147d69c87400784aea6fab76ab824e6e"
+ },
+ "openmeteo/KN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.298&longitude=-62.734&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:48:19.440Z",
+  "bytes": 47136,
+  "sha256": "00e69ee4b8e1653e2755169e547da07d2b519e7298f9dcae661c2ce8d3b36f68"
+ },
+ "openmeteo/KP.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.017&longitude=125.748&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:48:42.925Z",
+  "bytes": 46657,
+  "sha256": "e2f4bdb58cbf775e3dac033f70a21ee71e045463bde2b9924a74b215290289f2"
+ },
+ "openmeteo/KR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.560&longitude=126.990&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:49:06.341Z",
+  "bytes": 46574,
+  "sha256": "b79a670a9cce3ad4fc4b94d9324d61c4606e0a2c6e89c768b49969b19a4a26fa"
+ },
+ "openmeteo/KW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.375&longitude=47.980&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:49:29.684Z",
+  "bytes": 47079,
+  "sha256": "588057ede8753b798861e4678caf214c6c42e576ac592bb9be926d32c681d399"
+ },
+ "openmeteo/KY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.296&longitude=-81.382&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:49:53.060Z",
+  "bytes": 47134,
+  "sha256": "4e1bbdd395ca13435d520da480a8aae8c1dcdb714dd30f468227b4e4b118f06f"
+ },
+ "openmeteo/KZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.133&longitude=71.433&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:50:16.436Z",
+  "bytes": 46387,
+  "sha256": "1946cf362b4174f5280ad87b8199721a0952e6e0ae67c03334dc679f7fa0a190"
+ },
+ "openmeteo/LA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.980&longitude=102.630&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:50:39.865Z",
+  "bytes": 47325,
+  "sha256": "b71dfa7d37b209c576af658eaf66d1b1c660f45790ff4fd76c58743dc661d40f"
+ },
+ "openmeteo/LB.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.887&longitude=35.513&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:51:03.211Z",
+  "bytes": 47125,
+  "sha256": "a0ef55cb5ed5801770472a40d8f5f932eb91539b77bd2e8dce896a9604e1c912"
+ },
+ "openmeteo/LC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.011&longitude=-60.989&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:51:26.606Z",
+  "bytes": 47139,
+  "sha256": "50329af1a7391debf0b47013d4520715ea53b454c1f3638d2a23aa0cd6195538"
+ },
+ "openmeteo/LI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.141&longitude=9.522&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:51:50.003Z",
+  "bytes": 46273,
+  "sha256": "918f36d70e3f1fd709a4d552f18486ec25390cfa9ae826f96089fbcf8caf9f6a"
+ },
+ "openmeteo/LK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.927&longitude=79.861&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:52:13.381Z",
+  "bytes": 47460,
+  "sha256": "b7e4a6ee790e879b0f42c770accfb78292210cb944f3f7a8049384de10492210"
+ },
+ "openmeteo/LR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.311&longitude=-10.805&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:52:36.800Z",
+  "bytes": 47271,
+  "sha256": "5ff16d343fb157a030fd758e27ff60584877946939357aa0c52e7da64a3272e8"
+ },
+ "openmeteo/LS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-29.310&longitude=27.480&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:53:00.189Z",
+  "bytes": 46834,
+  "sha256": "8050ea84f77f3f7df590d66ecf40d0b728e3a88b91de49532e55715557d3fda3"
+ },
+ "openmeteo/LT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.687&longitude=25.280&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:53:23.559Z",
+  "bytes": 45383,
+  "sha256": "718c2985cf1b53b1ec497be2179e0dc5d2370b30727f33076402e10a9f1f1ae4"
+ },
+ "openmeteo/LU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=49.611&longitude=6.130&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:53:46.918Z",
+  "bytes": 45742,
+  "sha256": "f3c2cb98edba5dbf84e7b3ec9c5ae33ec78354bad85e99e4367aaea306c4f015"
+ },
+ "openmeteo/LV.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.948&longitude=24.107&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:54:10.378Z",
+  "bytes": 45595,
+  "sha256": "324dacc60152a20edeed7d98c74c0a891b3bcea33c376e837e0d93fc0f0b075b"
+ },
+ "openmeteo/LY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.888&longitude=13.188&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:54:33.755Z",
+  "bytes": 47107,
+  "sha256": "027f64a2778ad90fd66eb8b34f46594bb7e27d93ca947c6689f42ad58b9e6de4"
+ },
+ "openmeteo/MA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.021&longitude=-6.841&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:54:57.092Z",
+  "bytes": 47132,
+  "sha256": "6b1802f5f83d4f50d8b6291eccb0f9345d504a5c9cd0211ae8b7068c4116dac1"
+ },
+ "openmeteo/MC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.731&longitude=7.420&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:55:20.483Z",
+  "bytes": 46751,
+  "sha256": "a8796e21d32a98bb0db521182ad4ed0422e5fcddbe2c1c67869e687211d74360"
+ },
+ "openmeteo/MD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.023&longitude=28.835&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:55:43.859Z",
+  "bytes": 45991,
+  "sha256": "e47224687ffd33011009f536d8dcc2f0f02bb7dfa4131a77a7343bfd864a11af"
+ },
+ "openmeteo/ME.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.441&longitude=19.263&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:56:07.270Z",
+  "bytes": 46462,
+  "sha256": "264417e6f49cda3dd8838aa06489292c2fb3ce46ab8e87928fa0cfe888f66fec"
+ },
+ "openmeteo/MF.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.067&longitude=-63.085&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:56:30.748Z",
+  "bytes": 47164,
+  "sha256": "d221de37b9b78a5ba611d876794e1a2d61ff50752b5de9783d87c7dd414fe0c4"
+ },
+ "openmeteo/MG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-18.910&longitude=47.525&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:56:54.218Z",
+  "bytes": 47249,
+  "sha256": "ef707454ffc3dd9efadf7e6cdde93237d9e68d73dabcc8c24229826e7ababe32"
+ },
+ "openmeteo/MH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.092&longitude=171.380&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-02T23:57:17.620Z",
+  "bytes": 47682,
+  "sha256": "f5e18064b112a87029f4501eff848d2b62117068f60a28327f06b5255d62db55"
+ },
+ "openmeteo/MK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.996&longitude=21.432&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:54:40.492Z",
+  "bytes": 46313,
+  "sha256": "16141deed584ae3689b9ca63a040177ac1427ea7d10d9540220a17f157a92074"
+ },
+ "openmeteo/ML.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.646&longitude=-7.992&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:55:04.167Z",
+  "bytes": 47184,
+  "sha256": "c491b27264c81aa9f5ee21964d8a5ca04bf3894d3c04152390805dad6f658037"
+ },
+ "openmeteo/MM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.748&longitude=96.115&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:00:03.621Z",
+  "bytes": 47444,
+  "sha256": "b87566233ed20a52b690889dd4d10aa15025646b7138dda3164f8ae41206f037"
+ },
+ "openmeteo/MN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.921&longitude=106.906&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:00:27.294Z",
+  "bytes": 47064,
+  "sha256": "923f332a1b535b8962275d2da57498bd94502194503f36a65d03e765938d0d6e"
+ },
+ "openmeteo/MP.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.212&longitude=145.755&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:00:56.388Z",
+  "bytes": 47258,
+  "sha256": "ab2c08b617b572adc011ffe5169c417161a89ea99e9daccb021889b9a78c9679"
+ },
+ "openmeteo/MR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.086&longitude=-15.978&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:01:21.435Z",
+  "bytes": 47108,
+  "sha256": "3fec1490bda0f562be1f48d58c0fb5b65d52a71a31039fba4700ff780d83c0d6"
+ },
+ "openmeteo/MT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.898&longitude=14.513&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:01:44.800Z",
+  "bytes": 47094,
+  "sha256": "4502336007fb8e30a5dea0d572be2b283ae74a8feaf05b768c26d43a02e6cd37"
+ },
+ "openmeteo/MU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-20.162&longitude=57.499&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:02:09.477Z",
+  "bytes": 47152,
+  "sha256": "c44580450ba90664a41c0b712012ea37b84674e5e3a15622a1b29701f0912aea"
+ },
+ "openmeteo/MV.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.175&longitude=73.508&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:02:33.029Z",
+  "bytes": 47282,
+  "sha256": "5aa2e2da9ed77d324e4ab19551fb38eab7af8e25591b3ed40b820a33ce2ce379"
+ },
+ "openmeteo/MW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-13.986&longitude=33.768&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:02:56.422Z",
+  "bytes": 47194,
+  "sha256": "37fa11a25ebe82b67d1e0999432a768130c1b55859120e017f8937cc121bd670"
+ },
+ "openmeteo/MX.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.354&longitude=-99.136&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:05:15.641Z",
+  "bytes": 47228,
+  "sha256": "c1d0991f3670f45f657abd5bb787391c3f85d1baa52a937e5f085bfb197c574c"
+ },
+ "openmeteo/MY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=3.148&longitude=101.695&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:05:39.319Z",
+  "bytes": 47459,
+  "sha256": "9c011bf8e3eb42b9a7c49220dbc99439aa08bbf825a7b110e3325ca392db5d4a"
+ },
+ "openmeteo/MZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.969&longitude=32.573&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:06:02.678Z",
+  "bytes": 47094,
+  "sha256": "cb20bfc56c3b4a917d9d2e74a1fa8a81a92155ba86f6e2696ea5c8b9f3107a8f"
+ },
+ "openmeteo/NA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-22.570&longitude=17.084&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:06:26.055Z",
+  "bytes": 47135,
+  "sha256": "a68a1875d0bbf6dd164aeb9afa53e7a8a78a7516e9a90a488f33ea3c6298006c"
+ },
+ "openmeteo/NC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-22.267&longitude=166.450&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:06:49.497Z",
+  "bytes": 47274,
+  "sha256": "06b8f5b1fb330c8d873f1916e141da679f31cdc42b25e4f78c3be624f67243a0"
+ },
+ "openmeteo/NE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.515&longitude=2.118&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:11:07.139Z",
+  "bytes": 47138,
+  "sha256": "5de7fcc783d0e45900578a71f3c10fbca29b7aa82ee4f96b5ec303072e98b8e2"
+ },
+ "openmeteo/NG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.056&longitude=7.491&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:11:30.556Z",
+  "bytes": 47148,
+  "sha256": "f1b85a38f3dc755ee8a5b2dc30de7fd58871cd6c5608098384d9b24009604df1"
+ },
+ "openmeteo/NI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.155&longitude=-86.274&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:17:58.891Z",
+  "bytes": 47327,
+  "sha256": "9f49626538f031438cfc3d635f20952b09c0b4c24d2986aa8bc90160daf2e22a"
+ },
+ "openmeteo/NL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.367&longitude=4.883&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:18:22.252Z",
+  "bytes": 45900,
+  "sha256": "446986f62f6829aadc4bbaba29630996639e0af6d7eea937cf69f2f8255c15f8"
+ },
+ "openmeteo/NO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=59.913&longitude=10.739&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:18:45.696Z",
+  "bytes": 45562,
+  "sha256": "5cd87e9cebe607c7299da8bea34e1943b8ae911438fa6a3ad8e60fc0ee07e152"
+ },
+ "openmeteo/NP.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.710&longitude=85.320&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:19:09.207Z",
+  "bytes": 47264,
+  "sha256": "4f9d0671d4950c18cf0174e56b79219e5198aa526a27e621265d5a9cbeb38323"
+ },
+ "openmeteo/NR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-0.548&longitude=166.921&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:19:32.561Z",
+  "bytes": 47264,
+  "sha256": "8cf3fd2dfcf6843a5c35fb59ab4b3472695e80f5add60acadb515e55e9fb05ae"
+ },
+ "openmeteo/NZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-41.289&longitude=174.777&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:19:55.939Z",
+  "bytes": 46901,
+  "sha256": "5e01ca23a023f9eed697070c19ab5ae950fffd5eae635aeb1c0c23cdba4889a9"
+ },
+ "openmeteo/OM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.614&longitude=58.592&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:20:19.376Z",
+  "bytes": 47117,
+  "sha256": "a8299b9c568a80a5c7878af33013882207bc0646be77da50980fc2a9f5855b0e"
+ },
+ "openmeteo/PA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=8.971&longitude=-79.535&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:20:43.107Z",
+  "bytes": 47469,
+  "sha256": "48b2aedc7f20b849a64983c1fe56e9486d0dda114a293ec00a655ad8cbf14e82"
+ },
+ "openmeteo/PE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-12.060&longitude=-77.037&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:21:06.498Z",
+  "bytes": 47121,
+  "sha256": "76de940eba7f2676326d94a9d0d96644f4acf30b6f303b9ad8c00bddfdc1778e"
+ },
+ "openmeteo/PF.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-17.540&longitude=-149.569&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:21:29.884Z",
+  "bytes": 47356,
+  "sha256": "6335cebb7846ee4d30cb6f740422bb748eebdb0380f1b1761e4176131c4deb55"
+ },
+ "openmeteo/PG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-9.479&longitude=147.149&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:23:10.008Z",
+  "bytes": 47276,
+  "sha256": "5dfce73fdcbe4281e2d44619b56710e182ac871b8d5b776d4f73f30f62a3c27c"
+ },
+ "openmeteo/PH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.596&longitude=120.977&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:23:33.363Z",
+  "bytes": 47328,
+  "sha256": "e9aba33a609d3c4d23b4dbf598ff37b29526f7bfa283ee5699e82b3512216100"
+ },
+ "openmeteo/PK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.699&longitude=73.037&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:24:32.990Z",
+  "bytes": 47060,
+  "sha256": "a26d7538ab3161fb0f6ec538799988a889b0325f8cfc0bbcc33b7ac4840f24f0"
+ },
+ "openmeteo/PL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.230&longitude=21.011&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:24:56.537Z",
+  "bytes": 45612,
+  "sha256": "ea2f62ba6fd19780082db6ce6a5c1e321a39ff787a5955531b831f5193550c0d"
+ },
+ "openmeteo/PR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.465&longitude=-66.117&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:25:20.354Z",
+  "bytes": 47176,
+  "sha256": "2d1b291c3dae367151aa855b3e24c252ece275bf81a836364a2c6701c5dedbdc"
+ },
+ "openmeteo/PS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.783&longitude=35.234&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:25:44.014Z",
+  "bytes": 46907,
+  "sha256": "09a1f3fb312da04545d3904000e2f09f161565cfbdd1fe00b9b2aa779dbaa625"
+ },
+ "openmeteo/PT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.708&longitude=-9.139&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:26:07.412Z",
+  "bytes": 47039,
+  "sha256": "eebc5a4a05fe8f72ce978d428aa7b70792fcacd8acbdc15294c9b10d2184982b"
+ },
+ "openmeteo/PW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.501&longitude=134.624&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:27:50.513Z",
+  "bytes": 47607,
+  "sha256": "efafe7153c0ebdb2e69c6692f0d72cb13c15658ff73f060b8492bf79a8cb68c7"
+ },
+ "openmeteo/PY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.280&longitude=-57.634&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:28:14.999Z",
+  "bytes": 47120,
+  "sha256": "1468ef04b5caa151acb2e4929599f0f91437496b2cb5925099dd3a7d1bee75ba"
+ },
+ "openmeteo/QA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.286&longitude=51.529&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:28:39.125Z",
+  "bytes": 47108,
+  "sha256": "108d241e060efac521cbb1a10dde5c421b1155d052f1956b769dad25281c0e7c"
+ },
+ "openmeteo/RO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.413&longitude=26.098&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:29:04.693Z",
+  "bytes": 46150,
+  "sha256": "39ac4a5c12e91d04e39928afff623eccdb100a33594c9e60acace10053f1b52e"
+ },
+ "openmeteo/RS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.818&longitude=20.457&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:29:28.636Z",
+  "bytes": 46292,
+  "sha256": "0c00520123489dcbbe0f21983f227e8fe0229e7bd88a370a4cf800ae103e73b7"
+ },
+ "openmeteo/RU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=55.751&longitude=37.618&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:29:52.229Z",
+  "bytes": 45522,
+  "sha256": "019b3a5b3a0fdbf8cdb9aca920403d63901eb70ae18d135cc349114c5f5c1ea5"
+ },
+ "openmeteo/RW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.952&longitude=30.115&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:30:16.275Z",
+  "bytes": 47205,
+  "sha256": "0d88df39a51aca3be82af2454e299c34fae5ee2ee757364c916510446f2c0aa6"
+ },
+ "openmeteo/SA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=24.638&longitude=46.715&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:30:39.988Z",
+  "bytes": 47091,
+  "sha256": "9b5ecaa204bfa6298668382f2fbadbd580f76fb5916195e64fd09c2946ffd532"
+ },
+ "openmeteo/SB.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-9.433&longitude=159.950&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:31:04.430Z",
+  "bytes": 47354,
+  "sha256": "d75f26ccf1f0b97cc52d7e801af6e54c2a706c9c0dd519b339629123b78399bf"
+ },
+ "openmeteo/SC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-4.624&longitude=55.454&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:31:28.510Z",
+  "bytes": 47286,
+  "sha256": "b15df3f619854d03f93771dc63030fec1f7a26ddc2c1722893bd6386b28b1078"
+ },
+ "openmeteo/SD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.603&longitude=32.527&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:32:11.113Z",
+  "bytes": 47122,
+  "sha256": "fb4b4930facd9061e33e7ff18bfecfc9825665d045f70055bf066283edab07ab"
+ },
+ "openmeteo/SE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=59.329&longitude=18.069&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:32:34.479Z",
+  "bytes": 45375,
+  "sha256": "a83009c83055b9f5a2d94f824e6a07cd9164dd1dfd4bc65ef33094a4bb1e3aa5"
+ },
+ "openmeteo/SG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=1.300&longitude=103.800&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:32:57.940Z",
+  "bytes": 47376,
+  "sha256": "aaf88285b0c61577670997252e1ceb95b7389076c2ac99fe2a12002c35600ec2"
+ },
+ "openmeteo/SI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=46.051&longitude=14.506&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:33:21.474Z",
+  "bytes": 46100,
+  "sha256": "8d1e176565c6a5c5123e2f64d7bd38190092ad2be208229ed9b2295923d53128"
+ },
+ "openmeteo/SK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.152&longitude=17.109&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:33:51.476Z",
+  "bytes": 46065,
+  "sha256": "c249a04581d92803f1ad8e0d85c3216911b87a298b2f034ee98290662b003066"
+ },
+ "openmeteo/SL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=8.487&longitude=-13.236&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:34:43.857Z",
+  "bytes": 47277,
+  "sha256": "863d21c291c628cc9f6991e8e72a4ba358043685e1f24e67079d4abb24ef1d76"
+ },
+ "openmeteo/SM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.932&longitude=12.448&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:35:30.101Z",
+  "bytes": 46274,
+  "sha256": "e3d5bb37345f55896f7d93bba30d4f65c9b44d747293ccfe6ef741acc1f0b329"
+ },
+ "openmeteo/SN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.673&longitude=-17.432&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:35:54.080Z",
+  "bytes": 47123,
+  "sha256": "5a2e9f531390235b986da44cf4e9772fa48d7a0687b1c9d5e65f852644afc2d0"
+ },
+ "openmeteo/SO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=2.039&longitude=45.342&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:36:17.795Z",
+  "bytes": 47143,
+  "sha256": "35bd340e940e08b81c49c5dcd9653183fafdb94b928b988afb5456f9c2bd47eb"
+ },
+ "openmeteo/SR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=5.867&longitude=-55.167&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:36:41.999Z",
+  "bytes": 47443,
+  "sha256": "e333092442c5ec2de8decd10f139ccc05e9f6a8498e44b46ed74d3e8716de312"
+ },
+ "openmeteo/SS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.854&longitude=31.583&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:37:21.963Z",
+  "bytes": 47184,
+  "sha256": "0c508c8ba36534e66e5fa2d6570a13f7c092b335cced15df67553d905880e35a"
+ },
+ "openmeteo/ST.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=0.338&longitude=6.728&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:37:46.421Z",
+  "bytes": 47397,
+  "sha256": "04a153da4385f285f9df83d5e0f14844ac8d2261596f125ca913d699d3aa283b"
+ },
+ "openmeteo/SV.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.698&longitude=-89.191&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:38:09.791Z",
+  "bytes": 47297,
+  "sha256": "d52b5243df4119f94c00d49afa623fc2ea04b556a5a6b9f8986a0dbdcfdb5845"
+ },
+ "openmeteo/SX.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.024&longitude=-63.043&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:38:34.331Z",
+  "bytes": 47163,
+  "sha256": "6521ed5e80f07e7be27fa15b7b3c1b3ad75c26377bb84c979cf5d56181961d96"
+ },
+ "openmeteo/SY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.513&longitude=36.292&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:39:05.652Z",
+  "bytes": 46903,
+  "sha256": "37ad3f5ae24c67a95037b81495c3cbc2a99251c48a47b25b373cf6a6161e2a26"
+ },
+ "openmeteo/SZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-26.317&longitude=31.133&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:21:01.223Z",
+  "bytes": 34025,
+  "sha256": "124e7b8867879e0dcf053c5c0ef20dca11de1b808762b3fd0d160149f5d25fe8"
+ },
+ "openmeteo/TC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=21.460&longitude=-71.141&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:40:07.295Z",
+  "bytes": 47174,
+  "sha256": "004ee78c7edeebab1960305a6d3c7a2b469c9991cabb370a5be38d727287f59c"
+ },
+ "openmeteo/TD.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.110&longitude=15.050&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:40:30.773Z",
+  "bytes": 47159,
+  "sha256": "f0bf395bfbf4763365009d2e2273a8371d8d949abe8d5d2c65763db9048afcc0"
+ },
+ "openmeteo/TG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=6.130&longitude=1.216&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:41:03.871Z",
+  "bytes": 47189,
+  "sha256": "9724701ce6406c4081cfe46853c2a64329727ca09e3554b2c0d530aa5c321d9b"
+ },
+ "openmeteo/TH.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.750&longitude=100.517&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:41:27.350Z",
+  "bytes": 47297,
+  "sha256": "ac6339f7d33fd46aab3fffe4fac550d6dd4cec5820172ac151b378bf0f042d89"
+ },
+ "openmeteo/TJ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.573&longitude=68.786&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:42:03.955Z",
+  "bytes": 46463,
+  "sha256": "233d0aeaec76ed5c87bad0bf262b643c66d9ef1a871f62ecf548aa18d3c6b6ac"
+ },
+ "openmeteo/TL.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-8.554&longitude=125.578&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:42:32.841Z",
+  "bytes": 47234,
+  "sha256": "8f932768e87ffdad1d2121058fdda5b57d51d2bb18212cc7a6c42ad740052639"
+ },
+ "openmeteo/TM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.950&longitude=58.383&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:43:06.034Z",
+  "bytes": 46617,
+  "sha256": "7e2d779d7ede74de8a5036ab08a664bcf3f6dcbc0bb05369f3201bfd781c41f8"
+ },
+ "openmeteo/TN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.801&longitude=10.180&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:43:29.415Z",
+  "bytes": 47033,
+  "sha256": "379837e15e405f84482feb7c50a8168d648256384dee2686b059b0f38c69257b"
+ },
+ "openmeteo/TO.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-21.134&longitude=-175.202&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:43:57.396Z",
+  "bytes": 47220,
+  "sha256": "2c0cc57cf0ac3daba6626bed2ad9ad30e42a31c1a1b6f6c8005dd18b76135042"
+ },
+ "openmeteo/TR.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.936&longitude=32.839&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:44:20.897Z",
+  "bytes": 46516,
+  "sha256": "71475a60df1a4a1904b9f28c80ba7130f8b2eb088644133132852b53ba28184d"
+ },
+ "openmeteo/TT.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.667&longitude=-61.517&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:44:45.063Z",
+  "bytes": 47173,
+  "sha256": "75b55f9862d1d20454e9a32f35006febfcf63a323ed07ba914bfdcd766204605"
+ },
+ "openmeteo/TV.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-8.505&longitude=179.117&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:45:37.052Z",
+  "bytes": 47473,
+  "sha256": "62905032a9f9dd3a89057ce918ac074c07970a1837dc331cff3e29828cbf2a0a"
+ },
+ "openmeteo/TW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.038&longitude=121.563&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:46:00.485Z",
+  "bytes": 46450,
+  "sha256": "02955782f93a12b1ce47055cba7dd215956cbb60afb2ca6930fcfac0a889d34e"
+ },
+ "openmeteo/TZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-6.183&longitude=35.746&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:46:25.508Z",
+  "bytes": 47176,
+  "sha256": "8c885a7cb2b4f28e2f3b65b733b5a31f9e37f2b8115ca67aa092492f89a10998"
+ },
+ "openmeteo/UA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.450&longitude=30.524&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:46:49.204Z",
+  "bytes": 45655,
+  "sha256": "b5f8ee22382458e96f5d4518b9cbed862965023590d7dc8b0fbd69920d15706d"
+ },
+ "openmeteo/UG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=0.314&longitude=32.581&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:47:12.745Z",
+  "bytes": 47279,
+  "sha256": "729337a5fdf6723506cd6a63f97f08c2e04fae3da9731eb5d93698025b702ad6"
+ },
+ "openmeteo/US.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.895&longitude=-77.037&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:47:36.578Z",
+  "bytes": 46392,
+  "sha256": "58972df0ce820bf99533dda22684ff108790698d9437efcf80f11e8e0a0da095"
+ },
+ "openmeteo/UY.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.906&longitude=-56.191&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:48:00.051Z",
+  "bytes": 46935,
+  "sha256": "8677742357f4b58bd31eda986b87563b18a6d6ddf6f20016b8dd9f2aa659af16"
+ },
+ "openmeteo/UZ.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.311&longitude=69.280&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:48:23.502Z",
+  "bytes": 46469,
+  "sha256": "0855680f18cd696ec056870c8917a23fe6feaddbfef39952a0a6f3d8f59041bb"
+ },
+ "openmeteo/VA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.904&longitude=12.453&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:48:47.001Z",
+  "bytes": 46777,
+  "sha256": "d0b5f7a5828ecd70495f1ce403fb6c17901195c135f9957c8c232d47cf5bbc04"
+ },
+ "openmeteo/VC.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.155&longitude=-61.227&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:49:10.365Z",
+  "bytes": 47156,
+  "sha256": "0c16dec09e39c4500d2f4af75ba832079edad2eb8e8933bd95172620a009304d"
+ },
+ "openmeteo/VE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.506&longitude=-66.914&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:49:45.876Z",
+  "bytes": 47185,
+  "sha256": "61795aae882de8085e2649edc5bb9717e6d62b9b6f4eef624267c31c81df41b2"
+ },
+ "openmeteo/VG.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.433&longitude=-64.617&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:50:09.601Z",
+  "bytes": 47187,
+  "sha256": "84dd5a5e8f18874028e27b46f4a022778dd5d1836d387c0e66ed82e80f11d4f8"
+ },
+ "openmeteo/VI.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.350&longitude=-64.950&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:50:34.094Z",
+  "bytes": 47189,
+  "sha256": "1be6d2e78c804ff75bb9d3aae39973bf8808fd142cffbfc5a403ee477aa0df45"
+ },
+ "openmeteo/VN.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=21.025&longitude=105.841&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:50:57.485Z",
+  "bytes": 46582,
+  "sha256": "0fdec1f301caa83278028783822355d3aab6f0a66e4924e2f17172f163e20ff3"
+ },
+ "openmeteo/VU.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-17.733&longitude=168.317&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:51:24.648Z",
+  "bytes": 47271,
+  "sha256": "9d0cfa5c62c16e2b2412a26d483dcd7e858cb9d8877bc1948042e4b66d293a37"
+ },
+ "openmeteo/WS.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-13.833&longitude=-171.833&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:51:49.004Z",
+  "bytes": 47335,
+  "sha256": "d729b2241c40ec8e6b3b28d86e4ac1e5e26d9b0c900dc6b3c868dcd331990931"
+ },
+ "openmeteo/XK.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.667&longitude=21.167&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:52:12.674Z",
+  "bytes": 46268,
+  "sha256": "2a0b1e39e625414243c64d86c4673385b214e12b1fd0eb53773f006b60f57226"
+ },
+ "openmeteo/YE.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.350&longitude=44.200&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:21:24.359Z",
+  "bytes": 33943,
+  "sha256": "c1265a5da798240b2a022e83e464f15192c60f7021880fa8169aa6233d91d856"
+ },
+ "openmeteo/ZA.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.746&longitude=28.188&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=GMT",
+  "retrieved": "2026-12-04T04:21:47.510Z",
+  "bytes": 33945,
+  "sha256": "884f671b5e4c7e70f2f018e22c42755fc54df428453fa318434a1f4e2e1d8d2f"
+ },
+ "openmeteo/ZM.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-15.417&longitude=28.283&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:53:34.912Z",
+  "bytes": 47187,
+  "sha256": "f32cf6d6e13232642126173957a17ede54e57786815f742b9e179795aa7f0a9e"
+ },
+ "openmeteo/ZW.json": {
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-17.829&longitude=31.052&start_date=2021-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum,sunshine_duration&timezone=GMT",
+  "retrieved": "2026-12-03T00:54:02.384Z",
+  "bytes": 47197,
+  "sha256": "b3e3b0195c4a884966dc46c1f60a24cf74326cf344cbb5540c1997bbd0a4386d"
+ }
+}

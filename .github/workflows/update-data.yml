@@ -20,23 +20,23 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # The daily weather of every capital (Open-Meteo) is asked at one capital every 23 seconds, to stay
-    # within the free limits: about 85 minutes on a clean machine, on top of all other sources.
-    timeout-minutes: 180
+    # Every source is downloaded again with pauses to respect their limits. The weather normals of the
+    # capitals (Open-Meteo, paced at 23 s each) start from data/seed/openmeteo instead of being asked again.
+    timeout-minutes: 120
     permissions:
       contents: write # push the data-update branch
       pull-requests: write # open the pull request
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -71,7 +71,7 @@ jobs:
           echo "Build notes: $(node -e "console.log(require('./data/processed/build-notes.json').length)")" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open a pull request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
           branch: data-update
           delete-branch: true

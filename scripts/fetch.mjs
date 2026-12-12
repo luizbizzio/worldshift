@@ -322,6 +322,19 @@ const SOURCES = {
   async openmeteo() {
     const stdFile = path.join(ROOT, 'data', 'processed', 'standards.json');
     if (!fs.existsSync(stdFile)) { log('openmeteo: no processed standards yet, skipped'); return; }
+    // The normals of a fixed past period never change, so a copy is kept in the repository (data/seed/openmeteo):
+    // a clean machine, such as the monthly update, starts from it instead of asking again for about 85 minutes.
+    const seedDir = path.join(ROOT, 'data', 'seed', 'openmeteo');
+    if (fs.existsSync(path.join(seedDir, 'manifest.json'))) {
+      const seeded = readJSON(path.join(seedDir, 'manifest.json'));
+      fs.mkdirSync(path.join(RAW, 'openmeteo'), { recursive: true });
+      for (const [key, entry] of Object.entries(seeded)) {
+        const dest = path.join(RAW, key);
+        if (!fs.existsSync(dest) && fs.existsSync(path.join(seedDir, path.basename(key)))) fs.copyFileSync(path.join(seedDir, path.basename(key)), dest);
+        if (!manifest[key] && fs.existsSync(dest)) manifest[key] = entry;
+      }
+      saveManifest();
+    }
     const standards = readJSON(stdFile);
     for (const [id, s] of Object.entries(standards)) {
       const c = s.capitals?.[0];
