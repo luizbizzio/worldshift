@@ -103,7 +103,8 @@ async function newPage({ mobile = false, context } = {}) {
   const waitFor = async (expr, timeout = 15000) => {
     const t0 = Date.now();
     while (Date.now() - t0 < timeout) {
-      if (await evaluate(`!!(${expr})`)) return true;
+      // while a page is being replaced its document can be missing for a moment: try again
+      if (await evaluate(`!!(${expr})`).catch(() => false)) return true;
       await new Promise((r) => setTimeout(r, 100));
     }
     return false;
