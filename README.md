@@ -25,18 +25,18 @@ It is a static website: no backend, no accounts, no advertising and no cookies. 
 
 ## Features
 
-| | |
-|---|---|
-| **Shift** | Pick where you are from and where you are going. See the side of the road, plugs and voltage, how dates, times and money are written, emergency numbers, working time, prices with a purchasing-power converter, health and climate, and what stays the same. |
-| **Countries** | A page for each of 218 countries and territories: everyday essentials, maps of its earthquakes, climate and languages, differences computed from the data, yearly trends and, for many countries, **centuries of population and income** (Maddison Project). |
-| **Passports** | 199 passports ranked three ways, a world map for each one coloured by entry rule, and passports compared or combined. |
-| **Maps** | More than 100 maps, flat or as a globe, some in 3D, with a year slider on the indicators that have history. |
-| **Compare** and **Rankings** | Up to five countries side by side, or one indicator for every country. No overall country score. |
-| **Timeline** | Yearly history since 1960 for up to eight countries. Gaps are shown, never filled in. |
-| **Country twins** | The countries most and least like yours, with the reason shown. |
-| **Quiz** | Daily and unlimited rounds, flags, shapes and a fill-in map, with every answer sourced. |
-| **The world now** | Live counters of the people alive, births and deaths this year, each linking to its map. |
-| **Embed** | Put any map, ranking or comparison on your own page with one line of code. |
+<table>
+<tr><td><b>Shift</b></td><td>Pick where you are from and where you are going. See the side of the road, plugs and voltage, how dates, times and money are written, emergency numbers, working time, prices with a purchasing-power converter, health and climate, and what stays the same.</td></tr>
+<tr><td><b>Countries</b></td><td>A page for each of 218 countries and territories: everyday essentials, maps of its earthquakes, climate and languages, differences computed from the data, yearly trends and, for many countries, <b>centuries of population and income</b> (Maddison Project).</td></tr>
+<tr><td><b>Passports</b></td><td>199 passports ranked three ways, a world map for each one coloured by entry rule, and passports compared or combined.</td></tr>
+<tr><td><b>Maps</b></td><td>More than 100 maps, flat or as a globe, some in 3D, with a year slider on the indicators that have history.</td></tr>
+<tr><td><b>Compare</b> and <b>Rankings</b></td><td>Up to five countries side by side, or one indicator for every country. No overall country score.</td></tr>
+<tr><td><b>Timeline</b></td><td>Yearly history since 1960 for up to eight countries. Gaps are shown, never filled in.</td></tr>
+<tr><td><b>Country twins</b></td><td>The countries most and least like yours, with the reason shown.</td></tr>
+<tr><td><b>Quiz</b></td><td>Daily and unlimited rounds, flags, shapes and a fill-in map, with every answer sourced.</td></tr>
+<tr><td><b>The world now</b></td><td>Live counters of the people alive, births and deaths this year, each linking to its map.</td></tr>
+<tr><td><b>Embed</b></td><td>Put any map, ranking or comparison on your own page with one line of code.</td></tr>
+</table>
 
 <p align="center">
 <img src="docs/screenshots/explore.png" width="49%" alt="A country page">
@@ -92,12 +92,12 @@ Every number can be downloaded from the **Data and API** page: choose indicators
 
 Data keep the licence of their source. **Non-commercial data is not in the API** or the download buttons; `index.json` and `sources.json` list what was left out.
 
-| | |
-|---|---|
-| Countries and territories | 218 (193 UN members, 2 observer states, Kosovo, Taiwan and 21 territories) |
-| Statistical indicators | 234, plus about 40 everyday-standard fields per country |
-| Indicators with yearly history | 64, from 1960 where available |
-| Sources | 114, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA |
+<table>
+<tr><td>Countries and territories</td><td>218 (193 UN members, 2 observer states, Kosovo, Taiwan and 21 territories)</td></tr>
+<tr><td>Statistical indicators</td><td>234, plus about 40 everyday-standard fields per country</td></tr>
+<tr><td>Indicators with yearly history</td><td>64, from 1960 where available</td></tr>
+<tr><td>Sources</td><td>114, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA</td></tr>
+</table>
 
 The principles: every statistic has a source and a reference year; missing values stay missing (never zero, never estimated by WorldShift); only openly licensed data is used; AI is not used as a data source; cultural notes are quoted from Wikivoyage with a link to the exact revision.
 

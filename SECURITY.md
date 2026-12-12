@@ -4,7 +4,7 @@
 
 Please report security problems privately, not in public issues or pull requests.
 
-Use GitHub's private reporting: open the **Security** tab of this repository and choose **Report a vulnerability**, or go straight to <https://github.com/luizbizzio/worldshift/security/advisories/new>.
+Use GitHub's private reporting: open the **Security** tab of this repository and choose **Report a vulnerability**, or go straight to <https://github.com/luizbizzio/worldshift/security/advisories/new>. If you cannot use GitHub, write to contact@worldshift.org with the same details.
 
 Include what you found, the page or file involved, steps to reproduce it and the impact you expect. A short proof of concept helps. We aim to answer within 7 days and to fix confirmed problems as soon as we can; please give us a reasonable time to do that before disclosing it. We will credit you in the fix if you wish.
 
