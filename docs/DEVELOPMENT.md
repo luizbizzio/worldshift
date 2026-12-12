@@ -17,7 +17,7 @@ The build is deterministic: the same processed data, esbuild version and Node.js
 
 ## Updating the data
 
-Refreshing the data also needs Python 3 with `pip install -r scripts/python/requirements.txt` (the picture maps, their tiles, the 3D grids and public holidays are made in Python), about 31 GB of free space (16 GB of downloads kept, plus files unpacked or counted along the way) and, for a full run, several hours.
+Refreshing the data also needs Python 3 with `pip install -r scripts/python/requirements.txt` (the scheduled update uses `requirements.lock`, the same packages with hashes: `uv pip compile scripts/python/requirements.txt --python-platform linux --python-version 3.12 --generate-hashes -o scripts/python/requirements.lock`) (the picture maps, their tiles, the 3D grids and public holidays are made in Python), about 31 GB of free space (16 GB of downloads kept, plus files unpacked or counted along the way) and, for a full run, several hours.
 
 ```bash
 npm run fetch        # download every raw dataset into data/raw (not committed) + manifest with SHA-256
