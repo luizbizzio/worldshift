@@ -1,4 +1,4 @@
-holidays==0.109
+holidays==0.110
 Pillow==13.0.0
 numpy==2.4.2
 h5py==3.16.0
