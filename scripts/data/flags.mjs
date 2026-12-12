@@ -1,7 +1,7 @@
 // Flags from flag-icons (MIT, https://github.com/lipis/flag-icons), 4:3 variant.
 // SVGs are minified at build time (see minifySVG).
 import path from 'node:path';
-import { RAW, log } from '../lib/util.mjs';
+import { RAW, log, stripComments } from '../lib/util.mjs';
 import { openZip } from '../lib/zip.mjs';
 import { LANGUAGES } from '../../src/js/i18n.js';
 
@@ -141,9 +141,7 @@ export function minifySVG(svg) {
   // i.e. an error of at most 0.5 unit = 0.125 px at 160 px display width.
   const coarse = svg.length > 20000 && maxScale(svg) <= 1.05;
   const roundPath = coarse ? roundInt : round1;
-  return svg
-    .replace(/<\?xml[^>]*>/g, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
+  return stripComments(svg.replace(/<\?xml[^>]*>/g, ''))
     .replace(/<metadata[\s\S]*?<\/metadata>/g, '')
     .replace(/<path\b[^>]*\/>/g, (tag) => {
       const sw = /stroke-width="([\d.]+)"/.exec(tag);

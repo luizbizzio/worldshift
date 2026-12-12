@@ -12,6 +12,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { ROOT } from '../../scripts/lib/util.mjs';
+
+/** A value written into the code that the page runs: JSON with the characters that could end a script written as escapes. */
+const lit = (v) => JSON.stringify(v).replace(/[<>&\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 import { startSite } from '../../scripts/lib/static.mjs';
 
 const CANDIDATES = [
@@ -106,7 +109,7 @@ async function newPage({ mobile = false, context } = {}) {
     return false;
   };
   /** Follows an internal "#/..." link, as a click in the app would. */
-  const open = (hash) => evaluate(`(() => { const a = document.createElement('a'); a.href = ${JSON.stringify(hash)}; document.body.appendChild(a); a.click(); a.remove(); })()`);
+  const open = (hash) => evaluate(`(() => { const a = document.createElement('a'); a.href = ${lit(hash)}; document.body.appendChild(a); a.click(); a.remove(); })()`);
   return { S, evaluate, waitFor, open, errors, requests, close: () => send('Target.closeTarget', { targetId }) };
 }
 
@@ -461,7 +464,7 @@ try {
   check('radio map: Listen starts a station from its own https address', await p.waitFor('(document.querySelector(".rp-card audio").getAttribute("src") || "").startsWith("https://") && document.querySelector(".rp-card:not([hidden]) .rp-name")?.textContent'));
   const firstStation = await p.evaluate('document.querySelector(".rp-name").textContent');
   await p.evaluate('document.querySelector(".rp-random").click()');
-  check('radio map: Random station goes to another station and plays it', await p.waitFor(`document.querySelector(".rp-name").textContent !== ${JSON.stringify(firstStation)} && (document.querySelector(".rp-card audio").getAttribute("src") || "").startsWith("https://") && document.querySelector(".ml-ring")?.style.display !== "none"`));
+  check('radio map: Random station goes to another station and plays it', await p.waitFor(`document.querySelector(".rp-name").textContent !== ${lit(firstStation)} && (document.querySelector(".rp-card audio").getAttribute("src") || "").startsWith("https://") && document.querySelector(".ml-ring")?.style.display !== "none"`));
   // what a map adds as it is enlarged: sharper countries, borders of states, names of cities (and the choice of parts)
   await p.open('#/map/life_exp');
   await p.waitFor('document.querySelector(".detail-btn")');
@@ -531,7 +534,7 @@ try {
   // the panel of maps finds maps, standards and indicators
   await p.open('#/map/rain');
   await p.waitFor('document.querySelector(".mx-search") && document.querySelector(".mx-title").textContent === "Rain"');
-  const type = (q) => p.evaluate(`(() => { const i = document.querySelector('.mx-search'); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event('input')); return [...document.querySelectorAll('.mx-item .mx-name')].map((x) => x.textContent); })()`);
+  const type = (q) => p.evaluate(`(() => { const i = document.querySelector('.mx-search'); i.value = ${lit(q)}; i.dispatchEvent(new Event('input')); return [...document.querySelectorAll('.mx-item .mx-name')].map((x) => x.textContent); })()`);
   const found = await type('plug');
   check('the map panel finds standards by name', found.some((x) => /Type G/.test(x)), found.slice(0, 4).join(', '));
   const quake = await type('earthq');
