@@ -1,0 +1,15 @@
+name: Suggestion
+description: Data, a map or a feature you would like to see.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and licence
+      description: For new data, a source whose licence allows reuse and redistribution.

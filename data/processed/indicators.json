@@ -1,0 +1,5727 @@
+[
+ {
+  "id": "pop",
+  "src": "wdi",
+  "code": "SP.POP.TOTL",
+  "cat": "geography",
+  "label": "Population",
+  "unit": "",
+  "fmt": "int",
+  "ts": true,
+  "log": true,
+  "twin": "society",
+  "cmp": "ratio",
+  "range": [
+   500,
+   2000000000
+  ],
+  "desc": "Total resident population, mid-year estimate.",
+  "sourceName": "Population, total",
+  "originalSource": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Sta",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "area",
+  "src": "wdi",
+  "code": "AG.SRF.TOTL.K2",
+  "cat": "geography",
+  "label": "Total area",
+  "unit": "km²",
+  "fmt": "int",
+  "log": true,
+  "twin": "geography",
+  "cmp": "ratio",
+  "range": [
+   0.4,
+   20000000
+  ],
+  "desc": "Land area plus inland water bodies.",
+  "minYear": 1990,
+  "sourceName": "Surface area (sq. km)",
+  "originalSource": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+  "coverage": {
+   "countries": 214,
+   "sovereign": 194,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "land",
+  "src": "wdi",
+  "code": "AG.LND.TOTL.K2",
+  "cat": "geography",
+  "label": "Land area",
+  "unit": "km²",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.4,
+   20000000
+  ],
+  "desc": "Area excluding inland water bodies.",
+  "minYear": 1990,
+  "sourceName": "Land area (sq. km)",
+  "originalSource": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+  "coverage": {
+   "countries": 215,
+   "sovereign": 194,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "density",
+  "src": "wdi",
+  "code": "EN.POP.DNST",
+  "cat": "geography",
+  "label": "Population density",
+  "unit": "people/km²",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "twin": "geography",
+  "cmp": "ratio",
+  "range": [
+   0.01,
+   30000
+  ],
+  "desc": "Residents per square kilometre of land area.",
+  "sourceName": "Population density (people per sq. km of land area)",
+  "originalSource": "FAO population estimates, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO);\nWorld Bank population estimates, World Bank (WB), publisher: World Bank (WB)",
+  "coverage": {
+   "countries": 214,
+   "sovereign": 194,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "urban",
+  "src": "wdi",
+  "code": "SP.URB.TOTL.IN.ZS",
+  "cat": "geography",
+  "label": "Urban population",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "geography",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people living in areas defined as urban by national statistical offices.",
+  "note": "National definitions of \"urban\" differ.",
+  "sourceName": "Urban population (% of total population)",
+  "originalSource": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "largest_city",
+  "src": "wdi",
+  "code": "EN.URB.LCTY.UR.ZS",
+  "cat": "geography",
+  "label": "Population in the largest city",
+  "unit": "% of urban",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of the urban population living in the largest metropolitan area.",
+  "sourceName": "Population in the largest city (% of urban population)",
+  "originalSource": "World Urbanization Prospects 2018, United Nations (UN), uri: https://population.un.org/wup/, publisher: UN Population Division, date published: 2018",
+  "coverage": {
+   "countries": 153,
+   "sovereign": 150,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "precip",
+  "src": "wdi",
+  "code": "AG.LND.PRCP.MM",
+  "cat": "geography",
+  "label": "Average precipitation",
+  "unit": "mm/year",
+  "fmt": "int",
+  "twin": "geography",
+  "cmp": "ratio",
+  "range": [
+   10,
+   5000
+  ],
+  "desc": "Long-term average annual rainfall and snowfall, in depth.",
+  "minYear": 1990,
+  "sourceName": "Average precipitation in depth (mm per year)",
+  "originalSource": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+  "coverage": {
+   "countries": 182,
+   "sovereign": 181,
+   "minYear": 2021,
+   "maxYear": 2022
+  }
+ },
+ {
+  "id": "temp_mean",
+  "src": "owid_temp",
+  "code": "temperature_2m",
+  "cat": "geography",
+  "label": "Average temperature",
+  "unit": "°C",
+  "fmt": "num",
+  "dec": 1,
+  "twin": "geography",
+  "cmp": "diff",
+  "range": [
+   -25,
+   35
+  ],
+  "desc": "Mean near-surface air temperature, averaged over the country area and the last 10 complete years.",
+  "note": "Area-weighted national average; local climates can differ greatly.",
+  "coverage": {
+   "countries": 188,
+   "sovereign": 177,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "agri_land",
+  "src": "wdi",
+  "code": "AG.LND.AGRI.ZS",
+  "cat": "geography",
+  "label": "Agricultural land",
+  "unit": "% of land",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Arable land, permanent crops and permanent pastures.",
+  "sourceName": "Agricultural land (% of land area)",
+  "originalSource": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+  "coverage": {
+   "countries": 209,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "low_elev",
+  "src": "wdi",
+  "code": "EN.POP.EL5M.ZS",
+  "cat": "geography",
+  "label": "Population below 5 m elevation",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people living where the elevation is 5 metres or less.",
+  "minYear": 1990,
+  "sourceName": "Population living in areas where elevation is below 5 meters (% of total population)",
+  "originalSource": "Low Elevation Coastal Zone (LECZ) Urban-Rural Population and Land Area Estimates, Version 3, Center For International Earth Science Information Network (CIESIN) - Columbia University, uri: https://doi.org/10.7927/d1x1-d702, publisher: NASA Earthdata GIS, date accessed: 202112, date published: 202112",
+  "coverage": {
+   "countries": 215,
+   "sovereign": 194,
+   "minYear": 2015,
+   "maxYear": 2015
+  }
+ },
+ {
+  "id": "cap_rain",
+  "src": "openmeteo",
+  "code": "precipitation_sum",
+  "static": true,
+  "cat": "environment",
+  "label": "Rainfall in the capital",
+  "unit": "mm/year",
+  "fmt": "int",
+  "cmp": "ratio",
+  "range": [
+   1,
+   6000
+  ],
+  "desc": "Average yearly rainfall in the capital city, 2021–2024 (ERA5 reanalysis).",
+  "note": "Modelled for one point at the capital; other regions can be much wetter or drier.",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 195,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "highest_point",
+  "src": "factbook",
+  "code": "Geography: Elevation, highest point",
+  "static": true,
+  "cat": "geography",
+  "label": "Highest point",
+  "unit": "m",
+  "fmt": "int",
+  "twin": "geography",
+  "cmp": "diff",
+  "range": [
+   1,
+   9000
+  ],
+  "desc": "Elevation of the highest natural point above sea level.",
+  "coverage": {
+   "countries": 217,
+   "sovereign": 194,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "mean_elev",
+  "src": "factbook",
+  "code": "Geography/Elevation/mean elevation",
+  "static": true,
+  "cat": "geography",
+  "label": "Mean elevation",
+  "unit": "m",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   0,
+   6000
+  ],
+  "desc": "Average elevation of the land surface.",
+  "coverage": {
+   "countries": 166,
+   "sovereign": 162,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "gdp",
+  "src": "wdi",
+  "code": "NY.GDP.MKTP.CD",
+  "cat": "economy",
+  "label": "GDP",
+  "unit": "",
+  "fmt": "usd",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1000000,
+   40000000000000
+  ],
+  "desc": "Gross domestic product at market exchange rates, current US dollars.",
+  "sourceName": "GDP (current US$)",
+  "originalSource": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 213,
+   "sovereign": 193,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gdp_pc",
+  "src": "wdi",
+  "code": "NY.GDP.PCAP.CD",
+  "cat": "economy",
+  "label": "GDP per capita",
+  "unit": "",
+  "fmt": "usd",
+  "ts": true,
+  "log": true,
+  "twin": "economy",
+  "cmp": "ratio",
+  "range": [
+   10,
+   300000
+  ],
+  "desc": "GDP divided by population, at market exchange rates (current US$).",
+  "sourceName": "GDP per capita (current US$)",
+  "originalSource": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 213,
+   "sovereign": 193,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gdp_pc_ppp",
+  "src": "wdi",
+  "code": "NY.GDP.PCAP.PP.CD",
+  "cat": "economy",
+  "label": "GDP per capita (PPP)",
+  "unit": "",
+  "fmt": "ppp",
+  "ts": true,
+  "log": true,
+  "twin": "economy",
+  "cmp": "ratio",
+  "range": [
+   100,
+   300000
+  ],
+  "desc": "GDP per person converted with purchasing power parities (current international $), adjusting for price differences.",
+  "sourceName": "GDP per capita, PPP (current international $)",
+  "originalSource": "International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, note: This information is for ICP’s PPPs utilized in WDI, publisher: International Comparison Program (ICP), date accessed: May 30, 2024, date published: May 30, 2024;\nThe Eurostat PPP Progr",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 190,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gni_pc_ppp",
+  "src": "wdi",
+  "code": "NY.GNP.PCAP.PP.CD",
+  "cat": "economy",
+  "label": "GNI per capita (PPP)",
+  "unit": "",
+  "fmt": "ppp",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   200,
+   300000
+  ],
+  "desc": "Gross national income per person in international dollars.",
+  "sourceName": "GNI per capita, PPP (current international $)",
+  "originalSource": "International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, note: This information is for ICP’s PPPs utilized in WDI, publisher: International Comparison Program (ICP), date accessed: May 30, 2024, date published: May 30, 2024;\nThe Eurostat PPP Progr",
+  "coverage": {
+   "countries": 202,
+   "sovereign": 190,
+   "minYear": 2007,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "hh_cons_pc",
+  "src": "wdi",
+  "code": "NE.CON.PRVT.PC.KD",
+  "cat": "economy",
+  "label": "Household consumption per capita",
+  "unit": "",
+  "fmt": "usd",
+  "log": true,
+  "twin": "economy",
+  "cmp": "ratio",
+  "range": [
+   50,
+   200000
+  ],
+  "desc": "Household final consumption expenditure per person, constant 2015 US$.",
+  "sourceName": "Households and NPISHs final consumption expenditure per capita (constant 2015 US$)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 180,
+   "sovereign": 165,
+   "minYear": 2015,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gdp_growth",
+  "src": "wdi",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "cat": "economy",
+  "label": "GDP growth",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "cmp": "pp",
+  "range": [
+   -70,
+   150
+  ],
+  "desc": "Annual change in real (inflation-adjusted) GDP.",
+  "sourceName": "GDP (annual % growth)",
+  "originalSource": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 213,
+   "sovereign": 193,
+   "minYear": 2009,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "inflation",
+  "src": "wdi",
+  "code": "FP.CPI.TOTL.ZG",
+  "cat": "economy",
+  "label": "Inflation (consumer prices)",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "cmp": "pp",
+  "range": [
+   -30,
+   100000
+  ],
+  "desc": "Annual change in the consumer price index.",
+  "sourceName": "Inflation, consumer prices (annual % growth)",
+  "originalSource": "International Financial Statistics database, International Monetary Fund (IMF)",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 185,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gini",
+  "src": "wdi",
+  "code": "SI.POV.GINI",
+  "cat": "economy",
+  "label": "Income inequality (Gini)",
+  "unit": "",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "twin": "economy",
+  "cmp": "diff",
+  "range": [
+   15,
+   70
+  ],
+  "desc": "Gini index of income or consumption: 0 = perfect equality, 100 = maximal inequality.",
+  "note": "Some countries measure consumption, others income; surveys are infrequent.",
+  "minYear": 2000,
+  "sourceName": "Gini index",
+  "originalSource": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, pl",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 167,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "poverty",
+  "src": "wdi",
+  "code": "SI.POV.DDAY",
+  "cat": "economy",
+  "label": "Extreme poverty rate",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people living below the international poverty line (2021 PPP).",
+  "minYear": 2000,
+  "sourceName": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+  "originalSource": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, pl",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 167,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "top10_share",
+  "src": "wdi",
+  "code": "SI.DST.10TH.10",
+  "cat": "economy",
+  "label": "Income share of richest 10%",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   10,
+   80
+  ],
+  "desc": "Share of total income or consumption held by the top decile.",
+  "minYear": 2000,
+  "sourceName": "Income share held by highest 10%",
+  "originalSource": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, pl",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 167,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "bottom20_share",
+  "src": "wdi",
+  "code": "SI.DST.FRST.20",
+  "cat": "economy",
+  "label": "Income share of poorest 20%",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   20
+  ],
+  "desc": "Share of total income or consumption held by the bottom quintile.",
+  "minYear": 2000,
+  "sourceName": "Income share held by lowest 20%",
+  "originalSource": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, pl",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 167,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "trade",
+  "src": "wdi",
+  "code": "NE.TRD.GNFS.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Trade openness",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   500
+  ],
+  "desc": "Exports plus imports of goods and services, relative to GDP.",
+  "sourceName": "Trade (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 176,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "exports",
+  "src": "wdi",
+  "code": "NE.EXP.GNFS.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Exports",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   0,
+   300
+  ],
+  "desc": "Exports of goods and services relative to GDP.",
+  "sourceName": "Exports of goods and services (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 176,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "imports",
+  "src": "wdi",
+  "code": "NE.IMP.GNFS.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Imports",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   0,
+   300
+  ],
+  "desc": "Imports of goods and services relative to GDP.",
+  "sourceName": "Imports of goods and services (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 176,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "gov_debt",
+  "src": "wdi",
+  "code": "GC.DOD.TOTL.GD.ZS",
+  "cat": "economy",
+  "label": "Central government debt",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   0,
+   400
+  ],
+  "desc": "Gross debt of the central government.",
+  "note": "Central government only; excludes state and local governments.",
+  "sourceName": "Central government debt, total (% of GDP)",
+  "originalSource": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
+  "coverage": {
+   "countries": 81,
+   "sovereign": 81,
+   "minYear": 2007,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "tax_rev",
+  "src": "wdi",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "cat": "economy",
+  "label": "Tax revenue",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   70
+  ],
+  "desc": "Compulsory transfers to the central government for public purposes.",
+  "sourceName": "Tax revenue (% of GDP)",
+  "originalSource": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
+  "coverage": {
+   "countries": 155,
+   "sovereign": 154,
+   "minYear": 2007,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "agri_va",
+  "src": "wdi",
+  "code": "NV.AGR.TOTL.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Agriculture, forestry & fishing",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   90
+  ],
+  "desc": "Value added by agriculture, forestry and fishing.",
+  "sourceName": "Agriculture, forestry, and fishing, value added (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 204,
+   "sovereign": 190,
+   "minYear": 2009,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "industry_va",
+  "src": "wdi",
+  "code": "NV.IND.TOTL.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Industry (incl. construction)",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   95
+  ],
+  "desc": "Value added by mining, manufacturing, construction, electricity, water and gas.",
+  "sourceName": "Industry, including construction, value added (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 206,
+   "sovereign": 191,
+   "minYear": 2009,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "manuf_va",
+  "src": "wdi",
+  "code": "NV.IND.MANF.ZS",
+  "cat": "economy",
+  "label": "Manufacturing",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   60
+  ],
+  "desc": "Value added by manufacturing.",
+  "sourceName": "Manufacturing, value added (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 201,
+   "sovereign": 186,
+   "minYear": 2009,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "services_va",
+  "src": "wdi",
+  "code": "NV.SRV.TOTL.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Services",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Value added by services, including government.",
+  "sourceName": "Services, value added (% of GDP)",
+  "originalSource": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 204,
+   "sovereign": 189,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "fdi",
+  "src": "wdi",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "cat": "economy",
+  "label": "Foreign direct investment, net inflows",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   -3000,
+   3000
+  ],
+  "desc": "Net inflows of investment to acquire a lasting interest in enterprises.",
+  "sourceName": "Foreign direct investment, net inflows (% of GDP)",
+  "originalSource": "International Financial Statistics and Balance of Payments databases, International Monetary Fund (IMF);\nInternational Debt Statistics, World Bank (WB);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 192,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "remittances",
+  "src": "wdi",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Personal remittances received",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Money sent home by workers abroad, relative to GDP.",
+  "sourceName": "Personal remittances, received (% of GDP)",
+  "originalSource": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 178,
+   "minYear": 2006,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "tourists",
+  "src": "wdi",
+  "code": "ST.INT.ARVL",
+  "cat": "economy",
+  "label": "International tourist arrivals",
+  "unit": "",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   100,
+   200000000
+  ],
+  "beforePandemic": true,
+  "desc": "Overnight visitors arriving from abroad in a year. Where the newest figure is from 2020 or 2021, when borders were closed, the last one before it is shown.",
+  "sourceName": "International tourism, number of arrivals",
+  "originalSource": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism",
+  "coverage": {
+   "countries": 201,
+   "sovereign": 185,
+   "minYear": 2005,
+   "maxYear": 2019
+  }
+ },
+ {
+  "id": "exchange_rate",
+  "src": "wdi",
+  "code": "PA.NUS.FCRF",
+  "cat": "economy",
+  "label": "Official exchange rate",
+  "unit": "LCU per US$",
+  "fmt": "num",
+  "dec": 2,
+  "cmp": "none",
+  "range": [
+   0.0001,
+   1000000
+  ],
+  "desc": "Annual average local currency units per US dollar.",
+  "rank": false,
+  "sourceName": "Official exchange rate (LCU per US$, period average)",
+  "originalSource": "International Financial Statistics database, International Monetary Fund (IMF)",
+  "coverage": {
+   "countries": 211,
+   "sovereign": 190,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_lithium",
+  "src": "minerals",
+  "sparse": true,
+  "code": "lithium-production.csv#production_lithium_mine_tonnes",
+  "cat": "economy",
+  "label": "Lithium mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of lithium in a year (U.S. Geological Survey).",
+  "note": "Counted as the lithium in the ore, not the weight of the ore. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 10,
+   "sovereign": 10,
+   "minYear": 2023,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_cobalt",
+  "src": "minerals",
+  "sparse": true,
+  "code": "cobalt-production.csv#production_cobalt_mine_tonnes",
+  "cat": "economy",
+  "label": "Cobalt mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of cobalt in a year (U.S. Geological Survey).",
+  "note": "Counted as the cobalt in the ore. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 14,
+   "sovereign": 13,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_nickel",
+  "src": "minerals",
+  "sparse": true,
+  "code": "nickel-production.csv#production_nickel_mine_tonnes",
+  "cat": "economy",
+  "label": "Nickel mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of nickel in a year (U.S. Geological Survey).",
+  "note": "Counted as the nickel in the ore. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 9,
+   "sovereign": 8,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_graphite",
+  "src": "minerals",
+  "sparse": true,
+  "code": "graphite-production.csv#production_graphite_mine_tonnes",
+  "cat": "economy",
+  "label": "Graphite mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of graphite in a year (U.S. Geological Survey).",
+  "note": "Natural graphite only. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 19,
+   "sovereign": 19,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_rare_earths",
+  "src": "minerals",
+  "sparse": true,
+  "code": "rare_earths-production.csv#production_rare_earths_mine_tonnes",
+  "cat": "economy",
+  "label": "Rare earths mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of rare earths in a year (U.S. Geological Survey).",
+  "note": "Counted as rare-earth oxides. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 13,
+   "sovereign": 13,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_manganese",
+  "src": "minerals",
+  "sparse": true,
+  "code": "manganese-production.csv#production_manganese_mine_tonnes",
+  "cat": "economy",
+  "label": "Manganese mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of manganese in a year (U.S. Geological Survey).",
+  "note": "Counted as the manganese in the ore. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 15,
+   "sovereign": 15,
+   "minYear": 2022,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_tin",
+  "src": "minerals",
+  "sparse": true,
+  "code": "tin-production.csv#production_tin_mine_tonnes",
+  "cat": "economy",
+  "label": "Tin mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of tin in a year (U.S. Geological Survey).",
+  "note": "Counted as the tin in the ore. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 14,
+   "sovereign": 14,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mine_vanadium",
+  "src": "minerals",
+  "sparse": true,
+  "code": "vanadium-production.csv#production_vanadium_mine_tonnes",
+  "cat": "economy",
+  "label": "Vanadium mined",
+  "unit": "t a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   1000000000
+  ],
+  "minYear": 2020,
+  "desc": "Mine production of vanadium in a year (U.S. Geological Survey).",
+  "note": "Counted as the vanadium recovered. Countries the survey does not list are blank; the newest year is an estimate.",
+  "coverage": {
+   "countries": 5,
+   "sovereign": 5,
+   "minYear": 2020,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "reserves_lithium",
+  "src": "minerals",
+  "sparse": true,
+  "code": "lithium-reserves.csv#reserves_lithium_mine_tonnes",
+  "cat": "economy",
+  "label": "Lithium reserves",
+  "unit": "t",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   10000000000
+  ],
+  "minYear": 2020,
+  "desc": "What could be mined at a profit today, as estimated by the U.S. Geological Survey.",
+  "note": "Reserves change with prices and exploration; countries the survey does not list are blank.",
+  "coverage": {
+   "countries": 11,
+   "sovereign": 11,
+   "minYear": 2024,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "reserves_cobalt",
+  "src": "minerals",
+  "sparse": true,
+  "code": "cobalt-reserves.csv#reserves_cobalt_mine_tonnes",
+  "cat": "economy",
+  "label": "Cobalt reserves",
+  "unit": "t",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   10000000000
+  ],
+  "minYear": 2020,
+  "desc": "What could be mined at a profit today, as estimated by the U.S. Geological Survey.",
+  "note": "Reserves change with prices and exploration; countries the survey does not list are blank.",
+  "coverage": {
+   "countries": 13,
+   "sovereign": 13,
+   "minYear": 2022,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "reserves_nickel",
+  "src": "minerals",
+  "sparse": true,
+  "code": "nickel-reserves.csv#reserves_nickel_mine_tonnes",
+  "cat": "economy",
+  "label": "Nickel reserves",
+  "unit": "t",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   10000000000
+  ],
+  "minYear": 2020,
+  "desc": "What could be mined at a profit today, as estimated by the U.S. Geological Survey.",
+  "note": "Reserves change with prices and exploration; countries the survey does not list are blank.",
+  "coverage": {
+   "countries": 9,
+   "sovereign": 8,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "reserves_rare_earths",
+  "src": "minerals",
+  "sparse": true,
+  "code": "rare_earths-reserves.csv#reserves_rare_earths_mine_tonnes",
+  "cat": "economy",
+  "label": "Rare earth reserves",
+  "unit": "t",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   10000000000
+  ],
+  "minYear": 2020,
+  "desc": "What could be mined at a profit today, as estimated by the U.S. Geological Survey.",
+  "note": "Reserves change with prices and exploration; countries the survey does not list are blank.",
+  "coverage": {
+   "countries": 13,
+   "sovereign": 12,
+   "minYear": 2024,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pli_hh",
+  "src": "wdi",
+  "code": "PA.NUS.PRVT.PLI",
+  "cat": "cost",
+  "label": "Overall price level (household consumption)",
+  "unit": "US = 100",
+  "fmt": "num",
+  "dec": 0,
+  "twin": "economy",
+  "cmp": "ratio",
+  "range": [
+   5,
+   400
+  ],
+  "desc": "How expensive household goods and services are compared with the United States, at market exchange rates.",
+  "sourceName": "Price level index (Households and NPISHs Final consumption expenditure)",
+  "originalSource": "World Development Indicators, World Bank (WB), uri: https://databank.worldbank.org/source/world-development-indicators, publisher: World Development Indicators",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 190,
+   "minYear": 2011,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "ppp_hh",
+  "src": "wdi",
+  "code": "PA.NUS.PRVT.PP",
+  "cat": "cost",
+  "label": "PPP conversion factor (household consumption)",
+  "unit": "LCU per intl $",
+  "fmt": "num",
+  "dec": 3,
+  "cmp": "none",
+  "range": [
+   0.0001,
+   1000000
+  ],
+  "desc": "Local currency units needed to buy what one international dollar buys in the US.",
+  "rank": false,
+  "sourceName": "PPP conversion factor, households and NPISHs Final consumption expenditure (LCU per international $)",
+  "originalSource": "International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, publisher: International Comparison Program, type: International statistical program, date accessed: May 30, 2024, date published: May 30, 2024;\nThe Eurostat PPP Programme, Eurostat (ESTAT),",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 189,
+   "minYear": 2013,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pli_food",
+  "src": "icp2021",
+  "code": "1101000",
+  "cat": "cost",
+  "label": "Price level: Food & non-alcoholic drinks",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of food & non-alcoholic drinks compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_housing",
+  "src": "icp2021",
+  "code": "9060000",
+  "cat": "cost",
+  "label": "Price level: Housing, water, electricity & fuels",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of housing, water, electricity & fuels compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 170,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_transport",
+  "src": "icp2021",
+  "code": "1107000",
+  "cat": "cost",
+  "label": "Price level: Transport",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of transport compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_transport_services",
+  "src": "icp2021",
+  "code": "1107300",
+  "cat": "cost",
+  "label": "Price level: Transport services",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of transport services compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_communication",
+  "src": "icp2021",
+  "code": "1108000",
+  "cat": "cost",
+  "label": "Price level: Communication",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of communication compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_restaurants",
+  "src": "icp2021",
+  "code": "1111000",
+  "cat": "cost",
+  "label": "Price level: Restaurants & hotels",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of restaurants & hotels compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_health",
+  "src": "icp2021",
+  "code": "9080000",
+  "cat": "cost",
+  "label": "Price level: Health",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of health compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 170,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_education",
+  "src": "icp2021",
+  "code": "9120000",
+  "cat": "cost",
+  "label": "Price level: Education",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of education compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 170,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_clothing",
+  "src": "icp2021",
+  "code": "1103000",
+  "cat": "cost",
+  "label": "Price level: Clothing & footwear",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of clothing & footwear compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_alcohol_tobacco",
+  "src": "icp2021",
+  "code": "1102000",
+  "cat": "cost",
+  "label": "Price level: Alcohol & tobacco",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of alcohol & tobacco compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 171,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "pli_recreation",
+  "src": "icp2021",
+  "code": "9110000",
+  "cat": "cost",
+  "label": "Price level: Recreation & culture",
+  "unit": "World = 100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "ratio",
+  "range": [
+   5,
+   600
+  ],
+  "desc": "Relative price level of recreation & culture compared with the world average (ICP 2021).",
+  "note": "Benchmark year 2021; relative prices change over time.",
+  "minYear": 2021,
+  "coverage": {
+   "countries": 170,
+   "sovereign": 164,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "min_wage_ppp",
+  "src": "ilo",
+  "code": "EAR_INEE_CUR_NB_A/PPP",
+  "cat": "cost",
+  "label": "Statutory minimum wage (PPP)",
+  "unit": "intl $/month",
+  "fmt": "ppp",
+  "cmp": "ratio",
+  "range": [
+   3,
+   6000
+  ],
+  "desc": "Monthly statutory minimum wage converted with purchasing power parities.",
+  "note": "Some countries set several minimum wages by sector, region or age; ILO reports the main rate.",
+  "coverage": {
+   "countries": 167,
+   "sovereign": 165,
+   "minYear": 2011,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "min_wage_usd",
+  "src": "ilo",
+  "code": "EAR_INEE_CUR_NB_A/USD",
+  "cat": "cost",
+  "label": "Statutory minimum wage (US$)",
+  "unit": "US$/month",
+  "fmt": "usd",
+  "cmp": "ratio",
+  "range": [
+   1,
+   6000
+  ],
+  "desc": "Monthly statutory minimum wage at market exchange rates.",
+  "coverage": {
+   "countries": 167,
+   "sovereign": 165,
+   "minYear": 2011,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "min_wage_lcu",
+  "src": "ilo",
+  "code": "EAR_INEE_CUR_NB_A/LCU",
+  "cat": "cost",
+  "label": "Statutory minimum wage (local currency)",
+  "unit": "local currency/month",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "none",
+  "range": [
+   1,
+   1000000000
+  ],
+  "desc": "Monthly statutory minimum wage in local currency.",
+  "rank": false,
+  "coverage": {
+   "countries": 173,
+   "sovereign": 170,
+   "minYear": 2011,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "median_earn_ppp",
+  "src": "ilo",
+  "code": "EAR_EMTM_SEX_CUR_NB_A/PPP",
+  "cat": "cost",
+  "label": "Median monthly earnings (PPP)",
+  "unit": "intl $/month",
+  "fmt": "ppp",
+  "twin": "economy",
+  "cmp": "ratio",
+  "range": [
+   20,
+   15000
+  ],
+  "desc": "Median gross monthly earnings of employees, converted with purchasing power parities.",
+  "note": "Employees only (excludes self-employed); survey-based.",
+  "coverage": {
+   "countries": 137,
+   "sovereign": 135,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "median_earn_usd",
+  "src": "ilo",
+  "code": "EAR_EMTM_SEX_CUR_NB_A/USD",
+  "cat": "cost",
+  "label": "Median monthly earnings (US$)",
+  "unit": "US$/month",
+  "fmt": "usd",
+  "cmp": "ratio",
+  "range": [
+   10,
+   15000
+  ],
+  "desc": "Median gross monthly earnings of employees at market exchange rates.",
+  "coverage": {
+   "countries": 140,
+   "sovereign": 138,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "median_earn_lcu",
+  "src": "ilo",
+  "code": "EAR_EMTM_SEX_CUR_NB_A/LCU",
+  "cat": "cost",
+  "label": "Median monthly earnings (local currency)",
+  "unit": "local currency/month",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "none",
+  "range": [
+   1,
+   10000000000
+  ],
+  "desc": "Median gross monthly earnings of employees in local currency.",
+  "rank": false,
+  "coverage": {
+   "countries": 145,
+   "sovereign": 143,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mean_earn_ppp",
+  "src": "ilo",
+  "code": "EAR_EMTA_SEX_CUR_NB_A/PPP",
+  "cat": "cost",
+  "label": "Average monthly earnings (PPP)",
+  "unit": "intl $/month",
+  "fmt": "ppp",
+  "cmp": "ratio",
+  "range": [
+   20,
+   20000
+  ],
+  "desc": "Mean gross monthly earnings of employees, converted with purchasing power parities.",
+  "note": "Means are pulled up by high earners; the median is usually lower.",
+  "coverage": {
+   "countries": 163,
+   "sovereign": 155,
+   "minYear": 2007,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "unemployment",
+  "src": "wdi",
+  "code": "SL.UEM.TOTL.ZS",
+  "cat": "employment",
+  "label": "Unemployment rate",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   50
+  ],
+  "desc": "Share of the labour force without work but available and seeking employment (ILO modelled estimate).",
+  "sourceName": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "youth_unemp",
+  "src": "wdi",
+  "code": "SL.UEM.1524.ZS",
+  "cat": "employment",
+  "label": "Youth unemployment (15–24)",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   90
+  ],
+  "desc": "Unemployment rate among people aged 15 to 24 (ILO modelled estimate).",
+  "sourceName": "Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "emp_ratio",
+  "src": "wdi",
+  "code": "SL.EMP.TOTL.SP.ZS",
+  "cat": "employment",
+  "label": "Employment rate",
+  "unit": "% of 15+",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   10,
+   95
+  ],
+  "desc": "Share of the population aged 15+ that is employed.",
+  "sourceName": "Employment to population ratio, 15+, total (%) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "lfp",
+  "src": "wdi",
+  "code": "SL.TLF.CACT.ZS",
+  "cat": "employment",
+  "label": "Labour force participation",
+  "unit": "% of 15+",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "society",
+  "cmp": "pp",
+  "range": [
+   10,
+   95
+  ],
+  "desc": "Share of people aged 15+ who work or are looking for work.",
+  "sourceName": "Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "lfp_f",
+  "src": "wdi",
+  "code": "SL.TLF.CACT.FE.ZS",
+  "cat": "employment",
+  "label": "Labour force participation, women",
+  "unit": "% of women 15+",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "society",
+  "cmp": "pp",
+  "range": [
+   1,
+   95
+  ],
+  "desc": "Share of women aged 15+ who work or are looking for work.",
+  "sourceName": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "lfp_m",
+  "src": "wdi",
+  "code": "SL.TLF.CACT.MA.ZS",
+  "cat": "employment",
+  "label": "Labour force participation, men",
+  "unit": "% of men 15+",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   10,
+   99
+  ],
+  "desc": "Share of men aged 15+ who work or are looking for work.",
+  "sourceName": "Labor force participation rate, male (% of male population ages 15+) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "vuln_emp",
+  "src": "wdi",
+  "code": "SL.EMP.VULN.ZS",
+  "cat": "employment",
+  "label": "Vulnerable employment",
+  "unit": "% of employed",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Own-account workers and contributing family workers.",
+  "sourceName": "Vulnerable employment, total (% of total employment) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: estimates based on external database;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "self_emp",
+  "src": "wdi",
+  "code": "SL.EMP.SELF.ZS",
+  "cat": "employment",
+  "label": "Self-employed",
+  "unit": "% of employed",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Employers, own-account workers, cooperative members and family workers.",
+  "sourceName": "Self-employed, total (% of total employment) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "emp_agri",
+  "src": "wdi",
+  "code": "SL.AGR.EMPL.ZS",
+  "cat": "employment",
+  "label": "Employment in agriculture",
+  "unit": "% of employed",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "economy",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of workers employed in agriculture, forestry and fishing.",
+  "sourceName": "Employment in agriculture (% of total employment) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "emp_industry",
+  "src": "wdi",
+  "code": "SL.IND.EMPL.ZS",
+  "cat": "employment",
+  "label": "Employment in industry",
+  "unit": "% of employed",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of workers employed in mining, manufacturing, construction and utilities.",
+  "sourceName": "Employment in industry (% of total employment) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "emp_services",
+  "src": "wdi",
+  "code": "SL.SRV.EMPL.ZS",
+  "cat": "employment",
+  "label": "Employment in services",
+  "unit": "% of employed",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of workers employed in services.",
+  "sourceName": "Employment in services (% of total employment) (modeled ILO estimate)",
+  "originalSource": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 179,
+   "minYear": 2021,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "hours_week",
+  "src": "ilo",
+  "code": "HOW_TEMP_SEX_NB_A/SEX_T",
+  "cat": "employment",
+  "label": "Hours actually worked per week",
+  "unit": "hours",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   15,
+   70
+  ],
+  "desc": "Average weekly hours actually worked per employed person (all jobs).",
+  "note": "Actual hours, not the legal standard week; includes part-time workers.",
+  "coverage": {
+   "countries": 155,
+   "sovereign": 153,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "maternity_days",
+  "src": "wbl",
+  "code": "Par_Law_MatLeave_Total",
+  "cat": "employment",
+  "label": "Paid leave available to mothers",
+  "unit": "calendar days",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   0,
+   1500
+  ],
+  "desc": "Total paid maternity leave plus paid parental leave available to the mother.",
+  "note": "Women, Business and the Law measures the law in the largest business city.",
+  "minYear": 2026,
+  "coverage": {
+   "countries": 190,
+   "sovereign": 186,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "paternity_days",
+  "src": "wbl",
+  "code": "Par_Law_PatLeave_Total",
+  "cat": "employment",
+  "label": "Paid leave available to fathers",
+  "unit": "calendar days",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   0,
+   1500
+  ],
+  "desc": "Total paid paternity leave plus paid parental leave available to the father.",
+  "note": "Women, Business and the Law measures the law in the largest business city.",
+  "minYear": 2026,
+  "coverage": {
+   "countries": 190,
+   "sovereign": 186,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "retire_men",
+  "src": "wbl",
+  "code": "Pen_Law_PensAgeEq_FullM",
+  "cat": "employment",
+  "label": "Retirement age with full pension, men",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   40,
+   75
+  ],
+  "desc": "Statutory age at which men can retire with full pension benefits.",
+  "note": "Statutory age in the main scheme; may depend on contribution years.",
+  "minYear": 2026,
+  "coverage": {
+   "countries": 181,
+   "sovereign": 177,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "retire_women",
+  "src": "wbl",
+  "code": "Pen_Law_PensAgeEq_FullW",
+  "cat": "employment",
+  "label": "Retirement age with full pension, women",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   40,
+   75
+  ],
+  "desc": "Statutory age at which women can retire with full pension benefits.",
+  "note": "Statutory age in the main scheme; may depend on contribution years.",
+  "minYear": 2026,
+  "coverage": {
+   "countries": 181,
+   "sovereign": 177,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "public_holidays",
+  "src": "holidays",
+  "code": "PUBLIC/2026",
+  "cat": "employment",
+  "label": "Nationwide public holidays",
+  "unit": "days in 2026",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   0,
+   40
+  ],
+  "desc": "Number of distinct dates in 2026 that are nationwide public holidays.",
+  "note": "Regional holidays and substitute days that only apply locally are excluded. Lunar holidays follow the library's calculated dates.",
+  "minYear": 2026,
+  "coverage": {
+   "countries": 218,
+   "sovereign": 195,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "compulsory_years",
+  "src": "wdi",
+  "code": "SE.COM.DURS",
+  "cat": "education",
+  "label": "Compulsory education",
+  "unit": "years",
+  "fmt": "int",
+  "twin": "education",
+  "cmp": "diff",
+  "range": [
+   0,
+   20
+  ],
+  "desc": "Number of years children are legally obliged to attend school.",
+  "sourceName": "Compulsory education, duration (years)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 197,
+   "sovereign": 184,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "primary_age",
+  "src": "wdi",
+  "code": "SE.PRM.AGES",
+  "cat": "education",
+  "label": "Primary school starting age",
+  "unit": "years old",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   4,
+   8
+  ],
+  "desc": "Official entrance age to primary education.",
+  "sourceName": "Primary school starting age (years)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 210,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "primary_years",
+  "src": "wdi",
+  "code": "SE.PRM.DURS",
+  "cat": "education",
+  "label": "Primary education duration",
+  "unit": "years",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   3,
+   8
+  ],
+  "desc": "Theoretical number of grades in primary education.",
+  "sourceName": "Primary education, duration (years)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 210,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "secondary_years",
+  "src": "wdi",
+  "code": "SE.SEC.DURS",
+  "cat": "education",
+  "label": "Secondary education duration",
+  "unit": "years",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   3,
+   9
+  ],
+  "desc": "Theoretical number of grades in lower plus upper secondary education.",
+  "sourceName": "Secondary education, duration (years)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 209,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "literacy",
+  "src": "wdi",
+  "code": "SE.ADT.LITR.ZS",
+  "cat": "education",
+  "label": "Adult literacy rate",
+  "unit": "% of 15+",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "education",
+  "cmp": "pp",
+  "range": [
+   5,
+   100
+  ],
+  "desc": "Share of people aged 15+ who can read and write a short simple statement.",
+  "note": "Many high-income countries no longer collect this statistic.",
+  "minYear": 2000,
+  "sourceName": "Literacy rate, adult total (% of people ages 15 and above)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 155,
+   "sovereign": 151,
+   "minYear": 2000,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "youth_literacy",
+  "src": "wdi",
+  "code": "SE.ADT.1524.LT.ZS",
+  "cat": "education",
+  "label": "Youth literacy rate",
+  "unit": "% of 15–24",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   5,
+   100
+  ],
+  "desc": "Literacy rate among people aged 15 to 24.",
+  "minYear": 2000,
+  "sourceName": "Literacy rate, youth total (% of people ages 15-24)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 160,
+   "sovereign": 155,
+   "minYear": 2000,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "enrol_primary",
+  "src": "wdi",
+  "code": "SE.PRM.ENRR",
+  "cat": "education",
+  "label": "Primary enrolment (gross)",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   5,
+   220
+  ],
+  "desc": "Total primary enrolment relative to the official primary-age population; can exceed 100%.",
+  "sourceName": "School enrollment, primary (% gross)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 204,
+   "sovereign": 193,
+   "minYear": 2006,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "enrol_secondary",
+  "src": "wdi",
+  "code": "SE.SEC.ENRR",
+  "cat": "education",
+  "label": "Secondary enrolment (gross)",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "ts": true,
+  "twin": "education",
+  "cmp": "pp",
+  "range": [
+   2,
+   200
+  ],
+  "desc": "Total secondary enrolment relative to the official secondary-age population; can exceed 100%.",
+  "sourceName": "School enrollment, secondary (% gross)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 192,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "enrol_tertiary",
+  "src": "wdi",
+  "code": "SE.TER.ENRR",
+  "cat": "education",
+  "label": "Tertiary enrolment (gross)",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "ts": true,
+  "twin": "education",
+  "cmp": "pp",
+  "range": [
+   0,
+   220
+  ],
+  "desc": "Total tertiary enrolment relative to the population in the five years after secondary school.",
+  "sourceName": "School enrollment, tertiary (% gross)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 189,
+   "sovereign": 179,
+   "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "primary_completion",
+  "src": "wdi",
+  "code": "SE.PRM.CMPT.ZS",
+  "cat": "education",
+  "label": "Primary completion rate",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   5,
+   160
+  ],
+  "desc": "New entrants to the last grade of primary relative to the population at that age.",
+  "sourceName": "Primary completion rate, total (% of relevant age group)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 181,
+   "minYear": 2007,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "edu_spend",
+  "src": "wdi",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "cat": "education",
+  "label": "Public education spending",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "education",
+  "cmp": "pp",
+  "range": [
+   0,
+   20
+  ],
+  "desc": "General government expenditure on education.",
+  "sourceName": "Government expenditure on education, total (% of GDP)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 199,
+   "sovereign": 188,
+   "minYear": 2006,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "edu_spend_gov",
+  "src": "wdi",
+  "code": "SE.XPD.TOTL.GB.ZS",
+  "cat": "education",
+  "label": "Education share of government spending",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   60
+  ],
+  "desc": "Education as a share of total government expenditure.",
+  "sourceName": "Government expenditure on education, total (% of government expenditure)",
+  "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
+  "coverage": {
+   "countries": 195,
+   "sovereign": 184,
+   "minYear": 2006,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pupil_teacher",
+  "src": "wdi",
+  "code": "SE.PRM.ENRL.TC.ZS",
+  "cat": "education",
+  "label": "Pupils per teacher (primary)",
+  "unit": "pupils",
+  "fmt": "num",
+  "dec": 0,
+  "twin": "education",
+  "cmp": "diff",
+  "range": [
+   3,
+   120
+  ],
+  "desc": "Average number of pupils per primary-school teacher.",
+  "sourceName": "Pupil-teacher ratio, primary",
+  "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 183,
+   "minYear": 2007,
+   "maxYear": 2019
+  }
+ },
+ {
+  "id": "life_exp",
+  "src": "wdi",
+  "code": "SP.DYN.LE00.IN",
+  "cat": "health",
+  "label": "Life expectancy at birth",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "twin": "health",
+  "cmp": "diff",
+  "range": [
+   10,
+   95
+  ],
+  "desc": "Years a newborn would live if current mortality patterns stayed the same.",
+  "sourceName": "Life expectancy at birth, total (years)",
+  "originalSource": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publ",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "life_exp_f",
+  "src": "wdi",
+  "code": "SP.DYN.LE00.FE.IN",
+  "ts": true,
+  "cat": "health",
+  "label": "Life expectancy, women",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   10,
+   100
+  ],
+  "desc": "Life expectancy at birth for women.",
+  "sourceName": "Life expectancy at birth, female (years)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "life_exp_m",
+  "src": "wdi",
+  "code": "SP.DYN.LE00.MA.IN",
+  "ts": true,
+  "cat": "health",
+  "label": "Life expectancy, men",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   10,
+   95
+  ],
+  "desc": "Life expectancy at birth for men.",
+  "sourceName": "Life expectancy at birth, male (years)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "infant_mort",
+  "src": "wdi",
+  "code": "SP.DYN.IMRT.IN",
+  "cat": "health",
+  "label": "Infant mortality",
+  "unit": "per 1,000 births",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "log": true,
+  "twin": "health",
+  "cmp": "ratio",
+  "range": [
+   0.5,
+   200
+  ],
+  "desc": "Deaths before age one per 1,000 live births.",
+  "sourceName": "Mortality rate, infant (per 1,000 live births)",
+  "originalSource": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agenc",
+  "coverage": {
+   "countries": 196,
+   "sovereign": 193,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "under5_mort",
+  "src": "wdi",
+  "code": "SH.DYN.MORT",
+  "ts": true,
+  "cat": "health",
+  "label": "Under-5 mortality",
+  "unit": "per 1,000 births",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.5,
+   300
+  ],
+  "desc": "Deaths before age five per 1,000 live births.",
+  "sourceName": "Mortality rate, under-5 (per 1,000 live births)",
+  "originalSource": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estima",
+  "coverage": {
+   "countries": 196,
+   "sovereign": 193,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "maternal_mort",
+  "src": "wdi",
+  "code": "SH.STA.MMRT",
+  "cat": "health",
+  "label": "Maternal mortality",
+  "unit": "per 100,000 births",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   3000
+  ],
+  "desc": "Deaths from pregnancy-related causes per 100,000 live births (modelled).",
+  "sourceName": "Maternal mortality ratio (modeled estimate, per 100,000 live births)",
+  "originalSource": "Trends in Maternal Mortality, World Health Organization (WHO), uri: https://www.who.int/news/item/23-02-2023-a-woman-dies-every-two-minutes-due-to-pregnancy-or-childbirth--un-agencies;\nUN Children's Fund (UNICEF), note: Trends in Maternal Mortality;\nUN Population Fund (UNFPA), note: Trends in Matern",
+  "coverage": {
+   "countries": 194,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "health_spend",
+  "src": "wdi",
+  "code": "SH.XPD.CHEX.GD.ZS",
+  "cat": "health",
+  "label": "Health spending",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "health",
+  "cmp": "pp",
+  "range": [
+   0.5,
+   30
+  ],
+  "desc": "Current health expenditure from all sources.",
+  "sourceName": "Current health expenditure (% of GDP)",
+  "originalSource": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "health_spend_pc",
+  "src": "wdi",
+  "code": "SH.XPD.CHEX.PP.CD",
+  "cat": "health",
+  "label": "Health spending per person (PPP)",
+  "unit": "",
+  "fmt": "ppp",
+  "log": true,
+  "twin": "health",
+  "cmp": "ratio",
+  "range": [
+   5,
+   20000
+  ],
+  "desc": "Current health expenditure per person in international dollars.",
+  "sourceName": "Current health expenditure per capita, PPP (current international $)",
+  "originalSource": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "health_gov_share",
+  "src": "wdi",
+  "code": "SH.XPD.GHED.CH.ZS",
+  "cat": "health",
+  "label": "Government share of health spending",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "twin": "health",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Domestic general government health expenditure as a share of current health spending.",
+  "sourceName": "Domestic general government health expenditure (% of current health expenditure)",
+  "originalSource": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "health_oop_share",
+  "src": "wdi",
+  "code": "SH.XPD.OOPC.CH.ZS",
+  "cat": "health",
+  "label": "Out-of-pocket share of health spending",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "twin": "health",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Payments made directly by patients as a share of current health spending.",
+  "sourceName": "Out-of-pocket expenditure (% of current health expenditure)",
+  "originalSource": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "physicians",
+  "src": "wdi",
+  "code": "SH.MED.PHYS.ZS",
+  "ts": true,
+  "cat": "health",
+  "label": "Physicians",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "twin": "health",
+  "cmp": "ratio",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Generalist and specialist medical practitioners per 1,000 people.",
+  "sourceName": "Physicians (per 1,000 people)",
+  "originalSource": "Global Health Workforce Statistics, World Health Organization (WHO);\nOrganisation for Economic Co-operation and Development (OECD);\nCountry data",
+  "coverage": {
+   "countries": 194,
+   "sovereign": 193,
+   "minYear": 2010,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "nurses",
+  "src": "wdi",
+  "code": "SH.MED.NUMW.P3",
+  "cat": "health",
+  "label": "Nurses and midwives",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "ratio",
+  "range": [
+   0,
+   30
+  ],
+  "desc": "Nurses and midwives per 1,000 people.",
+  "sourceName": "Nurses and midwives (per 1,000 people)",
+  "originalSource": "Global Health Workforce Statistics, World Health Organization (WHO);\nOrganisation for Economic Co-operation and Development (OECD);\nCountry data",
+  "coverage": {
+   "countries": 198,
+   "sovereign": 193,
+   "minYear": 2014,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "hospital_beds",
+  "src": "wdi",
+  "code": "SH.MED.BEDS.ZS",
+  "ts": true,
+  "cat": "health",
+  "label": "Hospital beds",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "twin": "health",
+  "cmp": "ratio",
+  "range": [
+   0,
+   30
+  ],
+  "desc": "Inpatient beds in public, private, general and specialised hospitals.",
+  "sourceName": "Hospital beds (per 1,000 people)",
+  "originalSource": "WHO data, supplemented by country data, World Health Organization (WHO)",
+  "coverage": {
+   "countries": 189,
+   "sovereign": 189,
+   "minYear": 2005,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "uhc",
+  "src": "wdi",
+  "code": "SH_UHC_SCI",
+  "cat": "health",
+  "label": "Universal health coverage index",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 0,
+  "twin": "health",
+  "cmp": "diff",
+  "range": [
+   5,
+   100
+  ],
+  "desc": "Coverage of essential health services (WHO/World Bank UHC service coverage index).",
+  "sourceName": "UHC service coverage index",
+  "originalSource": "Universal Health Coverage Dataset, World Health Organization (WHO), uri: https://www.who.int/data/gho/data/indicators/indicator-details/GHO/uhc-index-of-service-coverage",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "tb_incidence",
+  "src": "wdi",
+  "code": "SH.TBS.INCD",
+  "cat": "health",
+  "label": "Tuberculosis cases",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   2000
+  ],
+  "desc": "New and relapsed cases of tuberculosis in a year per 100,000 people (World Health Organization estimates).",
+  "sourceName": "Incidence of tuberculosis (per 100,000 people)",
+  "originalSource": "Global Tuberculosis Report, World Health Organization (WHO)",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 192,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "hiv_prev",
+  "src": "wdi",
+  "code": "SH.DYN.AIDS.ZS",
+  "cat": "health",
+  "label": "HIV prevalence",
+  "unit": "% of ages 15–49",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   40
+  ],
+  "desc": "Share of people aged 15 to 49 living with HIV (UNAIDS estimates).",
+  "note": "UNAIDS gives values under 0.1% as 0.1%.",
+  "sourceName": "Prevalence of HIV, total (% of population ages 15-49)",
+  "originalSource": "UNAIDS estimates, Joint United Nations Programme on HIV/AIDS (UNAIDS), uri: https://aidsinfo.unaids.org/, publisher: UNAIDS, date accessed: 2025-08-27, date published: 2025-07",
+  "coverage": {
+   "countries": 153,
+   "sovereign": 153,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "malaria_incidence",
+  "src": "wdi",
+  "code": "SH.MLR.INCD.P3",
+  "cat": "health",
+  "label": "Malaria cases",
+  "unit": "per 1,000 at risk",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   1000
+  ],
+  "desc": "New cases of malaria in a year per 1,000 people living where it can be caught (World Health Organization).",
+  "note": "Only countries where malaria is endemic.",
+  "sourceName": "Incidence of malaria (per 1,000 population at risk)",
+  "originalSource": "Global Health Observatory Data Repository/World Health Statistics, World Health Organization (WHO), uri: http://apps.who.int/ghodata/",
+  "coverage": {
+   "countries": 107,
+   "sovereign": 107,
+   "minYear": 2020,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "diabetes",
+  "src": "wdi",
+  "code": "SH.STA.DIAB.ZS",
+  "cat": "health",
+  "label": "Diabetes",
+  "unit": "% of ages 20–79",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   40
+  ],
+  "desc": "Share of people aged 20 to 79 with diabetes (International Diabetes Federation).",
+  "sourceName": "Diabetes prevalence (% of population ages 20 to 79)",
+  "originalSource": "Diabetes Atlas, International Diabetes Federation",
+  "coverage": {
+   "countries": 209,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "dpt_vax",
+  "src": "wdi",
+  "code": "SH.IMM.IDPT",
+  "ts": true,
+  "cat": "health",
+  "label": "DPT immunisation",
+  "unit": "% of children",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   5,
+   100
+  ],
+  "desc": "Share of children aged 12 to 23 months vaccinated against diphtheria, whooping cough and tetanus.",
+  "sourceName": "Immunization, DPT (% of children ages 12-23 months)",
+  "originalSource": "World Health Organization (WHO), uri: http://www.who.int/immunization/monitoring_surveillance/en/;\nUN Children's Fund (UNICEF)",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "blood_o",
+  "src": "wikiblood",
+  "code": "blood_o",
+  "static": true,
+  "cat": "health",
+  "label": "Blood group O",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people with blood group O, Rh positive or negative.",
+  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "coverage": {
+   "countries": 114,
+   "sovereign": 113,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "blood_a",
+  "src": "wikiblood",
+  "code": "blood_a",
+  "static": true,
+  "cat": "health",
+  "label": "Blood group A",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people with blood group A, Rh positive or negative.",
+  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "coverage": {
+   "countries": 114,
+   "sovereign": 113,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "blood_b",
+  "src": "wikiblood",
+  "code": "blood_b",
+  "static": true,
+  "cat": "health",
+  "label": "Blood group B",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people with blood group B, Rh positive or negative.",
+  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "coverage": {
+   "countries": 114,
+   "sovereign": 113,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "blood_ab",
+  "src": "wikiblood",
+  "code": "blood_ab",
+  "static": true,
+  "cat": "health",
+  "label": "Blood group AB",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people with blood group AB, Rh positive or negative.",
+  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "coverage": {
+   "countries": 114,
+   "sovereign": 113,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "blood_neg",
+  "src": "wikiblood",
+  "code": "blood_neg",
+  "static": true,
+  "cat": "health",
+  "label": "Rh-negative blood",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people whose blood is Rh negative, of any group.",
+  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "coverage": {
+   "countries": 114,
+   "sovereign": 113,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "measles_vax",
+  "src": "wdi",
+  "code": "SH.IMM.MEAS",
+  "ts": true,
+  "cat": "health",
+  "label": "Measles immunisation",
+  "unit": "% of children",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   10,
+   100
+  ],
+  "desc": "Children aged 12–23 months who received the measles vaccine.",
+  "sourceName": "Immunization, measles (% of children ages 12-23 months)",
+  "originalSource": "World Health Organization (WHO), uri: http://www.who.int/immunization/monitoring_surveillance/en/;\nUN Children's Fund (UNICEF), uri: https://data.unicef.org/topic/child-health/immunization/",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "smoking",
+  "src": "wdi",
+  "code": "SH.PRV.SMOK",
+  "cat": "health",
+  "label": "Tobacco use",
+  "unit": "% of adults",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "Age-standardised prevalence of current tobacco use among adults.",
+  "sourceName": "Prevalence of current tobacco use (% of adults)",
+  "originalSource": "Global Health Observatory Data Repository, World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 166,
+   "sovereign": 166,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "ncd_mort",
+  "src": "wdi",
+  "code": "SH.DYN.NCOM.ZS",
+  "cat": "health",
+  "label": "Risk of dying 30–70 from major NCDs",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   2,
+   60
+  ],
+  "desc": "Probability of dying between 30 and 70 from cardiovascular disease, cancer, diabetes or chronic respiratory disease.",
+  "sourceName": "Mortality from CVD, cancer, diabetes or CRD between exact ages 30 and 70 (%)",
+  "originalSource": "World Health Organization, Global Health Observatory Data Repository (http://apps.who.int/ghodata/)., World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 185,
+   "sovereign": 184,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "suicide",
+  "src": "wdi",
+  "code": "SH.STA.SUIC.P5",
+  "cat": "health",
+  "label": "Suicide mortality",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "ratio",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Age-standardised suicide deaths per 100,000 people.",
+  "sourceName": "Suicide mortality rate (per 100,000 population)",
+  "originalSource": "World Health Organization, Global Health Observatory Data Repository (http://apps.who.int/ghodata/)., World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 185,
+   "sovereign": 184,
+   "minYear": 2021,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "neonatal_mort",
+  "src": "wdi",
+  "code": "SH.DYN.NMRT",
+  "ts": true,
+  "cat": "health",
+  "label": "Newborn mortality",
+  "unit": "per 1,000 births",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.2,
+   100
+  ],
+  "desc": "Babies who die in their first 28 days, per 1,000 live births (UN Inter-agency Group for Child Mortality Estimation).",
+  "sourceName": "Mortality rate, neonatal (per 1,000 live births)",
+  "originalSource": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agenc",
+  "coverage": {
+   "countries": 196,
+   "sovereign": 193,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "births_attended",
+  "src": "wdi",
+  "code": "SH.STA.BRTC.ZS",
+  "cat": "health",
+  "label": "Births with skilled help",
+  "unit": "% of births",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   5,
+   100
+  ],
+  "desc": "Deliveries attended by trained health staff (UNICEF).",
+  "note": "From surveys taken in different years: look at the year beside each figure.",
+  "sourceName": "Births attended by skilled health staff (% of total)",
+  "originalSource": "State of the World's Children, UN Children's Fund (UNICEF);\nChildinfo, UN Children's Fund (UNICEF);\nDemographic and Health Surveys, Demographic and Health Surveys (DHS) Program",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 185,
+   "minYear": 2005,
+   "maxYear": 2022
+  }
+ },
+ {
+  "id": "teen_births",
+  "src": "wdi",
+  "code": "SP.ADO.TFRT",
+  "cat": "health",
+  "label": "Births to teenage mothers",
+  "unit": "per 1,000 aged 15–19",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "diff",
+  "range": [
+   0,
+   300
+  ],
+  "desc": "Births in a year per 1,000 women aged 15 to 19 (UN World Population Prospects).",
+  "sourceName": "Adolescent fertility rate (births per 1,000 women ages 15-19)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "stunting",
+  "src": "wdi",
+  "code": "SH.STA.STNT.ZS",
+  "cat": "health",
+  "label": "Children short for their age",
+  "unit": "% under 5",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "Children under five stunted: much shorter than is healthy for their age, the mark of long hunger (UNICEF, WHO, World Bank).",
+  "note": "From surveys taken in different years: look at the year beside each figure.",
+  "sourceName": "Prevalence of stunting, height for age (% of children under 5)",
+  "originalSource": "UNICEF, WHO, World Bank: Joint child Malnutrition Estimates (JME). Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (adjusted, comparable data) and methodology., UN Children's Fund (UNICEF), note: Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (a",
+  "coverage": {
+   "countries": 156,
+   "sovereign": 155,
+   "minYear": 2007,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "wasting",
+  "src": "wdi",
+  "code": "SH.STA.WAST.ZS",
+  "cat": "health",
+  "label": "Children thin for their height",
+  "unit": "% under 5",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   40
+  ],
+  "desc": "Children under five wasted: much thinner than is healthy for their height, a sign of recent hunger or illness (UNICEF, WHO, World Bank).",
+  "note": "From surveys taken in different years: look at the year beside each figure.",
+  "sourceName": "Prevalence of wasting, weight for height (% of children under 5)",
+  "originalSource": "UNICEF, WHO, World Bank: Joint child Malnutrition Estimates (JME). Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (adjusted, comparable data) and methodology., UN Children's Fund (UNICEF), note: Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (a",
+  "coverage": {
+   "countries": 157,
+   "sovereign": 156,
+   "minYear": 2005,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "child_overweight",
+  "src": "wdi",
+  "code": "SH.STA.OWGH.ZS",
+  "cat": "health",
+  "label": "Overweight young children",
+  "unit": "% under 5",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   45
+  ],
+  "desc": "Children under five much heavier than is healthy for their height (UNICEF, WHO, World Bank).",
+  "note": "From surveys taken in different years: look at the year beside each figure.",
+  "sourceName": "Prevalence of overweight, weight for height (% of children under 5)",
+  "originalSource": "UNICEF, WHO, World Bank: Joint child Malnutrition Estimates (JME). Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (adjusted, comparable data) and methodology., UN Children's Fund (UNICEF), note: Aggregation is based on UNICEF, WHO, and the World Bank harmonized dataset (a",
+  "coverage": {
+   "countries": 157,
+   "sovereign": 156,
+   "minYear": 2005,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "undernourishment",
+  "src": "wdi",
+  "code": "SN.ITK.DEFC.ZS",
+  "cat": "health",
+  "label": "Undernourishment",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "People who usually eat less food energy than an active and healthy life needs (FAO).",
+  "note": "A modelled estimate. FAO writes every share under 2.5% as 2.5%.",
+  "sourceName": "Prevalence of undernourishment (% of population)",
+  "originalSource": "Food and Agriculture Organization of the United Nations (FAO), uri: http://www.fao.org/faostat/en/#home",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 166,
+   "minYear": 2018,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "alcohol",
+  "src": "wdi",
+  "code": "SH.ALC.PCAP.LI",
+  "cat": "health",
+  "label": "Alcohol consumption",
+  "unit": "litres of pure alcohol a year",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   25
+  ],
+  "desc": "Pure alcohol drunk per person aged 15 or more in a year, recorded and unrecorded, visitors taken out (World Health Organization).",
+  "note": "Estimates, partly projected.",
+  "sourceName": "Total alcohol consumption per capita (liters of pure alcohol, projected estimates, 15+ years of age)",
+  "originalSource": "Global Health Observatory Data Repository, World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 187,
+   "sovereign": 187,
+   "minYear": 2019,
+   "maxYear": 2020
+  }
+ },
+ {
+  "id": "air_deaths",
+  "src": "wdi",
+  "code": "SH.STA.AIRP.P5",
+  "cat": "health",
+  "label": "Deaths from air pollution",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   600
+  ],
+  "desc": "Deaths put down to polluted air, indoors and out, per 100,000 people, adjusted for age (World Health Organization).",
+  "sourceName": "Mortality rate attributed to household and ambient air pollution, age-standardized (per 100,000 population)",
+  "originalSource": "Global Health Observatory Data Repository, World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 183,
+   "sovereign": 183,
+   "minYear": 2019,
+   "maxYear": 2019
+  }
+ },
+ {
+  "id": "wash_deaths",
+  "src": "wdi",
+  "code": "SH.STA.WASH.P5",
+  "cat": "health",
+  "label": "Deaths from unsafe water and sanitation",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   300
+  ],
+  "desc": "Deaths put down to unsafe water, unsafe sanitation and lack of hygiene, per 100,000 people (World Health Organization).",
+  "sourceName": "Mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (per 100,000 population)",
+  "originalSource": "World Health Organization, Global Health Observatory Data Repository (http://apps.who.int/ghodata/)., World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 183,
+   "sovereign": 183,
+   "minYear": 2019,
+   "maxYear": 2019
+  }
+ },
+ {
+  "id": "anaemia",
+  "src": "wdi",
+  "code": "SH.ANM.ALLW.ZS",
+  "cat": "health",
+  "label": "Anaemia in women",
+  "unit": "% of ages 15–49",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "Women of 15 to 49 whose blood carries too little haemoglobin (World Health Organization).",
+  "sourceName": "Prevalence of anemia among women of reproductive age (% of women ages 15-49)",
+  "originalSource": "Global Health Observatory Data Repository/World Health Statistics, World Health Organization (WHO)",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 192,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "hiv_treatment",
+  "src": "wdi",
+  "code": "SH.HIV.ARTC.ZS",
+  "cat": "health",
+  "label": "HIV treatment coverage",
+  "unit": "% of people with HIV",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   1,
+   100
+  ],
+  "desc": "People living with HIV who receive antiretroviral therapy (UNAIDS).",
+  "sourceName": "Antiretroviral therapy coverage (% of people living with HIV)",
+  "originalSource": "UNAIDS estimates, Joint United Nations Programme on HIV/AIDS (UNAIDS), uri: https://aidsinfo.unaids.org/, publisher: UNAIDS, date accessed: 2025-08-27, date published: 2025-07",
+  "coverage": {
+   "countries": 144,
+   "sovereign": 144,
+   "minYear": 2017,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "tb_success",
+  "src": "wdi",
+  "code": "SH.TBS.CURE.ZS",
+  "cat": "health",
+  "label": "Tuberculosis treatment success",
+  "unit": "% of new cases",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   1,
+   100
+  ],
+  "desc": "New tuberculosis cases registered for treatment that completed it successfully (World Health Organization).",
+  "note": "A rate of zero means no outcomes were reported, and is left out.",
+  "sourceName": "Tuberculosis treatment success rate (% of new cases)",
+  "originalSource": "Global Tuberculosis Report, World Health Organization (WHO)",
+  "coverage": {
+   "countries": 206,
+   "sovereign": 190,
+   "minYear": 2011,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "surgeries",
+  "src": "wdi",
+  "code": "SH.SGR.PROC.P5",
+  "cat": "health",
+  "label": "Operations",
+  "unit": "per 100,000 a year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   10,
+   60000
+  ],
+  "desc": "Procedures in an operating theatre per 100,000 people in a year (Lancet Commission on Global Surgery).",
+  "note": "Gathered from sources of different years and completeness: compare with care.",
+  "sourceName": "Number of surgical procedures (per 100,000 population)",
+  "originalSource": "Lancet Commission on Global Surgery, uri: www.lancetglobalsurgery.org, note: Data from various sources compiled by the Lancet Commission on Global Surgery and  the Center for Health Equity in Surgery and Anesthesia at UCSF Medical Center;\nCenter for Health Equity in Surgery and Anesthesia, note: Dat",
+  "coverage": {
+   "countries": 120,
+   "sovereign": 115,
+   "minYear": 2007,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "pop_growth",
+  "src": "wdi",
+  "code": "SP.POP.GROW",
+  "cat": "society",
+  "label": "Population growth",
+  "unit": "%/year",
+  "fmt": "pct",
+  "dec": 2,
+  "ts": true,
+  "twin": "society",
+  "cmp": "pp",
+  "range": [
+   -10,
+   20
+  ],
+  "desc": "Annual rate of population change.",
+  "sourceName": "Population growth (annual %)",
+  "originalSource": "World Population Prospects, United Nations (UN), note: Derived from total population, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from total population;\nDemographic Statistics, Eurosta",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "fertility",
+  "src": "wdi",
+  "code": "SP.DYN.TFRT.IN",
+  "cat": "society",
+  "label": "Fertility rate",
+  "unit": "births per woman",
+  "fmt": "num",
+  "dec": 2,
+  "ts": true,
+  "twin": "society",
+  "cmp": "diff",
+  "range": [
+   0.5,
+   9
+  ],
+  "desc": "Births a woman would have if she lived through her childbearing years at current rates.",
+  "sourceName": "Fertility rate, total (births per woman)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "birth_rate",
+  "src": "wdi",
+  "code": "SP.DYN.CBRT.IN",
+  "cat": "society",
+  "label": "Birth rate",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   3,
+   60
+  ],
+  "desc": "Live births per 1,000 people per year.",
+  "sourceName": "Birth rate, crude (per 1,000 people)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United ",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "death_rate",
+  "src": "wdi",
+  "code": "SP.DYN.CDRT.IN",
+  "cat": "society",
+  "label": "Death rate",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   0.5,
+   30
+  ],
+  "desc": "Deaths per 1,000 people per year.",
+  "sourceName": "Death rate, crude (per 1,000 people)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT);\nPopulation and Vital Statistics Report (various years), United ",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "calories",
+  "src": "owid_fao",
+  "code": "daily-per-capita-caloric-supply.csv#daily_calories",
+  "cat": "culture",
+  "label": "Food supply (calories)",
+  "unit": "kcal/day",
+  "fmt": "int",
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   1200,
+   4500
+  ],
+  "desc": "Calories available for consumption per person per day (FAOSTAT food balances).",
+  "note": "Supply, not intake: food wasted at home is included.",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 184,
+   "minYear": 2009,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "meat_kg",
+  "src": "owid_fao",
+  "code": "meat-supply-per-person.csv#meat__total__00002943__food_available_for_consumption__0645pc__kilograms_per_year_per_capita",
+  "cat": "culture",
+  "label": "Meat supply per person",
+  "unit": "kg/year",
+  "fmt": "num",
+  "dec": 0,
+  "ts": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   200
+  ],
+  "desc": "Meat available for consumption per person per year, excluding fish and seafood (FAOSTAT).",
+  "note": "Supply, not intake.",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 184,
+   "minYear": 2009,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "fruit_kg",
+  "src": "owid_fao",
+  "code": "fruit-consumption-per-capita.csv#fruit__00002919__food_available_for_consumption__0645pc__kilograms_per_year_per_capita",
+  "cat": "culture",
+  "label": "Fruit supply per person",
+  "unit": "kg/year",
+  "fmt": "num",
+  "dec": 0,
+  "ts": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   600
+  ],
+  "desc": "Fruit available for consumption per person per year (FAOSTAT).",
+  "note": "Supply, not intake.",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 184,
+   "minYear": 2009,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "veg_kg",
+  "src": "owid_fao",
+  "code": "vegetable-consumption-per-capita.csv#vegetables__00002918__food_available_for_consumption__0645pc__kilograms_per_year_per_capita",
+  "cat": "culture",
+  "label": "Vegetable supply per person",
+  "unit": "kg/year",
+  "fmt": "num",
+  "dec": 0,
+  "ts": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   600
+  ],
+  "desc": "Vegetables available for consumption per person per year (FAOSTAT).",
+  "note": "Supply, not intake.",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 184,
+   "minYear": 2009,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "median_age",
+  "src": "owid_median_age",
+  "code": "median_age__sex_all__age_all__variant_estimates",
+  "cat": "society",
+  "label": "Median age",
+  "unit": "years",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "twin": "society",
+  "cmp": "diff",
+  "range": [
+   10,
+   70
+  ],
+  "desc": "Age that divides the population into two equal halves (UN World Population Prospects).",
+  "coverage": {
+   "countries": 218,
+   "sovereign": 195,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "pop_0_14",
+  "src": "wdi",
+  "code": "SP.POP.0014.TO.ZS",
+  "ts": true,
+  "cat": "society",
+  "label": "Population aged 0–14",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   5,
+   60
+  ],
+  "desc": "Share of the population under 15.",
+  "sourceName": "Population ages 0-14 (% of total population)",
+  "originalSource": "United Nations Population Division. World Population Prospects., United Nations Population Division, uri: https://population.un.org/wpp/, publisher: United Nations Population Division",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pop_65",
+  "src": "wdi",
+  "code": "SP.POP.65UP.TO.ZS",
+  "cat": "society",
+  "label": "Population aged 65+",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "society",
+  "cmp": "pp",
+  "range": [
+   0,
+   45
+  ],
+  "desc": "Share of the population aged 65 and older.",
+  "sourceName": "Population ages 65 and above (% of total population)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "dependency",
+  "src": "wdi",
+  "code": "SP.POP.DPND",
+  "ts": true,
+  "cat": "society",
+  "label": "Age dependency ratio",
+  "unit": "% of working age",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   10,
+   130
+  ],
+  "desc": "People younger than 15 or older than 64 per 100 people aged 15–64.",
+  "sourceName": "Age dependency ratio (% of working-age population)",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "hdi",
+  "src": "owid_hdi",
+  "code": "hdi__sex_total",
+  "cat": "society",
+  "label": "Human Development Index",
+  "unit": "0–1",
+  "fmt": "num",
+  "dec": 3,
+  "ts": true,
+  "twin": "society",
+  "cmp": "diff",
+  "range": [
+   0.2,
+   1
+  ],
+  "desc": "UNDP composite of life expectancy, education and income per capita.",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 192,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "migrant_share",
+  "src": "owid_migrants",
+  "code": "immigrant_share_of_dest_population_all",
+  "cat": "society",
+  "label": "International migrants",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "society",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of residents born in another country (UN DESA international migrant stock).",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 195,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "net_migration",
+  "src": "wdi",
+  "code": "SM.POP.NETM",
+  "ts": true,
+  "cat": "society",
+  "label": "Net migration",
+  "unit": "people/year",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   -10000000,
+   10000000
+  ],
+  "desc": "Immigrants minus emigrants in a year (estimate).",
+  "sourceName": "Net migration",
+  "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
+  "coverage": {
+   "countries": 216,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "refugees",
+  "src": "wdi",
+  "code": "SM.POP.RHCR.EA",
+  "ts": true,
+  "cat": "society",
+  "label": "Refugees hosted",
+  "unit": "people",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   20000000
+  ],
+  "desc": "Refugees under the UNHCR mandate hosted in the country (country of asylum).",
+  "sourceName": "Refugees under the mandate of the UNHCR by country or territory of asylum",
+  "originalSource": "Refugee Population Statistics Database, UN High Commissioner for Refugees (UNHCR), uri: https://www.unhcr.org/refugee-statistics/download",
+  "coverage": {
+   "countries": 187,
+   "sovereign": 179,
+   "minYear": 2015,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mil_spend",
+  "src": "wdi",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "cat": "society",
+  "label": "Military spending",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "cmp": "pp",
+  "range": [
+   0,
+   50
+  ],
+  "desc": "What the state spends on its armed forces, relative to GDP (SIPRI).",
+  "note": "Includes military pensions and paramilitary forces trained for military operations; some states hide part of their spending.",
+  "minYear": 2015,
+  "sourceName": "Military expenditure (% of GDP)",
+  "originalSource": "SIPRI Military Expenditure Database, Stockholm International Peace Research Institute (SIPRI), uri: https://www.sipri.org/databases",
+  "coverage": {
+   "countries": 159,
+   "sovereign": 158,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mil_spend_usd",
+  "src": "wdi",
+  "code": "MS.MIL.XPND.CD",
+  "cat": "society",
+  "label": "Military spending in US$",
+  "unit": "",
+  "fmt": "usd",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   100000,
+   3000000000000
+  ],
+  "desc": "What the state spends on its armed forces, in current US dollars (SIPRI).",
+  "note": "At market exchange rates, which understate what the money buys in countries with low prices.",
+  "minYear": 2015,
+  "sourceName": "Military expenditure (current USD)",
+  "originalSource": "SIPRI Military Expenditure Database, Stockholm International Peace Research Institute (SIPRI), uri: https://www.sipri.org/databases",
+  "coverage": {
+   "countries": 157,
+   "sovereign": 156,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "armed_forces",
+  "src": "wdi",
+  "code": "MS.MIL.TOTL.P1",
+  "cat": "society",
+  "label": "Armed forces",
+  "unit": "people",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   10,
+   10000000
+  ],
+  "desc": "Active military personnel, with paramilitary forces trained and equipped like them (IISS).",
+  "note": "Reservists are not counted.",
+  "minYear": 2015,
+  "sourceName": "Armed forces personnel, total",
+  "originalSource": "The Military Balance, International Institute for Strategic Studies",
+  "coverage": {
+   "countries": 168,
+   "sovereign": 168,
+   "minYear": 2016,
+   "maxYear": 2020
+  }
+ },
+ {
+  "id": "carriers",
+  "src": "wikicarriers",
+  "code": "Commissioned",
+  "static": true,
+  "cat": "society",
+  "label": "Aircraft carriers",
+  "unit": "",
+  "fmt": "int",
+  "cmp": "diff",
+  "range": [
+   1,
+   50
+  ],
+  "none": "No aircraft carrier",
+  "desc": "Aircraft carriers in service, counting helicopter carriers and amphibious assault ships with a flight deck.",
+  "note": "From the summary table of the Wikipedia list; ships in reserve, on trials or being built are left out.",
+  "coverage": {
+   "countries": 16,
+   "sovereign": 16,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "nuclear_warheads",
+  "src": "wikinukes",
+  "code": "Total warheads",
+  "bridge": 10,
+  "cat": "society",
+  "label": "Nuclear warheads",
+  "unit": "",
+  "fmt": "int",
+  "ts": true,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   70000
+  ],
+  "none": "No nuclear weapons",
+  "desc": "Nuclear warheads each state holds, from estimates listed by Wikipedia, every five years or so since 1960.",
+  "note": "Estimates: no country publishes a full count, and Israel has never confirmed that it has nuclear weapons. The newest figures follow the Federation of American Scientists.",
+  "minYear": 2020,
+  "coverage": {
+   "countries": 9,
+   "sovereign": 9,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "women_parliament",
+  "src": "wdi",
+  "code": "SG.GEN.PARL.ZS",
+  "cat": "society",
+  "label": "Women in parliament",
+  "unit": "% of seats",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of seats held by women in the national parliament (lower or single chamber).",
+  "sourceName": "Proportion of seats held by women in national parliaments (%)",
+  "originalSource": "Monthly ranking of women in national parliaments, Inter-Parliamentary Union (IPU), uri: https://data.ipu.org/women-ranking/, note: For the year of 1998, the data is as of August 10, 1998., type: Excel, date accessed: 2026-03-29",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 193,
+   "minYear": 2018,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "homicide",
+  "src": "wdi",
+  "code": "VC.IHR.PSRC.P5",
+  "cat": "society",
+  "label": "Intentional homicides",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   150
+  ],
+  "desc": "Unlawful deaths intentionally inflicted, per 100,000 people (UNODC).",
+  "sourceName": "Intentional homicides (per 100,000 people)",
+  "originalSource": "UNODC Research - Data Portal – Intentional Homicide, UN Office on Drugs and Crime (UNODC)",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 173,
+   "minYear": 2006,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "wgi_va",
+  "src": "wgi",
+  "code": "GOV_WGI_VA.SC",
+  "cat": "society",
+  "label": "Voice and accountability (WGI)",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Worldwide Governance Indicators score for voice and accountability, aggregated from expert and survey perceptions.",
+  "note": "Perception-based composite with wide confidence intervals; not a measurement of a single fact.",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 194,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "wgi_ge",
+  "src": "wgi",
+  "code": "GOV_WGI_GE.SC",
+  "cat": "society",
+  "label": "Government effectiveness (WGI)",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Worldwide Governance Indicators score for government effectiveness, aggregated from expert and survey perceptions.",
+  "note": "Perception-based composite with wide confidence intervals; not a measurement of a single fact.",
+  "coverage": {
+   "countries": 206,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "wgi_rl",
+  "src": "wgi",
+  "code": "GOV_WGI_RL.SC",
+  "cat": "society",
+  "label": "Rule of law (WGI)",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Worldwide Governance Indicators score for rule of law, aggregated from expert and survey perceptions.",
+  "note": "Perception-based composite with wide confidence intervals; not a measurement of a single fact.",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "wgi_cc",
+  "src": "wgi",
+  "code": "GOV_WGI_CC.SC",
+  "cat": "society",
+  "label": "Control of corruption (WGI)",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 0,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Worldwide Governance Indicators score for control of corruption, aggregated from expert and survey perceptions.",
+  "note": "Perception-based composite with wide confidence intervals; not a measurement of a single fact.",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 194,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "democracy",
+  "src": "owid_vdem",
+  "code": "electoral-democracy-index.csv#electdem_vdem__estimate_best",
+  "cat": "society",
+  "label": "Electoral democracy index",
+  "unit": "0–1",
+  "fmt": "num",
+  "dec": 2,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   0,
+   1
+  ],
+  "desc": "How far elections are free and fair, with free expression, association and the right to vote (V-Dem). 1 is the most democratic or free.",
+  "note": "Expert assessments combined by a statistical model; small differences are not meaningful.",
+  "coverage": {
+   "countries": 175,
+   "sovereign": 172,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "free_expression",
+  "src": "owid_vdem",
+  "code": "freedom-of-expression-index.csv#freeexpr_vdem__estimate_best",
+  "cat": "society",
+  "label": "Freedom of expression index",
+  "unit": "0–1",
+  "fmt": "num",
+  "dec": 2,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   0,
+   1
+  ],
+  "desc": "Press and media freedom, freedom to discuss politics and freedom of academic and cultural expression, online and offline (V-Dem). 1 is the most democratic or free.",
+  "note": "Expert assessments combined by a statistical model; small differences are not meaningful.",
+  "coverage": {
+   "countries": 175,
+   "sovereign": 172,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "civil_liberties",
+  "src": "owid_vdem",
+  "code": "human-rights-index-vdem.csv#civ_libs_vdem__estimate_best",
+  "cat": "society",
+  "label": "Civil liberties index",
+  "unit": "0–1",
+  "fmt": "num",
+  "dec": 2,
+  "ts": true,
+  "cmp": "diff",
+  "range": [
+   0,
+   1
+  ],
+  "desc": "Freedom from torture, political killings and forced labour, property rights, and freedoms of movement, religion, expression and association (V-Dem). 1 is the most democratic or free.",
+  "note": "Expert assessments combined by a statistical model; small differences are not meaningful.",
+  "coverage": {
+   "countries": 175,
+   "sovereign": 172,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pop_2100",
+  "src": "owid_wpp",
+  "maxYear": 2100,
+  "code": "medium variant, 2100",
+  "cat": "society",
+  "label": "Projected population in 2100",
+  "unit": "",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   50,
+   2000000000
+  ],
+  "desc": "Population in 2100 in the medium scenario of the UN World Population Prospects 2024.",
+  "note": "A projection, not a forecast: it shows what happens if fertility, mortality and migration follow the UN medium scenario.",
+  "coverage": {
+   "countries": 218,
+   "sovereign": 195,
+   "minYear": 2100,
+   "maxYear": 2100
+  }
+ },
+ {
+  "id": "pop_change_2100",
+  "src": "owid_wpp",
+  "maxYear": 2100,
+  "code": "medium variant, 2025 to 2100",
+  "cat": "society",
+  "label": "Projected population change to 2100",
+  "unit": "%",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   -100,
+   1000
+  ],
+  "desc": "Change in population between 2025 and 2100 in the medium scenario of the UN World Population Prospects 2024.",
+  "note": "A projection, not a forecast: uncertainty over 75 years is large.",
+  "coverage": {
+   "countries": 218,
+   "sovereign": 195,
+   "minYear": 2100,
+   "maxYear": 2100
+  }
+ },
+ {
+  "id": "electricity_access",
+  "src": "wdi",
+  "code": "EG.ELC.ACCS.ZS",
+  "cat": "infrastructure",
+  "label": "Access to electricity",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people with access to electricity.",
+  "sourceName": "Access to electricity (% of population)",
+  "originalSource": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+  "coverage": {
+   "countries": 214,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "clean_cooking",
+  "src": "wdi",
+  "code": "EG.CFT.ACCS.ZS",
+  "cat": "infrastructure",
+  "label": "Access to clean cooking fuels",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of people primarily using clean fuels and technologies for cooking.",
+  "sourceName": "Access to clean fuels and technologies for cooking  (% of population)",
+  "originalSource": "Tracking SDG 7: The Energy Progress Report, ACRA Europe, uri: https://trackingsdg7.esmap.org/, note: License: Creative Commons Attribution—NonCommercial 3.0 IGO (CC BY-NC 3.0 IGO), publisher: International Energy Agency (IEA), International Renewable Energy Agency (IRENA), United Nations Statistical",
+  "coverage": {
+   "countries": 192,
+   "sovereign": 192,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "water_basic",
+  "src": "wdi",
+  "code": "SH.H2O.BASW.ZS",
+  "cat": "infrastructure",
+  "label": "Basic drinking water",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "People using an improved water source within a 30-minute round trip.",
+  "sourceName": "People using at least basic drinking water services (% of population)",
+  "originalSource": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08",
+  "coverage": {
+   "countries": 214,
+   "sovereign": 193,
+   "minYear": 2016,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "water_safe",
+  "src": "wdi",
+  "code": "SH.H2O.SMDW.ZS",
+  "cat": "infrastructure",
+  "label": "Safely managed drinking water",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Improved water source on premises, available when needed and free from contamination.",
+  "sourceName": "People using safely managed drinking water services (% of population)",
+  "originalSource": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, note: Aggregate data by groups are computed based on the groupings for the World Bank fiscal year in which the data was released by the WHO/UNICEF Joint Monitorin",
+  "coverage": {
+   "countries": 151,
+   "sovereign": 138,
+   "minYear": 2017,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "sanitation_basic",
+  "src": "wdi",
+  "code": "SH.STA.BASS.ZS",
+  "cat": "infrastructure",
+  "label": "Basic sanitation",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "People using improved sanitation facilities not shared with other households.",
+  "sourceName": "People using at least basic sanitation services (% of population)",
+  "originalSource": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08",
+  "coverage": {
+   "countries": 214,
+   "sovereign": 193,
+   "minYear": 2015,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "sanitation_safe",
+  "src": "wdi",
+  "code": "SH.STA.SMSS.ZS",
+  "cat": "infrastructure",
+  "label": "Safely managed sanitation",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Improved sanitation where excreta are safely disposed of or treated.",
+  "sourceName": "People using safely managed sanitation services (% of population)",
+  "originalSource": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, note: Aggregate data by groups are computed based on the groupings for the World Bank fiscal year in which the data was released by the WHO/UNICEF Joint Monitorin",
+  "coverage": {
+   "countries": 146,
+   "sovereign": 139,
+   "minYear": 2016,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "lpi",
+  "src": "wdi",
+  "code": "LP.LPI.OVRL.XQ",
+  "cat": "infrastructure",
+  "label": "Logistics Performance Index",
+  "unit": "1–5",
+  "fmt": "num",
+  "dec": 2,
+  "twin": "infrastructure",
+  "cmp": "diff",
+  "range": [
+   1,
+   5
+  ],
+  "desc": "Perceived efficiency of customs, infrastructure and shipping (World Bank survey of logistics professionals).",
+  "minYear": 2018,
+  "sourceName": "Logistics performance index: Overall (1=low to 5=high)",
+  "originalSource": "Connecting to Compete - Logistics Performance Index (LPI), World Bank (WB), uri: https://lpi.worldbank.org",
+  "coverage": {
+   "countries": 164,
+   "sovereign": 163,
+   "minYear": 2018,
+   "maxYear": 2022
+  }
+ },
+ {
+  "id": "air_passengers",
+  "src": "wdi",
+  "code": "IS.AIR.PSGR",
+  "cat": "transport",
+  "label": "Air passengers carried",
+  "unit": "per year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   2000000000
+  ],
+  "beforePandemic": true,
+  "desc": "Passengers carried by air carriers registered in the country. Figures of 2020 and 2021, when borders were closed, give way to an earlier one where there is no newer.",
+  "sourceName": "Air transport, passengers carried",
+  "originalSource": "Civil Aviation Statistics of the World, International Civil Aviation Organization (ICAO), uri: https://data.icao.int/newdataplus/#:~:text=ICAO%20data%20is%20comprised%20of,information%20about%20commercial%20air%20carriers;\nICAO Staff estimates, International Civil Aviation Organization (ICAO), uri: ",
+  "coverage": {
+   "countries": 172,
+   "sovereign": 167,
+   "minYear": 2009,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "rail_km",
+  "src": "wdi",
+  "code": "IS.RRS.TOTL.KM",
+  "cat": "transport",
+  "label": "Rail lines",
+  "unit": "route-km",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   300000
+  ],
+  "desc": "Length of railway route available for train service.",
+  "minYear": 2000,
+  "sourceName": "Rail lines (total route-km)",
+  "originalSource": "Railisa Database, International Union of Railways (UIC), uri: https://uic-stats.uic.org/",
+  "coverage": {
+   "countries": 112,
+   "sovereign": 111,
+   "minYear": 2000,
+   "maxYear": 2021
+  }
+ },
+ {
+  "id": "railways_km",
+  "src": "factbook",
+  "code": "Transportation/Railways/total",
+  "cat": "transport",
+  "label": "Railway network",
+  "unit": "km",
+  "fmt": "int",
+  "log": true,
+  "twin": "infrastructure",
+  "cmp": "ratio",
+  "range": [
+   1,
+   300000
+  ],
+  "desc": "Total length of the railway network.",
+  "coverage": {
+   "countries": 136,
+   "sovereign": 133,
+   "minYear": 2008,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "road_deaths",
+  "src": "wdi",
+  "code": "SH.STA.TRAF.P5",
+  "cat": "transport",
+  "label": "Road traffic deaths",
+  "unit": "per 100,000",
+  "fmt": "num",
+  "dec": 1,
+  "twin": "infrastructure",
+  "cmp": "ratio",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "Estimated road traffic fatalities per 100,000 people (WHO).",
+  "sourceName": "Mortality caused by road traffic injury (per 100,000 population)",
+  "originalSource": "World Health Organization, Global Health Observatory Data Repository (http://apps.who.int/ghodata/)., World Health Organization (WHO), uri: https://www.who.int/data/gho",
+  "coverage": {
+   "countries": 190,
+   "sovereign": 190,
+   "minYear": 2013,
+   "maxYear": 2019
+  }
+ },
+ {
+  "id": "internet",
+  "src": "wdi",
+  "code": "IT.NET.USER.ZS",
+  "cat": "technology",
+  "label": "Internet users",
+  "unit": "% of population",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "People who used the internet from any location in the last three months (ITU).",
+  "sourceName": "Individuals using the Internet (% of population)",
+  "originalSource": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+  "coverage": {
+   "countries": 209,
+   "sovereign": 193,
+   "minYear": 2014,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "mobile_subs",
+  "src": "wdi",
+  "code": "IT.CEL.SETS.P2",
+  "cat": "technology",
+  "label": "Mobile subscriptions",
+  "unit": "per 100 people",
+  "fmt": "num",
+  "dec": 0,
+  "ts": true,
+  "twin": "infrastructure",
+  "cmp": "diff",
+  "range": [
+   0,
+   650
+  ],
+  "desc": "Active mobile-cellular subscriptions per 100 people; one person can hold several.",
+  "sourceName": "Mobile cellular subscriptions (per 100 people)",
+  "originalSource": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+  "coverage": {
+   "countries": 210,
+   "sovereign": 194,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "broadband",
+  "src": "wdi",
+  "code": "IT.NET.BBND.P2",
+  "cat": "technology",
+  "label": "Fixed broadband subscriptions",
+  "unit": "per 100 people",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "twin": "infrastructure",
+  "cmp": "diff",
+  "range": [
+   0,
+   80
+  ],
+  "desc": "Fixed subscriptions to high-speed internet (≥256 kbit/s) per 100 people.",
+  "sourceName": "Fixed broadband subscriptions (per 100 people)",
+  "originalSource": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+  "coverage": {
+   "countries": 208,
+   "sovereign": 193,
+   "minYear": 2021,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "secure_servers",
+  "src": "wdi",
+  "code": "IT.NET.SECR.P6",
+  "cat": "technology",
+  "label": "Secure internet servers",
+  "unit": "per million people",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   10000000
+  ],
+  "desc": "Distinct publicly trusted TLS/SSL certificates per million people (Netcraft).",
+  "sourceName": "Secure Internet servers (per 1 million people)",
+  "originalSource": "Secure Server Survey, Netcraft, uri: http://www.netcraft.com/;\nWorld Bank population estimates, World Bank (WB)",
+  "coverage": {
+   "countries": 215,
+   "sovereign": 194,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "digital_payments",
+  "src": "findex",
+  "code": "g20.any",
+  "cat": "technology",
+  "label": "Made or received a digital payment",
+  "unit": "% of 15+",
+  "fmt": "pct",
+  "dec": 0,
+  "twin": "infrastructure",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Adults who made or received a digital payment in the past year (Global Findex survey).",
+  "minYear": 2014,
+  "coverage": {
+   "countries": 159,
+   "sovereign": 155,
+   "minYear": 2014,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "account",
+  "src": "findex",
+  "code": "account.t.d",
+  "cat": "technology",
+  "label": "Account ownership",
+  "unit": "% of 15+",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Adults with an account at a financial institution or a mobile-money service.",
+  "minYear": 2014,
+  "coverage": {
+   "countries": 159,
+   "sovereign": 155,
+   "minYear": 2014,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "rnd",
+  "src": "wdi",
+  "code": "GB.XPD.RSDV.GD.ZS",
+  "cat": "technology",
+  "label": "Research & development spending",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 2,
+  "twin": "education",
+  "cmp": "pp",
+  "range": [
+   0,
+   7
+  ],
+  "desc": "Gross domestic expenditure on R&D.",
+  "sourceName": "Research and development expenditure (% of GDP)",
+  "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
+  "coverage": {
+   "countries": 150,
+   "sovereign": 143,
+   "minYear": 2005,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "researchers",
+  "src": "wdi",
+  "code": "SP.POP.SCIE.RD.P6",
+  "cat": "technology",
+  "label": "Researchers in R&D",
+  "unit": "per million people",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   25000
+  ],
+  "desc": "Professionals engaged in creating new knowledge, per million people.",
+  "sourceName": "Researchers in R&D (per million people)",
+  "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
+  "coverage": {
+   "countries": 140,
+   "sovereign": 135,
+   "minYear": 2005,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "hightech_exports",
+  "src": "wdi",
+  "code": "TX.VAL.TECH.MF.ZS",
+  "cat": "technology",
+  "label": "High-technology exports",
+  "unit": "% of manufactured exports",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Products with high R&D intensity, such as aerospace, computers and pharmaceuticals.",
+  "sourceName": "High-technology exports (% of manufactured exports)",
+  "originalSource": "Comtrade database, United Nations (UN), uri: comtrade.un.org, publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS), World Bank (WB), uri: https://wits.worldbank.org/",
+  "coverage": {
+   "countries": 186,
+   "sovereign": 176,
+   "minYear": 2007,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "patents",
+  "src": "wdi",
+  "code": "IP.PAT.RESD",
+  "cat": "technology",
+  "label": "Patent applications by residents",
+  "unit": "per year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   2000000
+  ],
+  "desc": "Patent applications filed by residents with the national patent office.",
+  "sourceName": "Patent applications, residents",
+  "originalSource": "WIPO Patent Report: Statistics on Worldwide Patent Activity, World Intellectual Property Organization (WIPO), note: The International Bureau of WIPO assumes no responsibility with respect to the transformation of these data.",
+  "coverage": {
+   "countries": 153,
+   "sovereign": 151,
+   "minYear": 2006,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "ict_exports",
+  "src": "wdi",
+  "code": "BX.GSR.CCIS.ZS",
+  "cat": "technology",
+  "label": "ICT service exports",
+  "unit": "% of service exports",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Computer, communications and information services exports.",
+  "sourceName": "ICT service exports (% of service exports, BoP)",
+  "originalSource": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)",
+  "coverage": {
+   "countries": 189,
+   "sovereign": 178,
+   "minYear": 2010,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "net_speed",
+  "src": "mlab",
+  "code": "median download, 2024",
+  "cat": "technology",
+  "label": "Internet download speed",
+  "unit": "Mbit/s",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "twin": "infrastructure",
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   3000
+  ],
+  "desc": "Median download speed of the speed tests run in the country in 2024 (Measurement Lab).",
+  "note": "M-Lab tests use one connection, so they read lower than tests that open several, such as Speedtest; and they depend on who runs them. Countries with fewer than 3,000 tests in the year are left out.",
+  "minYear": 2024,
+  "coverage": {
+   "countries": 147,
+   "sovereign": 137,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "ookla_fixed_down",
+  "src": "ookla",
+  "code": "fixed, mean download",
+  "cat": "technology",
+  "label": "Fixed broadband speed (Ookla)",
+  "unit": "Mbit/s",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   5000
+  ],
+  "desc": "Average download speed of the Speedtest tests run over Wi-Fi or cable, July to September 2026.",
+  "note": "Worked out by WorldShift from Ookla’s tiles: an average weighted by tests, not the median of Ookla’s Speedtest Global Index.",
+  "coverage": {
+   "countries": 199,
+   "sovereign": 179,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "ookla_fixed_latency",
+  "src": "ookla",
+  "code": "fixed, mean latency",
+  "cat": "technology",
+  "label": "Fixed broadband latency (Ookla)",
+  "unit": "ms",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   5000
+  ],
+  "desc": "Average delay of the Speedtest tests run over Wi-Fi or cable, July to September 2026. Lower is better.",
+  "note": "Worked out by WorldShift from Ookla’s tiles: an average weighted by tests, not the median of Ookla’s Speedtest Global Index.",
+  "coverage": {
+   "countries": 199,
+   "sovereign": 179,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "ookla_mobile_down",
+  "src": "ookla",
+  "code": "mobile, mean download",
+  "cat": "technology",
+  "label": "Mobile internet speed (Ookla)",
+  "unit": "Mbit/s",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   5000
+  ],
+  "desc": "Average download speed of the Speedtest tests run over a mobile network, July to September 2026.",
+  "note": "Worked out by WorldShift from Ookla’s tiles: an average weighted by tests, not the median of Ookla’s Speedtest Global Index.",
+  "coverage": {
+   "countries": 162,
+   "sovereign": 155,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "ookla_mobile_latency",
+  "src": "ookla",
+  "code": "mobile, mean latency",
+  "cat": "technology",
+  "label": "Mobile internet latency (Ookla)",
+  "unit": "ms",
+  "fmt": "num",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   5000
+  ],
+  "desc": "Average delay of the Speedtest tests run over a mobile network, July to September 2026. Lower is better.",
+  "note": "Worked out by WorldShift from Ookla’s tiles: an average weighted by tests, not the median of Ookla’s Speedtest Global Index.",
+  "coverage": {
+   "countries": 162,
+   "sovereign": 155,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "fishing_hours",
+  "src": "gfw",
+  "code": "fishing_hours, summed by flag",
+  "cat": "environment",
+  "label": "Fishing hours by flag",
+  "unit": "hours/year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   100,
+   200000000
+  ],
+  "desc": "Hours that fishing vessels flying the country’s flag appeared to be fishing in 2024, anywhere in the world, as detected from their position signals (AIS).",
+  "note": "Only vessels that send AIS positions: most small boats do not, and some switch it off. A flag is not the owner’s country. Flags with fewer than 100 hours are left out.",
+  "coverage": {
+   "countries": 198,
+   "sovereign": 182,
+   "minYear": 2024,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "satellites",
+  "src": "gcat",
+  "code": "payloads, in orbit",
+  "cat": "technology",
+  "label": "Satellites in orbit",
+  "unit": "",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   100000
+  ],
+  "desc": "Payloads in Earth orbit owned by organisations of the country, working or not.",
+  "note": "Counted by the state of the owner in the General Catalog of Artificial Space Objects. Soviet satellites and those of international organisations (such as ESA) are not assigned to a country.",
+  "coverage": {
+   "countries": 90,
+   "sovereign": 87,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "co2_pc",
+  "src": "owid_co2",
+  "code": "co2_per_capita",
+  "cat": "environment",
+  "label": "CO₂ emissions per person",
+  "unit": "t/year",
+  "fmt": "num",
+  "dec": 1,
+  "ts": true,
+  "log": true,
+  "twin": "environment",
+  "cmp": "ratio",
+  "range": [
+   0,
+   400
+  ],
+  "desc": "Annual territorial fossil CO₂ emissions (incl. cement) per person, in tonnes.",
+  "coverage": {
+   "countries": 205,
+   "sovereign": 192,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "co2",
+  "src": "owid_co2",
+  "code": "co2",
+  "cat": "environment",
+  "label": "CO₂ emissions",
+  "unit": "Mt/year",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   15000
+  ],
+  "desc": "Annual territorial fossil CO₂ emissions (incl. cement), in million tonnes.",
+  "coverage": {
+   "countries": 205,
+   "sovereign": 192,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "ghg_pc",
+  "src": "owid_co2",
+  "code": "ghg_excluding_lucf_per_capita",
+  "cat": "environment",
+  "label": "Greenhouse gas emissions per person",
+  "unit": "t CO₂e/year",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "All greenhouse gases excluding land use and forestry, in tonnes of CO₂-equivalent per person.",
+  "coverage": {
+   "countries": 193,
+   "sovereign": 189,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "renewable_share",
+  "src": "wdi",
+  "code": "EG.FEC.RNEW.ZS",
+  "cat": "environment",
+  "label": "Renewable energy share",
+  "unit": "% of final energy",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "environment",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Renewables (incl. traditional biomass) as a share of total final energy consumption.",
+  "note": "Includes traditional biomass such as firewood, which is high in low-income countries.",
+  "sourceName": "Renewable energy consumption (% of total final energy consumption)",
+  "originalSource": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+  "coverage": {
+   "countries": 212,
+   "sovereign": 192,
+   "minYear": 2021,
+   "maxYear": 2022
+  }
+ },
+ {
+  "id": "renewables_elec",
+  "src": "owid_energy",
+  "code": "renewables_share_elec",
+  "cat": "environment",
+  "label": "Renewable electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "environment",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Hydro, wind, solar, bioenergy and other renewables as a share of electricity generation.",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "low_carbon_elec",
+  "src": "owid_energy",
+  "code": "low_carbon_share_elec",
+  "cat": "environment",
+  "label": "Low-carbon electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Renewables plus nuclear as a share of electricity generation.",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_coal",
+  "src": "owid_energy",
+  "code": "coal_share_elec",
+  "cat": "environment",
+  "label": "Coal share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Coal as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_gas",
+  "src": "owid_energy",
+  "code": "gas_share_elec",
+  "cat": "environment",
+  "label": "Gas share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Gas as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_oil",
+  "src": "owid_energy",
+  "code": "oil_share_elec",
+  "cat": "environment",
+  "label": "Oil share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Oil as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_nuclear",
+  "src": "owid_energy",
+  "code": "nuclear_share_elec",
+  "cat": "environment",
+  "label": "Nuclear share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Nuclear as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_hydro",
+  "src": "owid_energy",
+  "code": "hydro_share_elec",
+  "cat": "environment",
+  "label": "Hydropower share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Hydropower as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_wind",
+  "src": "owid_energy",
+  "code": "wind_share_elec",
+  "cat": "environment",
+  "label": "Wind share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Wind as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_solar",
+  "src": "owid_energy",
+  "code": "solar_share_elec",
+  "cat": "environment",
+  "label": "Solar share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Solar as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_other_renew",
+  "src": "owid_energy",
+  "code": "other_renewables_share_elec",
+  "cat": "environment",
+  "label": "Bioenergy & other renewables share of electricity",
+  "unit": "% of generation",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Bioenergy & other renewables as a share of electricity generation.",
+  "mix": true,
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "elec_pc",
+  "src": "owid_energy",
+  "code": "per_capita_electricity",
+  "cat": "environment",
+  "label": "Electricity generation per person",
+  "unit": "kWh/year",
+  "fmt": "int",
+  "log": true,
+  "twin": "environment",
+  "cmp": "ratio",
+  "range": [
+   1,
+   100000
+  ],
+  "desc": "Electricity generated per person.",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "carbon_elec",
+  "src": "owid_energy",
+  "code": "carbon_intensity_elec",
+  "cat": "environment",
+  "label": "Carbon intensity of electricity",
+  "unit": "g CO₂/kWh",
+  "fmt": "int",
+  "ts": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   1500
+  ],
+  "desc": "Life-cycle greenhouse gas emissions per kilowatt-hour of electricity generated (Ember).",
+  "coverage": {
+   "countries": 203,
+   "sovereign": 186,
+   "minYear": 2022,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "energy_imports",
+  "src": "wdi",
+  "code": "EG.IMP.CONS.ZS",
+  "cat": "environment",
+  "label": "Energy imports, net",
+  "unit": "% of energy use",
+  "fmt": "pct",
+  "dec": 0,
+  "cmp": "pp",
+  "range": [
+   -5000,
+   101
+  ],
+  "desc": "Energy use minus production, as a share of energy use. A negative value means the country exports energy.",
+  "minYear": 2012,
+  "sourceName": "Energy imports, net (% of energy use)",
+  "originalSource": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25",
+  "coverage": {
+   "countries": 136,
+   "sovereign": 136,
+   "minYear": 2012,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "low_land",
+  "src": "wdi",
+  "code": "AG.LND.EL5M.ZS",
+  "cat": "geography",
+  "label": "Land below 5 m elevation",
+  "unit": "% of land",
+  "fmt": "pct",
+  "dec": 1,
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Share of the land area that is 5 metres or less above sea level, the most exposed to rising seas.",
+  "minYear": 1990,
+  "sourceName": "Land area where elevation is below 5 meters (% of total land area)",
+  "originalSource": "Low Elevation Coastal Zone (LECZ) Urban-Rural Population and Land Area Estimates, Version 3, Center For International Earth Science Information Network (CIESIN) - Columbia University, uri: https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-lecz-urplaev3-3.00, publisher: NASA Socioeconomi",
+  "coverage": {
+   "countries": 215,
+   "sovereign": 194,
+   "minYear": 2015,
+   "maxYear": 2015
+  }
+ },
+ {
+  "id": "freshwater_pc",
+  "src": "wdi",
+  "code": "ER.H2O.INTR.PC",
+  "cat": "environment",
+  "label": "Renewable freshwater per person",
+  "unit": "m³/year",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   10000000
+  ],
+  "desc": "Rivers and groundwater fed by rainfall inside the country, per person per year.",
+  "sourceName": "Renewable internal freshwater resources per capita (cubic meters)",
+  "originalSource": "AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+  "coverage": {
+   "countries": 183,
+   "sovereign": 182,
+   "minYear": 2021,
+   "maxYear": 2022
+  }
+ },
+ {
+  "id": "hazard_natural",
+  "src": "inform",
+  "code": "Natural",
+  "cat": "environment",
+  "label": "Hazard exposure: Natural hazards (all)",
+  "unit": "0–10",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Exposure to earthquakes, floods, tsunamis, tropical cyclones, droughts and epidemics combined, as scored by the INFORM Risk Index 2026. 10 is the highest exposure.",
+  "note": "An index published by INFORM; it measures exposure, not how well a country copes.",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 191,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "hazard_quake",
+  "src": "inform",
+  "code": "Earthquake",
+  "cat": "environment",
+  "label": "Hazard exposure: Earthquakes",
+  "unit": "0–10",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Exposure of people to earthquakes, as scored by the INFORM Risk Index 2026. 10 is the highest exposure.",
+  "note": "An index published by INFORM; it measures exposure, not how well a country copes.",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 191,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "hazard_flood",
+  "src": "inform",
+  "code": "River Flood",
+  "cat": "environment",
+  "label": "Hazard exposure: River floods",
+  "unit": "0–10",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Exposure of people to river floods, as scored by the INFORM Risk Index 2026. 10 is the highest exposure.",
+  "note": "An index published by INFORM; it measures exposure, not how well a country copes.",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 191,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "hazard_cyclone",
+  "src": "inform",
+  "code": "Tropical Cyclone",
+  "cat": "environment",
+  "label": "Hazard exposure: Tropical cyclones",
+  "unit": "0–10",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Exposure of people to tropical cyclones, as scored by the INFORM Risk Index 2026. 10 is the highest exposure.",
+  "note": "An index published by INFORM; it measures exposure, not how well a country copes.",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 191,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "hazard_drought",
+  "src": "inform",
+  "code": "Drought",
+  "cat": "environment",
+  "label": "Hazard exposure: Droughts",
+  "unit": "0–10",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   10
+  ],
+  "desc": "Exposure of people and agriculture to droughts, as scored by the INFORM Risk Index 2026. 10 is the highest exposure.",
+  "note": "An index published by INFORM; it measures exposure, not how well a country copes.",
+  "coverage": {
+   "countries": 191,
+   "sovereign": 191,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "epi",
+  "src": "epi",
+  "code": "EPI.new",
+  "cat": "environment",
+  "label": "Environmental Performance Index",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "How well a country does on 47 measures of environmental health, nature and climate.",
+  "note": "An index published by Yale and Columbia universities; 100 is best. It depends on the measures and weights its authors chose.",
+  "coverage": {
+   "countries": 177,
+   "sovereign": 176,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "epi_health",
+  "src": "epi",
+  "code": "HLT.new",
+  "cat": "environment",
+  "label": "EPI: environmental health",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "The part of the Environmental Performance Index on air, water, waste and pollutants that harm people.",
+  "note": "An index published by Yale and Columbia universities; 100 is best. It depends on the measures and weights its authors chose.",
+  "coverage": {
+   "countries": 177,
+   "sovereign": 176,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "epi_ecosystem",
+  "src": "epi",
+  "code": "ECO.new",
+  "cat": "environment",
+  "label": "EPI: ecosystem vitality",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "The part of the Environmental Performance Index on nature: habitats, forests, fisheries, farming, water and air pollution.",
+  "note": "An index published by Yale and Columbia universities; 100 is best. It depends on the measures and weights its authors chose.",
+  "coverage": {
+   "countries": 177,
+   "sovereign": 176,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "epi_climate",
+  "src": "epi",
+  "code": "PCC.new",
+  "cat": "environment",
+  "label": "EPI: climate change",
+  "unit": "0–100",
+  "fmt": "num",
+  "dec": 1,
+  "cmp": "diff",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "The part of the Environmental Performance Index on greenhouse gas emissions and their trend.",
+  "note": "An index published by Yale and Columbia universities; 100 is best. It depends on the measures and weights its authors chose.",
+  "coverage": {
+   "countries": 177,
+   "sovereign": 176,
+   "minYear": 2026,
+   "maxYear": 2026
+  }
+ },
+ {
+  "id": "forest",
+  "src": "wdi",
+  "code": "AG.LND.FRST.ZS",
+  "cat": "environment",
+  "label": "Forest area",
+  "unit": "% of land",
+  "fmt": "pct",
+  "dec": 1,
+  "ts": true,
+  "twin": "environment",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Land under trees taller than 5 m with canopy cover above 10%.",
+  "sourceName": "Forest area (% of land area)",
+  "originalSource": "FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+  "coverage": {
+   "countries": 213,
+   "sovereign": 194,
+   "minYear": 2023,
+   "maxYear": 2024
+  }
+ },
+ {
+  "id": "protected_areas",
+  "src": "wdi",
+  "code": "ER.PTD.TOTL.ZS",
+  "cat": "environment",
+  "label": "Protected areas",
+  "unit": "% of territory",
+  "fmt": "pct",
+  "dec": 1,
+  "twin": "environment",
+  "cmp": "pp",
+  "range": [
+   0,
+   100
+  ],
+  "desc": "Terrestrial and marine protected areas as a share of total territorial area.",
+  "sourceName": "Terrestrial and marine protected areas (% of total territorial area)",
+  "originalSource": "Protected Planet: The World Database on Protected Areas (WDPA) and World Database on Other Effective Area-based Conservation Measures (WD-OECM), UN Environment Programme World Conservation Monitoring Centre (UNEP-WCMC), uri: https://www.protectedplanet.net/en, publisher: Protected Planet, date acces",
+  "coverage": {
+   "countries": 213,
+   "sovereign": 193,
+   "minYear": 2025,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "pm25",
+  "src": "wdi",
+  "code": "EN.ATM.PM25.MC.M3",
+  "cat": "environment",
+  "label": "Fine particulate air pollution",
+  "unit": "µg/m³",
+  "fmt": "num",
+  "dec": 1,
+  "twin": "environment",
+  "cmp": "ratio",
+  "range": [
+   0,
+   200
+  ],
+  "desc": "Mean annual population-weighted exposure to PM2.5.",
+  "sourceName": "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)",
+  "originalSource": "Global Burden of Disease Study 2023 (GBD 2023) Air Pollution Exposure Estimates and Risk Curves 1990-2023, GBD Collaborator Network, uri: https://ghdx.healthdata.org/record/ihme-data/gbd-2023-air-pollution-exposure-estimates-1990-2023, note: Need to create account to retrieve data., publisher: Insti",
+  "coverage": {
+   "countries": 200,
+   "sovereign": 193,
+   "minYear": 2023,
+   "maxYear": 2023
+  }
+ },
+ {
+  "id": "water_stress",
+  "src": "wdi",
+  "code": "ER.H2O.FWST.ZS",
+  "ts": true,
+  "cat": "environment",
+  "label": "Water stress",
+  "unit": "% of available freshwater",
+  "fmt": "pct",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0,
+   10000
+  ],
+  "desc": "Freshwater withdrawal relative to available renewable freshwater resources.",
+  "sourceName": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
+  "originalSource": "AQUASTAT - FAO's Global Information System on Water and Agriculture, Food and Agriculture Organization of the United Nations (FAO), uri: https://data.apps.fao.org/aquastat/, publisher: Food and Agriculture Organization of the United Nations (FAO), date accessed: 20240529",
+  "coverage": {
+   "countries": 178,
+   "sovereign": 177,
+   "minYear": 2021,
+   "maxYear": 2022
+  }
+ }
+]

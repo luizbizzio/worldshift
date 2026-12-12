@@ -1,0 +1,125 @@
+/* Country twins settings, the home page and the scenes that play on its globe. */
+/* country twins: one panel of settings above the results */
+.tw2-panel { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); margin-bottom: 18px; }
+.tw2-prow { padding: 14px 16px; }
+.tw2-prow + .tw2-prow { border-top: 1px solid var(--line); }
+.tw2-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; }
+.tw2-pick { flex: 0 1 340px; min-width: 240px; }
+.tw2-sov { margin-left: auto; height: 36px; display: inline-flex; align-items: center; }
+.tw2-phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.tw2-phead h2 { margin: 0; font-size: 16px; }
+.tw2-chosen { font-size: 13px; color: var(--muted); }
+.tw2-quick { margin-left: auto; display: inline-flex; gap: 6px; align-self: center; }
+.tw2-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.tw2-g { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 58px; padding: 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); color: var(--muted); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.tw2-g:hover { border-color: var(--line-3); color: var(--text); }
+/* a chosen category stands out without colouring the card: a light edge, a lighter ground and a
+   tick; the others step back */
+.tw2-g[aria-pressed="true"] { border-color: #9aa7bd; background: #252d3b; color: #fff; }
+.tw2-g[aria-pressed="true"] .tw2-g-txt small { color: #c3ccda; }
+.tw2-g[aria-pressed="false"] .tw2-g-ic { opacity: .45; }
+.tw2-g-ic { flex: none; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 6px; background: color-mix(in srgb, var(--cat) 15%, transparent); color: var(--cat); }
+.tw2-g-ic svg { width: 17px; height: 17px; }
+.tw2-g-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.tw2-g-txt b { font-size: 13.5px; font-weight: 600; }
+.tw2-g-txt small { font-size: 12px; color: var(--faint); }
+.tw2-g-on { position: absolute; top: 10px; right: 10px; display: inline-flex; color: var(--text); opacity: 0; }
+.tw2-g-on svg { width: 13px; height: 13px; }
+.tw2-g[aria-pressed="true"] .tw2-g-on { opacity: 1; }
+@media (max-width: 760px) { .tw2-pick { flex: 1 1 100%; min-width: 0; } .tw2-sov { margin-left: 0; } .tw2-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tw2-g { flex-direction: row; align-items: center; padding-right: 24px; } .tw2-g-ic { display: none; } .tw2-g-on { top: 7px; right: 7px; } }
+/* home: a search, the globe and all the tools */
+.hero .hero-text h1 { max-width: none; }
+@media (max-width: 980px) { .hero .hero-globe .globe { width: min(270px, 70%); } }
+.hero .home-search { max-width: 620px; margin-top: 26px; }
+.home-search .input { height: 54px; padding-left: 44px; font-size: 16px; }
+.home-search .combo-input-wrap svg.icon { left: 15px; width: 18px; height: 18px; }
+.hero .hero-try { margin: 12px 0 0; }
+.hero-try a { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+.home-move { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 760px; }
+.home-move h2 { margin: 0; font-size: 18px; }
+.hero .home-move .launch-bar { margin-top: 12px; }
+.globe.pick { cursor: pointer; }
+/* the scenes that play on the globe (globefx.js) */
+.globe .gl-over { fill: #1d4fd7; stroke: #a8c8ff; stroke-width: 1; stroke-linejoin: round; }
+.gl-fx { pointer-events: none; }
+.gl-fx .fx-way { fill: none; stroke-linecap: round; }
+.gl-fx .fx-road { stroke: #f4f7fb; stroke-opacity: .55; stroke-width: 2.2; stroke-dasharray: 5 5; }
+.gl-fx .fx-rail { stroke: #c9a67a; stroke-opacity: .8; stroke-width: 4; stroke-dasharray: 1.5 5; stroke-linecap: butt; }
+.gl-fx .fx-air { stroke: #f4f7fb; stroke-opacity: .5; stroke-width: 1.6; stroke-dasharray: 1 6; }
+.gl-fx .fx-orbit { stroke: #8fd0ff; stroke-opacity: .5; stroke-width: 1.2; stroke-dasharray: 3 5; }
+.fx-drop { fill: none; stroke: #7cc4ff; stroke-width: 2.2; stroke-linecap: round; animation: fx-fall .9s linear infinite; }
+.fx-flake { fill: #fff; animation: fx-snow 1.8s linear infinite; }
+.fx-bolt { fill: #ffe45c; stroke: #a8780a; stroke-width: .7; animation: fx-bolt 1.5s linear infinite; }
+.fx-flash { fill: #fff3a8; opacity: 0; animation: fx-flash 1.5s linear infinite; }
+.fx-spin { animation: fx-spin 7s linear infinite; }
+.fx-glow { opacity: .18; animation: fx-glow 1.4s ease-in-out infinite alternate; }
+.fx-lava { fill: #ff9a3d; animation: fx-lava 1.2s ease-in infinite; }
+.fx-smoke { fill: #aab4c4; animation: fx-smoke 2.1s ease-out infinite; }
+.fx-jump { animation: fx-jump .65s cubic-bezier(.3, .6, .6, 1) infinite alternate; }
+.fx-shadow { fill: #000; opacity: .45; transform-box: fill-box; transform-origin: center; animation: fx-shadow .65s ease-in-out infinite alternate; }
+.fx-window { fill: #ffe08a; animation: fx-window 2.4s steps(1) infinite; }
+.fx-fuse { fill: none; stroke: #ffd35a; stroke-width: 1.6; stroke-dasharray: 3 5; animation: fx-fuse .5s linear infinite; }
+.fx-burst { animation: fx-burst 1.6s ease-out infinite; }
+.fx-note { animation: fx-note 1.7s ease-out infinite; }
+.fx-grow { animation: fx-grow 1.7s ease-in-out infinite alternate; }
+.fx-rotor { animation: fx-spin 2.2s linear infinite; }
+.fx-float { animation: fx-float 2.2s ease-in-out infinite alternate; }
+.fx-launch { animation: fx-launch 5.2s cubic-bezier(.55, 0, .85, .5) forwards; }
+.fx-flame { transform-origin: 0 -4px; animation: fx-flame .16s linear infinite alternate; }
+.fx-cloudlet { fill: #c9d1dc; transform-box: fill-box; transform-origin: center; animation: fx-cloudlet 1.3s ease-out infinite; }
+.fx-aurora { transform-origin: 0 -8px; animation: fx-aurora 1.8s ease-in-out infinite alternate; }
+.fx-ripple { fill: none; stroke: #ffb13d; stroke-width: 1.8; animation: fx-ripple 1.5s ease-out infinite; }
+.fx-shake { animation: fx-shake .14s linear infinite alternate; }
+.fx-whirl { animation: fx-spin 2.4s linear infinite reverse; }
+.fx-bob, .fx-tilt { animation: fx-bob 1.7s ease-in-out infinite alternate; }
+.fx-swim { animation: fx-swim 2s ease-in-out infinite alternate; }
+.fx-wave { fill: none; stroke: #8fd0ff; stroke-width: 2; stroke-linecap: round; animation: fx-wave 1.7s ease-in-out infinite alternate; }
+.fx-spout { fill: #d8eeff; animation: fx-spout 1.1s ease-out infinite; }
+.fx-leap { animation: fx-leap 1.5s ease-in-out infinite; }
+.fx-trot { animation: fx-trot .5s ease-in-out infinite alternate; }
+.fx-wing { fill: none; stroke: #f4f7fb; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: fx-wing .45s ease-in-out infinite alternate; }
+.fx-puff { fill: #c9d1dc; transform-box: fill-box; transform-origin: center; animation: fx-puff 1.2s ease-out infinite; }
+.fx-blink { animation: fx-window .8s steps(1) infinite; }
+@keyframes fx-fall { from { transform: translate(0, -2px); opacity: 1; } to { transform: translate(-5px, 17px); opacity: 0; } }
+@keyframes fx-snow { 0% { transform: translate(0, -2px); opacity: 1; } 50% { transform: translate(4px, 8px); } 100% { transform: translate(-2px, 19px); opacity: 0; } }
+@keyframes fx-bolt { 0%, 8%, 18%, 100% { opacity: 0; } 3%, 12%, 34% { opacity: 1; } 42% { opacity: 0; } }
+@keyframes fx-flash { 0%, 8%, 18%, 100% { opacity: 0; } 3%, 12% { opacity: .32; } }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+@keyframes fx-glow { from { transform: scale(.8); opacity: .12; } to { transform: scale(1.3); opacity: .28; } }
+@keyframes fx-lava { 0% { transform: translate(0, 0); opacity: 1; } 55% { transform: translate(calc(var(--dx) * .6), -19px); opacity: 1; } 100% { transform: translate(var(--dx), 2px); opacity: 0; } }
+@keyframes fx-smoke { 0% { transform: translate(0, 0); opacity: .75; } 100% { transform: translate(9px, -28px); opacity: 0; } }
+@keyframes fx-jump { from { transform: translateY(0); } to { transform: translateY(-13px); } }
+@keyframes fx-shadow { from { transform: scale(1); opacity: .45; } to { transform: scale(.55); opacity: .2; } }
+@keyframes fx-window { 0% { opacity: 1; } 55% { opacity: .15; } }
+@keyframes fx-fuse { to { stroke-dashoffset: -16; } }
+@keyframes fx-burst { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes fx-note { 0% { transform: translate(0, 4px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(7px, -30px) rotate(16deg); opacity: 0; } }
+@keyframes fx-grow { from { transform: scaleY(.86) rotate(-3deg); } to { transform: scaleY(1.1) rotate(3deg); } }
+@keyframes fx-float { from { transform: translate(-3px, 2px); } to { transform: translate(4px, -11px); } }
+@keyframes fx-launch { 0%, 18% { transform: translateY(0); } 100% { transform: translateY(-96px); } }
+@keyframes fx-flame { from { transform: scaleY(.65); } to { transform: scaleY(1.45); } }
+@keyframes fx-cloudlet { from { transform: scale(.4); opacity: .85; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes fx-aurora { from { transform: scaleY(.65) skewX(-8deg); opacity: .3; } to { transform: scaleY(1.2) skewX(9deg); opacity: .85; } }
+@keyframes fx-ripple { from { transform: scale(.12); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes fx-shake { from { transform: translateX(-1.8px); } to { transform: translateX(1.8px); } }
+@keyframes fx-bob { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-3px); } }
+@keyframes fx-swim { from { transform: translateY(3px) rotate(4deg); } to { transform: translateY(-3px) rotate(-4deg); } }
+@keyframes fx-wave { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@keyframes fx-spout { 0% { transform: translate(0, 0); opacity: 1; } 60% { transform: translate(calc(var(--dx) * .7), -16px); opacity: 1; } 100% { transform: translate(var(--dx), -7px); opacity: 0; } }
+@keyframes fx-leap { 0% { transform: translate(-17px, 7px) rotate(-45deg); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(0, -22px) rotate(0); } 80% { opacity: 1; } 100% { transform: translate(17px, 7px) rotate(45deg); opacity: 0; } }
+@keyframes fx-trot { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-2.5px) rotate(2deg); } }
+@keyframes fx-wing { from { transform: scaleY(1); } to { transform: scaleY(-.55); } }
+@keyframes fx-puff { from { transform: translate(0, 0) scale(.6); opacity: .85; } to { transform: translate(-10px, -15px) scale(1.7); opacity: 0; } }
+.home .page.home-rest { padding-top: 32px; padding-bottom: 40px; }
+.tool-card .ai { --ai-bg: var(--bg); }
+/* ── the map panel's scrollbar: the site's style, wide and clear enough to grab ── */
+.mx-panel::-webkit-scrollbar { width: 8px; }
+.mx-panel::-webkit-scrollbar-track { background: rgba(190, 210, 235, .025); border-radius: 8px; }
+.mx-panel::-webkit-scrollbar-thumb { background: rgba(190, 210, 235, .22); border: 2px solid transparent; background-clip: padding-box; border-radius: 8px; min-height: 60px; }
+.mx-panel::-webkit-scrollbar-thumb:hover { background: rgba(190, 210, 235, .38); border: 1px solid transparent; background-clip: padding-box; }
+.mx-panel::-webkit-scrollbar-thumb:active { background: rgba(120, 175, 255, .6); border: 1px solid transparent; background-clip: padding-box; }
+@supports (-moz-appearance: none) { .mx-panel { scrollbar-width: thin; scrollbar-color: rgba(190, 210, 235, .24) rgba(190, 210, 235, .03); } }
+.ts-map { position: relative; }
+.ts-svg { cursor: grab; }
+.ts-svg.panning { cursor: grabbing; }
+.ts-item text { paint-order: stroke; stroke: rgba(8, 12, 18, .75); stroke-width: 4px; }

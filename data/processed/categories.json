@@ -1,0 +1,54 @@
+[
+ {
+  "id": "geography",
+  "label": "Geography"
+ },
+ {
+  "id": "economy",
+  "label": "Economy"
+ },
+ {
+  "id": "cost",
+  "label": "Cost of living"
+ },
+ {
+  "id": "employment",
+  "label": "Employment"
+ },
+ {
+  "id": "education",
+  "label": "Education"
+ },
+ {
+  "id": "health",
+  "label": "Healthcare"
+ },
+ {
+  "id": "society",
+  "label": "Government & society"
+ },
+ {
+  "id": "infrastructure",
+  "label": "Infrastructure"
+ },
+ {
+  "id": "transport",
+  "label": "Transportation"
+ },
+ {
+  "id": "standards",
+  "label": "Everyday standards"
+ },
+ {
+  "id": "culture",
+  "label": "Daily life & culture"
+ },
+ {
+  "id": "technology",
+  "label": "Technology"
+ },
+ {
+  "id": "environment",
+  "label": "Environment"
+ }
+]

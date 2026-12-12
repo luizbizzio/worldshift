@@ -1,0 +1,86 @@
+/* WorldShift design tokens — dark theme only.
+   The palette is built around a "night atlas": ink surfaces, brass for emphasis and
+   a sea teal for data. Origin/destination colours are used consistently in Shift. */
+:root {
+  --bg: #0b0d11;
+  --bg-2: #0e1116;
+  --surface: #12161d;
+  --surface-2: #171c25;
+  --surface-3: #1d2330;
+  --line: #232a36;
+  --line-2: #2e3746;
+  --line-3: #3b4556;
+
+  --text: #e8ebf0;
+  --text-2: #b4bcc8;
+  --muted: #8a94a3;
+  --faint: #7a8496; /* ≥4.5:1 on all surfaces (WCAG AA) */
+
+  --brass: #e6b450;
+  --brass-2: #f3cd7f;
+  --sea: #6fc3c9;
+  --sea-2: #9fdde1;
+
+  --origin: #5db8e8;
+  --origin-bg: rgba(93, 184, 232, 0.12);
+  --dest: #f2a65a;
+  --dest-bg: rgba(242, 166, 90, 0.12);
+
+  --warn: #f08a6c;
+  --warn-bg: rgba(240, 138, 108, 0.1);
+  --ok: #8fd18b;
+  --ok-bg: rgba(143, 209, 139, 0.1);
+
+  /* categorical series colours (Compare / Timeline), tested for contrast on --surface */
+  --c1: #5db8e8;
+  --c2: #f2a65a;
+  --c3: #8fd18b;
+  --c4: #d593e0;
+  --c5: #e9d36a;
+  --c6: #67d4c4;
+  --c7: #f2808f;
+  --c8: #a4a9f2;
+
+  --radius: 4px;
+  --radius-lg: 6px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--brass);
+
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --topbar-h: 56px;
+  --tabbar-h: 60px;
+  --content-w: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* UI accent (--pa) is the same everywhere. Each section has its own colour (--sec) used only
+   for its icons (navigation and page header). Set by main.js as <html data-view="…">. */
+:root {
+  --pa: #4d9bff;
+  --pa-text: color-mix(in srgb, var(--pa) 58%, #ffffff);
+  --pa-tile: color-mix(in srgb, var(--pa) 16%, #0e1013);
+  --pa-line: color-mix(in srgb, var(--pa) 52%, #1a1d22);
+  --pa-sel: color-mix(in srgb, var(--pa) 14%, #0e1013);
+  --sec: #4d9bff;
+}
+:root[data-view="explore"] { --sec: #3fbf9f; }
+:root[data-view="passports"] { --sec: #a98bff; }
+:root[data-view="map"] { --sec: #2fb7d6; }
+:root[data-view="compare"] { --sec: #f2a65a; }
+:root[data-view="rankings"] { --sec: #e3b94f; }
+:root[data-view="timeline"] { --sec: #ff8a7a; }
+:root[data-view="twin"] { --sec: #e57fd0; }
+:root[data-view="quiz"] { --sec: #c6dd5c; }
+:root[data-view="sources"] { --sec: #a3b1c6; }
+:root[data-view="data"] { --sec: #7fa7ff; }
+
+/* Indicator categories: one colour each (icons and headings in Compare, Countries, Rankings) */
+:root {
+  --cat-geography: #3fbf9f; --cat-economy: #e3b94f; --cat-cost: #f2a65a; --cat-employment: #ff8a7a;
+  --cat-education: #a98bff; --cat-health: #f07a8c; --cat-society: #e57fd0; --cat-infrastructure: #7fa7ff;
+  --cat-transport: #2fb7d6; --cat-standards: #a3b1c6; --cat-culture: #d9a066; --cat-technology: #6fb4ff;
+  --cat-environment: #7ccf7a;
+}

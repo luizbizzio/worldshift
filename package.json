@@ -1,0 +1,30 @@
+{
+  "name": "worldshift",
+  "version": "1.0.0",
+  "description": "WorldShift: a static, open-data site comparing everyday life between countries.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/validate-data.mjs && node scripts/coverage-report.mjs && node scripts/data-licenses.mjs && node scripts/checksums.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "checksums": "node scripts/checksums.mjs",
+    "sbom": "npm sbom --sbom-format cyclonedx > sbom.cdx.json",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node scripts/build.mjs && node tests/e2e/run.mjs",
+    "check": "npm run validate && npm run checksums -- --check && npm test && npm run test:e2e",
+    "screenshots": "node scripts/build.mjs && node scripts/screenshots.mjs",
+    "i18n": "node scripts/i18n.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "esbuild": "0.28.2"
+  }
+}

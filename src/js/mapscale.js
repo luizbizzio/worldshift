@@ -1,0 +1,36 @@
+// The scale of a map, in the lower left corner: a bar with a round distance in kilometres over one in miles,
+// worked out where the middle of the map is (a flat map of this projection grows towards the poles).
+import { h } from './ui.js';
+import { number } from './format.js';
+import { imperial } from './units.js';
+
+const KM_PER_MILE = 1.609344;
+// the lengths a bar may have: 1, 2 or 5 times a power of ten
+const nice = (max) => {
+  const p = 10 ** Math.floor(Math.log10(max));
+  return [5, 2, 1].map((m) => m * p).find((v) => v <= max) || p;
+};
+const fmt = (v, big, small, smallPer) => (v >= 1 ? `${number(v)} ${big}` : `${number(Math.round(v * smallPer))} ${small}`);
+
+/** Adds the scale to a map's box. `set(kmPerPixel)` after every move; `show(false)` where it has no meaning. */
+export function mapScale(box) {
+  const km = h('div.ms-bar'), mi = h('div.ms-bar');
+  // one bar, in the unit of distance chosen
+  const el = h('div.map-scale', { 'aria-hidden': 'true' }, imperial('dist') ? mi : km);
+  box.appendChild(el);
+  const draw = (bar, perPx, big, small, smallPer) => {
+    const length = nice(perPx * 130); // longest bar of about 130 pixels
+    const v = length >= 0.001 ? length : perPx * 60;
+    const w = Math.max(24, Math.min(140, v / perPx));
+    bar.style.width = `${w.toFixed(0)}px`;
+    bar.textContent = fmt(v, big, small, smallPer);
+  };
+  return {
+    set(kmPerPx) {
+      if (!Number.isFinite(kmPerPx) || kmPerPx <= 0) return;
+      draw(km, kmPerPx, 'km', 'm', 1000);
+      draw(mi, kmPerPx / KM_PER_MILE, 'mi', 'ft', 5280);
+    },
+    show(on) { el.hidden = !on; },
+  };
+}

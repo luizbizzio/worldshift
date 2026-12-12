@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "datasetVersion": "2026.12.09",
+ "retrievedFrom": "2026-11-29",
+ "retrievedTo": "2026-12-09",
+ "versions": {
+  "cldr": "48.0.0",
+  "tz": "2026c",
+  "naturalEarth": "v5.1.2",
+  "libphonenumber": "v9.0.44",
+  "libaddressinput": "81eb9628382b07d371d8ea0b11badf7de3857fd5",
+  "holidays": "0.109",
+  "flagIcons": "v7.6.0",
+  "celestial": "7e720a3de062059d4c5400a379146a601d9010e0",
+  "cliopatria": "04b4e06bb4cce4f4834a057efbd23d4453619256"
+ },
+ "entities": 218,
+ "sovereign": 195,
+ "indicators": 234,
+ "factbookProfiles": 241
+}

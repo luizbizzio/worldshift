@@ -1,0 +1,11 @@
+/* Print / “Save as PDF”: light background, no navigation, all sections expanded. */
+@media print {
+  :root { --bg: #fff; --bg-2: #f4f5f7; --surface: #fff; --surface-2: #f4f5f7; --surface-3: #e9ebef; --line: #d9dce2; --line-2: #c9cdd5; --line-3: #aab0bb; --text: #111; --text-2: #333; --muted: #555; --faint: #777; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .topbar, .tabbar, .footer, .skip-link, .ph-actions, .map-controls, .add-country, .chip button, .info-btn, .tooltip, .toast { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  details.cat > .cat-body { display: block !important; }
+  .card, .ess, .change, details.cat, .table-wrap { break-inside: avoid; border-color: #ccc; }
+  a { color: #111; }
+  .road .car { animation: none !important; }
+}

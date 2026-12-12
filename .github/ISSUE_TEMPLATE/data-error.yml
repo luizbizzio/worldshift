@@ -1,0 +1,29 @@
+name: Wrong figure or text
+description: Something shown on the site is wrong, outdated or unclear.
+labels: [data]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page.
+      placeholder: https://worldshift.org/countries/brazil
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What is shown
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What you think is right
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The original dataset or an official page, if you have one. Please do not include personal details.

@@ -1,0 +1,31 @@
+name: Translation error
+description: A text on the site is badly translated, in the wrong language or still in English.
+labels: [translation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page.
+      placeholder: https://worldshift.org/pt/countries/brazil
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The language of the page.
+      placeholder: Portuguese
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: The text as shown
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+      description: Your suggestion, if you have one.

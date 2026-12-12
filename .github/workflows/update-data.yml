@@ -1,0 +1,87 @@
+# Monthly data refresh.
+# Downloads every source again, rebuilds and validates the dataset, rebuilds the website in dist/,
+# runs all tests on the new production file, and opens a pull request with the changes.
+# Nothing is published or merged automatically: review the pull request and merge it yourself.
+# Actions are pinned to full commit SHAs (the version is in the comment); Dependabot updates them.
+name: Update data
+
+on:
+  schedule:
+    - cron: '0 6 3 * *' # 06:00 UTC on the 3rd of every month
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # push the data-update branch
+      pull-requests: write # open the pull request
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          pip install -r scripts/python/requirements.txt
+
+      - name: Download all sources
+        run: node scripts/fetch.mjs --force
+
+      - name: Compile, validate and document the dataset
+        run: npm run data
+
+      - name: Build the website
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test
+
+      - name: End-to-end tests on the built website
+        run: npm run test:e2e
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Summary
+        run: |
+          echo "## Data update" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          head -n 20 docs/COVERAGE.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Build notes: $(node -e "console.log(require('./data/processed/build-notes.json').length)")" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          branch: data-update
+          delete-branch: true
+          commit-message: 'Update data (monthly refresh)'
+          title: 'Monthly data update'
+          body: |
+            Automated monthly refresh of all data sources.
+
+            - All sources downloaded again and recompiled (`npm run data`)
+            - Validation, checksums, unit tests and end-to-end tests on the built website passed
+            - Coverage report: `docs/COVERAGE.md`; licenses: `DATA_LICENSES.md`
+            - File checksums: `data/SHA256SUMS`; per-source versions: `data/processed/sources.json`
+
+            Review the changes and merge when ready. Nothing is published automatically.
+          labels: data

@@ -1,0 +1,8 @@
+{
+  "note": "Where speed limits are in miles per hour. Unicode CLDR lists only the United States and the United Kingdom. The candidates are places that may use miles: it is shown when most of at least 10 speed limits tagged in OpenStreetMap use it, or when a reviewed entry says so. Otherwise no unit is shown, because roads tagged without a unit prove nothing either way.",
+  "reviewed": "2026-12-04",
+  "candidates": ["AG", "AS", "BS", "BZ", "DM", "FM", "GD", "GU", "IM", "KN", "KY", "LC", "MH", "MP", "PR", "PW", "TC", "VC", "VG", "VI"],
+  "entries": {
+    "VC": { "unit": "mile-per-hour", "why": "The police list of speed limits, as reported in November 2023, is in miles per hour.", "checked": "https://www.searchlight.vc/breaking-news/2023/11/05/speed-limits-svg-range-15-30-mph-police-remind-drivers" }
+  }
+}

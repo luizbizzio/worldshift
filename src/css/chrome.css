@@ -1,0 +1,122 @@
+/* The top bar, section colours and headers, typefaces and the pages about the site. */
+/* Data and API: the result after "Create link" */
+.dx-create { min-width: 160px; }
+.dx-result h3 { font-size: 15px; margin: 22px 0 8px; }
+.dx-linkrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.dx-link { flex: 1 1 380px; font-family: var(--mono); font-size: 13px; color: var(--text); }
+.dx-linkrow .btn span { display: inline-flex; }
+.dx-linkrow .btn svg { width: 16px; height: 16px; }
+.dx-url { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+
+/* Top bar: Sources sits apart, on the right of the navigation */
+.nav a[data-view="sources"] { margin-left: auto; }
+
+/* Navigation: each item wears its section colour */
+.nav a[data-view="shift"], .tabbar a[data-view="shift"] { --nav-c: #4d9bff; }
+.nav a[data-view="explore"], .tabbar a[data-view="explore"] { --nav-c: #3fbf9f; }
+.nav a[data-view="passports"] { --nav-c: #a98bff; }
+.nav a[data-view="map"], .tabbar a[data-view="map"] { --nav-c: #2fb7d6; }
+.nav a[data-view="compare"], .tabbar a[data-view="compare"] { --nav-c: #f2a65a; }
+.nav a[data-view="rankings"] { --nav-c: #e3b94f; }
+.nav a[data-view="timeline"] { --nav-c: #ff8a7a; }
+.nav a[data-view="twin"] { --nav-c: #e57fd0; }
+.nav a[data-view="quiz"] { --nav-c: #c6dd5c; }
+.nav a[data-view="sources"] { --nav-c: #a3b1c6; }
+.nav a svg { color: var(--nav-c, currentColor); opacity: .9; }
+.nav a[aria-current="page"] svg { color: var(--nav-c, var(--pa)); opacity: 1; }
+.tabbar a svg { color: var(--nav-c, currentColor); }
+.cmp2-group svg { color: var(--cat, var(--pa-text)); }
+.cat-icon { color: var(--cat, var(--pa-text)) !important; background: color-mix(in srgb, var(--cat, var(--pa)) 14%, transparent) !important; }
+
+/* Section pages share one header: icon in the section colour, title, description, actions */
+.sec-head { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 24px; }
+.sec-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 6px; color: var(--sec); background: color-mix(in srgb, var(--sec) 14%, transparent); }
+.sec-ic svg { width: 26px; height: 26px; }
+.sec-txt { flex: 1 1 auto; min-width: 0; }
+.sec-txt h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; margin: 0; }
+.sec-txt p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+.sec-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; align-self: center; }
+.sec-actions .pp-combine-card { margin: 0; }
+.s2-start { max-width: 860px; }
+.src-top { padding-bottom: 8px; }
+@media (max-width: 760px) {
+  .sec-head { flex-wrap: wrap; gap: 12px; }
+  .sec-ic { width: 44px; height: 44px; }
+  .sec-ic svg { width: 22px; height: 22px; }
+  .sec-txt { flex-basis: calc(100% - 60px); }
+  .sec-actions { width: 100%; align-self: flex-start; }
+}
+
+/* Shift with no countries chosen: centred */
+.s2-center { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 0 24px; }
+.s2-center .sec-head { flex-direction: column; align-items: center; gap: 14px; }
+.s2-center .sec-txt p { margin-inline: auto; }
+.s2-center .s2-start { width: 100%; max-width: 860px; text-align: left; }
+@media (max-width: 760px) { .s2-center { padding-top: 16px; } .s2-center .sec-txt { flex-basis: auto; } }
+
+/* Compare: country tokens. Colour key on the flag's corner, a quiet remove button */
+.cmp2-panel .cmp2-card { display: inline-flex; align-items: center; gap: 2px; padding: 0 6px 0 0; min-height: 46px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line-2); transition: border-color .15s; }
+.cmp2-panel .cmp2-card:hover { border-color: var(--line-3); }
+.cmp2-panel .cmp2-card-main { padding: 6px 6px 6px 10px; gap: 10px; }
+.cmp2-card-main b { font-size: 14.5px; font-weight: 650; }
+.cmp2-card-main small { font-size: 12px; }
+.cmp2-flag { position: relative; display: inline-flex; flex: none; }
+.cmp2-panel .cmp2-flag .flag { width: 30px; height: 22px; border-radius: 3px; }
+.cmp2-flag .cmp2-key { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg-2); }
+.cmp2-panel .cmp-x { position: static; transform: none; flex: none; width: 26px; height: 26px; border: 0; border-radius: 4px; background: transparent; color: var(--faint); display: inline-flex; align-items: center; justify-content: center; }
+.cmp2-panel .cmp-x:hover { background: var(--surface-3); color: var(--text); border: 0; }
+.cmp2-panel .cmp-x svg { width: 13px; height: 13px; }
+.cmp2-panel .add-country { align-self: stretch; }
+.cmp2-panel .add-country .input { height: 46px; }
+
+/* Home: each tool's icon in its section colour (same colours as the navigation) */
+.tool-card[data-view="shift"] { --tc: #4d9bff; }
+.tool-card[data-view="explore"] { --tc: #3fbf9f; }
+.tool-card[data-view="passports"] { --tc: #a99bf5; }
+.tool-card[data-view="compare"] { --tc: #f2a65a; }
+.tool-card[data-view="map"] { --tc: #2fb7d6; }
+.tool-card[data-view="rankings"] { --tc: #e3b94f; }
+.tool-card[data-view="timeline"] { --tc: #ff8a7a; }
+.tool-card[data-view="twin"] { --tc: #e57fd0; }
+.tool-card[data-view="quiz"] { --tc: #c6dd5c; }
+.tool-card[data-view="data"] { --tc: #7fa7ff; }
+.tool-card[data-view="sources"] { --tc: #a3b1c6; }
+.tool-card .tc-ic { color: var(--tc, var(--pa-text)); }
+
+/* Titles in Source Serif 4; text, UI, tables and numbers stay in IBM Plex Sans */
+:root { --font-title: "Source Serif 4", Georgia, "Times New Roman", serif; }
+h1, h2, .sec-txt h1, .hero h1, .home-tools .sub-h { font-family: var(--font-title); font-weight: 600; letter-spacing: -0.015em; }
+
+/* timeline: a dashed line across a short gap in the data */
+.line-chart .series.bridge { fill: none; stroke-dasharray: 3 5; opacity: .75; }
+
+/* passports: the three ways to rank */
+.pp-by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-left: auto; }
+@media (max-width: 860px) { .pp-by { margin-left: 0; } }
+.pp-by-l { font-size: 13px; font-weight: 600; color: var(--muted); }
+.pp-how { max-width: 820px; margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+.pp-how a { margin-right: 16px; }
+.pp-hero .pp-how { margin: 0 0 8px; min-height: 20px; }
+.pp-pts { margin-left: 8px; font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+/* the credit is one sentence: no gaps around its links */
+.pp-page .pp-credit { display: block; }
+
+/* spoken languages map: the language picker and the common ones beside it */
+.sp-select { max-width: 340px; }
+.sp-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-quick .btn[aria-pressed="true"] { border-color: var(--pa-line); background: var(--pa-sel); color: var(--text); }
+
+
+/* phones: the ranking keeps its visa-free figure (older rules hid every number column) */
+@media (max-width: 860px) { .pp-table .pp-tr > .pp-free { display: block; text-align: right; } }
+
+/* pages about the site: About, Contact, Privacy, Terms, Accessibility */
+.sp-head { padding-bottom: 0; }
+.sp-head h1 { font-size: clamp(28px, 3.2vw, 38px); }
+.sp .doc-toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.sp .doc-toc a::before { content: none; }
+.sp .doc-sec { padding: 0 0 8px; margin-bottom: 26px; border-bottom: 0; }
+.sp .doc-sec > h2 { font-size: 20px; margin-bottom: 8px; }
+
+.sp-mail { padding: 0; border: 0; background: none; color: var(--pa-text); font: inherit; text-decoration: underline; cursor: pointer; }

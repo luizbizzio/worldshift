@@ -1,0 +1,3816 @@
+[
+ {
+  "id": "AD",
+  "iso3": "AND",
+  "name": "Andorra",
+  "aliases": [
+   "Principality of Andorra"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "ES",
+   "FR"
+  ]
+ },
+ {
+  "id": "AE",
+  "iso3": "ARE",
+  "name": "United Arab Emirates",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "OM",
+   "SA"
+  ]
+ },
+ {
+  "id": "AF",
+  "iso3": "AFG",
+  "name": "Afghanistan",
+  "aliases": [
+   "Islamic State of Afghanistan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CN",
+   "IR",
+   "PK",
+   "TJ",
+   "TM",
+   "UZ"
+  ]
+ },
+ {
+  "id": "AG",
+  "iso3": "ATG",
+  "name": "Antigua and Barbuda",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "AL",
+  "iso3": "ALB",
+  "name": "Albania",
+  "aliases": [
+   "Republic of Albania"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "GR",
+   "ME",
+   "MK",
+   "XK"
+  ]
+ },
+ {
+  "id": "AM",
+  "iso3": "ARM",
+  "name": "Armenia",
+  "aliases": [
+   "Republic of Armenia"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AZ",
+   "GE",
+   "IR",
+   "TR"
+  ]
+ },
+ {
+  "id": "AO",
+  "iso3": "AGO",
+  "name": "Angola",
+  "aliases": [
+   "People's Republic of Angola"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CD",
+   "CG",
+   "NA",
+   "ZM"
+  ]
+ },
+ {
+  "id": "AR",
+  "iso3": "ARG",
+  "name": "Argentina",
+  "aliases": [
+   "Argentine Republic"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BO",
+   "BR",
+   "CL",
+   "PY",
+   "UY"
+  ]
+ },
+ {
+  "id": "AS",
+  "iso3": "ASM",
+  "name": "American Samoa",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "AT",
+  "iso3": "AUT",
+  "name": "Austria",
+  "aliases": [
+   "Republic of Austria"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "CH",
+   "CZ",
+   "DE",
+   "HU",
+   "IT",
+   "LI",
+   "SI",
+   "SK"
+  ]
+ },
+ {
+  "id": "AU",
+  "iso3": "AUS",
+  "name": "Australia",
+  "aliases": [
+   "Commonwealth of Australia"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Australasia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "AW",
+  "iso3": "ABW",
+  "name": "Aruba",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "AZ",
+  "iso3": "AZE",
+  "name": "Azerbaijan",
+  "aliases": [
+   "Republic of Azerbaijan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AM",
+   "GE",
+   "IR",
+   "RU",
+   "TR"
+  ]
+ },
+ {
+  "id": "BA",
+  "iso3": "BIH",
+  "name": "Bosnia and Herzegovina",
+  "aliases": [
+   "Bosnia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "HR",
+   "ME",
+   "RS"
+  ]
+ },
+ {
+  "id": "BB",
+  "iso3": "BRB",
+  "name": "Barbados",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "BD",
+  "iso3": "BGD",
+  "name": "Bangladesh",
+  "aliases": [
+   "People's Republic of Bangladesh"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "IN",
+   "MM"
+  ]
+ },
+ {
+  "id": "BE",
+  "iso3": "BEL",
+  "name": "Belgium",
+  "aliases": [
+   "Kingdom of Belgium"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "DE",
+   "FR",
+   "LU",
+   "NL"
+  ]
+ },
+ {
+  "id": "BF",
+  "iso3": "BFA",
+  "name": "Burkina Faso",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "BJ",
+   "CI",
+   "GH",
+   "ML",
+   "NE",
+   "TG"
+  ]
+ },
+ {
+  "id": "BG",
+  "iso3": "BGR",
+  "name": "Bulgaria",
+  "aliases": [
+   "Republic of Bulgaria"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "GR",
+   "MK",
+   "RO",
+   "RS",
+   "TR"
+  ]
+ },
+ {
+  "id": "BH",
+  "iso3": "BHR",
+  "name": "Bahrain",
+  "aliases": [
+   "Kingdom of Bahrain"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "BI",
+  "iso3": "BDI",
+  "name": "Burundi",
+  "aliases": [
+   "Republic of Burundi"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CD",
+   "RW",
+   "TZ"
+  ]
+ },
+ {
+  "id": "BJ",
+  "iso3": "BEN",
+  "name": "Benin",
+  "aliases": [
+   "Republic of Benin"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BF",
+   "NE",
+   "NG",
+   "TG"
+  ]
+ },
+ {
+  "id": "BM",
+  "iso3": "BMU",
+  "name": "Bermuda",
+  "aliases": [
+   "The Bermudas"
+  ],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Northern America",
+  "wbRegion": "North America",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "BN",
+  "iso3": "BRN",
+  "name": "Brunei",
+  "aliases": [
+   "Brunei Darussalam"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "MY"
+  ]
+ },
+ {
+  "id": "BO",
+  "iso3": "BOL",
+  "name": "Bolivia",
+  "aliases": [
+   "Bolivia, Plurinational State of",
+   "Plurinational State of Bolivia"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AR",
+   "BR",
+   "CL",
+   "PE",
+   "PY"
+  ]
+ },
+ {
+  "id": "BR",
+  "iso3": "BRA",
+  "name": "Brazil",
+  "aliases": [
+   "Federative Republic of Brazil"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AR",
+   "BO",
+   "CO",
+   "FR",
+   "GY",
+   "PE",
+   "PY",
+   "SR",
+   "UY",
+   "VE"
+  ]
+ },
+ {
+  "id": "BS",
+  "iso3": "BHS",
+  "name": "Bahamas",
+  "aliases": [
+   "Bahamas, The",
+   "Commonwealth of The Bahamas"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "BT",
+  "iso3": "BTN",
+  "name": "Bhutan",
+  "aliases": [
+   "Kingdom of Bhutan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CN",
+   "IN"
+  ]
+ },
+ {
+  "id": "BW",
+  "iso3": "BWA",
+  "name": "Botswana",
+  "aliases": [
+   "Republic of Botswana"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "NA",
+   "ZA",
+   "ZM",
+   "ZW"
+  ]
+ },
+ {
+  "id": "BY",
+  "iso3": "BLR",
+  "name": "Belarus",
+  "aliases": [
+   "Republic of Belarus"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "LT",
+   "LV",
+   "PL",
+   "RU",
+   "UA"
+  ]
+ },
+ {
+  "id": "BZ",
+  "iso3": "BLZ",
+  "name": "Belize",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "GT",
+   "MX"
+  ]
+ },
+ {
+  "id": "CA",
+  "iso3": "CAN",
+  "name": "Canada",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Northern America",
+  "wbRegion": "North America",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "US"
+  ]
+ },
+ {
+  "id": "CD",
+  "iso3": "COD",
+  "name": "DR Congo",
+  "aliases": [
+   "Congo (DRC)",
+   "Congo - Kinshasa",
+   "Congo, Dem. Rep.",
+   "Congo, Democratic Republic of",
+   "Democratic Republic of the Congo"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "AO",
+   "BI",
+   "CF",
+   "CG",
+   "RW",
+   "SS",
+   "TZ",
+   "UG",
+   "ZM"
+  ]
+ },
+ {
+  "id": "CF",
+  "iso3": "CAF",
+  "name": "Central African Republic",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CD",
+   "CG",
+   "CM",
+   "SD",
+   "SS",
+   "TD"
+  ]
+ },
+ {
+  "id": "CG",
+  "iso3": "COG",
+  "name": "Congo",
+  "aliases": [
+   "Congo (Republic)",
+   "Congo - Brazzaville",
+   "Congo, Rep.",
+   "Congo, Republic of",
+   "Republic of Congo"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AO",
+   "CD",
+   "CF",
+   "CM",
+   "GA"
+  ]
+ },
+ {
+  "id": "CH",
+  "iso3": "CHE",
+  "name": "Switzerland",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "DE",
+   "FR",
+   "IT",
+   "LI"
+  ]
+ },
+ {
+  "id": "CI",
+  "iso3": "CIV",
+  "name": "Côte d’Ivoire",
+  "aliases": [
+   "Côte d'Ivoire",
+   "Ivory Coast",
+   "Republic of Côte d'Ivoire"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BF",
+   "GH",
+   "GN",
+   "LR",
+   "ML"
+  ]
+ },
+ {
+  "id": "CL",
+  "iso3": "CHL",
+  "name": "Chile",
+  "aliases": [
+   "Republic of Chile"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AR",
+   "BO",
+   "PE"
+  ]
+ },
+ {
+  "id": "CM",
+  "iso3": "CMR",
+  "name": "Cameroon",
+  "aliases": [
+   "Republic of Cameroon"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CF",
+   "CG",
+   "GA",
+   "GQ",
+   "NG",
+   "TD"
+  ]
+ },
+ {
+  "id": "CN",
+  "iso3": "CHN",
+  "name": "China",
+  "aliases": [
+   "People's Republic of China"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AF",
+   "BT",
+   "HK",
+   "IN",
+   "KG",
+   "KP",
+   "KZ",
+   "LA",
+   "MM",
+   "MN",
+   "MO",
+   "NP",
+   "PK",
+   "RU",
+   "TJ",
+   "VN"
+  ]
+ },
+ {
+  "id": "CO",
+  "iso3": "COL",
+  "name": "Colombia",
+  "aliases": [
+   "Republic of Colombia"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BR",
+   "EC",
+   "PA",
+   "PE",
+   "VE"
+  ]
+ },
+ {
+  "id": "CR",
+  "iso3": "CRI",
+  "name": "Costa Rica",
+  "aliases": [
+   "Republic of Costa Rica"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "NI",
+   "PA"
+  ]
+ },
+ {
+  "id": "CU",
+  "iso3": "CUB",
+  "name": "Cuba",
+  "aliases": [
+   "Republic of Cuba"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "CV",
+  "iso3": "CPV",
+  "name": "Cape Verde",
+  "aliases": [
+   "Cabo Verde",
+   "Republic of Cabo Verde"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "CW",
+  "iso3": "CUW",
+  "name": "Curaçao",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "CY",
+  "iso3": "CYP",
+  "name": "Cyprus",
+  "aliases": [
+   "Republic of Cyprus"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "CZ",
+  "iso3": "CZE",
+  "name": "Czechia",
+  "aliases": [
+   "Czech Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "DE",
+   "PL",
+   "SK"
+  ]
+ },
+ {
+  "id": "DE",
+  "iso3": "DEU",
+  "name": "Germany",
+  "aliases": [
+   "Federal Republic of Germany"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "BE",
+   "CH",
+   "CZ",
+   "DK",
+   "FR",
+   "LU",
+   "NL",
+   "PL"
+  ]
+ },
+ {
+  "id": "DJ",
+  "iso3": "DJI",
+  "name": "Djibouti",
+  "aliases": [
+   "Republic of Djibouti"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "ER",
+   "ET"
+  ]
+ },
+ {
+  "id": "DK",
+  "iso3": "DNK",
+  "name": "Denmark",
+  "aliases": [
+   "Kingdom of Denmark"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "DE"
+  ]
+ },
+ {
+  "id": "DM",
+  "iso3": "DMA",
+  "name": "Dominica",
+  "aliases": [
+   "Commonwealth of Dominica"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "DO",
+  "iso3": "DOM",
+  "name": "Dominican Republic",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "HT"
+  ]
+ },
+ {
+  "id": "DZ",
+  "iso3": "DZA",
+  "name": "Algeria",
+  "aliases": [
+   "People's Democratic Republic of Algeria"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "LY",
+   "MA",
+   "ML",
+   "MR",
+   "NE",
+   "TN"
+  ]
+ },
+ {
+  "id": "EC",
+  "iso3": "ECU",
+  "name": "Ecuador",
+  "aliases": [
+   "Republic of Ecuador"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CO",
+   "PE"
+  ]
+ },
+ {
+  "id": "EE",
+  "iso3": "EST",
+  "name": "Estonia",
+  "aliases": [
+   "Republic of Estonia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "LV",
+   "RU"
+  ]
+ },
+ {
+  "id": "EG",
+  "iso3": "EGY",
+  "name": "Egypt",
+  "aliases": [
+   "Arab Republic of Egypt",
+   "Egypt, Arab Rep.",
+   "Egypt, Arab Republic of"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "IL",
+   "LY",
+   "PS",
+   "SD"
+  ]
+ },
+ {
+  "id": "ER",
+  "iso3": "ERI",
+  "name": "Eritrea",
+  "aliases": [
+   "State of Eritrea"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "DJ",
+   "ET",
+   "SD"
+  ]
+ },
+ {
+  "id": "ES",
+  "iso3": "ESP",
+  "name": "Spain",
+  "aliases": [
+   "Kingdom of Spain"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AD",
+   "FR",
+   "PT"
+  ]
+ },
+ {
+  "id": "ET",
+  "iso3": "ETH",
+  "name": "Ethiopia",
+  "aliases": [
+   "Federal Democratic Republic of Ethiopia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "DJ",
+   "ER",
+   "KE",
+   "SD",
+   "SO",
+   "SS"
+  ]
+ },
+ {
+  "id": "FI",
+  "iso3": "FIN",
+  "name": "Finland",
+  "aliases": [
+   "Republic of Finland"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "NO",
+   "RU",
+   "SE"
+  ]
+ },
+ {
+  "id": "FJ",
+  "iso3": "FJI",
+  "name": "Fiji",
+  "aliases": [
+   "Republic of Fiji"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "FM",
+  "iso3": "FSM",
+  "name": "Micronesia",
+  "aliases": [
+   "Federated States of Micronesia",
+   "Micronesia, Fed. Sts.",
+   "Micronesia, Federated States of"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "FO",
+  "iso3": "FRO",
+  "name": "Faroe Islands",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "FR",
+  "iso3": "FRA",
+  "name": "France",
+  "aliases": [
+   "French Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AD",
+   "BE",
+   "BR",
+   "CH",
+   "DE",
+   "ES",
+   "IT",
+   "LU",
+   "MC",
+   "SR"
+  ]
+ },
+ {
+  "id": "GA",
+  "iso3": "GAB",
+  "name": "Gabon",
+  "aliases": [
+   "Gabonese Republic"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CG",
+   "CM",
+   "GQ"
+  ]
+ },
+ {
+  "id": "GB",
+  "iso3": "GBR",
+  "name": "United Kingdom",
+  "aliases": [
+   "UK",
+   "United Kingdom of Great Britain and Northern Ireland"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "IE"
+  ]
+ },
+ {
+  "id": "GD",
+  "iso3": "GRD",
+  "name": "Grenada",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "GE",
+  "iso3": "GEO",
+  "name": "Georgia",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AM",
+   "AZ",
+   "RU",
+   "TR"
+  ]
+ },
+ {
+  "id": "GH",
+  "iso3": "GHA",
+  "name": "Ghana",
+  "aliases": [
+   "Republic of Ghana"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BF",
+   "CI",
+   "TG"
+  ]
+ },
+ {
+  "id": "GI",
+  "iso3": "GIB",
+  "name": "Gibraltar",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "GL",
+  "iso3": "GRL",
+  "name": "Greenland",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Northern America",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "GM",
+  "iso3": "GMB",
+  "name": "Gambia",
+  "aliases": [
+   "Gambia, The",
+   "Republic of The Gambia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "SN"
+  ]
+ },
+ {
+  "id": "GN",
+  "iso3": "GIN",
+  "name": "Guinea",
+  "aliases": [
+   "Republic of Guinea"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CI",
+   "GW",
+   "LR",
+   "ML",
+   "SL",
+   "SN"
+  ]
+ },
+ {
+  "id": "GQ",
+  "iso3": "GNQ",
+  "name": "Equatorial Guinea",
+  "aliases": [
+   "Republic of Equatorial Guinea"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CM",
+   "GA"
+  ]
+ },
+ {
+  "id": "GR",
+  "iso3": "GRC",
+  "name": "Greece",
+  "aliases": [
+   "Hellenic Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AL",
+   "BG",
+   "MK",
+   "TR"
+  ]
+ },
+ {
+  "id": "GT",
+  "iso3": "GTM",
+  "name": "Guatemala",
+  "aliases": [
+   "Republic of Guatemala"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BZ",
+   "HN",
+   "MX",
+   "SV"
+  ]
+ },
+ {
+  "id": "GU",
+  "iso3": "GUM",
+  "name": "Guam",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "GW",
+  "iso3": "GNB",
+  "name": "Guinea-Bissau",
+  "aliases": [
+   "Republic of Guinea-Bissau"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "GN",
+   "SN"
+  ]
+ },
+ {
+  "id": "GY",
+  "iso3": "GUY",
+  "name": "Guyana",
+  "aliases": [
+   "Co-operative Republic of Guyana"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BR",
+   "SR",
+   "VE"
+  ]
+ },
+ {
+  "id": "HK",
+  "iso3": "HKG",
+  "name": "Hong Kong",
+  "aliases": [
+   "Hong Kong SAR China",
+   "Hong Kong SAR, China",
+   "Hong Kong Special Administrative Region of the People's Republic of China"
+  ],
+  "status": "territory",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "CN"
+  ]
+ },
+ {
+  "id": "HN",
+  "iso3": "HND",
+  "name": "Honduras",
+  "aliases": [
+   "Republic of Honduras"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "GT",
+   "NI",
+   "SV"
+  ]
+ },
+ {
+  "id": "HR",
+  "iso3": "HRV",
+  "name": "Croatia",
+  "aliases": [
+   "Republic of Croatia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BA",
+   "HU",
+   "ME",
+   "RS",
+   "SI"
+  ]
+ },
+ {
+  "id": "HT",
+  "iso3": "HTI",
+  "name": "Haiti",
+  "aliases": [
+   "Republic of Haiti"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "DO"
+  ]
+ },
+ {
+  "id": "HU",
+  "iso3": "HUN",
+  "name": "Hungary",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "HR",
+   "RO",
+   "RS",
+   "SI",
+   "SK",
+   "UA"
+  ]
+ },
+ {
+  "id": "ID",
+  "iso3": "IDN",
+  "name": "Indonesia",
+  "aliases": [
+   "Republic of Indonesia"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "MY",
+   "PG",
+   "TL"
+  ]
+ },
+ {
+  "id": "IE",
+  "iso3": "IRL",
+  "name": "Ireland",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "GB"
+  ]
+ },
+ {
+  "id": "IL",
+  "iso3": "ISR",
+  "name": "Israel",
+  "aliases": [
+   "State of Israel"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "EG",
+   "JO",
+   "LB",
+   "PS",
+   "SY"
+  ]
+ },
+ {
+  "id": "IM",
+  "iso3": "IMN",
+  "name": "Isle of Man",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "IN",
+  "iso3": "IND",
+  "name": "India",
+  "aliases": [
+   "Republic of India"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BD",
+   "BT",
+   "CN",
+   "MM",
+   "NP",
+   "PK"
+  ]
+ },
+ {
+  "id": "IQ",
+  "iso3": "IRQ",
+  "name": "Iraq",
+  "aliases": [
+   "Republic of Iraq"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "IR",
+   "JO",
+   "KW",
+   "SA",
+   "SY",
+   "TR"
+  ]
+ },
+ {
+  "id": "IR",
+  "iso3": "IRN",
+  "name": "Iran",
+  "aliases": [
+   "Iran, Islamic Rep.",
+   "Iran, Islamic Republic of",
+   "Islamic Republic of Iran"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AF",
+   "AM",
+   "AZ",
+   "IQ",
+   "PK",
+   "TM",
+   "TR"
+  ]
+ },
+ {
+  "id": "IS",
+  "iso3": "ISL",
+  "name": "Iceland",
+  "aliases": [
+   "Republic of Iceland"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "IT",
+  "iso3": "ITA",
+  "name": "Italy",
+  "aliases": [
+   "Italian Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "CH",
+   "FR",
+   "SI",
+   "SM",
+   "VA"
+  ]
+ },
+ {
+  "id": "JM",
+  "iso3": "JAM",
+  "name": "Jamaica",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "JO",
+  "iso3": "JOR",
+  "name": "Jordan",
+  "aliases": [
+   "Hashemite Kingdom of Jordan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "IL",
+   "IQ",
+   "PS",
+   "SA",
+   "SY"
+  ]
+ },
+ {
+  "id": "JP",
+  "iso3": "JPN",
+  "name": "Japan",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "KE",
+  "iso3": "KEN",
+  "name": "Kenya",
+  "aliases": [
+   "Republic of Kenya"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "ET",
+   "SO",
+   "SS",
+   "TZ",
+   "UG"
+  ]
+ },
+ {
+  "id": "KG",
+  "iso3": "KGZ",
+  "name": "Kyrgyzstan",
+  "aliases": [
+   "Kyrgyz Republic"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CN",
+   "KZ",
+   "TJ",
+   "UZ"
+  ]
+ },
+ {
+  "id": "KH",
+  "iso3": "KHM",
+  "name": "Cambodia",
+  "aliases": [
+   "Kingdom of Cambodia"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "LA",
+   "TH",
+   "VN"
+  ]
+ },
+ {
+  "id": "KI",
+  "iso3": "KIR",
+  "name": "Kiribati",
+  "aliases": [
+   "Republic of Kiribati"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": []
+ },
+ {
+  "id": "KM",
+  "iso3": "COM",
+  "name": "Comoros",
+  "aliases": [
+   "Union of the Comoros"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": []
+ },
+ {
+  "id": "KN",
+  "iso3": "KNA",
+  "name": "St. Kitts and Nevis",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "KP",
+  "iso3": "PRK",
+  "name": "North Korea",
+  "aliases": [
+   "Democratic People's Republic of Korea",
+   "Korea, Dem. People's Rep.",
+   "Korea, Democratic People’s Republic of"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CN",
+   "KR",
+   "RU"
+  ]
+ },
+ {
+  "id": "KR",
+  "iso3": "KOR",
+  "name": "South Korea",
+  "aliases": [
+   "Korea",
+   "Korea, Rep.",
+   "Republic of Korea"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "KP"
+  ]
+ },
+ {
+  "id": "KW",
+  "iso3": "KWT",
+  "name": "Kuwait",
+  "aliases": [
+   "State of Kuwait"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "IQ",
+   "SA"
+  ]
+ },
+ {
+  "id": "KY",
+  "iso3": "CYM",
+  "name": "Cayman Islands",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "KZ",
+  "iso3": "KAZ",
+  "name": "Kazakhstan",
+  "aliases": [
+   "Republic of Kazakhstan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CN",
+   "KG",
+   "RU",
+   "TM",
+   "UZ"
+  ]
+ },
+ {
+  "id": "LA",
+  "iso3": "LAO",
+  "name": "Laos",
+  "aliases": [
+   "Lao PDR",
+   "Lao People's Democratic Republic"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CN",
+   "KH",
+   "MM",
+   "TH",
+   "VN"
+  ]
+ },
+ {
+  "id": "LB",
+  "iso3": "LBN",
+  "name": "Lebanon",
+  "aliases": [
+   "Lebanese Republic"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "IL",
+   "SY"
+  ]
+ },
+ {
+  "id": "LC",
+  "iso3": "LCA",
+  "name": "St. Lucia",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "LI",
+  "iso3": "LIE",
+  "name": "Liechtenstein",
+  "aliases": [
+   "Principality of Liechtenstein"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "CH"
+  ]
+ },
+ {
+  "id": "LK",
+  "iso3": "LKA",
+  "name": "Sri Lanka",
+  "aliases": [
+   "Democratic Socialist Republic of Sri Lanka"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "LR",
+  "iso3": "LBR",
+  "name": "Liberia",
+  "aliases": [
+   "Republic of Liberia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CI",
+   "GN",
+   "SL"
+  ]
+ },
+ {
+  "id": "LS",
+  "iso3": "LSO",
+  "name": "Lesotho",
+  "aliases": [
+   "Kingdom of Lesotho"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "ZA"
+  ]
+ },
+ {
+  "id": "LT",
+  "iso3": "LTU",
+  "name": "Lithuania",
+  "aliases": [
+   "Republic of Lithuania"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BY",
+   "LV",
+   "PL",
+   "RU"
+  ]
+ },
+ {
+  "id": "LU",
+  "iso3": "LUX",
+  "name": "Luxembourg",
+  "aliases": [
+   "Grand Duchy of Luxembourg"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BE",
+   "DE",
+   "FR"
+  ]
+ },
+ {
+  "id": "LV",
+  "iso3": "LVA",
+  "name": "Latvia",
+  "aliases": [
+   "Republic of Latvia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BY",
+   "EE",
+   "LT",
+   "RU"
+  ]
+ },
+ {
+  "id": "LY",
+  "iso3": "LBY",
+  "name": "Libya",
+  "aliases": [
+   "Socialist People's Libyan Arab Jamahiriya"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "DZ",
+   "EG",
+   "NE",
+   "SD",
+   "TD",
+   "TN"
+  ]
+ },
+ {
+  "id": "MA",
+  "iso3": "MAR",
+  "name": "Morocco",
+  "aliases": [
+   "Kingdom of Morocco"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "DZ"
+  ]
+ },
+ {
+  "id": "MC",
+  "iso3": "MCO",
+  "name": "Monaco",
+  "aliases": [
+   "Principality of Monaco"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "FR"
+  ]
+ },
+ {
+  "id": "MD",
+  "iso3": "MDA",
+  "name": "Moldova",
+  "aliases": [
+   "Republic of Moldova"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "RO",
+   "UA"
+  ]
+ },
+ {
+  "id": "ME",
+  "iso3": "MNE",
+  "name": "Montenegro",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AL",
+   "BA",
+   "HR",
+   "RS",
+   "XK"
+  ]
+ },
+ {
+  "id": "MF",
+  "iso3": "MAF",
+  "name": "St. Martin",
+  "aliases": [
+   "St. Martin (French part)"
+  ],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "SX"
+  ]
+ },
+ {
+  "id": "MG",
+  "iso3": "MDG",
+  "name": "Madagascar",
+  "aliases": [
+   "Republic of Madagascar"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": []
+ },
+ {
+  "id": "MH",
+  "iso3": "MHL",
+  "name": "Marshall Islands",
+  "aliases": [
+   "Republic of the Marshall Islands"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "MK",
+  "iso3": "MKD",
+  "name": "North Macedonia",
+  "aliases": [
+   "Republic of North Macedonia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AL",
+   "BG",
+   "GR",
+   "RS",
+   "XK"
+  ]
+ },
+ {
+  "id": "ML",
+  "iso3": "MLI",
+  "name": "Mali",
+  "aliases": [
+   "Republic of Mali"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "BF",
+   "CI",
+   "DZ",
+   "GN",
+   "MR",
+   "NE",
+   "SN"
+  ]
+ },
+ {
+  "id": "MM",
+  "iso3": "MMR",
+  "name": "Myanmar",
+  "aliases": [
+   "Myanmar (Burma)",
+   "Republic of the Union of Myanmar"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BD",
+   "CN",
+   "IN",
+   "LA",
+   "TH"
+  ]
+ },
+ {
+  "id": "MN",
+  "iso3": "MNG",
+  "name": "Mongolia",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CN",
+   "RU"
+  ]
+ },
+ {
+  "id": "MO",
+  "iso3": "MAC",
+  "name": "Macao",
+  "aliases": [
+   "Macao SAR China",
+   "Macao SAR, China",
+   "Macao Special Administrative Region of the People's Republic of China"
+  ],
+  "status": "territory",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "CN"
+  ]
+ },
+ {
+  "id": "MP",
+  "iso3": "MNP",
+  "name": "Northern Mariana Islands",
+  "aliases": [
+   "Commonwealth of the Northern Mariana Islands"
+  ],
+  "status": "territory",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "MR",
+  "iso3": "MRT",
+  "name": "Mauritania",
+  "aliases": [
+   "Islamic Republic of Mauritania"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "DZ",
+   "ML",
+   "SN"
+  ]
+ },
+ {
+  "id": "MT",
+  "iso3": "MLT",
+  "name": "Malta",
+  "aliases": [
+   "Republic of Malta"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "MU",
+  "iso3": "MUS",
+  "name": "Mauritius",
+  "aliases": [
+   "Republic of Mauritius"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "MV",
+  "iso3": "MDV",
+  "name": "Maldives",
+  "aliases": [
+   "Republic of Maldives"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "MW",
+  "iso3": "MWI",
+  "name": "Malawi",
+  "aliases": [
+   "Republic of Malawi"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "MZ",
+   "TZ",
+   "ZM"
+  ]
+ },
+ {
+  "id": "MX",
+  "iso3": "MEX",
+  "name": "Mexico",
+  "aliases": [
+   "United Mexican States"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BZ",
+   "GT",
+   "US"
+  ]
+ },
+ {
+  "id": "MY",
+  "iso3": "MYS",
+  "name": "Malaysia",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BN",
+   "ID",
+   "TH"
+  ]
+ },
+ {
+  "id": "MZ",
+  "iso3": "MOZ",
+  "name": "Mozambique",
+  "aliases": [
+   "Republic of Mozambique"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "MW",
+   "SZ",
+   "TZ",
+   "ZA",
+   "ZM",
+   "ZW"
+  ]
+ },
+ {
+  "id": "NA",
+  "iso3": "NAM",
+  "name": "Namibia",
+  "aliases": [
+   "Republic of Namibia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AO",
+   "BW",
+   "ZA",
+   "ZM",
+   "ZW"
+  ]
+ },
+ {
+  "id": "NC",
+  "iso3": "NCL",
+  "name": "New Caledonia",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "NE",
+  "iso3": "NER",
+  "name": "Niger",
+  "aliases": [
+   "Republic of Niger"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "BF",
+   "BJ",
+   "DZ",
+   "LY",
+   "ML",
+   "NG",
+   "TD"
+  ]
+ },
+ {
+  "id": "NG",
+  "iso3": "NGA",
+  "name": "Nigeria",
+  "aliases": [
+   "Federal Republic of Nigeria"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BJ",
+   "CM",
+   "NE",
+   "TD"
+  ]
+ },
+ {
+  "id": "NI",
+  "iso3": "NIC",
+  "name": "Nicaragua",
+  "aliases": [
+   "Republic of Nicaragua"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CR",
+   "HN"
+  ]
+ },
+ {
+  "id": "NL",
+  "iso3": "NLD",
+  "name": "Netherlands",
+  "aliases": [
+   "Kingdom of the Netherlands"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BE",
+   "DE"
+  ]
+ },
+ {
+  "id": "NO",
+  "iso3": "NOR",
+  "name": "Norway",
+  "aliases": [
+   "Kingdom of Norway"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "FI",
+   "RU",
+   "SE"
+  ]
+ },
+ {
+  "id": "NP",
+  "iso3": "NPL",
+  "name": "Nepal",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "South Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "CN",
+   "IN"
+  ]
+ },
+ {
+  "id": "NR",
+  "iso3": "NRU",
+  "name": "Nauru",
+  "aliases": [
+   "Naoero",
+   "Republic of Naoero"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "NZ",
+  "iso3": "NZL",
+  "name": "New Zealand",
+  "aliases": [
+   "Aotearoa New Zealand"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Australasia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "OM",
+  "iso3": "OMN",
+  "name": "Oman",
+  "aliases": [
+   "Sultanate of Oman"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AE",
+   "SA",
+   "YE"
+  ]
+ },
+ {
+  "id": "PA",
+  "iso3": "PAN",
+  "name": "Panama",
+  "aliases": [
+   "Republic of Panama"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "CO",
+   "CR"
+  ]
+ },
+ {
+  "id": "PE",
+  "iso3": "PER",
+  "name": "Peru",
+  "aliases": [
+   "Republic of Peru"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BO",
+   "BR",
+   "CL",
+   "CO",
+   "EC"
+  ]
+ },
+ {
+  "id": "PF",
+  "iso3": "PYF",
+  "name": "French Polynesia",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "PG",
+  "iso3": "PNG",
+  "name": "Papua New Guinea",
+  "aliases": [
+   "The Independent State of Papua New Guinea"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "ID"
+  ]
+ },
+ {
+  "id": "PH",
+  "iso3": "PHL",
+  "name": "Philippines",
+  "aliases": [
+   "Republic of the Philippines"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "PK",
+  "iso3": "PAK",
+  "name": "Pakistan",
+  "aliases": [
+   "Islamic Republic of Pakistan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AF",
+   "CN",
+   "IN",
+   "IR"
+  ]
+ },
+ {
+  "id": "PL",
+  "iso3": "POL",
+  "name": "Poland",
+  "aliases": [
+   "Republic of Poland"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BY",
+   "CZ",
+   "DE",
+   "LT",
+   "RU",
+   "SK",
+   "UA"
+  ]
+ },
+ {
+  "id": "PR",
+  "iso3": "PRI",
+  "name": "Puerto Rico",
+  "aliases": [
+   "Puerto Rico (US)"
+  ],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "PS",
+  "iso3": "PSE",
+  "name": "Palestine",
+  "aliases": [
+   "Palestinian Territories",
+   "West Bank and Gaza"
+  ],
+  "status": "un_observer",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "EG",
+   "IL",
+   "JO"
+  ]
+ },
+ {
+  "id": "PT",
+  "iso3": "PRT",
+  "name": "Portugal",
+  "aliases": [
+   "Portuguese Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "ES"
+  ]
+ },
+ {
+  "id": "PW",
+  "iso3": "PLW",
+  "name": "Palau",
+  "aliases": [
+   "Republic of Palau"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Micronesian Region",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "PY",
+  "iso3": "PRY",
+  "name": "Paraguay",
+  "aliases": [
+   "Republic of Paraguay"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AR",
+   "BO",
+   "BR"
+  ]
+ },
+ {
+  "id": "QA",
+  "iso3": "QAT",
+  "name": "Qatar",
+  "aliases": [
+   "State of Qatar"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "SA"
+  ]
+ },
+ {
+  "id": "RO",
+  "iso3": "ROU",
+  "name": "Romania",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "BG",
+   "HU",
+   "MD",
+   "RS",
+   "UA"
+  ]
+ },
+ {
+  "id": "RS",
+  "iso3": "SRB",
+  "name": "Serbia",
+  "aliases": [
+   "Republic of Serbia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BA",
+   "BG",
+   "HR",
+   "HU",
+   "ME",
+   "MK",
+   "RO",
+   "XK"
+  ]
+ },
+ {
+  "id": "RU",
+  "iso3": "RUS",
+  "name": "Russia",
+  "aliases": [
+   "Russian Federation"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AZ",
+   "BY",
+   "CN",
+   "EE",
+   "FI",
+   "GE",
+   "KP",
+   "KZ",
+   "LT",
+   "LV",
+   "MN",
+   "NO",
+   "PL",
+   "UA"
+  ]
+ },
+ {
+  "id": "RW",
+  "iso3": "RWA",
+  "name": "Rwanda",
+  "aliases": [
+   "Republic of Rwanda"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "BI",
+   "CD",
+   "TZ",
+   "UG"
+  ]
+ },
+ {
+  "id": "SA",
+  "iso3": "SAU",
+  "name": "Saudi Arabia",
+  "aliases": [
+   "Kingdom of Saudi Arabia"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AE",
+   "IQ",
+   "JO",
+   "KW",
+   "OM",
+   "QA",
+   "YE"
+  ]
+ },
+ {
+  "id": "SB",
+  "iso3": "SLB",
+  "name": "Solomon Islands",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": []
+ },
+ {
+  "id": "SC",
+  "iso3": "SYC",
+  "name": "Seychelles",
+  "aliases": [
+   "Republic of Seychelles"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "SD",
+  "iso3": "SDN",
+  "name": "Sudan",
+  "aliases": [
+   "Republic of the Sudan"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CF",
+   "EG",
+   "ER",
+   "ET",
+   "LY",
+   "SS",
+   "TD"
+  ]
+ },
+ {
+  "id": "SE",
+  "iso3": "SWE",
+  "name": "Sweden",
+  "aliases": [
+   "Kingdom of Sweden"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "FI",
+   "NO"
+  ]
+ },
+ {
+  "id": "SG",
+  "iso3": "SGP",
+  "name": "Singapore",
+  "aliases": [
+   "Republic of Singapore"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "SI",
+  "iso3": "SVN",
+  "name": "Slovenia",
+  "aliases": [
+   "Republic of Slovenia"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "HR",
+   "HU",
+   "IT"
+  ]
+ },
+ {
+  "id": "SK",
+  "iso3": "SVK",
+  "name": "Slovakia",
+  "aliases": [
+   "Slovak Republic"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AT",
+   "CZ",
+   "HU",
+   "PL",
+   "UA"
+  ]
+ },
+ {
+  "id": "SL",
+  "iso3": "SLE",
+  "name": "Sierra Leone",
+  "aliases": [
+   "Republic of Sierra Leone"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "GN",
+   "LR"
+  ]
+ },
+ {
+  "id": "SM",
+  "iso3": "SMR",
+  "name": "San Marino",
+  "aliases": [
+   "Republic of San Marino"
+  ],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "IT"
+  ]
+ },
+ {
+  "id": "SN",
+  "iso3": "SEN",
+  "name": "Senegal",
+  "aliases": [
+   "Republic of Senegal"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "GM",
+   "GN",
+   "GW",
+   "ML",
+   "MR"
+  ]
+ },
+ {
+  "id": "SO",
+  "iso3": "SOM",
+  "name": "Somalia",
+  "aliases": [
+   "Federal Republic of Somalia",
+   "Somalia, Fed. Rep."
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "ET",
+   "KE"
+  ]
+ },
+ {
+  "id": "SR",
+  "iso3": "SUR",
+  "name": "Suriname",
+  "aliases": [
+   "Republic of Suriname"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BR",
+   "FR",
+   "GY"
+  ]
+ },
+ {
+  "id": "SS",
+  "iso3": "SSD",
+  "name": "South Sudan",
+  "aliases": [
+   "Republic of South Sudan"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CD",
+   "CF",
+   "ET",
+   "KE",
+   "SD",
+   "UG"
+  ]
+ },
+ {
+  "id": "ST",
+  "iso3": "STP",
+  "name": "São Tomé and Príncipe",
+  "aliases": [
+   "Democratic Republic of São Tomé and Principe",
+   "São Tomé and Principe"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": []
+ },
+ {
+  "id": "SV",
+  "iso3": "SLV",
+  "name": "El Salvador",
+  "aliases": [
+   "Republic of El Salvador"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Central America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "GT",
+   "HN"
+  ]
+ },
+ {
+  "id": "SX",
+  "iso3": "SXM",
+  "name": "Sint Maarten",
+  "aliases": [
+   "Sint Maarten (Dutch part)"
+  ],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "MF"
+  ]
+ },
+ {
+  "id": "SY",
+  "iso3": "SYR",
+  "name": "Syria",
+  "aliases": [
+   "Syrian Arab Republic"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "IL",
+   "IQ",
+   "JO",
+   "LB",
+   "TR"
+  ]
+ },
+ {
+  "id": "SZ",
+  "iso3": "SWZ",
+  "name": "Eswatini",
+  "aliases": [
+   "Kingdom of Eswatini",
+   "Swaziland"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "MZ",
+   "ZA"
+  ]
+ },
+ {
+  "id": "TC",
+  "iso3": "TCA",
+  "name": "Turks and Caicos Islands",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "TD",
+  "iso3": "TCD",
+  "name": "Chad",
+  "aliases": [
+   "Republic of Chad"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CF",
+   "CM",
+   "LY",
+   "NE",
+   "NG",
+   "SD"
+  ]
+ },
+ {
+  "id": "TG",
+  "iso3": "TGO",
+  "name": "Togo",
+  "aliases": [
+   "Republic of Togo"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BF",
+   "BJ",
+   "GH"
+  ]
+ },
+ {
+  "id": "TH",
+  "iso3": "THA",
+  "name": "Thailand",
+  "aliases": [
+   "Kingdom of Thailand"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "KH",
+   "LA",
+   "MM",
+   "MY"
+  ]
+ },
+ {
+  "id": "TJ",
+  "iso3": "TJK",
+  "name": "Tajikistan",
+  "aliases": [
+   "Republic of Tajikistan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AF",
+   "CN",
+   "KG",
+   "UZ"
+  ]
+ },
+ {
+  "id": "TL",
+  "iso3": "TLS",
+  "name": "Timor-Leste",
+  "aliases": [
+   "Democratic Republic of Timor-Leste",
+   "East Timor"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "ID"
+  ]
+ },
+ {
+  "id": "TM",
+  "iso3": "TKM",
+  "name": "Turkmenistan",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AF",
+   "IR",
+   "KZ",
+   "UZ"
+  ]
+ },
+ {
+  "id": "TN",
+  "iso3": "TUN",
+  "name": "Tunisia",
+  "aliases": [
+   "Republic of Tunisia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "DZ",
+   "LY"
+  ]
+ },
+ {
+  "id": "TO",
+  "iso3": "TON",
+  "name": "Tonga",
+  "aliases": [
+   "Kingdom of Tonga"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "TR",
+  "iso3": "TUR",
+  "name": "Türkiye",
+  "aliases": [
+   "Republic of Türkiye",
+   "Turkey"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AM",
+   "AZ",
+   "BG",
+   "GE",
+   "GR",
+   "IQ",
+   "IR",
+   "SY"
+  ]
+ },
+ {
+  "id": "TT",
+  "iso3": "TTO",
+  "name": "Trinidad and Tobago",
+  "aliases": [
+   "Republic of Trinidad and Tobago"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "TV",
+  "iso3": "TUV",
+  "name": "Tuvalu",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "TW",
+  "iso3": "TWN",
+  "name": "Taiwan",
+  "aliases": [],
+  "status": "partially_recognized",
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "wbRegion": null,
+  "incomeGroup": null,
+  "neighbors": []
+ },
+ {
+  "id": "TZ",
+  "iso3": "TZA",
+  "name": "Tanzania",
+  "aliases": [
+   "United Republic of Tanzania"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BI",
+   "CD",
+   "KE",
+   "MW",
+   "MZ",
+   "RW",
+   "UG",
+   "ZM"
+  ]
+ },
+ {
+  "id": "UA",
+  "iso3": "UKR",
+  "name": "Ukraine",
+  "aliases": [],
+  "status": "un_member",
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BY",
+   "HU",
+   "MD",
+   "PL",
+   "RO",
+   "RU",
+   "SK"
+  ]
+ },
+ {
+  "id": "UG",
+  "iso3": "UGA",
+  "name": "Uganda",
+  "aliases": [
+   "Republic of Uganda"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "CD",
+   "KE",
+   "RW",
+   "SS",
+   "TZ"
+  ]
+ },
+ {
+  "id": "US",
+  "iso3": "USA",
+  "name": "United States",
+  "aliases": [
+   "US",
+   "United States of America"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Northern America",
+  "wbRegion": "North America",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "CA",
+   "MX"
+  ]
+ },
+ {
+  "id": "UY",
+  "iso3": "URY",
+  "name": "Uruguay",
+  "aliases": [
+   "Oriental Republic of Uruguay"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": [
+   "AR",
+   "BR"
+  ]
+ },
+ {
+  "id": "UZ",
+  "iso3": "UZB",
+  "name": "Uzbekistan",
+  "aliases": [
+   "Republic of Uzbekistan"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AF",
+   "KG",
+   "KZ",
+   "TJ",
+   "TM"
+  ]
+ },
+ {
+  "id": "VA",
+  "iso3": "VAT",
+  "name": "Vatican City",
+  "aliases": [],
+  "status": "un_observer",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": null,
+  "incomeGroup": null,
+  "neighbors": [
+   "IT"
+  ]
+ },
+ {
+  "id": "VC",
+  "iso3": "VCT",
+  "name": "St. Vincent and Grenadines",
+  "aliases": [
+   "St. Vincent and the Grenadines"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "VE",
+  "iso3": "VEN",
+  "name": "Venezuela",
+  "aliases": [
+   "República Bolivariana de Venezuela",
+   "Venezuela, RB",
+   "Venezuela, República Bolivariana de"
+  ],
+  "status": "un_member",
+  "continent": "Americas",
+  "subregion": "South America",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BR",
+   "CO",
+   "GY"
+  ]
+ },
+ {
+  "id": "VG",
+  "iso3": "VGB",
+  "name": "British Virgin Islands",
+  "aliases": [],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "VI",
+  "iso3": "VIR",
+  "name": "U.S. Virgin Islands",
+  "aliases": [
+   "Virgin Islands (US)",
+   "Virgin Islands of the United States"
+  ],
+  "status": "territory",
+  "continent": "Americas",
+  "subregion": "Caribbean",
+  "wbRegion": "Latin America & Caribbean",
+  "incomeGroup": "High income",
+  "neighbors": []
+ },
+ {
+  "id": "VN",
+  "iso3": "VNM",
+  "name": "Vietnam",
+  "aliases": [
+   "Socialist Republic of Viet Nam",
+   "Viet Nam"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Southeast Asia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "CN",
+   "KH",
+   "LA"
+  ]
+ },
+ {
+  "id": "VU",
+  "iso3": "VUT",
+  "name": "Vanuatu",
+  "aliases": [
+   "Republic of Vanuatu"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Lower middle income",
+  "neighbors": []
+ },
+ {
+  "id": "WS",
+  "iso3": "WSM",
+  "name": "Samoa",
+  "aliases": [
+   "Independent State of Samoa"
+  ],
+  "status": "un_member",
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "wbRegion": "East Asia & Pacific",
+  "incomeGroup": "Upper middle income",
+  "neighbors": []
+ },
+ {
+  "id": "XK",
+  "iso3": "XKX",
+  "name": "Kosovo",
+  "aliases": [
+   "Republic of Kosovo"
+  ],
+  "status": "partially_recognized",
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "wbRegion": "Europe & Central Asia",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "AL",
+   "ME",
+   "MK",
+   "RS"
+  ]
+ },
+ {
+  "id": "YE",
+  "iso3": "YEM",
+  "name": "Yemen",
+  "aliases": [
+   "Republic of Yemen",
+   "Yemen, Rep.",
+   "Yemen, Republic of"
+  ],
+  "status": "un_member",
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "wbRegion": "Middle East & North Africa",
+  "incomeGroup": "Low income",
+  "neighbors": [
+   "OM",
+   "SA"
+  ]
+ },
+ {
+  "id": "ZA",
+  "iso3": "ZAF",
+  "name": "South Africa",
+  "aliases": [
+   "Republic of South Africa"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Upper middle income",
+  "neighbors": [
+   "BW",
+   "LS",
+   "MZ",
+   "NA",
+   "SZ",
+   "ZW"
+  ]
+ },
+ {
+  "id": "ZM",
+  "iso3": "ZMB",
+  "name": "Zambia",
+  "aliases": [
+   "Republic of Zambia"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "AO",
+   "BW",
+   "CD",
+   "MW",
+   "MZ",
+   "NA",
+   "TZ",
+   "ZW"
+  ]
+ },
+ {
+  "id": "ZW",
+  "iso3": "ZWE",
+  "name": "Zimbabwe",
+  "aliases": [
+   "Republic of Zimbabwe"
+  ],
+  "status": "un_member",
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "wbRegion": "Sub-Saharan Africa",
+  "incomeGroup": "Lower middle income",
+  "neighbors": [
+   "BW",
+   "MZ",
+   "NA",
+   "ZA",
+   "ZM"
+  ]
+ }
+]

@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-02",
+  "note": "Agreements that let citizens live and work in another country without a visa or work permit (sometimes after a simple registration). Compiled by hand from the official sources linked for each agreement; review when an agreement changes.",
+  "agreements": [
+    {
+      "id": "eea",
+      "name": "EU, EEA and Switzerland",
+      "rights": "Live, work and study without a work permit; registration may be required after three months.",
+      "members": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH"],
+      "url": "https://europa.eu/youreurope/citizens/residence/index_en.htm",
+      "source": "European Union, Your Europe: residence rights; EU–Switzerland Agreement on the Free Movement of Persons",
+      "note": "Liechtenstein applies quotas for residence permits."
+    },
+    {
+      "id": "mercosur",
+      "name": "Mercosur Residence Agreement",
+      "rights": "Right to a two-year residence and work permit on request, which can become permanent.",
+      "members": ["AR", "BR", "PY", "UY", "BO", "CL", "PE", "EC", "CO"],
+      "url": "https://www.mercosur.int/en/citizens/residence/",
+      "source": "MERCOSUR, Agreement on Residence for Nationals of the States Parties, Bolivia and Chile",
+      "note": "A residence application with basic documents is needed; no job offer is required."
+    },
+    {
+      "id": "gcc",
+      "name": "Gulf Cooperation Council",
+      "rights": "Citizens may live, work and own businesses in any member state.",
+      "members": ["BH", "KW", "OM", "QA", "SA", "AE"],
+      "url": "https://www.gcc-sg.org/en/",
+      "source": "Gulf Cooperation Council Secretariat General, GCC Common Market",
+      "note": ""
+    },
+    {
+      "id": "ecowas",
+      "name": "ECOWAS Protocol on Free Movement",
+      "rights": "Entry without a visa, right of residence and right of establishment.",
+      "members": ["BJ", "CV", "CI", "GM", "GH", "GN", "GW", "LR", "NG", "SN", "SL", "TG"],
+      "url": "https://www.ecowas.int/",
+      "source": "Economic Community of West African States, Protocol A/P.1/5/79 and supplementary protocols",
+      "note": "Burkina Faso, Mali and Niger left ECOWAS on 29 January 2025; their citizens' free-movement rights are recognised only provisionally, so they are not listed."
+    },
+    {
+      "id": "eaeu",
+      "name": "Eurasian Economic Union",
+      "rights": "Work without a work permit; residence is tied to the employment contract.",
+      "members": ["AM", "BY", "KZ", "KG", "RU"],
+      "url": "https://eec.eaeunion.org/en/",
+      "source": "Treaty on the Eurasian Economic Union, Article 97",
+      "note": ""
+    },
+    {
+      "id": "tasman",
+      "name": "Trans-Tasman Travel Arrangement",
+      "rights": "Live and work indefinitely; New Zealanders receive a Special Category Visa on arrival in Australia.",
+      "members": ["AU", "NZ"],
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/special-category-444",
+      "source": "Australian Department of Home Affairs; Immigration New Zealand",
+      "note": ""
+    },
+    {
+      "id": "cta",
+      "name": "Common Travel Area",
+      "rights": "Live, work, study and access public services.",
+      "members": ["GB", "IE"],
+      "url": "https://www.gov.uk/government/publications/common-travel-area-guidance",
+      "source": "UK Government and Government of Ireland, Common Travel Area guidance",
+      "note": ""
+    },
+    {
+      "id": "indonepal",
+      "name": "India–Nepal Treaty of Peace and Friendship (1950)",
+      "rights": "Citizens may live and work in the other country on the same basis as nationals.",
+      "members": ["IN", "NP"],
+      "url": "https://www.mea.gov.in/bilateral-documents.htm?dtl/6295/Treaty+of+Peace+and+Friendship",
+      "source": "Ministry of External Affairs of India, Treaty of Peace and Friendship (1950)",
+      "note": ""
+    },
+    {
+      "id": "cofa",
+      "name": "Compacts of Free Association",
+      "rights": "Citizens of the Freely Associated States may live and work in the United States without a visa.",
+      "pairs": [["FM", "US"], ["MH", "US"], ["PW", "US"]],
+      "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/FactSheet-Status_of_Citizens_of_the_Freely_Associated_States.pdf",
+      "source": "U.S. Citizenship and Immigration Services, status of citizens of the Freely Associated States",
+      "note": "Listed in one direction only."
+    }
+  ]
+}

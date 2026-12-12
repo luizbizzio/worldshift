@@ -1,0 +1,11 @@
+{
+  "note": "Countries whose days off follow the python-holidays library because CLDR differs from it. Reviewed one by one: elsewhere the library and CLDR agree, or the library was judged out of date. 'was' is what CLDR says; the build stops if that changes.",
+  "reviewed": "2026-12-04",
+  "entries": {
+    "AF": { "was": [4, 5] },
+    "BD": { "was": [6, 0] },
+    "BN": { "was": [6, 0] },
+    "DJ": { "was": [6, 0] },
+    "MV": { "was": [6, 0] }
+  }
+}

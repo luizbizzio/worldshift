@@ -1,0 +1,539 @@
+// Interactive SVG world map (Natural Earth 1:50m, cropped Web Mercator).
+// Zoom with wheel, pinch or buttons; pan by dragging or with arrow keys; click a country
+// to select it. Countries without data are hatched, never coloured as zero.
+import { DB, mapData, shapeName } from './data.js';
+import { inverseEqualEarth } from './geo.js';
+import { h, icon, showTip, hideTip, flagHTML, esc, segmented, copyLink } from './ui.js';
+import { embedButton } from './embed.js';
+import { globeView } from './globeview.js';
+import { setQuery } from './router.js';
+import { addExportButton } from './mapexport.js';
+import { mapDetail } from './mapdetail.js';
+import { mapScale } from './mapscale.js';
+import { tr } from './i18n.js';
+
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+/** The projection of the map data (scripts/data/geo.mjs): cropped Web Mercator, or Equal Earth. */
+export function project(lon, lat, width, height) {
+  const md = mapData();
+  if (md.proj === 'mercator') {
+    const R = width / (2 * Math.PI);
+    const y = (p) => R * Math.log(Math.tan(Math.PI / 4 + (p * Math.PI) / 360));
+    const p = Math.max(md.latS - 4, Math.min(md.latN + 4, lat));
+    return [((lon + 180) / 360) * width, y(md.latN) - y(p)];
+  }
+  const XMAX = 2.7066297319215575;
+  const scale = width / 2 / XMAX;
+  const l = (lon * Math.PI) / 180, p = (lat * Math.PI) / 180;
+  const t = Math.asin(M * Math.sin(p));
+  const t2 = t * t, t6 = t2 * t2 * t2;
+  const x = (l * Math.cos(t)) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)));
+  const y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
+  return [width / 2 + x * scale, height / 2 - y * scale];
+}
+
+/** Inverse of project(): map coordinates → [lon, lat]. */
+export function unproject(x, y, width, height) {
+  const md = mapData();
+  if (md.proj === 'mercator') {
+    const R = width / (2 * Math.PI);
+    const yN = R * Math.log(Math.tan(Math.PI / 4 + (md.latN * Math.PI) / 360));
+    return [(x / width) * 360 - 180, (2 * Math.atan(Math.exp((yN - y) / R)) - Math.PI / 2) * 180 / Math.PI];
+  }
+  return inverseEqualEarth(x, y, width, height);
+}
+
+/**
+ * createMap(container, { fill(id) → css colour | null, tip(id) → Node|string, onSelect(id), selected, dim(id),
+ *   wrap: degrees of longitude repeated past the right edge (keeps the Pacific in one piece), marker: dot size, maxZoom (100),
+ *   height: map units shown from the top, where a map reaches further south than the others,
+ *   under / overlay: (W, H) → SVG below / above the countries, probe(x, y, id, unitsPerPixel) → tooltip for a
+ *   point of the map (instead of tip), onPoint(x, y, id, unitsPerPixel, pointerType): a click or tap anywhere, onLeave(), onView(zoom) })
+ * Returns { update(opts), zoomTo(bbox), reset(), el, countryAt(x, y) }.
+ */
+export function createMap(container, opts) {
+  const md = mapData();
+  const W = md.width, H = md.height;
+  const wrap = (W * (opts.wrap || 0)) / 360;
+  const VIEW0 = md.proj === 'mercator' ? [0, 0, W + wrap, opts.height || H] : [0, 30, W + wrap, H - 30];
+  const dot = opts.marker || 9;
+  const deepest = opts.maxZoom || 100; // how many times the map can be enlarged
+  let view = [...VIEW0];
+  let o = { ...opts };
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const el = h('div.map', { tabindex: '0', role: 'application', 'aria-label': tr('World map. Use arrow keys to pan, plus and minus to zoom.') });
+  const svgEl = document.createElementNS(svgNS, 'svg');
+  svgEl.setAttribute('class', 'map-svg');
+  svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svgEl.style.aspectRatio = `${VIEW0[2]} / ${VIEW0[3]}`;
+  el.style.setProperty("--map-ar", (VIEW0[2] / VIEW0[3]).toFixed(4)); // lets CSS fit the map to short screens
+  const R = md.res || 1;
+  const sc = R === 1 ? '' : ` transform="scale(${1 / R})"`;
+  let inner = `<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#161b23"/><line x1="0" y1="0" x2="0" y2="14" stroke="#232a35" stroke-width="5"/></pattern>`
+    + '<radialGradient id="ocean" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#0f1824"/><stop offset="1" stop-color="#0a1019"/></radialGradient></defs>';
+  const defs = inner.length;
+  inner += `<path class="sphere" d="${spherePath(W, H)}"/><path class="graticule" d="${graticulePath(W, H)}"/>`;
+  inner += `<g class="bg"${sc}>${md.background.map((b) => `<path d="${b.d}"><title>${esc(shapeName(b.name))}</title></path>`).join('')}</g>`;
+  if (opts.under) inner += `<g class="under">${opts.under(W, H)}</g>`;
+  inner += `<g class="countries"${sc}>`;
+  const small = [];
+  for (const e of DB.entities) {
+    const s = md.shapes[e.id];
+    if (s) {
+      inner += `<path d="${s.d}" data-id="${e.id}"/>`;
+      if (s.small) small.push([e.id, s.c[0], s.c[1]]);
+    } else {
+      const cap = DB.standards[e.id]?.capitals?.[0];
+      if (cap?.lat != null) { const [x, y] = project(cap.lon, cap.lat, W, H); small.push([e.id, x, y]); }
+    }
+  }
+  inner += `</g><g class="markers">${small.map(([id, x, y]) => `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" data-id="${id}" class="mk"/>`).join('')}</g>`;
+  // the repeated strip is a second copy of the map, shifted by one world width
+  if (wrap) inner += `<g transform="translate(${W} 0)">${inner.slice(defs)}</g>`;
+  if (opts.overlay) inner += `<g class="overlay">${opts.overlay(W, H)}</g>`;
+  svgEl.innerHTML = inner;
+  if (opts.static) el.classList.add('map-static');
+  el.appendChild(svgEl);
+  // flat map or globe (opts.globe): a switch in the title bar of the page; the choice stays in
+  // the page address (?view=globe), so each map opens flat unless the link says otherwise
+  let globe = null;
+  const viewSwitch = opts.globe ? segmented([['map', tr('Map')], ['globe', tr('Globe')]], 'map', (v) => asGlobe(v === 'globe'), tr('Show as')) : null;
+  viewSwitch?.classList.add('map-views');
+  const controls = h('div.map-controls',
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom in'), html: icon('plus'), onclick: () => (globe ? globe.zoomBy(1.6) : zoomBy(1 / 1.6, undefined, undefined, true)) }),
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom out'), html: icon('minus'), onclick: () => (globe ? globe.zoomBy(1 / 1.6) : zoomBy(1.6, undefined, undefined, true)) }),
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => reset() }),
+    // a map that keeps its view in the address (opts.urlView) can hand that address over
+    opts.urlView && !wrap ? h('button.btn.btn-icon.btn-sm.map-share', { type: 'button', title: tr('Copy link to this view'), 'aria-label': tr('Copy link to this view'), html: icon('link'), onclick: () => { writeUrl(); copyLink(); } }) : null,
+    opts.urlView && !wrap ? embedButton(writeUrl) : null);
+  el.appendChild(controls);
+  container.appendChild(el);
+  if (viewSwitch) {
+    // always the first thing of the row of controls under the title; a map without controls gets a
+    // row of its own. Placed once the page has built its controls.
+    queueMicrotask(() => {
+      const page = container.parentElement;
+      const row = page && [...page.children].find((c) => c.matches('.ml-controls, .mv-controls'));
+      if (row) row.prepend(viewSwitch);
+      // above the time line, if the map has one
+      else ([...(page?.children || [])].find((c) => c.matches('.ml-timeline')) || container).before(h('div.ml-controls.map-views-row', viewSwitch));
+    });
+  }
+
+  const paths = new Map();
+  for (const p of svgEl.querySelectorAll('[data-id]')) {
+    if (!paths.has(p.dataset.id)) paths.set(p.dataset.id, []);
+    paths.get(p.dataset.id).push(p);
+  }
+
+  // opts.details (on for the maps with a globe unless false): what shows as the map is enlarged (src/js/mapdetail.js)
+  const detail = (opts.globe || opts.details === true) && opts.details !== false && !opts.static
+    ? mapDetail({ svg: svgEl, el, controls, W, H, project, adopt: (els) => { for (const p of els) { if (!paths.has(p.dataset.id)) paths.set(p.dataset.id, []); paths.get(p.dataset.id).push(p); } paint(); } })
+    : null;
+
+  // the scale in the lower left corner (opts.scale: false where the map is not of places on Earth)
+  const scale = opts.globe && opts.scale !== false && !opts.static ? mapScale(el) : null;
+  let scaleSoon = 0;
+  /** The scale of the flat map, after the view stops changing for a frame. */
+  function placeScale() {
+    if (!scale || globe || scaleSoon) return;
+    scaleSoon = requestAnimationFrame(() => {
+      scaleSoon = 0;
+      const r = svgEl.getBoundingClientRect();
+      if (!r.width || !r.height || globe) return;
+      const unit = Math.max(view[2] / r.width, view[3] / r.height); // map units to a pixel of the screen
+      const [, lat] = unproject(view[0] + view[2] / 2, view[1] + view[3] / 2, W, H);
+      scale.set(unit * (40075.017 / W) * Math.cos((lat * Math.PI) / 180));
+    });
+  }
+
+  function paint() {
+    for (const [id, els] of paths) {
+      const f = o.fill ? o.fill(id) : null;
+      const dim = o.dim ? o.dim(id) : false;
+      for (const p of els) {
+        p.style.fill = f || 'url(#hatch)';
+        p.classList.toggle('nodata', !f);
+        p.classList.toggle('dim', !!dim);
+        p.classList.toggle('sel', o.selected === id || (Array.isArray(o.selected) && o.selected.includes(id)));
+      }
+    }
+  }
+
+  // a ring around one country, shown only while the country is too small to spot
+  const ring = document.createElementNS(svgNS, 'circle');
+  ring.setAttribute('class', 'locator');
+  let located = null;
+  const centerOf = (id) => { const c = md.shapes[id]?.c; return !c ? null : c[0] < wrap ? [c[0] + W, c[1]] : c; };
+  function placeRing() {
+    const s = located && md.shapes[located];
+    const show = !!s && Math.max(s.b[2] - s.b[0], s.b[3] - s.b[1]) < view[2] * 0.04;
+    if (!show) { ring.remove(); return; }
+    const [cx, cy] = centerOf(located);
+    ring.setAttribute('cx', String(cx));
+    ring.setAttribute('cy', String(cy));
+    ring.setAttribute('r', (view[2] * 0.022).toFixed(1));
+    if (!ring.isConnected) svgEl.appendChild(ring);
+  }
+
+  function apply() {
+    svgEl.setAttribute('viewBox', view.map((v) => v.toFixed(1)).join(' '));
+    const k = VIEW0[2] / view[2];
+    svgEl.style.setProperty('--k', k.toFixed(3));
+    svgEl.querySelectorAll('.mk').forEach((c) => c.setAttribute('r', String(Math.max(2.2, dot / Math.sqrt(k)))));
+    placeRing();
+    placeScale();
+    detail?.view(k, view);
+    o.onView?.(k);
+    syncUrl();
+  }
+  // The view in the address of the page (opts.urlView): ?v=latitude,longitude,zoom, there only while the map
+  // is not at its first view, so that a link can show a place. It is written a moment after the movement stops.
+  let urlTimer = 0;
+  function writeUrl() {
+    clearTimeout(urlTimer);
+    if (!opts.urlView || wrap || globe || !el.isConnected) return;
+    const k = VIEW0[2] / view[2];
+    if (k < 1.05) { setQuery({ v: '' }); return; }
+    const [lon, lat] = unproject(((view[0] + view[2] / 2) % W + W) % W, view[1] + view[3] / 2, W, H);
+    setQuery({ v: `${lat.toFixed(2)},${lon.toFixed(2)},${k.toFixed(1)}` });
+  }
+  function syncUrl() {
+    if (!opts.urlView || wrap) return;
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(writeUrl, 400);
+  }
+  /** The view the address asks for, or null. */
+  function viewOfUrl() {
+    const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(new URLSearchParams(location.search).get('v') || '');
+    if (!m) return null;
+    const lat = Number(m[1]), lon = Number(m[2]), k = Number(m[3]);
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || k < 1.05 || k > deepest) return null;
+    const [cx, cy] = project(lon, lat, W, H);
+    const w = VIEW0[2] / k, hh = VIEW0[3] / k;
+    return [cx - w / 2, cy - hh / 2, w, hh];
+  }
+  /** Is this map point on screen (including the margins around the view box)? */
+  function sees([x, y]) {
+    const r = svgEl.getBoundingClientRect();
+    const scale = r.width && r.height ? Math.max(view[2] / r.width, view[3] / r.height) : 0;
+    const ox = scale ? (r.width * scale - view[2]) / 2 : 0, oy = scale ? (r.height * scale - view[3]) / 2 : 0;
+    const mx = view[2] * 0.02;
+    return x >= view[0] - ox + mx && x <= view[0] + view[2] + ox - mx && y >= view[1] - oy + mx && y <= view[1] + view[3] + oy - mx;
+  }
+  // the view never leaves the map: no empty space beyond its edges at any zoom
+  function clamp() {
+    view[2] = Math.min(VIEW0[2], Math.max(VIEW0[2] / deepest, view[2]));
+    view[3] = view[2] * (VIEW0[3] / VIEW0[2]);
+    view[0] = Math.min(VIEW0[0] + VIEW0[2] - view[2], Math.max(VIEW0[0], view[0]));
+    view[1] = Math.min(VIEW0[1] + VIEW0[3] - view[3], Math.max(VIEW0[1], view[1]));
+  }
+  // smooth transitions for buttons, keys and zoomTo (wheel and drag stay immediate)
+  let anim = 0;
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateTo(target, ms = 320) {
+    cancelAnimationFrame(anim);
+    if (reduced) { view = target; apply(); return; }
+    const from = [...view], t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms), e = 1 - (1 - t) ** 3;
+      view = from.map((v, i) => v + (target[i] - v) * e);
+      apply();
+      if (t < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function zoomBy(f, cx, cy, smooth = false) {
+    const px = cx ?? view[0] + view[2] / 2, py = cy ?? view[1] + view[3] / 2;
+    // the zoom stops at its limits, so the point under the pointer stays where it is
+    const nw = Math.min(VIEW0[2], Math.max(VIEW0[2] / deepest, view[2] * f));
+    const nh = nw * (VIEW0[3] / VIEW0[2]);
+    const prev = view;
+    view = [px - (px - view[0]) * (nw / view[2]), py - (py - view[1]) * (nh / view[3]), nw, nh];
+    clamp();
+    if (smooth) { const target = view; view = prev; animateTo(target); } else apply();
+  }
+  function toSvg(clientX, clientY) {
+    const r = svgEl.getBoundingClientRect();
+    const scale = Math.max(view[2] / r.width, view[3] / r.height);
+    const ox = (r.width * scale - view[2]) / 2, oy = (r.height * scale - view[3]) / 2;
+    return [view[0] + (clientX - r.left) * scale - ox, view[1] + (clientY - r.top) * scale - oy, scale];
+  }
+  function reset() { if (globe) globe.reset(); else animateTo([...VIEW0]); }
+  function zoomTo(b, instant = false, pad = 0.15) {
+    if (globe) { globe.zoomTo(b); return; }
+    let w = (b[2] - b[0]) * (1 + pad * 2), hh = (b[3] - b[1]) * (1 + pad * 2);
+    const ratio = VIEW0[2] / VIEW0[3];
+    if (w / hh < ratio) w = hh * ratio; else hh = w / ratio;
+    const prev = view;
+    // a frame wider than the world shows the whole world
+    view = w >= VIEW0[2] ? [...VIEW0] : [(b[0] + b[2]) / 2 - w / 2, (b[1] + b[3]) / 2 - hh / 2, w, hh];
+    clamp();
+    const target = view;
+    if (instant) apply(); else { view = prev; animateTo(target, 450); }
+  }
+
+  // Pointer interactions: drag to pan, pinch to zoom, click/tap to select
+  const pointers = new Map();
+  let dragged = false, start = null, pinch0 = null, downId = null;
+  svgEl.addEventListener('pointerdown', (e) => {
+    if (o.probe) hideTip();
+    downId = e.target?.dataset?.id || null; // read before the capture retargets later events
+    svgEl.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    dragged = false;
+    start = { x: e.clientX, y: e.clientY, view: [...view] };
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), view: [...view], c: toSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) };
+    }
+  });
+  svgEl.addEventListener('pointermove', (e) => {
+    if (pointers.has(e.pointerId)) {
+      pointers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pointers.size === 2 && pinch0) {
+        const [a, b] = [...pointers.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        view = [...pinch0.view];
+        zoomBy(pinch0.d / Math.max(1, d), pinch0.c[0], pinch0.c[1]);
+        dragged = true;
+        return;
+      }
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+      if (dragged) {
+        const [, , scale] = toSvg(e.clientX, e.clientY);
+        view = [start.view[0] - dx * scale, start.view[1] - dy * scale, start.view[2], start.view[3]];
+        clamp(); apply();
+        hideTip();
+        return;
+      }
+    }
+    const id = e.target?.dataset?.id;
+    if (o.probe || (id && o.tip)) {
+      const content = o.probe ? probeAt(e, id) : o.tip(id);
+      if (content) showTip(content, e.clientX, e.clientY); else hideTip();
+      for (const p of (id && paths.get(id)) || []) p.classList.add('hover');
+      if (hoverId && hoverId !== id) for (const p of paths.get(hoverId) || []) p.classList.remove('hover');
+      hoverId = id;
+    } else clearHover();
+  });
+  let hoverId = null;
+  function probeAt(e, id) { const [x, y, scale] = toSvg(e.clientX, e.clientY); return o.probe(x, y, id || null, scale); }
+  function clearHover() { hideTip(); o.onLeave?.(); if (hoverId) for (const p of paths.get(hoverId) || []) p.classList.remove('hover'); hoverId = null; }
+  svgEl.addEventListener('pointerleave', clearHover);
+  const end = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch0 = null;
+    if (dragged || e.type !== 'pointerup') return;
+    if (o.onPoint) { const [x, y, scale] = toSvg(e.clientX, e.clientY); o.onPoint(x, y, downId, scale, e.pointerType); }
+    if (downId && o.onSelect) o.onSelect(downId);
+    // a tap has no hover: show the tooltip after the browser reports the finger leaving
+    if (o.probe && e.pointerType === 'touch') { const at = { clientX: e.clientX, clientY: e.clientY }, id = downId; setTimeout(() => { const c = probeAt(at, id); if (c) showTip(c, at.clientX, at.clientY); }, 30); }
+  };
+  svgEl.addEventListener('pointerup', end);
+  svgEl.addEventListener('pointercancel', end);
+  svgEl.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const [x, y] = toSvg(e.clientX, e.clientY);
+    zoomBy(e.deltaY > 0 ? 1.18 : 1 / 1.18, x, y);
+  }, { passive: false });
+  el.addEventListener('keydown', (e) => {
+    const step = view[2] * 0.12;
+    if (globe) {
+      const turn = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
+      if (turn) globe.turnBy(...turn);
+      else if (e.key === '+' || e.key === '=') globe.zoomBy(1.4);
+      else if (e.key === '-' || e.key === '_') globe.zoomBy(1 / 1.4);
+      else if (e.key === '0') reset();
+      else return;
+      e.preventDefault();
+      return;
+    }
+    if (e.key === '+' || e.key === '=') zoomBy(1 / 1.4, undefined, undefined, true);
+    else if (e.key === '-' || e.key === '_') zoomBy(1.4, undefined, undefined, true);
+    else if (e.key === 'ArrowLeft') { view[0] -= step; clamp(); apply(); }
+    else if (e.key === 'ArrowRight') { view[0] += step; clamp(); apply(); }
+    else if (e.key === 'ArrowUp') { view[1] -= step; clamp(); apply(); }
+    else if (e.key === 'ArrowDown') { view[1] += step; clamp(); apply(); }
+    else if (e.key === '0') reset();
+    else return;
+    e.preventDefault();
+  });
+
+  /** The country under a map point (also off screen), or null. */
+  function countryAt(x, y) {
+    const pt = svgEl.createSVGPoint();
+    pt.x = x * R; pt.y = y * R;
+    for (const [id, els] of paths) {
+      const s = md.shapes[id];
+      if (!s || x < s.b[0] || x > s.b[2] || y < s.b[1] || y > s.b[3]) continue;
+      const p = els.find((n) => n.tagName === 'path');
+      if (p?.isPointInFill?.(pt)) return id;
+    }
+    return null;
+  }
+
+  // the globe answers the pointer with points of this map
+  const hit = {
+    probe(x, y, scale, cx, cy) {
+      const id = countryAt(x, y);
+      const content = o.probe ? o.probe(x, y, id, scale) : id && o.tip ? o.tip(id) : null;
+      if (content) showTip(content, cx, cy); else hideTip();
+    },
+    point(x, y, scale, pointerType, cx, cy) {
+      const id = countryAt(x, y);
+      o.onPoint?.(x, y, id, scale, pointerType);
+      if (id && o.onSelect) o.onSelect(id);
+      if (o.probe && pointerType === 'touch') { const c = o.probe(x, y, id, scale); if (c) showTip(c, cx, cy); }
+    },
+    leave() { hideTip(); o.onLeave?.(); },
+  };
+  function asGlobe(on) {
+    if (!opts.globe || !!globe === on) return;
+    setQuery(on ? { view: 'globe', v: '' } : { view: '' }); // the globe keeps no place in the address
+    for (const b of viewSwitch.children) b.setAttribute('aria-pressed', String((b.dataset.v === 'globe') === on));
+    if (on) {
+      clearHover();
+      // the globe faces the part of the world the flat map showed
+      const zoomed = view[2] < VIEW0[2] * 0.95;
+      const [lon, lat] = unproject((view[0] + view[2] / 2) % W, view[1] + view[3] / 2, W, H);
+      globe = globeView(el, svgEl, { hit, start: [zoomed ? lon : 10, zoomed ? Math.max(-60, Math.min(60, lat)) : 15], onFocus: (f) => { o.onView?.(VIEW0[2] / view[2]); detail?.focus(f); }, onScale: (km) => scale?.set(km) });
+      if (zoomed) globe.zoomBy(Math.min(6, VIEW0[2] / view[2] / 2));
+    } else {
+      globe.destroy();
+      globe = null;
+      hideTip();
+      syncUrl();
+      o.onView?.(VIEW0[2] / view[2]); // back to the part the flat map shows
+    }
+    detail?.globe(on, VIEW0[2] / view[2], view);
+    if (!on) placeScale();
+    o.onGlobe?.(on);
+  }
+  // an older version kept the choice for every map; it is now in the address of the page only
+  try { localStorage.removeItem('ws-globe'); } catch { /* private mode */ }
+  if (opts.globe && new URLSearchParams(location.search).get('view') === 'globe') requestAnimationFrame(() => { if (el.isConnected) asGlobe(true); });
+
+  if (opts.urlView && !wrap) { const asked = viewOfUrl(); if (asked) { view = asked; clamp(); } }
+  apply();
+  // a new map shows its colours at once: the fade between colours is for changes only
+  el.classList.add('map-fresh');
+  paint();
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('map-fresh')));
+  const api = {
+    el,
+    update(next) { o = { ...o, ...next }; paint(); },
+    zoomTo,
+    reset,
+    centerOf,
+    sees,
+    countryAt,
+    /** Is the map shown as a globe; turns the globe to a place. */
+    isGlobe: () => !!globe,
+    showGlobe: (on) => asGlobe(!!on),
+    turnTo: (lon, lat) => globe?.turnTo(lon, lat),
+    /** The point the globe faces, or null on the flat map. */
+    facing: () => globe?.center() || null,
+    locate(id) { located = id; placeRing(); },
+    /** The part of the flat map in view ([x, y, width, height]), and the same part shown on this map: two maps side by side move together. */
+    getView: () => [...view],
+    setView(v) { if (globe) return; view = [...v]; clamp(); apply(); },
+    bboxOf(ids) {
+      const bs = ids.map((id) => md.shapes[id]?.b).filter(Boolean);
+      if (!bs.length) return null;
+      return [Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1])), Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))];
+    },
+  };
+  // a map can hand its picture over as a PNG (opts.exportable)
+  if (opts.exportable) addExportButton(api, null, opts.exportPath);
+  return api;
+}
+
+function graticulePath(W, H) {
+  let d = '';
+  const line = (pts) => { d += 'M' + pts.map((p) => p.map((v) => v.toFixed(0)).join(' ')).join('L'); };
+  for (let lon = -150; lon <= 150; lon += 30) { const pts = []; for (let lat = -85; lat <= 85; lat += 5) pts.push(project(lon, lat, W, H)); line(pts); }
+  for (let lat = -60; lat <= 60; lat += 30) { const pts = []; for (let lon = -180; lon <= 180; lon += 10) pts.push(project(lon, lat, W, H)); line(pts); }
+  return d;
+}
+
+function spherePath(W, H) {
+  const pts = [];
+  for (let lat = -90; lat <= 90; lat += 5) pts.push(project(180, lat, W, H));
+  for (let lat = 90; lat >= -90; lat -= 5) pts.push(project(-180, lat, W, H));
+  return 'M' + pts.map((p) => p.map((v) => v.toFixed(0)).join(' ')).join('L') + 'Z';
+}
+
+/** Default tooltip: flag, name and a value line. */
+export function mapTip(id, line) {
+  const e = DB.byId[id];
+  return h('div', h('div.tt-title', { html: `${flagHTML(id)}<span>${esc(e?.name || id)}</span>` }), line ? h('div.tt-row', line) : null);
+}
+
+// ── Colour scales ─────────────────────────────────────────────────────────
+
+/** Indicators with a broadly agreed better direction ('high' or 'low'); everything else is neutral. */
+export const GOOD = Object.fromEntries([
+  ...['gdp_pc', 'gdp_pc_ppp', 'gni_pc_ppp', 'hh_cons_pc', 'bottom20_share', 'min_wage_ppp', 'min_wage_usd', 'median_earn_ppp', 'median_earn_usd', 'mean_earn_ppp', 'emp_ratio', 'maternity_days', 'paternity_days',
+    'literacy', 'youth_literacy', 'primary_completion', 'enrol_secondary', 'enrol_tertiary', 'life_exp', 'life_exp_f', 'life_exp_m', 'physicians', 'nurses', 'hospital_beds', 'uhc', 'births_attended', 'hiv_treatment', 'tb_success', 'measles_vax', 'hdi',
+    'wgi_va', 'wgi_ge', 'wgi_rl', 'wgi_cc', 'electricity_access', 'clean_cooking', 'water_basic', 'water_safe', 'sanitation_basic', 'sanitation_safe', 'lpi', 'internet', 'broadband', 'digital_payments', 'account',
+    'renewable_share', 'renewables_elec', 'low_carbon_elec', 'forest', 'protected_areas', 'women_parliament', 'ookla_fixed_down', 'ookla_mobile_down', 'epi', 'epi_health', 'epi_ecosystem', 'epi_climate'].map((k) => [k, 'high']),
+  ...['poverty', 'gini', 'top10_share', 'unemployment', 'youth_unemp', 'vuln_emp', 'infant_mort', 'under5_mort', 'maternal_mort', 'neonatal_mort', 'teen_births', 'stunting', 'wasting', 'child_overweight', 'undernourishment', 'alcohol', 'air_deaths', 'wash_deaths', 'anaemia', 'health_oop_share', 'smoking', 'ncd_mort', 'suicide', 'homicide', 'road_deaths',
+    'co2_pc', 'ghg_pc', 'pm25', 'water_stress', 'pupil_teacher', 'ookla_fixed_latency', 'ookla_mobile_latency'].map((k) => [k, 'low']),
+]);
+// red → amber → green (worse → better) and a calm blue ramp for neutral indicators
+const RYG = ['#b83a3a', '#d4553f', '#e27d48', '#e8a957', '#e3c96a', '#b9cf6c', '#82c179', '#4fae7e', '#2f8f72'];
+const BLUE = ['#17263b', '#1b3655', '#1f4870', '#245b8b', '#2d6fa8', '#4285c4', '#5f9ddb', '#88b9ec', '#b9d7f7'];
+// below zero red, above zero blue, nothing at the middle: for rates of change (people leaving or arriving, shrinking or growing)
+const DIVERGE = ['#c4443f', '#d8745f', '#e0a58f', '#cfc8c4', '#8fb4dc', '#5f9ddb', '#2d6fa8'];
+export const SIGNED = new Set(['pop_growth', 'net_migration']);
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
+  const a = hex(stops[i]), b = hex(stops[i + 1]);
+  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',')})`;
+}
+const quant = (s, q) => s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))];
+
+/**
+ * Continuous colour scale that keeps real differences visible: values are placed on a linear
+ * axis, or on a logarithmic one when they span several orders of magnitude (population,
+ * tourists, GDP…), between the 2nd and 98th percentile. Good/bad indicators run red → green.
+ */
+export function continuousScale(values, { log = null, good = null, signed = false } = {}) {
+  const s = values.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+  const pos = s.filter((v) => v > 0);
+  const useLog = log ?? (pos.length === s.length && s.length > 4 && quant(s, 0.98) / Math.max(1e-12, quant(s, 0.02)) > 60);
+  const tf = useLog ? (v) => Math.log10(Math.max(v, pos[0] || 1e-9)) : (v) => v;
+  let lo = tf(quant(s, 0.02) ?? 0), hi = tf(quant(s, 0.98) ?? 1);
+  if (hi === lo) { hi = lo + 1; }
+  if (signed) {
+    // the middle of the bar is zero, with the same reach to each side
+    const m = Math.max(Math.abs(quant(s, 0.02) ?? 0), Math.abs(quant(s, 0.98) ?? 1)) || 1;
+    const t0 = (v) => (v + m) / (2 * m), inv0 = (x) => -m + 2 * m * x;
+    return {
+      log: false, stops: DIVERGE,
+      color: (v) => (v === null || v === undefined || !Number.isFinite(v) ? null : ramp(DIVERGE, t0(v))),
+      position: (v) => Math.max(0, Math.min(1, t0(v))),
+      ticks: [0, 0.25, 0.5, 0.75, 1].map((x) => [x, inv0(x)]),
+      gradient: `linear-gradient(90deg, ${DIVERGE.join(', ')})`,
+    };
+  }
+  const stops = good === 'high' ? RYG : good === 'low' ? [...RYG].reverse() : BLUE;
+  const t = (v) => (tf(v) - lo) / (hi - lo);
+  // five readable ticks along the bar
+  const inv = (x) => (useLog ? 10 ** (lo + (hi - lo) * x) : lo + (hi - lo) * x);
+  return {
+    log: useLog,
+    stops,
+    color: (v) => (v === null || v === undefined || !Number.isFinite(v) ? null : ramp(stops, t(v))),
+    position: (v) => Math.max(0, Math.min(1, t(v))),
+    ticks: [0, 0.25, 0.5, 0.75, 1].map((x) => [x, inv(x)]),
+    gradient: `linear-gradient(90deg, ${stops.join(', ')})`,
+  };
+}
+
+export const CAT_COLORS = ['#4d9bff', '#f2a65a', '#8fd18b', '#d593e0', '#e9d36a', '#67d4c4', '#f2808f', '#a4a9f2', '#c9b79c', '#7f8fa6'];

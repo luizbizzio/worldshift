@@ -1,0 +1,171 @@
+{
+ "note": "Figures of CIA World Factbook language entries that the automatic reading cannot take as they stand. 'from' must still be in the entry, or the build stops so that it is checked again. 'how' is shown on the map when WorldShift added figures up.",
+ "reviewed": "2026-12-04",
+ "entries": {
+  "PY": {
+   "from": "Spanish (official) and Guarani (official) 46.3%, only Guarani 34%, only Spanish 15.2%",
+   "set": [
+    [
+     "Guarani",
+     80.3
+    ],
+    [
+     "Spanish",
+     61.5
+    ]
+   ],
+   "top": "Guarani",
+   "how": "Added up by WorldShift: both languages 46.3%, only Guarani 34%, only Spanish 15.2%"
+  },
+  "MX": {
+   "from": "Spanish only 93.8%, Spanish and indigenous languages (including Mayan, Nahuatl, and others) 5.4%",
+   "set": [
+    [
+     "Spanish",
+     99.2
+    ]
+   ],
+   "top": "Spanish",
+   "how": "Added up by WorldShift: only Spanish 93.8%, Spanish and an Indigenous language 5.4%"
+  },
+  "TH": {
+   "from": "Thai (official) only 90.7%, Thai and other languages 6.4%",
+   "set": [
+    [
+     "Thai",
+     97.1
+    ]
+   ],
+   "top": "Thai",
+   "how": "Added up by WorldShift: only Thai 90.7%, Thai and other languages 6.4%"
+  },
+  "TO": {
+   "from": "Tongan only 85%, Tongan and other language 13.9%",
+   "set": [
+    [
+     "Tongan",
+     98.9
+    ]
+   ],
+   "top": "Tongan",
+   "how": "Added up by WorldShift: only Tongan 85%, Tongan and another language 13.9%"
+  },
+  "GT": {
+   "from": "Maya languages 29.7% (Q'eqchi' 8.3%, K'iche 7.8%, Mam 4.4%, Kaqchikel 3%, Q'anjob'al 1.2%, Poqomchi' 1%",
+   "set": [
+    [
+     "Q'eqchi'",
+     8.3
+    ],
+    [
+     "K'iche",
+     7.8
+    ],
+    [
+     "Mam",
+     4.4
+    ],
+    [
+     "Kaqchikel",
+     3
+    ],
+    [
+     "Q'anjob'al",
+     1.2
+    ],
+    [
+     "Poqomchi'",
+     1
+    ]
+   ]
+  },
+  "EC": {
+   "from": "indigenous 3.9% (Quechua 3.2%",
+   "set": [
+    [
+     "Quechua",
+     3.2
+    ]
+   ]
+  },
+  "IE": {
+   "from": "spoken by approximately 37.7% of the population",
+   "set": [
+    [
+     "Irish",
+     37.7
+    ]
+   ],
+   "top": "English"
+  },
+  "SL": {
+   "from": "a first language for 10% of the population but understood by 95%",
+   "set": [
+    [
+     "Krio",
+     95
+    ]
+   ],
+   "top": "Krio",
+   "how": "Krio is the share that understands it"
+  },
+  "CG": {
+   "from": "French Lingala and Monokutuba (trade languages)",
+   "set": [
+    [
+     "Lingala",
+     null
+    ],
+    [
+     "Monokutuba",
+     null
+    ],
+    [
+     "Kikongo",
+     null
+    ]
+   ],
+   "top": null
+  },
+  "BJ": {
+   "from": "Yom (a Gur language) and Yoruba are the most important indigenous languages in the south",
+   "set": [
+    [
+     "Yom",
+     null
+    ],
+    [
+     "Yoruba",
+     null
+    ],
+    [
+     "Bariba",
+     null
+    ],
+    [
+     "Fula",
+     null
+    ]
+   ],
+   "top": null
+  }
+ },
+ "mainNote": "Most widely spoken language where the Factbook gives no figure that settles it. Without an entry here, the language the Factbook names first is shown when Unicode CLDR also gives it the largest share. The entries below are reviewed by hand; was is the name the Factbook uses.",
+ "main": {
+  "CF": {"top": "Sango", "why": "The Factbook calls it the lingua franca, and CLDR gives it the largest share.", "was": "Sangho"},
+  "CM": {"top": "French", "why": "CLDR gives French the largest share (68%); the Factbook names no single language first."},
+  "CV": {"top": "Cape Verdean Creole", "why": "CLDR gives it 91%, more than Portuguese.", "was": "Crioulo"},
+  "GW": {"top": "Portuguese-based Creole", "why": "The Factbook names it first and says Portuguese is largely a second or third language; CLDR's figure for Portuguese contradicts that and is not used."},
+  "HT": {"top": "Haitian Creole", "why": "CLDR gives it 81% and French 42%.", "was": "Creole"},
+  "KE": {"top": "Swahili", "why": "CLDR gives Swahili the largest share (66%)."},
+  "KI": {"top": "Gilbertese", "why": "The Factbook names it first, before the official English; CLDR ranks them the other way."},
+  "KM": {"top": "Shikomoro", "why": "CLDR gives the two Comorian varieties 71% together, more than Arabic (66%)."},
+  "MP": {"top": "English", "why": "CLDR gives English 97%; the largest figure of the Factbook is a group of languages of the Philippines."},
+  "PS": {"top": "Arabic", "why": "CLDR gives Arabic 100%; the Factbook has no language entry here."},
+  "SB": {"top": "Melanesian pidgin", "why": "The Factbook calls it the lingua franca of much of the country and says English is spoken by only 1% to 2%."},
+  "SN": {"top": "Wolof", "why": "CLDR gives Wolof 70% and French 26%."},
+  "TD": {"top": "Arabic", "why": "CLDR gives Arabic the larger share (17%, French 13%)."},
+  "UG": {"top": "English", "why": "The sources disagree (CLDR puts Swahili first); shown is the official language the Factbook names first."},
+  "VU": {"top": "Bislama", "why": "CLDR gives Bislama 90% and English 83%; the larger figure of the Factbook is a group of more than 100 languages."}
+ }
+}

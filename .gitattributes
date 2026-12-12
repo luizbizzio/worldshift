@@ -1,0 +1,3 @@
+# Keep the compiled data byte for byte as built, so data/SHA256SUMS matches on every system
+data/processed/** -text
+data/SHA256SUMS -text

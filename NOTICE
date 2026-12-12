@@ -1,0 +1,140 @@
+WorldShift
+Copyright (C) 2026 Luiz Bizzio
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+the source code of WorldShift except in compliance with the License. You may
+obtain a copy of the License in the LICENSE file or at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+The WorldShift name and logo are not covered by the License.
+
+Third-party material
+--------------------
+The Apache License applies to the WorldShift source code only. The built files (dist/) and
+data/processed/ also contain third-party data, images and fonts that keep their
+own licenses, including:
+  - World Bank open data (CC BY 4.0)
+  - International Labour Organization, ILOSTAT (CC BY 4.0)
+  - United Nations, UNDP and UN DESA data via Our World in Data (CC BY 3.0 IGO)
+  - UN DESA World Urbanization Prospects 2025 (CC BY 3.0 IGO)
+  - Our World in Data datasets (CC BY 4.0) and Copernicus ERA5 data (CC BY 4.0)
+  - Unicode CLDR (Unicode License v3)
+  - Wikidata (CC0 1.0)
+  - Google libphonenumber metadata (Apache-2.0, text in data/licenses/apache-2.0.txt)
+    and address metadata (CC BY 4.0)
+  - Wikivoyage excerpts and Wikipedia visa, labour-law, aircraft-carrier and
+    nuclear-warhead tables, and the list of busiest container ports (CC BY-SA 4.0)
+  - Measurement Lab speed test statistics (CC0 1.0)
+  - Passport cover photos from Wikimedia Commons (public domain, CC0, CC BY or
+    CC BY-SA; author and license shown with each photo)
+  - GeoNames (CC BY 4.0), U.S. Department of State advisories and OurAirports (public domain)
+  - IANA Time Zone Database (public domain)
+  - Natural Earth (public domain)
+  - CIA World Factbook (public domain)
+  - V-Dem indicators via Our World in Data (CC BY-SA 4.0), FAO via Our World
+    in Data (CC BY 4.0), GCAT, Glottolog,
+    Köppen-Geiger maps (Beck et al.), CIESIN population density and the INFORM
+    Risk Index (CC BY 4.0)
+  - Malaria Atlas Project travel time to cities (CC BY 3.0)
+  - Plate boundaries after Peter Bird, converted by Hugo Ahlenius (ODC-By 1.0)
+  - NASA imagery and Williams et al. human footprint (CC0 1.0); U.S. Geological
+    Survey and NOAA data (public domain)
+  - python-holidays (MIT)
+  - OpenStreetMap contributors: counts of speed limits (ODbL 1.0)
+  - Cliopatria political borders, Seshat project (CC BY 4.0)
+  - Historical flags from Wikimedia Commons (public domain)
+  - Opening sentences of Wikipedia articles on historical states (CC BY-SA 4.0)
+  - CelesTrak: satellite orbits, loaded live (see its usage policy)
+  - PALEOMAP elevation and plate models, Scotese and Wright (CC BY 4.0)
+  - USGS Slab2 subducting plates (CC0 1.0); NASA LOLA and MOLA elevation of
+    the Moon and Mars, the NASA photographs of both (Scientific Visualization
+    Studio; Viking mosaic of NASA Ames and USGS) and the IAU/USGS planetary names
+    (public domain)
+  - HYG star database, astronexus (CC BY-SA 4.0)
+  - Cell tower data from OpenCellID (https://opencellid.org), licensed under
+    CC BY-SA 4.0; counted into squares and countries by WorldShift, and those
+    pictures and counts carry the same licence
+  - Global Energy Monitor: Global Integrated Power, Coal Mine, Gas and Oil
+    Infrastructure, Oil and Gas Extraction, Iron and Steel, Cement and Concrete,
+    Iron Ore Mines and Chemicals trackers (CC BY 4.0)
+  - World Bank Global Shipping Traffic Density, based on the IMF's World
+    Seaborne Trade Monitoring System (CC BY 4.0)
+  - GEM Global Active Faults, Styron and Pagani (CC BY-SA 4.0); the simplified
+    lines carry the same licence
+  - RESOLVE Ecoregions 2017, Dinerstein et al. (CC BY 4.0)
+  - Global mining footprint, Tang and Werner (CC BY 4.0)
+  - Global Solar Atlas 2.0, solar resource data © Solargis (CC BY 4.0 with its
+    binding addition on the mediation of disputes)
+  - Global Wind Atlas 3.0, Technical University of Denmark with the World Bank
+    Group, data by Vortex (CC BY 4.0)
+  - WRI Aqueduct 4.0 water risk data (CC BY 4.0)
+  - CROPGRIDS, Tang et al. (CC BY 4.0)
+  - SoilGrids 2.0, ISRIC (CC BY 4.0)
+  - Global Forest Change, Hansen/UMD/Google/USGS/NASA (CC BY 4.0)
+  - NASA MODIS land cover (public domain)
+  - U.S. Geological Survey mineral statistics (public domain), as processed by
+    Our World in Data (CC BY 4.0)
+  - Eclipse Predictions by Fred Espenak, NASA's GSFC
+  - NOAA ETOPO 2022 Global Relief Model (CC0 1.0)
+  - NOAA Global Drifter Program current climatology (CC BY 4.0)
+  - COVID-19 Data Repository by the Center for Systems Science and Engineering
+    (CSSE) at Johns Hopkins University (CC BY 4.0), and Our World in Data
+    COVID-19 vaccinations (CC BY 4.0)
+  - World Health Organization COVID-19 vaccination metadata (CC BY 4.0, with
+    WHO's terms for disputes); WHO does not endorse this site
+  - COVID-19 vaccine developers, places and first authorisations: Wikipedia
+    contributors (CC BY-SA 4.0)
+  - Malaria Atlas Project parasite rate surfaces and travel time to healthcare
+    (Weiss et al. 2020) (CC BY 3.0)
+  - Radio Browser, community database of internet radio stations (public
+    domain); the sound belongs to each station and is played from its own server
+  - Hospitals: OpenStreetMap contributors (ODbL 1.0); the files of hospitals on
+    the site carry the same licence
+  - Blood types: Wikipedia contributors (CC BY-SA 4.0)
+  - Metro systems: Wikipedia contributors, "List of metro systems" (CC BY-SA 4.0),
+    with city coordinates from Wikidata (CC0)
+  - Photographs of World Heritage sites, high dams, large stadiums and skyscrapers: Wikimedia
+    Commons, each under its own free licence (public domain, CC0, CC BY or
+    CC BY-SA) and credited with its author in the list of photo credits under
+    its map
+  - Paleobiology Database (CC0 1.0)
+  - d3-celestial, Copyright (c) 2015 Olaf Frohn (BSD 3-Clause, text in
+    data/licenses/d3-celestial.txt)
+  - flag-icons by Panayiotis Lipiridis and contributors (MIT)
+  - IBM Plex Sans typeface, Copyright IBM Corp. (SIL Open Font License 1.1,
+    text in data/licenses/ofl-ibm-plex-sans.txt)
+  - Source Serif 4 typeface, Copyright Adobe (SIL Open Font License 1.1,
+    text in data/licenses/ofl-source-serif-4.txt)
+Full attributions and license details are listed in DATA_LICENSES.md and in the
+"Sources & methodology" section of the application.
+
+Non-commercial material
+-----------------------
+The following do not allow commercial use. The website marks them
+"Non-commercial" and leaves them out of its API. Remove them before any
+commercial use of the built files or of data/processed/.
+  - Speedtest by Ookla Global Fixed and Mobile Network Performance Maps
+    (CC BY-NC-SA 4.0). Ookla trademarks used under license and reprinted with
+    permission.
+  - 2026 Environmental Performance Index, Yale and Columbia universities
+    (CC BY-NC-SA 4.0). Environmental Performance Index is a registered
+    trademark of Yale University.
+  - GEM Global Seismic Hazard Map v2023.1, GEM Foundation (CC BY-NC-SA 4.0)
+  - Global AIS-based Apparent Fishing Effort Dataset v3.0, Global Fishing Watch
+    (CC BY-NC 4.0), https://doi.org/10.5281/zenodo.14982712; the picture and
+    country figures made from it carry the same licence. No endorsement implied.
+  - The New World Atlas of Artificial Night Sky Brightness, Falchi et al. (2016),
+    https://doi.org/10.5880/GFZ.1.4.2016.001 (CC BY-NC 4.0)
+  - GAIA, the Global Aviation emissions Inventory based on ADS-B, Teoh et al.
+    (2024), https://doi.org/10.5281/zenodo.7969631 (CC BY-NC 4.0), made from
+    aircraft activity data of Spire Aviation; the pictures of flights made from
+    it carry the same licence
+  - GBIF species records, loaded live (CC BY-NC 4.0 for part of them)
+  - Air quality from the free Open-Meteo API, loaded live (data CC BY 4.0; the
+    free service is for non-commercial use only)
