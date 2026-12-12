@@ -399,6 +399,8 @@ export function combobox({ placeholder, source, onSelect, ariaLabel, autofocus, 
   const root = h('div.combo', h('div.combo-input-wrap', { html: icon('search', 'icon') }, input, kbdHint ? h('kbd', kbdHint) : null), list);
   let items = [];
   let active = -1;
+  // A finger that touches an option may be scrolling the list: on touch the option is chosen by the tap (click), not by the touch
+  let lastPointer = 'mouse';
 
   function render() {
     const groups = source(input.value);
@@ -409,7 +411,7 @@ export function combobox({ placeholder, source, onSelect, ariaLabel, autofocus, 
       if (g.label) list.appendChild(h('div.combo-group', g.icon || null, g.label));
       for (const it of g.items) {
         const idx = items.length;
-        const opt = h('div.combo-opt', { role: 'option', id: `${id}-o${idx}`, 'aria-selected': 'false', onpointerdown: (e) => { e.preventDefault(); choose(idx); }, onpointermove: () => setActive(idx) }, it.node || null, h('span', it.label), it.hint ? h('span.hint', it.hint) : null);
+        const opt = h('div.combo-opt', { role: 'option', id: `${id}-o${idx}`, 'aria-selected': 'false', onpointerdown: (e) => { e.preventDefault(); lastPointer = e.pointerType; if (e.pointerType === 'mouse') choose(idx); }, onclick: () => { if (lastPointer !== 'mouse') choose(idx); }, onpointermove: (e) => { if (e.pointerType === 'mouse') setActive(idx); } }, it.node || null, h('span', it.label), it.hint ? h('span.hint', it.hint) : null);
         items.push({ ...it, el: opt });
         list.appendChild(opt);
       }
