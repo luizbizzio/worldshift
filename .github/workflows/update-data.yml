@@ -1,13 +1,14 @@
-# Monthly data refresh.
+# Data refresh (started by hand).
 # Downloads every source again, rebuilds and validates the dataset, rebuilds the website in dist/,
 # runs all tests on the new production file, and opens a pull request with the changes.
 # Nothing is published or merged automatically: review the pull request and merge it yourself.
 # Actions are pinned to full commit SHAs (the version is in the comment); Dependabot updates them.
 name: Update data
 
+# Started by hand while the first complete run is checked. To make it monthly again, add
+#   schedule:
+#     - cron: '0 6 3 * *'
 on:
-  schedule:
-    - cron: '0 6 3 * *' # 06:00 UTC on the 3rd of every month
   workflow_dispatch: {}
 
 permissions:

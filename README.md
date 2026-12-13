@@ -105,7 +105,7 @@ See [DATA_LICENSES.md](DATA_LICENSES.md) for every dataset and its licence, [doc
 
 ### Built from open data, in the open
 
-The compiled dataset is committed to the repository together with a SHA-256 list of every file, so anyone can check a copy. A monthly workflow downloads the sources again, validates the result and opens a pull request; nothing is published automatically, and every refresh can be reviewed and traced in Git.
+The compiled dataset is committed to the repository together with a SHA-256 list of every file, so anyone can check a copy. A workflow (started by hand) downloads the sources again, validates the result and opens a pull request; nothing is published automatically, and every refresh can be reviewed and traced in Git.
 
 ## Languages
 

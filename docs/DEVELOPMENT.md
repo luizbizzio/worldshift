@@ -62,7 +62,7 @@ The end-to-end runner uses the Chrome DevTools Protocol directly (no Playwright 
 
 ## Automatic data updates
 
-`.github/workflows/update-data.yml` runs on the 3rd of every month (and on demand). It downloads every source again, except the two files downloaded by hand and the large datasets that are fixed editions (their compiled form is kept; `npm run fetch -- --rebuild` makes them again), rebuilds and validates the dataset, rebuilds the website in `dist/`, runs all tests and opens a pull request. Nothing is merged or published automatically.
+`.github/workflows/update-data.yml` is started by hand from the Actions tab (it can be made monthly again with a `schedule` trigger). It downloads every source again, except the two files downloaded by hand and the large datasets that are fixed editions (their compiled form is kept; `npm run fetch -- --rebuild` makes them again), rebuilds and validates the dataset, rebuilds the website in `dist/`, runs all tests and opens a pull request. Nothing is merged or published automatically.
 
 ## Security
 
