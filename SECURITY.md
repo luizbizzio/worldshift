@@ -18,7 +18,7 @@ WorldShift is a static website with no backend and no user accounts. Relevant re
 - a weakness in the Content Security Policy or the other response headers
 - a way to make the site frame, load or send data to a third party it should not
 - an unexpected request to a third party, or a leak of the visitor's data
-- a problem in the build, data-update or GitHub workflows, or in the integrity checks (`SHA256SUMS`)
+- a problem in the build or GitHub workflows, or in the integrity checks (`SHA256SUMS`)
 
 The embeddable views (`/embed/…`) are the only pages meant to be shown inside another site's frame; framing of any other page is a bug.
 

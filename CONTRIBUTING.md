@@ -138,7 +138,7 @@ Keep pull requests focused: one indicator, one fix or one feature at a time is m
 
 ## Data refreshes
 
-A GitHub Action (`.github/workflows/update-data.yml`) downloads every source again each month, recompiles and validates the data, runs all tests, and opens a pull request. Nothing is published or merged automatically: a maintainer reviews and merges it.
+The maintainer refreshes the data on a computer that holds the downloads (`npm run fetch`, then `npm run data`), runs all tests and commits the result. Nothing is published automatically.
 
 ## Licence
 

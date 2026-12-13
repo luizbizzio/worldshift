@@ -17,7 +17,7 @@ The build is deterministic: the same processed data, esbuild version and Node.js
 
 ## Updating the data
 
-Refreshing the data also needs Python 3 with `pip install -r scripts/python/requirements.txt` (the scheduled update uses `requirements.lock`, the same packages with hashes: `uv pip compile scripts/python/requirements.txt --python-platform linux --python-version 3.12 --generate-hashes -o scripts/python/requirements.lock`) (the picture maps, their tiles, the 3D grids and public holidays are made in Python), about 31 GB of free space (16 GB of downloads kept, plus files unpacked or counted along the way) and, for a full run, several hours.
+Refreshing the data also needs Python 3 with `pip install -r scripts/python/requirements.txt` (the picture maps, their tiles, the 3D grids and public holidays are made in Python), about 31 GB of free space (16 GB of downloads kept, plus files unpacked or counted along the way) and, for a full run, several hours.
 
 ```bash
 npm run fetch        # download every raw dataset into data/raw (not committed) + manifest with SHA-256
@@ -44,7 +44,7 @@ Their publishers give them only to someone who signs in or fills in a form. With
 - **Schema version:** `schemaVersion` in `meta.json` and in the API.
 - **Integrity:** `data/SHA256SUMS` lists the SHA-256 of every compiled file; CI fails if a file in `data/processed` differs from it (`npm run checksums -- --check`). The API has its own `SHA256SUMS`.
 - **History:** `data/processed` is committed and every refresh arrives as a reviewed pull request, so any earlier dataset can be recovered with Git (`git log -- data/processed/meta.json`, then `git checkout <commit> -- data/processed`).
-- **Validation:** `scripts/validate-data.mjs` runs inside `npm run data`, in the monthly update and in CI.
+- **Validation:** `scripts/validate-data.mjs` runs inside `npm run data` and in CI.
 
 Pinned versions (CLDR, tz database, Natural Earth, libphonenumber, address metadata commit, python-holidays, flag-icons) are set in `scripts/fetch.mjs`. Indicators are defined in one registry, `scripts/indicators.mjs` (source code, unit, plausible range, minimum reference year, similarity group); sources and their licenses in `scripts/sources.mjs`. `scripts/validate-data.mjs` fails the pipeline on invalid codes, duplicates, missing sources or years, values outside plausible ranges, inconsistent units, unlicensed sources, malformed standards and map geometry.
 
@@ -60,9 +60,9 @@ npm run sbom         # software bill of materials (CycloneDX) in sbom.cdx.json
 
 The end-to-end runner uses the Chrome DevTools Protocol directly (no Playwright or Puppeteer). It serves `dist/` locally the way Cloudflare Pages does and checks every route, interactions, back/forward navigation, deep links, console errors, that no request leaves the site, horizontal overflow at 375 px, and that the site keeps working offline after the first visit. Set `CHROME_PATH` if Chrome, Chromium or Edge is not in a standard location.
 
-## Automatic data updates
+## Data updates
 
-`.github/workflows/update-data.yml` is started by hand from the Actions tab (it can be made monthly again with a `schedule` trigger). It downloads every source again, except the two files downloaded by hand and the large datasets that are fixed editions (their compiled form is kept; `npm run fetch -- --rebuild` makes them again), rebuilds and validates the dataset, rebuilds the website in `dist/`, runs all tests and opens a pull request. Nothing is merged or published automatically.
+The data is refreshed on a computer that already holds the downloads (`npm run fetch`, then `npm run data`), not on GitHub: the raw files of all sources are tens of gigabytes. The result is reviewed and committed like any other change.
 
 ## Security
 
