@@ -3,9 +3,9 @@ import { convert, measure } from '../units-text.js';
 import { h, icon, clear, countryPicker, infoButton } from '../ui.js';
 import { go } from '../router.js';
 import { store } from '../store.js';
-import { fmt, diff, number, minutesToOffset, hoursText, WEEKDAYS, list, clockText, clockShort, stayText } from '../format.js';
+import { fmt, diff, number, minutesToOffset, hoursText, WEEKDAYS, list, clockText, stayText } from '../format.js';
 import { climateChart, holidayStrip, mixBar } from '../charts.js';
-import { road, socket, clock, week, paper, thermometer, speedo, dateParts, addressCard, phoneDial } from '../illustrations.js';
+import { road, socket, week, paper, thermometer, speedo, dateParts, addressCard, phoneDial } from '../illustrations.js';
 import { practical, statRows, STAT_GROUPS, purchasingPower, summary, CAL_NAMES, UNIT_NAMES, MEASURE_NAMES, mainEmergency } from '../engine/shift.js';
 import { setTitle, tabs, sectionHead } from './common.js';
 import { shiftGuide, workYear, topicNav, visaBlock, advisoryBlock, VISA } from './guide.js';
@@ -101,8 +101,6 @@ export function render(main, route) {
 
 /** Overview: a checklist to tick off, the entry rule, and every practical change as a card. */
 function overview(a, b, items) {
-  const A = DB.byId[a], B = DB.byId[b];
-  const SA = DB.standards[a] || {}, SB = DB.standards[b] || {};
   const changed = items.filter((i) => i.changed);
   const same = items.filter((i) => !i.changed);
   const v = visa(a, b), fm = DB.extras.freeMove?.[a]?.[b];
@@ -144,8 +142,6 @@ function overview(a, b, items) {
       h('ul.s2-same', same.map((i) => h('li', h('span.muted', i.title), h('b', sameValue(i)))))) : null,
   ];
 }
-
-const stat = (label, value, sub) => h('div.ss-stat', h('div.ss-l', label), h('div.ss-v', value), sub ? h('div.ss-s', sub) : null);
 
 function side(label, cls, ...content) { return h(`div.cc-side.${cls}`, h('div.cc-who', label), content); }
 
@@ -273,8 +269,6 @@ function pairRow(r, A, B) {
 function moneySection(a, b) {
   const A = DB.byId[a], B = DB.byId[b];
   const sec = h('div', h('p.tab-intro', tr('How expensive the same basket of goods is in {name} compared with {name2}, at market exchange rates (World Bank ICP 2021).', { name: B.name, name2: A.name })));
-  const pl = ['pli_hh', 'pli_food', 'pli_housing', 'pli_transport', 'pli_restaurants', 'pli_communication', 'pli_health', 'pli_clothing'];
-  const pr = pl.map((k) => ({ ind: DB.ind[k], a: val(k, a), b: val(k, b) })).filter((r) => r.a && r.b);
   const chart = priceChart(a, b);
   if (chart) sec.appendChild(chart);
   const pp = purchasingPower(a, b);
@@ -315,26 +309,3 @@ function societyFacts(a, b) {
     h('caption.tiny.muted', tr('Source: CIA World Factbook (public domain).'))));
 }
 
-function short(i, k) {
-  const v = i[k];
-  switch (i.key) {
-    case 'plugs': return v.join('/');
-    case 'voltage': return v.join('/') + ' V';
-    case 'frequency': return v.join('/') + ' Hz';
-    case 'timezone': return minutesToOffset(v.jan);
-    case 'clock': return clockShort(v);
-    case 'date': return v.short;
-    case 'week': return WEEKDAYS[v];
-    case 'weekend': return weekendText(v);
-    case 'calendar': return CAL_NAMES[v[0]];
-    case 'currency': return v[0].code;
-    case 'number': return v.example;
-    case 'measurement': return MEASURE_NAMES[v];
-    case 'phone': return '+' + v.cc;
-    case 'emergency': return mainEmergency(v).slice(0, 2).join('/');
-    case 'address': return tr('different layout');
-    case 'direction': return v === 'rtl' ? 'right-to-left' : 'left-to-right';
-    case 'languages': return v.slice(0, 2).join(', ');
-    default: return UNIT_NAMES[v] || String(v);
-  }
-}

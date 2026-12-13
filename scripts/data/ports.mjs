@@ -8,10 +8,10 @@ const clean = (s) => stripComments(stripRefs(s));
 /** The cells of a table row, without their formatting. */
 function cells(row) {
   const out = [];
-  let depth = 0, cell = null;
+  let cell = null;
   const text = row.replace(/\n\s*[|!]/g, '\u0001').replace(/\|\|/g, (m, i, s) => ((s.slice(0, i).split('[[').length > s.slice(0, i).split(']]').length || s.slice(0, i).split('{{').length > s.slice(0, i).split('}}').length) ? m : '\u0001'));
   for (const ch of text) {
-    if (ch === '\u0001') { if (cell !== null) out.push(cell); cell = ''; depth = 0; continue; }
+    if (ch === '\u0001') { if (cell !== null) out.push(cell); cell = ''; continue; }
     if (cell !== null) cell += ch;
   }
   if (cell !== null) out.push(cell);

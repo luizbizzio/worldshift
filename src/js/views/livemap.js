@@ -30,12 +30,6 @@ export function liveMap(page, route, m) {
 
 const utc = (d) => `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const coord = (lon, lat) => `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? 'E' : 'W'}`;
-function ago(time) {
-  const min = Math.max(0, Math.round((Date.now() - time) / 60000));
-  if (min < 60) return tr('{time} ago', { time: trn(min, '{n} minute', '{n} minutes') });
-  if (min < 48 * 60) return tr('{time} ago', { time: trn(Math.round(min / 60), '{n} hour', '{n} hours') });
-  return tr('{time} ago', { time: trn(Math.round(min / 1440), '{n} day', '{n} days') });
-}
 
 // ── Earthquakes ───────────────────────────────────────────────────────────
 

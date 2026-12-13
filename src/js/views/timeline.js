@@ -2,7 +2,6 @@ import { DB, series, isNC } from '../data.js';
 import { h, clear, chip, combobox, countrySource, infoButton, icon, download } from '../ui.js';
 import { go } from '../router.js';
 import { lineChart, PALETTE } from '../charts.js';
-import { fmt } from '../format.js';
 import { store } from '../store.js';
 import { setTitle, sectionHead, indicatorPicker, allowDownload, ncNote } from './common.js';
 import { tr } from '../i18n.js';

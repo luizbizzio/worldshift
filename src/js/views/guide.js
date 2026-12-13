@@ -3,7 +3,7 @@
 import { DB, val, guide, visa, visaPassports } from '../data.js';
 import { h, esc, icon } from '../ui.js';
 import { fmt, number, minutesToOffset, hoursText, WEEKDAYS, MONTHS, list, clockText, stayText } from '../format.js';
-import { road, socket, clock, week, dateParts, addressCard } from '../illustrations.js';
+import { road, socket, week, dateParts, addressCard } from '../illustrations.js';
 import { climateChart, holidayStrip } from '../charts.js';
 import { routeMap, clockPair, worldStrips, religionBar, urbanPictogram, climateFigure } from '../infographics.js';
 import { landNature, climateZones, airportsMap, powerMap, countryLayers, sunAndWind, healthFigures } from './countrynature.js';
@@ -199,7 +199,6 @@ function landSection(id) {
 export function glance(id) {
   const s = S(id);
   const c = s.currencies?.[0];
-  const cap = s.capitals?.[0];
   const items = [
     s.driving && ['car', tr('Driving side'), sideOf(s.driving)[0].toUpperCase() + sideOf(s.driving).slice(1)],
     s.plugs && ['plug', tr('Sockets'), tr('Type {types}', { types: s.plugs.join(', ') })],
@@ -469,7 +468,6 @@ export function countryFigure(id) {
 export function infobox(id) {
   const s = S(id);
   const e = DB.byId[id];
-  const c = s.currencies?.[0];
   const v = (k) => val(k, id);
   const row = (ic, label, value) => (value ? [h('dt', h('span.ib-ic', { html: icon(ic) }), label), h('dd', value)] : null);
   const cities = DB.extras.cities?.[id] || [];
@@ -509,7 +507,6 @@ function passportSummary(id) {
  * and the "at a glance" box. The first topic, Essentials, is a short overview.
  */
 export function guideLayout(id) {
-  const g = guide(id);
   const sections = countryGuide(id);
   const intro = sections.find((n) => n?.classList?.contains('g-intro'));
   const credit = sections.find((n) => n?.classList?.contains('wv-credit'));

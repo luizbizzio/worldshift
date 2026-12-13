@@ -2,7 +2,7 @@ import { embedButton } from '../embed.js';
 import { DB, val, series, isNC } from '../data.js';
 import { h, icon, flag, clear, combobox, countrySource, download, infoButton, segmented, ncBadge } from '../ui.js';
 import { go } from '../router.js';
-import { fmt, diff, number, minutesToOffset, WEEKDAYS, clockText } from '../format.js';
+import { fmt, minutesToOffset, WEEKDAYS, clockText } from '../format.js';
 import { lineChart, barList, PALETTE } from '../charts.js';
 import { UNIT_NAMES, MEASURE_NAMES, CAL_NAMES, mainEmergency } from '../engine/shift.js';
 import { setTitle, sectionHead } from './common.js';
@@ -112,7 +112,7 @@ export function render(main, route) {
         list.appendChild(h('h3.cmp2-group', { style: { '--cat': `var(--cat-${lastCat})` } }, h('span', { html: icon(lastCat) }), DB.categories.find((c) => c.id === lastCat).label));
       }
       const present = r.vals.filter(Boolean).map((p) => p.v);
-      const mx = Math.max(...present), mn = Math.min(...present);
+      const mx = Math.max(...present);
       const row = h(`div.cmp2-row${open === r.ind.id ? '.open' : ''}`,
         h('button.cmp2-row-h', { type: 'button', 'aria-expanded': String(open === r.ind.id), onclick: () => { open = open === r.ind.id ? null : r.ind.id; syncUrl(); drawBody(); } },
           h('span.cmp2-label', r.ind.label, ' ', ncBadge(r.ind.id, { short: true })),

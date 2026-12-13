@@ -36,7 +36,7 @@ export function addSceneExport(box, page) {
         });
         await savePng(out, mapFileName(page));
       } catch (error) {
-        console.warn('[worldshift] the view could not be saved as an image', error); // eslint-disable-line no-console
+        console.warn('[worldshift] the view could not be saved as an image', error);
         toast(tr('Could not save the image'));
       } finally { busy = false; }
     },
@@ -66,7 +66,7 @@ function pictureButton(controls, page, make, credit) {
         });
         await savePng(out, mapFileName(page));
       } catch (error) {
-        console.warn('[worldshift] the view could not be saved as an image', error); // eslint-disable-line no-console
+        console.warn('[worldshift] the view could not be saved as an image', error);
         toast(tr('Could not save the image'));
       } finally { busy = false; }
     },

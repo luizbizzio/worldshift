@@ -1,17 +1,14 @@
 import { DB, val, series, longrun, isSovereign, normalize, continents, indicatorsIn, visaPassports, isNC } from '../data.js';
 import { imageButton } from '../imageframe.js';
 import { tableCanvas, flagImage, sourcesCredit } from '../cardexport.js';
-import { h, icon, flag, chip, clear, whenVisible, esc } from '../ui.js';
+import { h, icon, flag, chip, clear, whenVisible } from '../ui.js';
 import { store } from '../store.js';
-import { fmt, number, minutesToOffset, WEEKDAYS, list, clockText, dateLang } from '../format.js';
+import { fmt, number, minutesToOffset, WEEKDAYS, clockText, dateLang } from '../format.js';
 import { lineChart, climateChart, mixBar, holidayStrip } from '../charts.js';
-import { road, socket, clock, week, paper, dateParts } from '../illustrations.js';
 import { CAL_NAMES, UNIT_NAMES, MEASURE_NAMES, mainEmergency } from '../engine/shift.js';
-import { positionOf } from '../engine/ranking.js';
-import { DISCOVERIES, evaluate } from '../engine/discover.js';
 import { setTitle, sectionHead, indicatorRow, catIcon, STATUS_LABEL, tabs } from './common.js';
 import { guideLayout } from './guide.js';
-import { tr, trn, td, LOCALE, languageLabel, currencyLabel } from '../i18n.js';
+import { tr, trn, td, languageLabel, currencyLabel } from '../i18n.js';
 
 export function render(main, route) {
   const id = route.args[0]?.toUpperCase();
@@ -58,11 +55,9 @@ const OPEN_BY_DEFAULT = [];
 
 function renderCountry(main, id, route) {
   const e = DB.byId[id];
-  const s = DB.standards[id] || {};
   setTitle(e.name);
   store.visit(id);
   const iconBtn = (ic, label, attrs) => h(attrs.href ? 'a.ph-ib' : 'button.ph-ib', { type: attrs.href ? undefined : 'button', title: label, 'aria-label': label, 'data-tip': label, html: icon(ic), ...attrs });
-  const caps = s.capitals?.map((c) => c.name) || [];
 
   const header = h('header.profile-head',
     flag(id, 'lg'),
@@ -75,14 +70,6 @@ function renderCountry(main, id, route) {
       iconBtn('compare', tr('Compare'), { href: `#/compare/${id}` }),
       imageButton(icon('image'), () => countryImage(id))));
 
-  const kv = (k) => val(k, id);
-  const keyBits = [
-    kv('pop') && tr('{n} people', { n: fmt(DB.ind.pop, kv('pop').v) }),
-    kv('area') && fmt(DB.ind.area, kv('area').v, { short: true }),
-    kv('gdp_pc_ppp') && tr('{n} GDP per person', { n: fmt(DB.ind.gdp_pc_ppp, kv('gdp_pc_ppp').v) }),
-    kv('life_exp') && tr('life expectancy {value}', { value: fmt(DB.ind.life_exp, kv('life_exp').v) }),
-    kv('median_age') && tr('median age {value}', { value: number(kv('median_age').v, 0) }),
-  ].filter(Boolean);
   const keyStats = null;
 
   const page = h('div.page.profile',
@@ -130,54 +117,9 @@ async function countryImage(id) {
   };
 }
 
-function essentials(id) {
-  const s = DB.standards[id] || {};
-  const cards = [];
-  const card = (title, body, foot, cls = '') => cards.push(h(`div.ess${cls ? '.' + cls : ''}`, h('div.ess-title', title), h('div.ess-body', body), foot ? h('div.ess-foot', foot) : null));
-
-  if (s.driving) card(tr('Driving side'), h('div', { html: road(s.driving) }), `${tr('Drive on the {side}', { side: s.driving === 'left' ? tr('left') : tr('right') })}${s.speed ? tr(' · speeds in {speed}', { speed: UNIT_NAMES[s.speed] || s.speed }) : ''}`, 'ess-wide');
-  if (s.plugs || s.voltage) card(tr('Plugs and power'), h('div.sockets', (s.plugs || []).map((p) => h('div.sock', { html: socket(p) + `<span>${esc(tr('Type {type}', { type: p }))}</span>` }))), `${s.voltage ? s.voltage.join(' / ') + ' V' : tr('voltage n/a')} · ${s.frequency ? s.frequency.join(' / ') + ' Hz' : tr('frequency n/a')}`);
-  if (s.emergency) card(tr('Emergency'), h('div.emerg', mainEmergency(s.emergency).slice(0, 3).map((n) => h('span.emerg-n', n))), s.emergency.filter((e) => e.roles.length).slice(0, 4).map((e) => `${e.n} ${td(e.roles[0])}`).join(' · ') || tr('General emergency number'));
-  const cur = s.currencies?.[0];
-  if (cur) card(tr('Money'), h('div.money', h('div.money-ex', cur.example || cur.code), h('div.small.muted', `${currencyLabel(cur.code, cur.name)} (${cur.code})`)), s.currencies.length > 1 ? tr('Also legal tender: {codes}', { codes: s.currencies.slice(1).map((c) => c.code).join(', ') }) : tr('Symbol {symbol}, written {position} the amount', { symbol: cur.symbol || cur.code, position: cur.position === 'after' ? tr('after') : tr('before') }));
-  if (s.date) card(tr('Dates'), h('div.date-ex', { html: dateParts(s.date.short, s.date.order) }), `${s.date.order.split('').join('/')} · ${s.date.long}${s.date.local !== s.date.short ? ' · locally: ' + s.date.local : ''}`);
-  if (s.time) card(tr('Time'), h('div', { html: clock(s.time.example, s.time.cycle) }), `${clockText(s.time)} · ${s.timezones ? (s.timezones.count > 1 ? tr('{count} UTC offsets', { count: s.timezones.count }) : minutesToOffset(s.timezones.offsets[0])) : ''}${s.timezones?.dst ? tr(' · daylight saving') : ''}`);
-  const more = [
-    [tr('Languages'), s.languages?.official.map((l) => languageLabel(l.name)).join(', ') + (s.direction === 'rtl' ? tr(' · written right to left') : '')],
-    [tr('Phone'), s.phone ? tr('+{cc} · mobile numbers look like {example}', { cc: s.phone.cc, example: s.phone.mobile?.national || tr('n/a') }) : null],
-    [tr('Week'), s.firstDay != null ? `${tr('starts {day} · weekend {weekend}', { day: WEEKDAYS[s.firstDay], weekend: weekendText(s.weekend) })}${s.calendars?.[0] && s.calendars[0] !== 'gregorian' ? tr(' · {calendars} calendar', { calendars: CAL_NAMES[s.calendars[0]] }) : ''}` : null],
-    [tr('Numbers'), s.number ? `${s.number.example}` : null],
-    [tr('Units'), s.measurement ? [MEASURE_NAMES[s.measurement], UNIT_NAMES[s.temperature], s.speed && (UNIT_NAMES[s.speed] || s.speed)].filter(Boolean).join(' · ') : null],
-    [tr('Paper'), s.paper === 'A4' ? 'A4 (210 × 297 mm)' : s.paper ? tr('US Letter (8.5 × 11 in)') : null],
-    [tr('Postal codes'), s.address?.zipex ? tr('like {zipex}', { zipex: s.address.zipex }) : s.address ? tr('not used') : null],
-  ].filter((r) => r[1]);
-  return [h('div.ess-grid', cards), h('dl.ess-more', more.map(([k, v]) => [h('dt', k), h('dd', v)]))];
-}
-
 export function weekendText(w) { if (!w) return tr('n/a'); return w[0] === w[1] ? WEEKDAYS[w[0]] : tr('{first} and {second}', { first: WEEKDAYS[w[0]], second: WEEKDAYS[w[1]] }); }
 
-function highlights(id) {
-  const items = [];
-  const HL = ['pop', 'area', 'gdp_pc_ppp', 'life_exp', 'median_age', 'density', 'internet', 'renewables_elec', 'co2_pc', 'forest', 'urban', 'temp_mean', 'highest_point', 'public_holidays', 'hours_week', 'fertility', 'tourists', 'migrant_share'];
-  if (isSovereign(id)) {
-    for (const k of HL) {
-      const p = positionOf(k, id);
-      if (!p || p.of < 120) continue;
-      const ind = DB.ind[k];
-      if (p.rank <= 5) items.push(h('li', h('b', tr('#{rank} of {of}', { rank: p.rank, of: p.of })), tr(' sovereign states for {label} ({b})', { label: ind.label.toLowerCase(), b: fmt(ind, val(k, id).v) })));
-      else if (p.rank > p.of - 5) items.push(h('li', h('b', p.of - p.rank + 1 === 1 ? tr('The lowest') : tr('{rank} lowest', { rank: ordinal(p.of - p.rank + 1) })), tr(' {label} of {of} sovereign states ({c})', { label: ind.label.toLowerCase(), of: p.of, c: fmt(ind, val(k, id).v) })));
-    }
-  }
-  for (const d of DISCOVERIES) {
-    if (d.groups) continue;
-    const r = evaluate(d);
-    if (r.ids.includes(id) && r.count <= 70) items.push(h('li', d.title, tr(' (one of {count})', { count: r.count })));
-  }
-  if (!items.length) return null;
-  return h('section.section', h('h2.sub-h', tr('What stands out')), h('ul.highlights', items.slice(0, 8)));
-}
 /** 2nd, 3rd, 4th in English; 2º, 3º, 4º elsewhere. */
-const ordinal = (n) => (LOCALE === 'en' ? `${n}${['th', 'st', 'nd', 'rd'][(n % 100 >= 11 && n % 100 <= 13) ? 0 : (n % 10 < 4 ? n % 10 : 0)]}` : `${n}º`);
 
 function categorySection(cat, id) {
   const inds = indicatorsIn(cat.id).filter((i) => !i.sparse || val(i.id, id));

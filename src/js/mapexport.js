@@ -192,7 +192,7 @@ export function addExportButton(map, pageOf, pathOf) {
       try {
         await savePng(await render(map, pageOf || map.el.closest('main') || document, pathOf), mapFileName(pageOf || map.el.closest('main') || document, map));
       } catch (error) {
-        console.warn('[worldshift] the map could not be saved as an image', error); // eslint-disable-line no-console
+        console.warn('[worldshift] the map could not be saved as an image', error);
         toast(tr('Could not save the image'));
       } finally { busy = false; }
     },

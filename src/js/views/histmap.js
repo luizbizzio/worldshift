@@ -43,7 +43,7 @@ export function historyMap(page, route, m) {
     box, status,
     metaLine(m), after);
 
-  const map = createMap(box, { globe: true, exportable: true, details: false,
+  createMap(box, { globe: true, exportable: true, details: false,
     fill: () => '#2b3543',
     overlay: () => '<g class="hist-areas"></g><g class="hist-names"></g>',
     probe: (x, y) => {

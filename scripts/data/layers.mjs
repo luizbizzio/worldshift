@@ -110,7 +110,6 @@ function datacenters() {
   return { cols: ['lon', 'lat', 'group', 'name', 'operator', 'country'], rows: rows.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[3].localeCompare(b[3])) };
 }
 
-const FUELS = { Coal: 'Coal', Gas: 'Gas', Hydro: 'Hydro', Nuclear: 'Nuclear', Wind: 'Wind', Solar: 'Solar', Oil: 'Oil', Petcoke: 'Oil' };
 /** Living and extinct languages with coordinates; the largest families keep their name. */
 function languages() {
   const all = csv('glottolog/languages.csv');

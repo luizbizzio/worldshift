@@ -1,5 +1,4 @@
 // Constellations: figures (lines between stars), names and the stars visible to the naked eye.
-import fs from 'node:fs';
 import path from 'node:path';
 import { RAW, readJSON, log } from '../lib/util.mjs';
 

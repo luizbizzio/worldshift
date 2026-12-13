@@ -191,7 +191,7 @@ export function imageButton(icon, make) {
         const { canvas, name } = await make();
         await savePng(canvas, name);
       } catch (error) {
-        console.warn('[worldshift] the picture could not be saved', error); // eslint-disable-line no-console
+        console.warn('[worldshift] the picture could not be saved', error);
         toast(tr('Could not save the image'));
       } finally { busy = false; }
     },

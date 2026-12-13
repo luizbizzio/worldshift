@@ -15,7 +15,7 @@ import { MAPS, hiddenMap } from '../maplayers.js';
 import { mapShell, liveBadge } from './mapshell.js';
 import { countryFocus } from './countrycard.js';
 import { go, globeQuery } from '../router.js';
-import { fmt, diff, number, WEEKDAYS, clockShort } from '../format.js';
+import { fmt, diff, WEEKDAYS, clockShort } from '../format.js';
 import { createMap, continuousScale, GOOD, SIGNED, CAT_COLORS } from '../map.js';
 import { CAL_NAMES, MEASURE_NAMES } from '../engine/shift.js';
 import { setTitle, regionSelect, indicatorPicker } from './common.js';

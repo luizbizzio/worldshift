@@ -1,7 +1,6 @@
 // Where today's land was in the geological past: the PALEOMAP plate model (Scotese 2016, CC BY 4.0)
 // read into one rotation per plate and time, and today's outlines (Natural Earth) and capitals
 // assigned to their plates. The app turns them back in time over the pictures of build_paleo.py.
-import fs from 'node:fs';
 import path from 'node:path';
 import { RAW, readJSON } from '../lib/util.mjs';
 import { openZip } from '../lib/zip.mjs';
