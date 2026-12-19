@@ -47,7 +47,7 @@ export function listZip(buf) {
         let q = e + 4;
         if (size === 0xffffffff) { size = Number(buf.readBigUInt64LE(q)); q += 8; }
         if (compressedSize === 0xffffffff) { compressedSize = Number(buf.readBigUInt64LE(q)); q += 8; }
-        if (offset === 0xffffffff) { offset = Number(buf.readBigUInt64LE(q)); q += 8; }
+        if (offset === 0xffffffff) { offset = Number(buf.readBigUInt64LE(q)); }
       }
       e += 4 + len;
     }

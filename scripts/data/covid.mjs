@@ -22,7 +22,7 @@ export function buildCovid(iso3to2, ids) {
   }
   const known = new Set(ids);
   const countries = {};
-  let weeks = null, at = null;
+  let weeks = null, at;
   const world = {};
   for (const [key, file] of [['c', 'confirmed_global.csv'], ['d', 'deaths_global.csv']]) {
     const [head, ...rows] = parseCSV(read(file)).filter((r) => r.length > 4);

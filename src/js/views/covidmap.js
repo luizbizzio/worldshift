@@ -277,7 +277,7 @@ export function covidMap(page, route, m) {
   /** The range of the colours, the same for every week, so that they can be compared. */
   function domain() {
     if (metric === 'vaccinated') return [0, 100];
-    let max = 0;
+    let max;
     const all = [];
     for (const c of Object.values(data.countries)) for (let i = 0; i < data.weeks.length; i++) { const v = value(c, i); if (v > 0) all.push(v); }
     all.sort((a, b) => a - b);

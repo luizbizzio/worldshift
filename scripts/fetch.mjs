@@ -536,7 +536,7 @@ const SOURCES = {
           if (j.error) throw new Error(j.error.message);
           return j;
         } catch (err) {
-          if (attempt >= 5) throw new Error(`slab2: ${err.message}`);
+          if (attempt >= 5) throw new Error(`slab2: ${err.message}`, { cause: err });
           await new Promise((ok) => setTimeout(ok, 4000 * attempt));
         }
       }
@@ -659,7 +659,7 @@ const SOURCES = {
           writeJSON(dest, counts);
           log(`road signs ${id}: ${mph} of ${all} in mph`);
         } catch (err) {
-          if (attempt >= 20) throw new Error(`road signs ${id}: ${err.message}`);
+          if (attempt >= 20) throw new Error(`road signs ${id}: ${err.message}`, { cause: err });
           await new Promise((ok) => setTimeout(ok, 20000));
         }
       }
@@ -685,7 +685,7 @@ const SOURCES = {
         writeJSON(dest, { elements: j.elements.map((e) => ({ lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, tags: { name: e.tags?.name, operator: e.tags?.operator, man_made: e.tags?.man_made } })) });
         break;
       } catch (err) {
-        if (attempt >= 6) throw new Error(`data centers: ${err.message}`);
+        if (attempt >= 6) throw new Error(`data centers: ${err.message}`, { cause: err });
         await new Promise((ok) => setTimeout(ok, 30000));
       }
     }
@@ -1126,7 +1126,7 @@ const SOURCES = {
             saveManifest();
             break;
           } catch (err) {
-            if (attempt >= 7) throw new Error(`hospitals: ${file}: ${err.message}`);
+            if (attempt >= 7) throw new Error(`hospitals: ${file}: ${err.message}`, { cause: err });
             log(`retry ${attempt}: ${err.message}`);
             await new Promise((ok) => setTimeout(ok, 30000 * attempt));
           }
