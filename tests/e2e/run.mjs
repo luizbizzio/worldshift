@@ -38,7 +38,7 @@ if (!fs.existsSync(path.join(dist, 'index.html'))) { console.error('dist/ missin
 const site = await startSite(dist);
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'worldshift-e2e-'));
-const proc = spawn(browserPath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const proc = spawn(browserPath, ['--headless=new', '--disable-gpu', '--enable-unsafe-swiftshader', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const wsURL = await new Promise((resolve, reject) => {
   let buf = '';
   const t = setTimeout(() => reject(new Error('browser did not start')), 20000);
