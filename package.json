@@ -24,11 +24,11 @@
     "i18n": "node scripts/i18n.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
+    "@eslint/js": "10.0.1",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "esbuild": "0.28.2",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "globals": "17.15.0"
   }
 }
