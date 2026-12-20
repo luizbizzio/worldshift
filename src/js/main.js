@@ -1,6 +1,6 @@
 // WorldShift, application entry point.
 import './trusted.js'; // first, so the Trusted Types policy is in place before any markup is written
-import { DB, init, loadBlocks } from './data.js';
+import { DB, init, loadBlocks, normalize } from './data.js';
 import { start, register, parse, setSlugs } from './router.js';
 import { startEmbed } from './embed.js';
 import { slug } from './slug.js';
@@ -83,8 +83,8 @@ function renderSearch() {
     ariaLabel: tr('Search WorldShift'),
     keepOpenOnEmpty: false,
     source: (q) => {
-      const text = q.trim().toLowerCase();
-      const pages = text.length >= 2 ? PAGES.filter((p) => p.label.toLowerCase().includes(text)).map((p) => ({ kind: 'p', id: p.v, label: p.label, node: searchMark(p.icon) })) : [];
+      const text = normalize(q.trim());
+      const pages = text.length >= 2 ? PAGES.filter((p) => normalize(p.label).includes(text)).map((p) => ({ kind: 'p', id: p.v, label: p.label, node: searchMark(p.icon) })) : [];
       const [countries, inds, maps] = siteSource(q);
       return [countries, inds, { label: tr('Pages'), items: [...pages, ...maps.items] }];
     },

@@ -244,7 +244,7 @@ export function satellites(page, route, m) {
       // the view stands back far enough for the highest of the list (the few strays aside)
       const radii = sats.map((s) => s.o.a / EARTH).sort((a, b) => a - b);
       scene.frame(Math.min(7.4, (radii[Math.floor(radii.length * 0.97)] || 1) * 1.1));
-      status.set(tr('{satellites}, orbits asked for at {time} UTC. Heights are true to scale.', { satellites: trn(sats.length, '{n} satellite', '{n} satellites'), time: new Date(at).toISOString().slice(11, 16) }));
+      status.set(`${trn(sats.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`); // the heights are said to be true on the page already
       tick();
     }).catch(() => { if (!gone) status.set(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host })); });
   }

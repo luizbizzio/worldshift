@@ -7,7 +7,7 @@
 .mv-years { flex: 1 1 380px; min-width: 300px; box-sizing: border-box; height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 2px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); }
 .mv-years:empty { display: none; }
 .mv-range { flex: 1; accent-color: var(--pa); min-width: 60px; }
-.mv-years > :not(.mv-range) { flex: none; } /* the play button and the years keep their size on a narrow phone */
+.mv-years > :not(.mv-range, .cv-range) { flex: none; } /* the play button and the years keep their size on a narrow phone; the bar of the pandemic takes what is left */
 @media (max-width: 360px) { .mv-years { gap: 6px; } .mv-y1 { display: none; } }
 .mv-y0, .mv-y1 { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .mv-year { min-width: 56px; text-align: right; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -169,6 +169,54 @@
 .mx-toggle span { display: inline-flex; }
 .mx-toggle svg { width: 15px; height: 15px; }
 .mx .mx-toggle { display: none; }
+.mx:not(.mx-full) .mx-hud-btn { display: none; }
+/* Full screen: the frame covers the window; the choices and the time line stay on top, the legend below the map, the rest is hidden */
+html.mx-fullscreen { overflow: hidden; }
+.mx.mx-full { position: fixed; inset: 0; z-index: 90; display: grid; align-items: stretch; background: var(--bg); overflow: hidden; }
+.mx-full .mx-toggle { display: none; }
+/* the list of maps stays as its closed strip (it opens over the same place), so that the reader can go on from map to map */
+.mx.mx-full .mx-panel { top: 0; height: 100%; }
+.mx.mx-bare .mx-panel { display: none; }
+.mx.mx-bare.mx-full { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .mx.mx-full .mx-panel { display: none; } }
+.mx.mx-full .mx-main { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 10px 14px 12px; }
+.mx.mx-full .mx-bar { width: auto; margin: 0 0 6px; padding: 0; min-height: 0; order: 0; }
+.mx.mx-full .mx-title { font-size: 20px; }
+.mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { margin-bottom: 8px; min-height: 0; }
+/* a short window (a screen zoomed in, a laptop at 150%) has little height to give: there, and only there, everything above the map is made smaller */
+@media (min-width: 901px) and (max-height: 800px) {
+  .mx.mx-full .mx-main { padding: 6px 10px 8px; }
+  .mx.mx-full .mx-bar { margin-bottom: 4px; }
+  .mx.mx-full .mx-title { font-size: 15px; }
+  .mx.mx-full .mx-bar .badge, .mx.mx-full .mx-bar .mx-live { transform: scale(0.9); transform-origin: left center; }
+  .mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { gap: 4px 6px; margin-bottom: 4px; }
+}
+/* a phone keeps the size of its buttons: a finger is not a pointer */
+@media (min-width: 901px) and (max-height: 800px) {
+  .mx.mx-full .mapview .btn, .mx.mx-full .mapview .select, .mx.mx-full .mapview .input, .mx.mx-full .mapview .seg button { height: 26px; min-height: 26px; font-size: 12.5px; }
+  .mx.mx-full .mapview .select, .mx.mx-full .mapview .input { padding-top: 0; padding-bottom: 0; }
+  .mx.mx-full .mapview .btn-icon { width: 26px; padding: 0; }
+  .mx.mx-full .mapview .seg { padding: 2px; }
+  .mx.mx-full .ml-timeline .ml-year { height: 26px; }
+  .mx.mx-full .ml-timeline .mv-years { padding-top: 0; padding-bottom: 0; }
+}
+.mx.mx-full .mx-toggle { display: none !important; }
+.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips) { min-height: 0; font-size: 12.5px; }
+.mx.mx-full .map-wrap .map, .mx.mx-full .mapview > .ts-map { border-radius: 8px; }
+/* the controls hidden: the map, and the buttons on it, are all that is left */
+.mx.mx-bare .mx-bar, .mx.mx-bare .mapview > :not(.map-wrap, .au-box, .ts-map) { display: none !important; }
+.mx.mx-bare .mx-main { padding: 6px; }
+.mx.mx-full .mx-body { order: 0; flex: 1; min-height: 0; width: auto; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mx.mx-full .mapview { flex: 1; min-height: 0; display: flex; flex-flow: column nowrap; overflow: hidden; }
+.mx.mx-full .mapview > * { display: none; }
+.mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { display: flex; flex: none !important; align-self: stretch; max-width: 100%; }
+.mx.mx-full .mapview > :is(.ml-controls, .mv-controls) { justify-content: flex-start; }
+.mx.mx-full .mapview > .ml-timeline .mv-years { max-width: none; }
+.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips) { display: flex; flex: none !important; margin: 8px 0 0; }
+.mx.mx-full .mapview > :is(.map-wrap, .au-box, .ts-map) { display: flex; flex: 1 1 0 !important; min-height: 0; }
+.mx.mx-full .map-wrap .map, .mx.mx-full .mapview > .ts-map { flex: 1; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
+.mx.mx-full .map-wrap .map-svg, .mx.mx-full .ts-svg { width: 100%; height: 100%; }
+.mx.mx-full .au-box { aspect-ratio: auto; }
 .mx .ml-desc { margin: 0 0 10px; font-size: 14px; max-width: 120ch; }
 .mx .ml-desc b { color: var(--text); font-weight: 600; }
 .mx .ml-controls, .mx .mv-controls { margin-bottom: 10px; }
@@ -184,7 +232,9 @@
 /* Every map sits in the same frame: title, one row of controls, the map in its own shape (no
    empty bands beside it), then legend, description and source. The column is as wide as lets
    the map and its legend fit the height of the window, so nothing moves from map to map. */
-.mx-main { --frame: max(640px, calc((100vh - var(--topbar-h) - 190px) * 1.7354)); }
+/* never narrower than 880px where the window has the room: a short window (a laptop at 150%, a screen
+   zoomed to 200%) would otherwise squeeze the controls of a map onto two or three rows */
+.mx-main { --frame: max(880px, calc((100vh - var(--topbar-h) - 190px) * 1.7354)); }
 .mx-bar, .mx-body { width: min(100%, var(--frame)); margin-inline: auto; }
 .mx .mapview { display: flex; flex-direction: column; }
 .mx .mapview > * { order: 6; }
@@ -247,12 +297,15 @@
   .mx .mv-pick { flex: none; width: 250px; min-width: 0; }
   /* a row with a live status takes the whole width, so the status reaches its end */
   .mx .mapview > .ml-controls:has(> .ml-status) { flex: 1 1 100%; }
-  .mx .ml-controls > .ml-status { flex: 1 1 180px; flex-wrap: nowrap; }
+  /* as wide as what it holds: a lone Refresh button stays on the row of the choices when there is room */
+  .mx .ml-controls > .ml-status { flex: 1 1 240px; flex-wrap: nowrap; }
+  .mx .ml-controls > .ml-status > span { min-width: 0; }
   /* the species search keeps beside Map | Globe */
   .mx .mapview > .ml-controls:has(> .sp-box) { flex-wrap: nowrap; }
   .mx .sp-box { flex: 0 1 380px; min-width: 0; }
   .mx .mv-controls .select { flex: none; width: 166px; min-width: 0; }
-  .mx .ml-controls .sp-select { width: 200px; }
+  /* wide enough for "The most widely spoken language" in every language, which 200px cut short */
+  .mx .ml-controls .sp-select { width: auto; min-width: 200px; max-width: 300px; }
   .mx .ml-controls .btn, .mx .ml-controls .seg { flex: none; }
 }
 @media (max-width: 900px) {
@@ -431,3 +484,6 @@ div.field > .field-label { color: var(--muted); }
 .map-details .md-note { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .map-details { max-height: calc(100% - 20px); overflow-y: auto; }
 @media (max-width: 640px) { .map-details { gap: 4px; padding: 8px 10px; } .map-details .md-note { display: none; } }
+
+/* in full screen nothing scrolls, so the strip kept for the scrollbar would only show as an empty edge */
+html.mx-fullscreen { scrollbar-gutter: auto; overflow: hidden; }

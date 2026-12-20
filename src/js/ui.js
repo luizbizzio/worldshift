@@ -90,6 +90,10 @@ const P = {
   download: '<path d="M12 4v11M7 10.5 12 15.5l5-5M5 20h14"/>',
   swap: '<path d="M7 4 3.5 7.5 7 11M3.5 7.5h17M17 13l3.5 3.5L17 20M20.5 16.5h-17"/>',
   reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/>',
+  eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M2.5 12s3.5-6.5 9.5-6.5c1.7 0 3.2.5 4.5 1.2M21.5 12s-1.2 2.2-3.4 3.9M9.5 18.2c.8.2 1.6.3 2.5.3M4 4l16 16"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   warn: '<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.1"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   geography: '<path d="m3 18 6-9 4 5 3-3 5 7z"/><circle cx="16.5" cy="6.5" r="2"/>',
@@ -385,6 +389,74 @@ export function segmented(options, value, onChange, label) {
     }, dataset: { v: String(v) } }, text));
   }
   return el;
+}
+
+/** Zoom out and zoom in, side by side, for the lower corner of a map (as in Google Earth). */
+export function zoomPad(zoomIn, zoomOut) {
+  return h('div.map-zoom',
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom out'), html: icon('minus'), onclick: zoomOut }),
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom in'), html: icon('plus'), onclick: zoomIn }));
+}
+
+/**
+ * Keeps the row of choices of a map on one line on a wide screen: when a row runs onto a second line
+ * (a short window, a page zoomed to 200%, a language with long words), its widest group of three or more
+ * buttons becomes a drop-down list, then the next, until the row fits; with more room they come back.
+ * Phones keep the buttons (there the rows are meant to wrap).
+ */
+export function fitControls(root) {
+  const ROWS = '.mapview > .ml-controls, .mapview > .mv-controls';
+  const lines = (row) => {
+    let n = 0, bottom = -Infinity;
+    const boxes = [...row.children].filter((k) => !k.hidden && k.getClientRects().length).map((k) => k.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+    for (const b of boxes) { if (b.top >= bottom - 2) { n++; bottom = b.bottom; } else bottom = Math.max(bottom, b.bottom); }
+    return n;
+  };
+  const listOf = (seg) => {
+    if (seg._list) return seg._list;
+    const list = h('select.select.seg-list', { 'aria-label': seg.getAttribute('aria-label') || '', hidden: true, onchange: () => seg.querySelector(`[data-v="${CSS.escape(list.value)}"]`)?.click() },
+      [...seg.children].map((b) => h('option', { value: b.dataset.v }, b.textContent)));
+    const sync = () => { list.value = seg.querySelector('[aria-pressed="true"]')?.dataset.v ?? ''; };
+    new MutationObserver(sync).observe(seg, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+    sync();
+    seg.after(list);
+    seg._list = list;
+    return list;
+  };
+  const done = new WeakMap(); // what each row was fitted for: nothing to do while it stays the same
+  const fit = (row) => {
+    const key = `${root.clientWidth}|${row.childElementCount}|${row.textContent.length}`;
+    if (done.get(row) === key) return;
+    done.set(row, key);
+    const segs = [...row.children].filter((k) => k.classList.contains('seg') && !k.classList.contains('map-views') && k.children.length >= 3 && k.querySelector('[data-v]'));
+    for (const seg of segs) if (seg._list) { seg.hidden = false; seg._list.hidden = true; }
+    if (!matchMedia('(min-width: 901px)').matches) return;
+    const left = segs.slice().sort((a, b) => b.offsetWidth - a.offsetWidth);
+    while (lines(row) > 1 && left.length) {
+      const seg = left.shift();
+      const list = listOf(seg);
+      seg.hidden = true;
+      list.hidden = false;
+    }
+  };
+  let queued = false;
+  // the observers go with the frame once it is forgotten; the window's listener is let go when the frame has left the page
+  const off = new AbortController();
+  let shown = false;
+  const fitAll = () => {
+    queued = false;
+    if (!root.isConnected) { if (shown) off.abort(); return; }
+    shown = true;
+    root.querySelectorAll(ROWS).forEach(fit);
+  };
+  // a short wait gathers the many changes of a page being drawn into one pass (not a frame: a hidden tab draws none)
+  const later = () => { if (!queued) { queued = true; setTimeout(fitAll, 30); } };
+  const ro = new ResizeObserver(later);
+  const mo = new MutationObserver(later);
+  ro.observe(root);
+  mo.observe(root, { childList: true, subtree: true });
+  addEventListener('resize', later, { signal: off.signal });
+  later();
 }
 
 // ── Combobox (country picker / search) ────────────────────────────────────

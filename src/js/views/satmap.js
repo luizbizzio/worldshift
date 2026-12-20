@@ -122,7 +122,7 @@ export function satMap(page, route, m) {
       names.textContent = '';
       names.append(...list.map((s) => s.o.name).sort().map((n) => h('option', { value: n })));
       find.disabled = false;
-      status.set(tr('{satellites}, orbits asked for at {time} UTC.', { satellites: trn(list.length, '{n} satellite', '{n} satellites'), time: new Date(at).toISOString().slice(11, 16) }));
+      status.set(`${trn(list.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`);
       tick();
       focus.refresh();
     }).catch(() => { if (!gone) status.set(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host })); });

@@ -1,5 +1,6 @@
 import { tr, LOCALE } from './i18n.js';
 import { store } from './store.js';
+import { normalize } from './data.js';
 // Data that changes by the hour, asked for by the visitor's browser straight from the public
 // source: no server of ours in between, no key. Nothing is requested until the visitor says so,
 // and only the addresses listed here (the Content Security Policy allows their hosts).
@@ -183,17 +184,17 @@ export function findSpecies(q, byKey = false) {
     const local = mine ? ask(`${GBIF}v1/species/${k}/vernacularNames?limit=200`).then((r) => inLang(r.results, mine)[0], () => null) : Promise.resolve(null);
     return Promise.all([ask(`${GBIF}v1/species/${k}`), local]).then(([x, own]) => withRecords([clean(x, own || x.vernacularName)].filter(good)));
   }
-  const text = q.trim().toLowerCase();
+  const text = normalize(q.trim());
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
   const common = ask(`${GBIF}v1/species/search?q=${encodeURIComponent(q)}&qField=VERNACULAR&status=ACCEPTED&limit=100&datasetKey=${BACKBONE}`).then((r) => list(r.results)).catch(() => []);
   const latin = ask(`${GBIF}v1/species/suggest?q=${encodeURIComponent(q)}&limit=8&datasetKey=${BACKBONE}`).then(list).catch(() => []);
   return Promise.all([common, latin]).then(([c, l]) => {
     const rank = (x) => { const i = RANKS.indexOf(x.rank); return i < 0 ? 9 : i; };
     const ok = (x) => x.key && RANKS.includes(x.rank);
-    const exact = c.filter((x) => ok(x) && names(x).some((n) => n.toLowerCase() === text)).sort((x, y) => rank(x) - rank(y))
-      .map((x) => clean(x, names(x).find((n) => n.toLowerCase() === text)));
+    const exact = c.filter((x) => ok(x) && names(x).some((n) => normalize(n) === text)).sort((x, y) => rank(x) - rank(y))
+      .map((x) => clean(x, names(x).find((n) => normalize(n) === text)));
     const near = c.filter((x) => ok(x) && !exact.some((e) => e.key === x.key)).sort((x, y) => rank(x) - rank(y))
-      .map((x) => clean(x, (mine && inLang(x.vernacularNames, mine)[0]) || names(x).find((n) => n.toLowerCase().includes(text))));
+      .map((x) => clean(x, (mine && inLang(x.vernacularNames, mine)[0]) || names(x).find((n) => normalize(n).includes(text))));
     // a species found by its scientific name takes its common name from the other answer, when it is there
     const sci = l.filter((x) => ok(x)).map((x) => clean(x, mine && inLang(c.find((y) => y.key === x.key)?.vernacularNames, mine)[0]));
     const out = [];

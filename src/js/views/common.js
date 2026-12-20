@@ -1,5 +1,5 @@
 // Shared building blocks for views.
-import { DB, val, stats, continents, subregions, isNC } from '../data.js';
+import { DB, val, stats, continents, subregions, isNC, normalize } from '../data.js';
 import { h, icon, infoButton, yearTag, clear, combobox, ncBadge } from '../ui.js';
 import { setQuery } from '../router.js';
 import { fmtParts } from '../format.js';
@@ -63,8 +63,8 @@ export function indicatorPicker(value, onChange, { filter = () => true, extra = 
   const catOf = (id) => DB.ind[id]?.cat || 'standards';
   const nameOf = (id) => DB.ind[id]?.label || extra.find((e) => e.id === id)?.label || '';
   function source(q) {
-    const text = q.trim().toLowerCase();
-    const has = (words) => !text || words.toLowerCase().includes(text);
+    const text = normalize(q.trim());
+    const has = (words) => !text || normalize(words).includes(text);
     const group = (cat, name, items) => ({ label: name, icon: categoryMark(cat), items: items.map((i) => ({ id: i.id, label: i.label, hint: isNC(i.id) ? tr('Non-commercial') : undefined })) });
     return [
       ...DB.categories.map((c) => group(c.id, c.label, DB.indicators.filter((i) => i.cat === c.id && filter(i) && has(i.label)))),

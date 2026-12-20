@@ -1,4 +1,4 @@
-import { DB } from '../data.js';
+import { DB, normalize } from '../data.js';
 import { h, icon, toast, ncBadge, esc } from '../ui.js';
 import { number } from '../format.js';
 import { MIN_SHARED, MIN_OVERLAP } from '../engine/similarity.js';
@@ -82,7 +82,7 @@ export function render(main, route) {
   const applyFilter = () => {
     let shown = 0;
     for (const row of tbody.children) {
-      const ok = (!cat || row.dataset.cat === cat) && (!q || row.textContent.toLowerCase().includes(q));
+      const ok = (!cat || row.dataset.cat === cat) && (!q || normalize(row.textContent).includes(q));
       row.hidden = !ok;
       if (ok) shown++;
     }
@@ -90,7 +90,7 @@ export function render(main, route) {
   };
   const catalogue = h('div',
     h('div.ic-tools',
-      h('input.input', { type: 'search', placeholder: tr('Search indicators'), 'aria-label': tr('Search indicators'), oninput: (e) => { q = e.target.value.toLowerCase(); applyFilter(); } }),
+      h('input.input', { type: 'search', placeholder: tr('Search indicators'), 'aria-label': tr('Search indicators'), oninput: (e) => { q = normalize(e.target.value.trim()); applyFilter(); } }),
       h('select.select', { 'aria-label': tr('Category'), onchange: (e) => { cat = e.target.value; applyFilter(); } }, h('option', { value: '' }, tr('All categories')), DB.categories.map((c) => h('option', { value: c.id }, c.label))),
       count),
     h('div.table-wrap.ic-wrap', h('table.data.doc-table', h('thead', h('tr', h('th', tr('Indicator')), h('th', tr('Category')), h('th', tr('Source')), h('th.v', tr('Countries')))), tbody)));

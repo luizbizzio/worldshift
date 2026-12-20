@@ -3,7 +3,7 @@
 // area, and is then drawn in Mercator like everything else: it grows towards the poles and
 // shrinks towards the equator exactly as the background map is stretched.
 import { DB, mapData, val } from '../data.js';
-import { h, clear, flag, icon, countryPicker, esc } from '../ui.js';
+import { h, clear, flag, icon, countryPicker, esc, zoomPad } from '../ui.js';
 import { setQuery } from '../router.js';
 import { fmt } from '../format.js';
 import { decodePath, mercator, inverseMercator, outlineLonLat, outlineOf, moveOnSphere, ringsToPath } from '../geo.js';
@@ -71,9 +71,7 @@ export function render(page, route) {
   };
   svg.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = toMap(e); zoomAt(e.deltaY > 0 ? 1.18 : 1 / 1.18, x, y); }, { passive: false });
   const box = h('div.ts-map', svg, h('div.map-controls',
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom in'), html: icon('plus'), onclick: () => zoomAt(1 / 1.5) }),
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom out'), html: icon('minus'), onclick: () => zoomAt(1.5) }),
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => { vb = [...VB0]; applyVB(); } })));
+    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => { vb = [...VB0]; applyVB(); } })), zoomPad(() => zoomAt(1 / 1.5), () => zoomAt(1.5)));
 
   addSvgExport(box.querySelector('.map-controls'), page, () => svg, { credit: tr('Source: ') + 'Natural Earth (public domain).' }); // i18n-ignore
 

@@ -548,6 +548,35 @@ try {
   check('a hidden map list leaves a strip', await p.waitFor('(() => { const s = document.querySelector(".mx-strip").getBoundingClientRect(); return s.width > 20 && s.width < 60 && !document.querySelector(".mx-search").offsetParent; })()'));
   await p.evaluate('document.querySelector(".mx-strip").click()');
   check('the strip brings the list back', await p.waitFor('!!document.querySelector(".mx-search").offsetParent'));
+  // the search ignores accents and capitals (in every language: the same folding is used)
+  const accented = await type('Éarthqüakes');
+  check('the map panel search ignores accents and capitals', accented.includes('Earthquakes'), accented.slice(0, 4).join(', '));
+
+  // full screen: a button on the map, the address keeps it, the list stays as a closed strip, Esc leaves
+  await p.open('#/map/covid');
+  await p.waitFor('document.querySelector(".mx-full-btn") && document.querySelector(".map-views")');
+  await p.evaluate('document.querySelector(".mx-full-btn").click()');
+  check('full screen covers the window with the map, the controls and the legend', await p.waitFor('(() => { const f = document.querySelector(".mx.mx-full"); if (!f) return false; const m = document.querySelector(".map").getBoundingClientRect(); const r = f.getBoundingClientRect(); return Math.abs(r.width - document.documentElement.clientWidth) < 2 && Math.abs(r.height - innerHeight) < 2 && m.height > innerHeight * 0.5 && document.querySelector(".mapview > .ml-legend").getClientRects().length > 0 && document.querySelector(".mapview > .ml-controls").getClientRects().length > 0; })()'));
+  check('full screen is in the address and keeps the list as a closed strip', await p.waitFor('location.search.includes("full=1") && (() => { const s = document.querySelector(".mx-strip").getBoundingClientRect(); return s.width > 20 && s.width < 60; })()'));
+  check('the flat map fills the window in full screen', await p.waitFor('(() => { const m = document.querySelector(".map").getBoundingClientRect(), v = document.querySelector(".map-svg").viewBox.baseVal; return Math.abs(v.width / v.height - m.width / m.height) < 0.05; })()'));
+  await p.evaluate('document.querySelector(".map-views [data-v=globe]").click()');
+  check('switching to the globe stays in full screen', await p.waitFor('!!document.querySelector(".mx.mx-full") && location.search.includes("full=1") && location.search.includes("view=globe") && !!document.querySelector(".as-globe")'));
+  await p.evaluate('document.querySelector(".mx-hud-btn").click()');
+  check('hiding the controls leaves the map alone', await p.waitFor('!document.querySelector(".mapview > .ml-controls").offsetParent && !document.querySelector(".mx-strip").offsetParent && !!document.querySelector(".map").offsetParent'));
+  await p.evaluate('document.querySelector(".mx-hud-btn").click()');
+  await p.evaluate('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
+  check('Escape leaves full screen and takes it out of the address', await p.waitFor('!document.querySelector(".mx.mx-full") && !location.search.includes("full")'));
+
+  // a row of choices that does not fit on one line turns its widest group into a list, and back when there is room
+  await p.open('#/map/covid');
+  await p.waitFor('document.querySelector(".mapview > .ml-controls .seg")');
+  check('a row of choices that fits keeps its buttons', await p.waitFor('!document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])")'));
+  await p.evaluate('document.querySelector(".mx-body").style.width = "620px"; dispatchEvent(new Event("resize"))');
+  check('a row that would wrap turns a group of buttons into a list', await p.waitFor('(() => { const l = document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])"); return !!l && l.offsetParent && !!l.previousElementSibling.hidden; })()'));
+  await p.evaluate('document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])").value = "deaths"; document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])").dispatchEvent(new Event("change"))');
+  check('the list chooses like the buttons did', await p.waitFor('location.search.includes("by=deaths")'));
+  await p.evaluate('document.querySelector(".mx-body").style.width = ""; dispatchEvent(new Event("resize"))');
+  check('with room again the buttons come back', await p.waitFor('!document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])") && (() => { const b = document.querySelector(".mapview > .ml-controls .seg [data-v=deaths]"); return !!b.offsetParent && b.getAttribute("aria-pressed") === "true"; })()'));
   await p.open('#/map/life_exp?r=c:Africa');
   check('outside the chosen region the map is dark', await p.waitFor('(() => { const f = (id) => getComputedStyle(document.querySelector(`.map-svg .countries path[data-id="${id}"]`)).fill; return document.querySelector(".map-svg path.dim") && f("BR") === "rgb(28, 35, 46)" && f("FR") === f("BR") && f("NG") !== f("BR"); })()'));
 

@@ -1,10 +1,10 @@
 // The frame of every page under /map: a panel listing all maps (with search that also finds
 // indicators) and, beside it, the open map.
-import { DB, searchIndicators } from '../data.js';
-import { h, clear, icon, ncBadge } from '../ui.js';
+import { DB, searchIndicators, normalize } from '../data.js';
+import { h, clear, icon, ncBadge, fitControls } from '../ui.js';
 import { GROUPS, shownMaps, mapsOf } from '../maplayers.js';
 import { store } from '../store.js';
-import { globeQuery } from '../router.js';
+import { globeQuery, setQuery } from '../router.js';
 import { tr } from '../i18n.js';
 
 let scrolled = 0; // the panel keeps its place from one map to the next
@@ -70,13 +70,13 @@ export function mapShell(main, { current, title, badge = null, layers, fresh = f
 
   function fill(q) {
     clear(list);
-    const text = q.trim().toLowerCase();
+    const text = normalize(q.trim());
     if (!text) {
       list.append(...[group(tr('Countries'), catalogue()), ...GROUPS.map(([g, label]) => group(label, mapsOf(g).map(mapLink)))].filter(Boolean));
       return;
     }
-    const maps = shownMaps().filter((m) => `${m.label} ${GROUPS.find(([g]) => g === m.group)[1]}`.toLowerCase().includes(text));
-    const standards = Object.entries(layers).filter(([id, l]) => `${l.label} ${id.slice(4)}`.toLowerCase().includes(text)).map(([id, l]) => link(`#/map/${id}`, 'standards', l.label, id === current, null, 'standards'));
+    const maps = shownMaps().filter((m) => normalize(`${m.label} ${GROUPS.find(([g]) => g === m.group)[1]}`).includes(text));
+    const standards = Object.entries(layers).filter(([id, l]) => normalize(`${l.label} ${id.slice(4)}`).includes(text)).map(([id, l]) => link(`#/map/${id}`, 'standards', l.label, id === current, null, 'standards'));
     const data = searchIndicators(q, 15).filter((i) => i.rank !== false).map((i) => link(`#/map/${i.id}`, i.cat, i.label, i.id === current, ncBadge(i.id, { short: true }), i.cat));
     const found = [group(tr('Maps'), maps.map(mapLink)), group(tr('Everyday standards'), standards), group(tr('Country data'), data)].filter(Boolean);
     list.append(...(found.length ? found : [h('p.mx-none', tr('Nothing found.'))]));
@@ -98,9 +98,60 @@ export function mapShell(main, { current, title, badge = null, layers, fresh = f
   });
   panel.addEventListener('scroll', () => { scrolled = panel.scrollTop; }, { passive: true });
   fill('');
+  // the map fills the window (not the screen, as F11 does): the choices and the time line stay above it and the legend below.
+  // The two buttons sit with the others on the map; "hide" clears everything but the map. The choice is in the address (?full=1),
+  // which the links of the list and the choice of view carry along, so that the reader stays in full screen from map to map.
+  // The list of maps stays beside the map as a narrow strip, closed.
+  const isFull = () => shell.classList.contains('mx-full');
+  const refresh = () => {
+    const on = isFull(), bare = shell.classList.contains('mx-bare');
+    for (const b of shell.querySelectorAll('.mx-full-btn')) {
+      const text = on ? tr('Exit full screen') : tr('Full screen');
+      b.title = text; b.setAttribute('aria-label', text); b.setAttribute('aria-pressed', String(on)); b.innerHTML = icon(on ? 'shrink' : 'expand');
+    }
+    for (const b of shell.querySelectorAll('.mx-hud-btn')) {
+      const text = bare ? tr('Show controls') : tr('Hide controls');
+      b.title = text; b.setAttribute('aria-label', text); b.setAttribute('aria-pressed', String(bare)); b.innerHTML = icon(bare ? 'eyeoff' : 'eye');
+    }
+  };
+  const fitMaps = () => { for (const m of shell.querySelectorAll('.map')) m.dispatchEvent(new CustomEvent('ws:fill', { detail: isFull() })); };
+  const setFull = (on) => {
+    shell.classList.toggle('mx-full', on);
+    if (!on) shell.classList.remove('mx-bare');
+    document.documentElement.classList.toggle('mx-fullscreen', on);
+    // in full screen the list is the closed strip; leaving it brings back what the reader had
+    if (on) { shell.dataset.wasClosed = shell.classList.contains('mx-closed') ? '1' : ''; shell.classList.add('mx-closed'); } else if (shell.dataset.wasClosed === '') shell.classList.remove('mx-closed');
+    setQuery({ full: on ? '1' : '' });
+    sync();
+    refresh();
+    // the globe and the 3D view follow the size of their box; the flat map is cut to the shape of the window
+    requestAnimationFrame(() => { dispatchEvent(new Event('resize')); fitMaps(); });
+  };
+  const setBare = (on) => { shell.classList.toggle('mx-bare', on); refresh(); requestAnimationFrame(() => { dispatchEvent(new Event('resize')); fitMaps(); }); };
+  const button = (cls, onclick) => h('button.btn.btn-icon.btn-sm.' + cls, { type: 'button', onclick });
+  const dress = (controls) => {
+    if (controls.querySelector('.mx-full-btn')) return;
+    controls.append(button('mx-full-btn', () => setFull(!isFull())), button('mx-hud-btn', () => setBare(!shell.classList.contains('mx-bare'))));
+    refresh();
+    if (isFull()) fitMaps();
+  };
+  // the aurora is not a map made by createMap: its box has no column of buttons, so it gets one with these two
+  const dressAll = () => {
+    for (const box of body.querySelectorAll('.au-box:not(:has(.map-controls))')) box.append(h('div.map-controls'));
+    body.querySelectorAll('.map-controls').forEach(dress);
+  };
+  new MutationObserver(dressAll).observe(body, { childList: true, subtree: true });
+  dressAll();
+  const off = new AbortController();
+  addEventListener('keydown', (e) => {
+    if (!shell.isConnected) { off.abort(); if (!document.querySelector('.mx-full')) document.documentElement.classList.remove('mx-fullscreen'); return; }
+    // first in line (capture): an open country card takes the first Escape, the second one leaves full screen
+    if (e.key === 'Escape' && isFull() && !e.defaultPrevented && !shell.querySelector('.mx-card:not([hidden])')) setFull(false);
+  }, { signal: off.signal, capture: true });
   shell.append(panel, h('div.mx-main', h('div.mx-bar', toggle, h('h1.mx-title', title), badge), body));
   main.appendChild(shell);
   sync();
+  if (new URLSearchParams(location.search).get('full') === '1') setFull(true);
   // keep the panel where it was, and the open map in sight
   const wanted = scrolled;
   requestAnimationFrame(() => {
@@ -110,5 +161,6 @@ export function mapShell(main, { current, title, badge = null, layers, fresh = f
     const top = on.offsetTop - panel.offsetTop;
     if (top < panel.scrollTop || top > panel.scrollTop + panel.clientHeight - 40) panel.scrollTop = Math.max(0, top - panel.clientHeight / 2);
   });
+  fitControls(body);
   return body;
 }

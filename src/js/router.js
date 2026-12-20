@@ -109,8 +109,10 @@ export function go(view, args, query, { replace = false, silent = false } = {}) 
 /** The view of the map on screen when it is not the flat one (globe or 3D), as a query to carry to
  *  the next map: { view } or {}. A map without that view opens flat. */
 export const globeQuery = () => {
-  const view = new URLSearchParams(location.search).get('view');
-  return view === 'globe' || view === '3d' ? { view } : {};
+  const q = new URLSearchParams(location.search);
+  const view = q.get('view');
+  // full screen goes along, so that the reader who chose it stays in it from map to map
+  return { ...(view === 'globe' || view === '3d' ? { view } : {}), ...(q.get('full') === '1' ? { full: '1' } : {}) };
 };
 
 export function setQuery(patch) {

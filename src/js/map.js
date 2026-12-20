@@ -3,7 +3,7 @@
 // to select it. Countries without data are hatched, never coloured as zero.
 import { DB, mapData, shapeName } from './data.js';
 import { inverseEqualEarth } from './geo.js';
-import { h, icon, showTip, hideTip, flagHTML, esc, segmented, copyLink } from './ui.js';
+import { h, icon, showTip, hideTip, flagHTML, esc, segmented, copyLink, zoomPad } from './ui.js';
 import { embedButton } from './embed.js';
 import { globeView } from './globeview.js';
 import { setQuery } from './router.js';
@@ -101,13 +101,12 @@ export function createMap(container, opts) {
   const viewSwitch = opts.globe ? segmented([['map', tr('Map')], ['globe', tr('Globe')]], 'map', (v) => asGlobe(v === 'globe'), tr('Show as')) : null;
   viewSwitch?.classList.add('map-views');
   const controls = h('div.map-controls',
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom in'), html: icon('plus'), onclick: () => (globe ? globe.zoomBy(1.6) : zoomBy(1 / 1.6, undefined, undefined, true)) }),
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom out'), html: icon('minus'), onclick: () => (globe ? globe.zoomBy(1 / 1.6) : zoomBy(1.6, undefined, undefined, true)) }),
     h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => reset() }),
     // a map that keeps its view in the address (opts.urlView) can hand that address over
     opts.urlView && !wrap ? h('button.btn.btn-icon.btn-sm.map-share', { type: 'button', title: tr('Copy link to this view'), 'aria-label': tr('Copy link to this view'), html: icon('link'), onclick: () => { writeUrl(); copyLink(); } }) : null,
     opts.urlView && !wrap ? embedButton(writeUrl) : null);
   el.appendChild(controls);
+  el.appendChild(zoomPad(() => (globe ? globe.zoomBy(1.6) : zoomBy(1 / 1.6, undefined, undefined, true)), () => (globe ? globe.zoomBy(1 / 1.6) : zoomBy(1.6, undefined, undefined, true))));
   container.appendChild(el);
   if (viewSwitch) {
     // always the first thing of the row of controls under the title; a map without controls gets a
@@ -176,6 +175,27 @@ export function createMap(container, opts) {
     ring.setAttribute('r', (view[2] * 0.022).toFixed(1));
     if (!ring.isConnected) svgEl.appendChild(ring);
   }
+
+  // In full screen the page sends ws:fill: the first view is then cut to the shape of the window (the poles
+  // give way), so that the map fills it instead of leaving bands at its sides.
+  const BASE = [...VIEW0];
+  let fillOn = false, fitting = 0;
+  function refit() {
+    fitting = 0;
+    if (globe || !el.isConnected) return;
+    const r = el.getBoundingClientRect();
+    const ratio = fillOn && r.width && r.height ? r.width / r.height : 0;
+    if (ratio > BASE[2] / BASE[3]) { VIEW0[3] = BASE[2] / ratio; VIEW0[1] = BASE[1] + (BASE[3] - VIEW0[3]) / 2; } else { VIEW0[1] = BASE[1]; VIEW0[3] = BASE[3]; }
+    view = [...VIEW0];
+    apply();
+  }
+  const refitSoon = () => { if (!fitting) fitting = requestAnimationFrame(refit); };
+  const fitWatch = new ResizeObserver(() => { if (fillOn) refitSoon(); });
+  el.addEventListener('ws:fill', (e) => {
+    fillOn = !!e.detail;
+    if (fillOn) fitWatch.observe(el); else fitWatch.disconnect();
+    refitSoon();
+  });
 
   function apply() {
     svgEl.setAttribute('viewBox', view.map((v) => v.toFixed(1)).join(' '));
@@ -407,6 +427,7 @@ export function createMap(container, opts) {
       hideTip();
       syncUrl();
       o.onView?.(VIEW0[2] / view[2]); // back to the part the flat map shows
+      if (fillOn) refitSoon();
     }
     detail?.globe(on, VIEW0[2] / view[2], view);
     if (!on) placeScale();
@@ -432,6 +453,7 @@ export function createMap(container, opts) {
     countryAt,
     /** Is the map shown as a globe; turns the globe to a place. */
     isGlobe: () => !!globe,
+    globeLayers: () => globe?.snapshot() || [],
     showGlobe: (on) => asGlobe(!!on),
     turnTo: (lon, lat) => globe?.turnTo(lon, lat),
     /** The point the globe faces, or null on the flat map. */

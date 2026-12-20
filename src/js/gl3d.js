@@ -2,7 +2,7 @@
 // pushed out or in by a grid of heights and lit from the upper left, with country outlines over it
 // on the Earth and, if wanted, points anywhere inside or above it, or points alone. Dragging turns
 // it, the wheel and the buttons zoom, the play button spins it like the Earth.
-import { h, icon } from './ui.js';
+import { h, icon, zoomPad } from './ui.js';
 import { spinner } from './spin.js';
 import { mapData } from './data.js';
 import { loadLayer } from './maplayers.js';
@@ -355,7 +355,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
   const zoomBy = (f) => { zoom = Math.max(0.7, Math.min(5, zoom * f)); spin.hold(); later(); };
   const reset = () => { [lon0, lat0] = start; zoom = 1; spin.hold(); later(); };
   const button = (label, ic, onclick) => h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': label, html: icon(ic), onclick });
-  box.append(h('div.map-controls', button(tr('Zoom in'), 'plus', () => zoomBy(1.4)), button(tr('Zoom out'), 'minus', () => zoomBy(1 / 1.4)), button(tr('Reset view'), 'reset', reset), spin.button));
+  box.append(h('div.map-controls', button(tr('Reset view'), 'reset', reset), spin.button), zoomPad(() => zoomBy(1.4), () => zoomBy(1 / 1.4)));
   const pointers = new Map();
   let drag = null, pinch = null;
   canvas.addEventListener('pointerdown', (e) => {

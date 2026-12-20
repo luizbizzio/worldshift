@@ -91,7 +91,8 @@ function program(gl, vert, frag) {
 }
 function gpuGlobe(canvas, TW, TH) {
   let gl;
-  try { gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, alpha: true }); } catch { gl = null; }
+  // the picture is kept after it is shown, so that it can be saved as an image
+  try { gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: true }); } catch { gl = null; }
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < Math.max(TW, TH)) return null;
   const prog = program(gl, VERT, FRAG);
   if (!prog) return null;
@@ -731,6 +732,8 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
     zoomBy,
     zoomTo,
     reset: () => glide(lon0, 15, 1),
+    /** The ball and its dots, as they are on screen. */
+    snapshot() { return [canvas, dotsCanvas]; },
     turnBy: (dlon, dlat) => glide(lon0 + dlon, Math.max(-85, Math.min(85, lat0 + dlat)), zoom, 250),
     turnTo: (lon, lat) => glide(lon, Math.max(-85, Math.min(85, lat)), zoom),
     center: () => [lon0, lat0],

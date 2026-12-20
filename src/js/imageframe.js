@@ -47,8 +47,8 @@ export async function svgImage(svg, size, drop = 'title') {
   for (const img of clone.querySelectorAll('image')) {
     const url = hrefOf(img);
     if (!url || url.startsWith('data:')) continue;
-    // pictures of another site are read as pictures (the page may show them, not request them); those of this site are fetched
-    if (!pictures.has(url)) pictures.set(url, new URL(url, location.href).origin !== location.origin ? remoteDataUrl(url) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then(blobToDataUrl));
+    // pictures of another site, and those made on the page (blob:), are read as pictures (the page may show them, not request them: the policy does not let it connect to a blob:); those of this site are fetched
+    if (!pictures.has(url)) pictures.set(url, url.startsWith('blob:') || new URL(url, location.href).origin !== location.origin ? remoteDataUrl(url) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then(blobToDataUrl));
   }
   const data = new Map(await Promise.all([...pictures].map(async ([url, p]) => [url, await p])));
   for (const img of clone.querySelectorAll('image')) {

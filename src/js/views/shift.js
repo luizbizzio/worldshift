@@ -11,7 +11,7 @@ import { setTitle, tabs, sectionHead } from './common.js';
 import { shiftGuide, workYear, topicNav, visaBlock, advisoryBlock, VISA } from './guide.js';
 import { priceChart } from '../infographics.js';
 import { weekendText } from './explore.js';
-import { tr, td, LOCALE, currencyLabel } from '../i18n.js';
+import { tr, td, LOCALE, currencyLabel, languageLabel } from '../i18n.js';
 
 const O = 'var(--origin)', D = 'var(--dest)';
 
@@ -199,7 +199,7 @@ function changeCard(i, a, b) {
       body = [side(A.name, 'o', h('b', MEASURE_NAMES[i.a])), side(B.name, 'd', h('b', MEASURE_NAMES[i.b]))];
       break;
     case 'languages':
-      body = [side(A.name, 'o', h('b', list(i.a))), side(B.name, 'd', h('b', list(i.b)), i.common.length ? h('span.small', tr('Shared: {list}', { list: list(i.common) })) : null)];
+      body = [side(A.name, 'o', h('b', list(i.a.map(languageLabel)))), side(B.name, 'd', h('b', list(i.b.map(languageLabel))), i.common.length ? h('span.small', tr('Shared: {list}', { list: list(i.common.map(languageLabel)) })) : null)];
       break;
     case 'voltage':
       body = [side(A.name, 'o', h('b.big', i.a.join(' / ') + ' V')), side(B.name, 'd', h('b.big', i.b.join(' / ') + ' V'))];
@@ -248,7 +248,7 @@ function sameValue(i) {
     case 'emergency': return mainEmergency(i.a).join(', ');
     case 'address': return tr('Same field order');
     case 'direction': return i.a === 'rtl' ? tr('Right to left') : tr('Left to right');
-    case 'languages': return list(i.a);
+    case 'languages': return list(i.a.map(languageLabel));
     default: return UNIT_NAMES[i.a] || String(i.a);
   }
 }

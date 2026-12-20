@@ -14,6 +14,12 @@ function stops(gradient) {
   return found.map((m, i) => [m[1], m[2] != null && /%/.test(m[0]) ? Number(m[2]) / 100 : i / Math.max(1, found.length - 1)]);
 }
 
+/** The colour of a legend swatch: its fill, or the colour of its line when it is drawn as a line (the path of a satellite). */
+function swatchColor(el) {
+  const cs = getComputedStyle(el);
+  return /^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor) && cs.borderTopStyle !== 'none' ? cs.borderTopColor : cs.backgroundColor;
+}
+
 /** The words of a map's legend and credit, read from the page. */
 export function readPage(page) {
   const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -24,7 +30,7 @@ export function readPage(page) {
     color: getComputedStyle(k.querySelector('.ml-sw') || k).backgroundColor, label: text(k.children[1]), count: text(k.children[2]),
   }));
   // legends made of plain swatches with a text (the 3D views, the aurora) have no keys to press
-  if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .ml-keytext')) keys.push({ color: getComputedStyle(k.querySelector('.ml-sw')).backgroundColor, label: text(k), count: '' });
+  if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .ml-keytext')) keys.push({ color: swatchColor(k.querySelector('.ml-sw') || k.querySelector('i') || k), label: text(k), count: '' });
   const bar = page.querySelector('.mv-bar');
   const scale = bar ? {
     stops: stops(getComputedStyle(bar).backgroundImage || bar.style.background),
@@ -177,6 +183,23 @@ export function mapFileName(page, map) {
   return fileName(info.title, info.subtitle.split(' · '), map?.pair?.()?.map((p) => p.label), DB.byId[picked]?.name);
 }
 
+/** The globe as it is on screen (the ball and, over it, its dots), inside the frame the flat maps have. */
+async function renderGlobe(map, page) {
+  const canvas = map.el.querySelector('canvas.globe-canvas');
+  if (!canvas) throw new Error('no globe');
+  const info = readPage(page);
+  const rect = canvas.getBoundingClientRect(), k = (WIDTH - 80) / rect.width, bodyH = Math.round(rect.height * k);
+  return frame({
+    title: info.title, subtitle: info.subtitle, note: info.note, credit: info.credit, bodyH,
+    drawBody: (ctx, x, y) => {
+      ctx.fillStyle = '#0a1019'; ctx.fillRect(x, y, WIDTH - 80, bodyH);
+      for (const l of map.globeLayers()) ctx.drawImage(l, x, y, WIDTH - 80, bodyH); // in this turn, while the graphics card still holds the picture
+      ctx.strokeStyle = COLORS.line; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, WIDTH - 82, bodyH - 2);
+    },
+    legendH: legendHeight(info), drawLegend: (ctx, x, y, inner) => drawLegend(ctx, info, x, y, inner),
+  });
+}
+
 /** Puts the "save as image" button with the other controls of a map. `page` is the element that holds the map and its legend. */
 export function addExportButton(map, pageOf, pathOf) {
   const controls = map.el.querySelector('.map-controls');
@@ -186,11 +209,11 @@ export function addExportButton(map, pageOf, pathOf) {
     type: 'button', title: tr('Save the map as an image'), 'aria-label': tr('Save the map as an image'), html: icon('download'),
     onclick: async () => {
       if (busy) return;
-      if (map.isGlobe?.()) { toast(tr('Switch to the flat map to save the image')); return; }
       busy = true;
       toast(tr('Saving the image…'));
       try {
-        await savePng(await render(map, pageOf || map.el.closest('main') || document, pathOf), mapFileName(pageOf || map.el.closest('main') || document, map));
+        const page = pageOf || map.el.closest('main') || document;
+        await savePng(map.isGlobe?.() ? await renderGlobe(map, page) : await render(map, page, pathOf), mapFileName(page, map));
       } catch (error) {
         console.warn('[worldshift] the map could not be saved as an image', error);
         toast(tr('Could not save the image'));

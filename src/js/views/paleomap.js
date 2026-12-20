@@ -1,7 +1,7 @@
 // /map/paleo: the Earth over the last 540 million years, flat or as a globe, with today's outlines
 // turned back to where they were.   ?t=250 (million years ago)  &v=globe  &fossils=1  &country=BR
 import { DB } from '../data.js';
-import { h, icon, segmented } from '../ui.js';
+import { h, icon, segmented, zoomPad } from '../ui.js';
 import { setQuery } from '../router.js';
 import { loadLayer, pictureURL } from '../maplayers.js';
 import { periodOf } from '../engine/time.js';
@@ -272,10 +272,8 @@ export function paleoMap(page, route, m) {
   const spin = spinner((d) => { if (globe) { turn = [turn[0] + d, turn[1]]; paint(); } });
   spin.button.hidden = !globe;
   box.querySelector('.map').append(h('div.map-controls',
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom in'), html: icon('plus'), onclick: () => zoomBy(1.6) }),
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Zoom out'), html: icon('minus'), onclick: () => zoomBy(1 / 1.6) }),
     h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => { zoom = 1; pan = [0, 0]; view(); if (globe) { spin.hold(); turn = [0, 10]; follow(); draw(); } } }),
-    spin.button));
+    spin.button), zoomPad(() => zoomBy(1.6), () => zoomBy(1 / 1.6)));
   addCanvasExport(box.querySelector('.map-controls'), page, () => [[canvas, '']]);
 
   // the globe is turned by dragging, or with the arrow keys; an enlarged flat map is moved
