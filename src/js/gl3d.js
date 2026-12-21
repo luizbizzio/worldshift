@@ -7,6 +7,7 @@ import { spinner } from './spin.js';
 import { mapData } from './data.js';
 import { loadLayer } from './maplayers.js';
 import { tr } from './i18n.js';
+import { mapScale, unitScale } from './mapscale.js';
 
 const RAD = Math.PI / 180;
 const FOCAL = 3.73, DISTANCE = 5.2, REACH = 1.25; // a ball of radius 1.25 fills nine tenths of the height
@@ -95,7 +96,7 @@ export const direction = (lat, lon) => [Math.cos(lat * RAD) * Math.sin(lon * RAD
  * earth: false for a ball without the countries (or no ball at all); land: a colour the countries
  * are filled with; label: what the picture is, for screen readers.
  */
-export function scene3d(box, { translucent = false, start = [-20, 20], onPoint = null, onLeave = null, onRender = null, earth = true, land = '', label = tr('The Earth in 3D') } = {}) {
+export function scene3d(box, { translucent = false, start = [-20, 20], onPoint = null, onLeave = null, onRender = null, onClose = null, span = null, maxZoom = 5, earth = true, radius: bodyKm = earth ? 6371 : 0, land = '', label = tr('The Earth in 3D') } = {}) {
   const canvas = h('canvas.td-canvas', { tabindex: '0', role: 'img', 'aria-label': tr('{label}. Drag to turn it, or use the arrow keys.', { label }) });
   let gl = null;
   try { gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); } catch { gl = null; }
@@ -205,6 +206,10 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     const fy = FOCAL * zoom * Math.min(1, aspect);
     return [fy / aspect, fy];
   }
+  // the scale and the coordinates of the pointer, in the lower left corner: only where the ball is a body with a size
+  const ruler = bodyKm ? mapScale(box) : null;
+  // or a scale of points in space: span = { per: units in one unit of the picture, pick(longest) }
+  const measure = span ? unitScale(box, span.pick) : null;
   function render() {
     if (gone) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -265,6 +270,12 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
       drawPoints();
     }
     gl.bindVertexArray(null);
+    // the scale where the ball faces the reader: kilometres of the body to a pixel of the screen
+    if (ruler) ruler.set((bodyKm * (distance() - 1)) / ((lens()[0] * canvas.clientWidth) / 2));
+    // measured at the middle of the picture, where the points turn about
+    if (measure) measure.set((span.per * distance()) / ((lens()[0] * canvas.clientWidth) / 2));
+    // the first time the visitor comes close, whoever asked for the picture can bring a sharper one
+    if (onClose && zoom > 1.6) { const tell = onClose; onClose = null; tell(gl.getParameter(gl.MAX_TEXTURE_SIZE)); }
     onRender?.();
   }
   const later = () => { frame ||= requestAnimationFrame(() => { frame = 0; render(); }); };
@@ -352,10 +363,29 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
 
   // ── turning and zooming ──
   const spin = spinner((d) => { lon0 += d; render(); });
-  const zoomBy = (f) => { zoom = Math.max(0.7, Math.min(5, zoom * f)); spin.hold(); later(); };
-  const reset = () => { [lon0, lat0] = start; zoom = 1; spin.hold(); later(); };
+  let flight = 0;
+  const land_ = () => { cancelAnimationFrame(flight); flight = 0; };
+  const clamp = (z) => Math.max(0.7, Math.min(maxZoom, z));
+  // a scene that goes very deep (from the stars down to the Earth) takes longer steps
+  const deep = maxZoom > 100;
+  const zoomBy = (f) => { land_(); zoom = clamp(zoom * f); spin.hold(); later(); };
+  /** Glides to a zoom, by equal ratios in equal times, so that no part of a long way rushes past. */
+  function zoomTo(target) {
+    land_();
+    spin.hold();
+    const from = Math.log(zoom), to = Math.log(clamp(target)), began = performance.now();
+    const time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900 + 320 * Math.abs(to - from);
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - began) / time));
+      zoom = Math.exp(from + (to - from) * t * t * (3 - 2 * t));
+      later();
+      flight = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    flight = requestAnimationFrame(step);
+  }
+  const reset = () => { land_(); [lon0, lat0] = start; zoom = 1; spin.hold(); later(); };
   const button = (label, ic, onclick) => h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': label, html: icon(ic), onclick });
-  box.append(h('div.map-controls', button(tr('Reset view'), 'reset', reset), spin.button), zoomPad(() => zoomBy(1.4), () => zoomBy(1 / 1.4)));
+  box.append(h('div.map-controls', button(tr('Reset view'), 'reset', reset), spin.button), zoomPad(() => zoomBy(deep ? 2.5 : 1.4), () => zoomBy(deep ? 1 / 2.5 : 1 / 1.4)));
   const pointers = new Map();
   let drag = null, pinch = null;
   canvas.addEventListener('pointerdown', (e) => {
@@ -367,15 +397,20 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     onLeave?.();
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!pointers.has(e.pointerId)) { onPoint?.(e); return; }
+    if (!pointers.has(e.pointerId)) {
+      if (ruler && e.pointerType !== 'touch') { const at = pick(e); if (at) ruler.coords.set(at.lat, at.lon); else ruler.coords.clear(); }
+      onPoint?.(e);
+      return;
+    }
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
     if (pinch && pointers.size === 2) {
       const [p, q] = [...pointers.values()];
-      zoom = Math.max(0.7, Math.min(5, (pinch.zoom * Math.hypot(p[0] - q[0], p[1] - q[1])) / Math.max(1, pinch.d)));
+      land_();
+      zoom = clamp(pinch.zoom * (Math.hypot(p[0] - q[0], p[1] - q[1]) / Math.max(1, pinch.d)) ** (deep ? 4 : 1));
       later();
       return;
     }
-    const per = (180 / Math.max(200, canvas.clientHeight)) * (0.75 / zoom);
+    const per = (180 / Math.max(200, canvas.clientHeight)) * (0.75 / (deep ? 1 : zoom));
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
     lon0 = drag.lon - dx * per;
@@ -390,8 +425,8 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
   };
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('pointerleave', () => onLeave?.());
-  canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1 / 1.12 : 1.12); }, { passive: false });
+  canvas.addEventListener('pointerleave', () => { ruler?.coords.clear(); onLeave?.(); });
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); const f = deep ? 1.3 : 1.12; zoomBy(e.deltaY > 0 ? 1 / f : f); }, { passive: false });
   canvas.addEventListener('keydown', (e) => {
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!d) { if (e.key === '+' || e.key === '=') zoomBy(1.2); else if (e.key === '-') zoomBy(1 / 1.2); return; }
@@ -409,6 +444,8 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     points,
     scale(v) { k = v; later(); },
     frame(radius) { reach = Math.max(REACH, radius); later(); },
+    zoomTo,
+    get zoom() { return zoom; },
     turnTo(lon, lat) { [lon0, lat0] = [lon, Math.max(-89, Math.min(89, lat))]; spin.hold(); later(); },
     screen,
     pick,
@@ -416,6 +453,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     destroy() {
       gone = true;
       cancelAnimationFrame(frame);
+      land_();
       ro.disconnect();
       spin.stop();
       gl.getExtension('WEBGL_lose_context')?.loseContext();

@@ -461,6 +461,9 @@ div.field > .field-label { color: var(--muted); }
 /* the scale of a map, in the lower left corner (src/js/mapscale.js) */
 .map-scale { position: absolute; left: 10px; bottom: 8px; z-index: 1; display: flex; flex-direction: column; gap: 3px; pointer-events: none; font-size: 11px; line-height: 1.2; color: #dbe4ee; text-shadow: 0 0 3px #070b11, 0 0 3px #070b11, 0 0 2px #070b11; }
 .map-scale[hidden], .map-static .map-scale { display: none; }
+/* the coordinates of the pointer, over the scale (a 3D view has them alone in the corner) */
+.ms-coords { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-coords[hidden] { display: none; }
 .ms-bar { box-sizing: border-box; padding: 0 0 1px 4px; border: 1.5px solid #dbe4ee; border-top: 0; white-space: nowrap; min-width: 24px; filter: drop-shadow(0 0 1.5px #070b11); }
 /* what a map adds as it is enlarged (src/js/mapdetail.js): sharper countries, then the parts the visitor switches on */
 .map-svg:not(.hires) .hi { display: none !important; }

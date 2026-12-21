@@ -562,18 +562,39 @@ const SOURCES = {
     saveManifest();
   },
   // heights of the Moon (LRO LOLA) and of Mars (MGS MOLA), 16 pixels per degree, the official names
-  // of their features, and a picture of each surface (NASA, public domain)
+  // of their features, and a picture of each surface (NASA, public domain); the same for Mercury (MESSENGER)
   async planets() {
     const pds = 'https://pds-geosciences.wustl.edu';
     for (const ext of ['img', 'lbl']) {
       await get('planets', `moon.${ext}`, `${pds}/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.${ext}`);
       await get('planets', `mars.${ext}`, `${pds}/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.${ext}`);
     }
-    for (const body of ['moon', 'mars']) await get('planets', `${body}-names.zip`, `https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/${body.toUpperCase()}_nomenclature_center_pts.zip`);
+    for (const body of ['moon', 'mars', 'mercury', 'venus']) await get('planets', `${body}-names.zip`, `https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/${body.toUpperCase()}_nomenclature_center_pts.zip`);
     await get('planets', 'moon-photo.tif', 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif');
     // the Viking colour mosaic of Mars as NASA's Solar System Treks cuts it: 16 by 8 tiles make 4096 by 2048
     const tiles = 'https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/3';
     for (let row = 0; row < 8; row++) for (let col = 0; col < 16; col++) await get('planets', `mars-photo/${row}-${col}.jpg`, `${tiles}/${row}/${col}.jpg`);
+    await get('planets', 'mercury-dem.tif', 'https://planetarymaps.usgs.gov/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif');
+    const messenger = 'https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_EnhancedColor_Mosaic_Global_665m/1.0.0/default/default028mm/3';
+    for (let row = 0; row < 8; row++) for (let col = 0; col < 16; col++) await get('planets', `mercury-photo/${row}-${col}.jpg`, `${messenger}/${row}/${col}.jpg`);
+    // twice as sharp, for when the visitor comes close: the fourth level of the same tiles (32 by 16)
+    await get('planets', 'moon-photo-8k.tif', 'https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_poles_8k.tif');
+    const grey = 'https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm';
+    for (let row = 0; row < 8; row++) for (let col = 0; col < 16; col++) await get('planets', `mercury-grey/${row}-${col}.jpg`, `${grey}/3/${row}/${col}.jpg`);
+    for (const [folder, base] of [['mars-photo-sharp', tiles.replace(/\/3$/, '/4')], ['mercury-grey-sharp', `${grey}/4`], ['mercury-photo-sharp', messenger.replace(/\/3$/, '/4')]]) {
+      for (let row = 0; row < 16; row++) for (let col = 0; col < 32; col++) await get('planets', `${folder}/${row}-${col}.jpg`, `${base}/${row}/${col}.jpg`);
+    }
+    // Venus: the Magellan topography and radar mosaic
+    await get('planets', 'venus-dem.tif', 'https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif');
+    const radar = 'https://trek.nasa.gov/tiles/Venus/EQ/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m/1.0.0/default/default028mm';
+    for (const [folder, level, rows] of [['venus-radar', 3, 8], ['venus-radar-sharp', 4, 16]]) {
+      for (let row = 0; row < rows; row++) for (let col = 0; col < rows * 2; col++) await get('planets', `${folder}/${row}-${col}.png`, `${radar}/${level}/${row}/${col}.png`);
+    }
+    // Saturn: the measured density of its rings and a natural colour picture for their colours
+    const rss = 'https://pds-rings.seti.org/holdings/volumes/CORSS_8xxx/CORSS_8001/data/Rev007/Rev007E/Rev007E_RSS_2005_123_X43_E/RSS_2005_123_X43_E_TAU_10KM';
+    await get('planets', 'saturn/rings-e.tab', `${rss}.TAB`);
+    await get('planets', 'saturn/rings-e.lbl', `${rss}.LBL`);
+    await get('planets', 'saturn/portrait.jpg', 'https://images-assets.nasa.gov/image/PIA06193/PIA06193~large.jpg');
     const py = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
     execFileSync(py, [path.join(ROOT, 'scripts', 'python', 'build_planets.py')], { stdio: 'inherit' });
   },

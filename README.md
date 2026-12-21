@@ -60,7 +60,7 @@ It is a static website: no backend, no accounts, no advertising and no cookies. 
 | Transport and infrastructure | shipping routes, airports, skyscrapers, metro systems, radio stations, data centers, railways |
 | Energy and industry | power plants by fuel, coal mines, pipelines, steel and cement plants, critical minerals |
 | Earth history | the continents over 540 million years, states and civilizations since 3400 BCE, fossils |
-| Sky and space | solar eclipses to 2100, satellites, the Moon, Mars and nearby stars, launch sites |
+| Sky and space | solar eclipses to 2100, satellites, the Moon, Mercury, Venus, Mars and Saturn in 3D, nearby stars, launch sites |
 | Tools | the true size of countries, antipodes |
 
 Live maps contact their source only after the visitor presses “Load live data”.

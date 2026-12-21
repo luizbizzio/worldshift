@@ -8,6 +8,7 @@ import { number, compact } from '../format.js';
 import { pictureURL } from '../maplayers.js';
 import { scene3d } from '../gl3d.js';
 import { quakes, shaking, satellites, planet, stars } from './space3d.js';
+import { saturn } from './saturn.js';
 import { hex, ramp, bar, slider, within, loadGrid, nodeAt, place, frame, failed, reader, nodesOfPicture, NODES, drape, small } from './threekit.js';
 import { tr } from '../i18n.js';
 
@@ -142,5 +143,5 @@ function people(page, route, m) {
 }
 
 export function threeMap(page, route, m) {
-  return ({ geoid, relief, people, quakes, hazard: shaking, satellites, moon: planet, mars: planet, stars3d: stars })[m.scene || m.id](page, route, m);
+  return ({ geoid, relief, people, quakes, hazard: shaking, satellites, moon: planet, mars: planet, mercury: planet, venus: planet, saturn, stars3d: stars })[m.scene || m.id](page, route, m);
 }

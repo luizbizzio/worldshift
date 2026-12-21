@@ -243,6 +243,9 @@ const ROUTES = [
   ['#/map/quakes3d', 'location.pathname === "/maps/earthquakes" && /view=3d/.test(location.search) && document.querySelector(".map-3d")'],
   ['#/map/moon', 'document.querySelector(".ml-state")?.textContent === "" && (document.querySelectorAll(".td-label").length >= 5 || document.querySelector(".td-none"))'],
   ['#/map/moon?look=height', 'document.querySelector(".ml-state")?.textContent === "" && (document.querySelector(".map-legend:not([hidden]) .mv-bar") || document.querySelector(".td-none"))'],
+  ['#/map/mercury', '/Caloris|Borealis/.test(document.querySelector(".td-pick select")?.textContent || "")'],
+  ['#/map/venus', '/Ishtar|Aphrodite|Maxwell/.test(document.querySelector(".td-pick select")?.textContent || "")'],
+  ['#/map/saturn', 'document.querySelectorAll(".td-label").length === 9 && !!document.querySelector(".td-canvas")'],
   ['#/map/mars?x=1', 'document.querySelector(".ml-state")?.textContent === "" && (/Olympus|Valles|Hellas/.test(document.querySelector(".td-pick select")?.textContent || "") || document.querySelector(".td-none"))'],
   ['#/map/stars3d?r=5', 'document.querySelector(".ml-state")?.textContent === "" && (/Sun/.test(document.querySelector(".td-labels")?.textContent || "") && /stars/.test(document.querySelector(".ml-legend").textContent) || document.querySelector(".td-none"))'],
   ['#/map/orbits?view=3d', 'document.querySelector(".ml-gate button") && document.querySelector(".map-3d")'],
@@ -566,6 +569,14 @@ try {
   await p.evaluate('document.querySelector(".mx-hud-btn").click()');
   await p.evaluate('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
   check('Escape leaves full screen and takes it out of the address', await p.waitFor('!document.querySelector(".mx.mx-full") && !location.search.includes("full")'));
+
+  // the coordinates of the pointer in the corner, over the scale
+  await p.open('#/map/covid');
+  await p.waitFor('document.querySelector(".map-svg .countries path")');
+  await p.evaluate('(() => { const s = document.querySelector(".map-svg"), r = s.getBoundingClientRect(); s.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerType: "mouse", bubbles: true })); })()');
+  check('the flat map writes the coordinates under the pointer', await p.waitFor('(() => { const c = document.querySelector(".ms-coords"); return !!c && !c.hidden && /^-?\\d+\\.\\d{2}°, -?\\d+\\.\\d{2}°$/.test(c.textContent); })()'));
+  await p.evaluate('document.querySelector(".map-svg").dispatchEvent(new PointerEvent("pointerleave"))');
+  check('the coordinates go when the pointer leaves', await p.waitFor('document.querySelector(".ms-coords").hidden'));
 
   // a row of choices that does not fit on one line turns its widest group into a list, and back when there is room
   await p.open('#/map/covid');

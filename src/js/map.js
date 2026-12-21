@@ -134,6 +134,12 @@ export function createMap(container, opts) {
   // the scale in the lower left corner (opts.scale: false where the map is not of places on Earth)
   const scale = opts.globe && opts.scale !== false && !opts.static ? mapScale(el) : null;
   let scaleSoon = 0;
+  /** The coordinates of a point of the map (map units) in the corner, over the scale; nothing where the map has no place. */
+  const showCoords = (x, y) => {
+    if (!scale) return;
+    const [lon, lat] = unproject(((x % W) + W) % W, y, W, H);
+    scale.coords.set(lat, lon);
+  };
   /** The scale of the flat map, after the view stops changing for a frame. */
   function placeScale() {
     if (!scale || globe || scaleSoon) return;
@@ -330,6 +336,7 @@ export function createMap(container, opts) {
         return;
       }
     }
+    if (scale && e.pointerType !== 'touch') { const [x, y] = toSvg(e.clientX, e.clientY); showCoords(x, y); }
     const id = e.target?.dataset?.id;
     if (o.probe || (id && o.tip)) {
       const content = o.probe ? probeAt(e, id) : o.tip(id);
@@ -342,7 +349,7 @@ export function createMap(container, opts) {
   let hoverId = null;
   function probeAt(e, id) { const [x, y, scale] = toSvg(e.clientX, e.clientY); return o.probe(x, y, id || null, scale); }
   function clearHover() { hideTip(); o.onLeave?.(); if (hoverId) for (const p of paths.get(hoverId) || []) p.classList.remove('hover'); hoverId = null; }
-  svgEl.addEventListener('pointerleave', clearHover);
+  svgEl.addEventListener('pointerleave', () => { clearHover(); scale?.coords.clear(); });
   const end = (e) => {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch0 = null;
@@ -398,6 +405,7 @@ export function createMap(container, opts) {
   // the globe answers the pointer with points of this map
   const hit = {
     probe(x, y, scale, cx, cy) {
+      showCoords(x, y);
       const id = countryAt(x, y);
       const content = o.probe ? o.probe(x, y, id, scale) : id && o.tip ? o.tip(id) : null;
       if (content) showTip(content, cx, cy); else hideTip();
@@ -408,7 +416,7 @@ export function createMap(container, opts) {
       if (id && o.onSelect) o.onSelect(id);
       if (o.probe && pointerType === 'touch') { const c = o.probe(x, y, id, scale); if (c) showTip(c, cx, cy); }
     },
-    leave() { hideTip(); o.onLeave?.(); },
+    leave() { hideTip(); o.onLeave?.(); scale?.coords.clear(); },
   };
   function asGlobe(on) {
     if (!opts.globe || !!globe === on) return;

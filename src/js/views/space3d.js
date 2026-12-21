@@ -1,5 +1,5 @@
 // More 3D maps: the third view (?view=3d) of the earthquakes (with the plates that sink), of the
-// earthquake hazard and of the satellites; the Moon and Mars (/map/moon, /map/mars) and the
+// earthquake hazard and of the satellites; the Moon, Mars, Mercury and Venus (/map/moon, /map/mars, /map/mercury, /map/venus) and the
 // stars near the Sun (/map/stars3d).
 //   ?x= exaggeration  ?plates=1  ?p=week ?mag=7  ?g= satellite list  ?r= radius of the stars
 import { DB } from '../data.js';
@@ -10,6 +10,8 @@ import { loadLayer, loadPoints, pictureURL, assetURL, PGA } from '../maplayers.j
 import { loadFeed } from '../live.js';
 import { PERIODS } from './quakeperiods.js';
 import { scene3d, direction } from '../gl3d.js';
+import { nice } from '../mapscale.js';
+import { bodyFacts } from './bodyfacts.js';
 import { orbitOf, positionOf, minutes } from '../engine/satellite.js';
 import { geodetic } from '../engine/orbit.js';
 import { layerTip } from './layermap.js';
@@ -261,6 +263,9 @@ export function satellites(page, route, m) {
 const BODIES = {
   moon: { grid: 'moon', radius: 1737.4, start: [0, 8], name: tr('The Moon'), first: [tr('Statio Tranquillitatis'), tr('Mare Imbrium'), tr('Tycho'), tr('Copernicus'), tr('Mare Crisium'), tr('Oceanus Procellarum')], from: tr('from the mean radius'), above: (m) => tr('{m} m above the mean radius', { m }), below: (m) => tr('{m} m below the mean radius', { m }), ticks: [-8000, -4000, 0, 4000, 8000] },
   mars: { grid: 'mars', radius: 3389.5, start: [-100, 5], name: tr('Mars'), first: [tr('Olympus Mons'), tr('Valles Marineris'), tr('Hellas Planitia'), tr('Jezero'), tr('Gale'), tr('Elysium Mons'), tr('Arsia Mons'), tr('Argyre Planitia'), tr('Utopia Planitia'), tr('Syrtis Major Planum')], from: tr('from the level surface of Mars'), above: (m) => tr('{m} m above the level surface of Mars', { m }), below: (m) => tr('{m} m below the level surface of Mars', { m }), ticks: [-5000, 0, 5000, 10000, 20000] },
+  // (the names of the features are official Latin ones, the same in every language)
+  mercury: { grid: 'mercury', radius: 2439.4, start: [160, 20], name: tr('Mercury'), first: ['Caloris Planitia', 'Borealis Planitia', 'Rachmaninoff', 'Rembrandt', 'Beethoven', 'Tolstoj', 'Kuiper', 'Caloris Montes'], from: tr('from the mean radius'), above: (m) => tr('{m} m above the mean radius', { m }), below: (m) => tr('{m} m below the mean radius', { m }), ticks: [-4000, -2000, 0, 2000, 4000] }, // i18n-ignore
+  venus: { grid: 'venus', radius: 6051.8, start: [40, 30], name: tr('Venus'), first: ['Maxwell Montes', 'Ishtar Terra', 'Aphrodite Terra', 'Lada Terra', 'Beta Regio', 'Atalanta Planitia', 'Maat Mons', 'Sif Mons', 'Alpha Regio'], from: tr('from the mean radius'), above: (m) => tr('{m} m above the mean radius', { m }), below: (m) => tr('{m} m below the mean radius', { m }), ticks: [-2000, 0, 3000, 6000, 9000] }, // i18n-ignore
 };
 const KINDS = { Statio: tr('Landing place'), Mare: tr('Sea of lava'), Oceanus: tr('Ocean of lava'), Crater: tr('Crater'), Mons: tr('Mountain'), Vallis: tr('Valley'), Planitia: tr('Plain'), Planum: tr('Plateau'), Terra: tr('Highland'), Rima: tr('Channel'), Chasma: tr('Canyon'), Patera: tr('Volcanic hollow'), Tholus: tr('Dome'), Fossa: tr('Trench'), Mensa: tr('Table mountain'), Chaos: tr('Broken ground'), Rupes: tr('Cliff'), Dorsum: tr('Ridge'), Catena: tr('Chain of craters'), Lacus: tr('Lake of lava'), Sinus: tr('Bay of lava'), Palus: tr('Marsh of lava') };
 
@@ -268,24 +273,29 @@ export function planet(page, route, m) {
   const body = BODIES[m.id];
   let times = within(route.query.x, 1, 20, 8), scene = null, grid = null, names = [], gone = false;
   const picker = h('span.td-pick');
-  let look = route.query.look === 'height' ? 'height' : 'photo';
+  // Mercury has a second photograph, its colours enhanced to tell the rocks apart
+  const kinds = [['photo', m.id === 'venus' ? tr('Radar') : tr('Photo')], ...(m.id === 'mercury' ? [['rocks', tr('Rocks')]] : []), ['height', tr('Height colours')]];
+  let look = kinds.some(([v]) => v === route.query.look) ? route.query.look : 'photo';
+  let sharp = false; // the finer photographs, once the visitor has come close
   const legend = h('div.map-legend');
-  const looks = segmented([['photo', tr('Photo')], ['height', tr('Height colours')]], look, (v) => { look = v; setQuery({ look: v === 'photo' ? '' : v }); paint(); }, tr('Surface'));
+  const looks = segmented(kinds, look, (v) => { look = v; setQuery({ look: v === 'photo' ? '' : v }); paint(); }, tr('Surface'));
   const { box, state } = frame(page, m, [looks, picker, slider(tr('Heights exaggerated'), { min: 1, max: 20, step: 1, value: times }, (v) => (v === 1 ? tr('True to scale') : tr('{a} times', { a: v })),
     (v) => { times = v; scene?.scale(times / (body.radius * 1000)); mark(); }, (v) => setQuery({ x: v === 8 ? '' : v }))], legend);
+  legend.after(bodyFacts(m.id));
+  state.textContent = ''; // the ball comes with its picture in a moment: only a failure is worth a line
   const pictures = {};
+  const load = (want) => (pictures[want] ||= new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => { delete pictures[want]; fail(new Error(want)); };
+    img.src = assetURL(`${body.grid}-${want}.webp`);
+  }));
   /** The photograph, or the heights in colour with their finer shading. */
   function paint() {
     legend.hidden = look !== 'height';
     if (!scene) return;
-    const want = look;
-    pictures[want] ||= new Promise((ok, fail) => {
-      const img = new Image();
-      img.onload = () => ok(img);
-      img.onerror = () => { delete pictures[want]; fail(new Error(want)); };
-      img.src = assetURL(`${body.grid}-${want}.webp`);
-    });
-    pictures[want].then((img) => { if (!gone && look === want) { scene.picture(img); state.textContent = ''; } }).catch(() => { if (!gone) failed(state)(); });
+    const want = sharp && look !== 'height' ? `${look}-sharp` : look, asked = look;
+    load(want).then((img) => { if (!gone && look === asked && (sharp || want === asked)) { scene.picture(img); state.textContent = ''; } }).catch(() => { if (!gone) failed(state)(); });
   }
   const lift = (lat, lon) => 1 + (grid ? (nodeAt(grid, grid.heights, lat, lon) * times) / (body.radius * 1000) : 0);
   const spot = (n) => direction(n.lat, n.lon).map((v) => v * (lift(n.lat, n.lon) + 0.012));
@@ -300,7 +310,9 @@ export function planet(page, route, m) {
     }
     return best;
   };
-  scene = scene3d(box, { start: body.start, earth: false, label: tr('{name} in 3D', { name: body.name }), onRender: () => overlay.place(), ...reader(() => scene, (at) => {
+  scene = scene3d(box, { start: body.start, earth: false, radius: body.radius,
+    // not on a phone or a card that cannot hold a picture of 8192 pixels
+    onClose: (most) => { if (most >= 8192 && !matchMedia('(max-width: 900px)').matches) { sharp = true; paint(); } }, label: tr('{name} in 3D', { name: body.name }), onRender: () => overlay.place(), ...reader(() => scene, (at) => {
     if (!grid) return null;
     const v = nodeAt(grid, grid.heights, at.lat, at.lon), n = feature(at);
     const m10 = number(Math.abs(Math.round(v / 10) * 10));
@@ -318,7 +330,9 @@ export function planet(page, route, m) {
     }
     overlay.set(chosen.map((n) => ({ at: spot(n), text: n.name })));
   }
-  Promise.all([loadGrid(body.grid, 'planets'), loadLayer(`${body.grid}-names`)]).then(([g, found]) => {
+  Promise.all([loadGrid(body.grid, 'planets'), loadLayer(`${body.grid}-names`),
+    // the first picture too: the ball is not shown in the plain colours of its heights and then changed
+    load(look).catch(() => {})]).then(([g, found]) => {
     if (gone) return;
     clear(legend);
     legend.append(...bar(g.ramp, body.ticks, tr('metres {from}', { from: body.from }), [tr('feet {from}', { from: body.from }), 3.28084]).childNodes);
@@ -349,25 +363,73 @@ const RADII = [['5', tr('Within 16 light-years')], ['', tr('Within 33')], ['25',
 // the colour of a star by its colour index B−V: blue and hot to orange-red and cool
 const BV = [[-0.3, '#9bb2ff'], [0, '#cad8ff'], [0.4, '#f8f7ff'], [0.65, '#fff1df'], [1, '#ffd9a8'], [1.4, '#ffbd7a'], [2, '#ff9a5c']];
 
+const AU = 1 / 206265; // the distance from the Earth to the Sun, in parsecs
+// the lengths of light the scale of the stars may be written in, in light-years
+const LIGHT = [
+  [1, (n) => trn(n, '{n} light-year', '{n} light-years')],
+  [1 / 365.25, (n) => trn(n, '{n} light-day', '{n} light-days')],
+  [1 / 8766, (n) => trn(n, '{n} light-hour', '{n} light-hours')],
+  [1 / 525960, (n) => trn(n, '{n} light-minute', '{n} light-minutes')],
+];
+function lightBar(longest) {
+  const [size, say] = LIGHT.find(([s]) => longest >= s) || LIGHT.at(-1);
+  const n = nice(longest / size);
+  return { length: n * size, text: say(n) };
+}
+
+/** Where the Earth is seen from the Sun at an ecliptic longitude of the Sun (radians), in the axes of the picture. */
+function earthAt(sun, far) {
+  const tilt = 23.439 * (Math.PI / 180);
+  return [-Math.sin(sun) * Math.cos(tilt) * far, -Math.sin(sun) * Math.sin(tilt) * far, -Math.cos(sun) * far];
+}
+/** The ecliptic longitude of the Sun today, to a hundredth of a degree. */
+function sunToday(date = new Date()) {
+  const days = date.getTime() / 86400000 - 10957.5, rad = Math.PI / 180, g = (357.528 + 0.9856003 * days) * rad;
+  return (280.46 + 0.9856474 * days + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+}
+
 export function stars(page, route, m) {
   const chosen = ['5', '25'].includes(route.query.r) ? route.query.r : '';
   const parsecs = Number(chosen || 10);
   let scene = null, shown = [], gone = false;
   const legend = h('div.ml-legend');
   const choose = segmented(RADII, chosen, (r) => go('map', ['stars3d'], { r }, { replace: true }), tr('How far out'));
-  const { box, state } = frame(page, m, [choose], legend);
+  const unit = 1.18 / parsecs; // parsecs to the units of the picture
+  const far = AU * unit, atEarth = 0.836 / far; // the zoom at which the Earth's orbit fills the picture well
+  let view = 'stars', apart = null;
+  const views = h('span');
+  const chooseView = () => { clear(views); views.append(segmented([['stars', tr('The stars')], ['earth', tr('The Earth')]], view, (v) => { view = v; scene?.zoomTo(v === 'earth' ? atEarth : 1); }, tr('Fly to'))); };
+  chooseView();
+  const { box, state } = frame(page, m, [choose, views], legend);
+  state.textContent = ''; // drawn in a moment: only a failure is worth a line
   const overlay = labels(() => scene);
-  scene = scene3d(box, { start: [25, 22], earth: false, label: tr('The stars near the Sun in 3D'), onRender: () => overlay.place(),
+  const sun = { at: [0, 0, 0], size: 12, colour: [255, 214, 90], star: { name: tr('The Sun'), sun: true } };
+  // the Earth at its true place today: from among the stars it is one point with the Sun
+  const earth = { at: earthAt(sunToday(), far), size: 5, colour: [86, 156, 255], star: { name: tr('The Earth'), earth: true } };
+  let named = [];
+  /** One name for the two while they are one point, two names once the zoom has parted them. */
+  function placeLabels() {
+    if (!scene) return;
+    const [ax, ay] = scene.screen(sun.at), [bx, by] = scene.screen(earth.at);
+    const now = scene.zoom > atEarth / 40 && Math.hypot(ax - bx, ay - by) > 8;
+    if (now !== apart) {
+      apart = now;
+      overlay.set([...(now ? [{ at: sun.at, text: tr('Sun') }, { at: earth.at, text: tr('Earth') }] : [{ at: sun.at, text: tr('Sun and Earth') }]), ...named]);
+    }
+    overlay.place();
+  }
+  scene = scene3d(box, { start: [25, 22], earth: false, label: tr('The stars near the Sun in 3D'),
+    span: { per: LY / unit, pick: lightBar }, onRender: placeLabels, maxZoom: atEarth * 3,
     onPoint: (e) => {
       const p = scene && under(scene, box, shown, e);
       if (!p?.star) { hideTip(); return; }
       const s = p.star;
-      showTip(layerTip({ title: s.name || tr('A star without a name'), lines: s.sun ? [tr('Our own star, at the centre')] : [tr('{LY} light-years away', { LY: number(s.dist * LY, 1) }), s.where ? tr('In {where}', { where: s.where }) : null, s.spect ? tr('Spectral type {spect}', { spect: s.spect }) : null, s.mag <= 6 ? tr('Seen with the naked eye') : tr('Needs a telescope or binoculars')] }), e.clientX, e.clientY);
+      showTip(layerTip({ title: s.name || tr('A star without a name'), lines: s.sun ? [tr('Our own star, at the centre')] : s.earth ? [tr('Where it is today, 8 light-minutes from the Sun')] : [tr('{LY} light-years away', { LY: number(s.dist * LY, 1) }), s.where ? tr('In {where}', { where: s.where }) : null, s.spect ? tr('Spectral type {spect}', { spect: s.spect }) : null, s.mag <= 6 ? tr('Seen with the naked eye') : tr('Needs a telescope or binoculars')] }), e.clientX, e.clientY);
     },
     onLeave: hideTip });
   if (!scene) { state.textContent = ''; return () => {}; }
   box.append(overlay.el);
-  const unit = 1.18 / parsecs, tone = ramp(BV);
+  const tone = ramp(BV);
   Promise.all([loadLayer('stars3d'), loadLayer('sky')]).then(([data, sky]) => {
     if (gone) return;
     const constellation = Object.fromEntries(sky.list.map((c) => [c.id, c.name]));
@@ -377,12 +439,15 @@ export function stars(page, route, m) {
     // faint circles in the plane of the Earth's equator, halfway and at the edge
     const rings = [];
     for (const r of [parsecs / 2, parsecs]) for (let i = 0; i < 240; i++) { const a = (i / 240) * 2 * Math.PI; rings.push({ at: [Math.sin(a) * r * unit, 0, Math.cos(a) * r * unit], size: 1.7, colour: [84, 108, 144] }); }
-    const sun = { at: [0, 0, 0], size: 12, colour: [255, 214, 90], star: { name: tr('The Sun'), sun: true } };
-    scene.points([...rings, ...shown, sun]);
+    const orbit = [];
+    for (let i = 0; i < 360; i++) orbit.push({ at: earthAt((i * Math.PI) / 180, far), size: 1.5, colour: [86, 156, 255] });
+    scene.points([...rings, ...shown, earth, sun, ...orbit]);
     // stars with a name or a Greek letter, the brightest in our sky first
     const bright = shown.filter((p) => p.star.name && !/^(\d|HIP|HD|Gl|GJ|NN|Wo)/.test(p.star.name)).sort((a, b) => a.star.mag - b.star.mag).slice(0, 18);
-    overlay.set([{ at: sun.at, text: tr('Sun') }, ...bright.map((p) => ({ at: p.at, text: p.star.name }))]);
-    shown = [...shown, sun];
+    named = bright.map((p) => ({ at: p.at, text: p.star.name }));
+    shown = [...shown, sun, earth];
+    apart = null;
+    scene.render();
     clear(legend);
     legend.append(h('span.ml-keytext', h('i.ml-sw', { style: { background: '#cad8ff' } }), tr('Hot, blue-white')), h('span.ml-keytext', h('i.ml-sw', { style: { background: '#fff1df' } }), tr('Like the Sun')), h('span.ml-keytext', h('i.ml-sw', { style: { background: '#ffbd7a' } }), tr('Cool, orange-red')),
       h('span.ml-hint', tr('{stars} · circles at {a} and {b} light-years', { stars: trn(rows.length, '{n} star', '{n} stars'), a: number((parsecs / 2) * LY), b: number(parsecs * LY) })));

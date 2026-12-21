@@ -123,8 +123,12 @@ export function frame({ title, subtitle, note = '', credit, path, bodyH, drawBod
   const noteLines = note ? wrap(probe, note, inner) : [];
   probe.font = font(600, 22);
   const creditLines = wrap(probe, credit, inner);
+  // the address goes at the right end of the last line of the credit where both fit; under it where they do not
+  const address = siteAddress(path), lastWidth = probe.measureText(creditLines.at(-1) || '').width;
+  probe.font = font(600, 20);
+  const beside = creditLines.length > 0 && lastWidth + 40 + probe.measureText(address).width <= inner;
   const head = 118;
-  const foot = (legendH ? legendH + 24 : 0) + noteLines.length * 28 + (noteLines.length ? 14 : 0) + creditLines.length * 30 + 30 + 36 + 24;
+  const foot = (legendH ? legendH + 24 : 0) + noteLines.length * 28 + (noteLines.length ? 14 : 0) + creditLines.length * 30 + 24 + (beside ? 34 : 66);
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
   canvas.height = head + bodyH + foot;
@@ -150,7 +154,8 @@ export function frame({ title, subtitle, note = '', credit, path, bodyH, drawBod
   y += 8;
   ctx.fillStyle = COLORS.muted;
   ctx.font = font(600, 20);
-  ctx.fillText(siteAddress(path), pad, y + 32);
+  if (beside) { ctx.textAlign = 'right'; ctx.fillText(address, WIDTH - pad, y - 16); ctx.textAlign = 'left'; }
+  else ctx.fillText(address, pad, y + 32);
   return canvas;
 }
 

@@ -50,7 +50,7 @@
 .map-svg .countries path.dim, .map-svg .markers .dim { fill: #1c232e !important; stroke: #2a3340; }
 .map-svg .markers circle { stroke: #0a0d12; stroke-width: calc(1.4px / var(--k, 1)); }
 .map-svg .markers circle.nodata { fill: #2a3240 !important; }
-.map-controls { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.map-controls { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
 .map-controls .btn, .map-zoom .btn { background: rgba(23, 28, 37, 0.92); }
 /* zoom out and in side by side in the lower corner, as in Google Earth */
 .map-zoom { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; flex-direction: row; gap: 6px; }

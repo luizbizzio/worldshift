@@ -525,7 +525,7 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   const src = path.join(RAW, 'layers', 'out');
   for (const f of fs.readdirSync(src).filter((x) => x.endsWith('.webp')).sort()) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   // the height grids of the 3D maps (scripts/python/build_grids.py, build_planets.py) and the planets' names
-  for (const f of ['grids.json', 'planets.json', 'moon-names.json', 'mars-names.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  for (const f of ['grids.json', 'planets.json', 'moon-names.json', 'mars-names.json', 'mercury-names.json', 'venus-names.json', 'saturn.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   // which flags fish in each half-degree square, month by month (scripts/python/build_nc.py)
   for (const f of fs.readdirSync(src).filter((x) => /^fishing-flags-\w+\.json$/.test(x)).sort()) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   // the sharper tiles of the picture maps (scripts/python/build_sharp.py), and which of them there are

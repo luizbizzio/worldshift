@@ -1042,20 +1042,35 @@ export const MAPS = {
       note: tr('Calculated in your browser from the published orbits with a simplified model, good to some tens of kilometres. Dots are far larger than the satellites.'),
     },
   },
+  mercury: {
+    group: 'sky', label: tr('Mercury'), icon: 'mercury', kind: 'three', src: 'messenger', also: [['gazetteer', tr('names')], ['planetfacts', tr('figures')]],
+    desc: tr('Mercury, the closest planet to the Sun, with its craters, plains and long cliffs, mapped from orbit.'),
+    note: tr('Heights and photograph from NASA’s MESSENGER, which orbited Mercury from 2011 to 2015. “Photo” is grey, as an eye would see the planet; “Rocks” shows colours strongly enhanced to tell kinds of rock apart. Height colours show height, with shading from a finer model.'),
+  },
+  venus: {
+    group: 'sky', label: tr('Venus'), icon: 'venus', kind: 'three', src: 'magellan', also: [['gazetteer', tr('names')], ['planetfacts', tr('figures')]],
+    desc: tr('The surface of Venus under its clouds: highlands, volcanoes and plains, measured by radar from orbit.'),
+    note: tr('Heights and picture from the radar of NASA’s Magellan, which mapped Venus from 1990 to 1994: thick clouds hide the ground from cameras. In the “Radar” picture bright places are rough ground, not light-coloured ones. Where the radar did not see, the picture is a flat grey and the height a middle value.'),
+  },
   moon: {
-    group: 'sky', label: tr('The Moon'), icon: 'moon', kind: 'three', src: 'lola', also: ['gazetteer', 'names'],
+    group: 'sky', label: tr('The Moon'), icon: 'moon', kind: 'three', src: 'lola', also: [['gazetteer', tr('names')], ['planetfacts', tr('figures')]],
     desc: tr('The Moon with its mountains and craters, measured by laser from orbit. The face we see from Earth is the one shown first.'),
     note: tr('Heights and photograph from NASA’s Lunar Reconnaissance Orbiter; the picture is the colour map of NASA’s Scientific Visualization Studio, adjusted to look natural rather than to be measured. Height colours show height, with shading from a finer model.'),
   },
   mars: {
-    group: 'sky', label: tr('Mars'), icon: 'globe', kind: 'three', src: 'mola', also: ['gazetteer', 'names'],
+    group: 'sky', label: tr('Mars'), icon: 'mars', kind: 'three', src: 'mola', also: [['gazetteer', tr('names')], ['planetfacts', tr('figures')]],
     desc: tr('Mars with the largest volcanoes and canyons known, measured by laser from orbit.'),
     note: tr('Heights from NASA’s Mars Global Surveyor. The photograph is the mosaic of the Viking orbiters coloured by NASA Ames (USGS): its colours are enhanced, not exactly what an eye would see. Height colours show height, with shading from a finer model.'),
+  },
+  saturn: {
+    group: 'sky', label: tr('Saturn'), icon: 'saturn', kind: 'three', src: 'saturnrings', also: [['saturnphoto', tr('colours')], ['saturnfacts', tr('sizes')], ['planetfacts', tr('figures')]],
+    desc: tr('Saturn and its rings at their true proportions: the rings are countless separate pieces of ice and rock.'),
+    note: tr('A drawing from measurements, not a photograph. The sizes are true, how dense the rings are was measured by the Cassini probe, and the colours are those of its picture of 2004 (the north half copied from the south); the swirls of the clouds are an illustration. The pieces circle as they do, the inner ones faster: one second here is six minutes at Saturn. They are far too many and too small to show one by one. Some rings are only about ten metres thick.'),
   },
   stars3d: {
     group: 'sky', label: tr('Stars near the Sun'), icon: 'stars', kind: 'three', src: 'hyg',
     desc: tr('The stars around us where they are in space, with the Sun in the middle. Turn the picture to see their depth.'),
-    note: tr('Sizes show how much light a star really gives, colours its heat; neither is to scale. Many faint red stars nearby are missing from the catalogue. The circles lie in the plane of the Earth’s equator.'),
+    note: tr('Sizes show how much light a star really gives, colours its heat; neither is to scale. Many faint red stars nearby are missing from the catalogue. The circles lie in the plane of the Earth’s equator. Sunlight takes 8 minutes to reach the Earth and 4.2 years to reach the nearest star: if the Earth were 1 cm from the Sun, that star would be 2.7 km away. Zoom in, or choose “The Earth”, to go down to the Earth’s orbit.'),
   },
   observatories: {
     group: 'sky', label: tr('Observatories'), icon: 'telescope', kind: 'points', src: 'wikidata',

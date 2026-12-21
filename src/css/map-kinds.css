@@ -274,3 +274,9 @@
 .cv-dotkey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: .85rem; }
 .cv-key { display: inline-flex; align-items: center; gap: 6px; }
 .cv-key i { display: inline-block; border-radius: 50%; opacity: .8; }
+.sat-moon { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #e8eef8; }
+.body-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.body-fact { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; }
+.body-fact b { font-size: 16px; }
+.body-fact-label, .body-fact-more { color: var(--muted); font-size: 12px; }
+.mx .mapview > .body-facts { order: 3; }
