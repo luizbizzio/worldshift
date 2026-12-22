@@ -31,6 +31,21 @@ export function readPage(page) {
   }));
   // legends made of plain swatches with a text (the 3D views, the aurora) have no keys to press
   if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .ml-keytext')) keys.push({ color: swatchColor(k.querySelector('.ml-sw') || k.querySelector('i') || k), label: text(k), count: '' });
+  // the layers of the Atmosphere and of the inside of the Earth: buttons that switch a layer on or off
+  if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .pl-key')) if (k.getAttribute('aria-pressed') !== 'false') keys.push({ color: swatchColor(k.querySelector('.ml-sw') || k), label: text(k), count: '' });
+  // the classes of the maps of countries (landlocked, blood types): a swatch, a name and a count; the swatch of "no data" is a hatch
+  if (!keys.length) {
+    for (const k of page.querySelectorAll('.map-legend .legend > span')) {
+      const sw = k.querySelector(':scope > i');
+      if (!sw) continue;
+      const count = text(k.querySelector('.muted')), label = text(k).replace(new RegExp(`\\s*${count.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
+      keys.push({ color: sw.classList.contains('hatch-sw') ? '#46536a' : swatchColor(sw), label, count });
+    }
+  }
+  // the sizes of the dots of the COVID-19 map
+  if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .cv-key')) keys.push({ color: swatchColor(k.querySelector('i')), label: text(k), count: '' });
+  // the classes of a picture map (the main crops, the land cover) are a row of swatches with a name
+  if (!keys.length) for (const k of page.querySelectorAll('.ml-zones > span')) if (k.querySelector('.ml-sw')) keys.push({ color: swatchColor(k.querySelector('.ml-sw')), label: text(k), count: '' });
   const bar = page.querySelector('.mv-bar');
   const scale = bar ? {
     stops: stops(getComputedStyle(bar).backgroundImage || bar.style.background),

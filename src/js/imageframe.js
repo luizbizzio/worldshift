@@ -3,7 +3,8 @@
 import { h, toast } from './ui.js';
 import { tr, stripLanguage } from './i18n.js';
 
-export const WIDTH = 1600; // pixels across, for every saved picture
+export const WIDTH = 1600; // the width every saved picture is drawn at (all the sizes in the code are in these units)
+export const DENSITY = 2; // the pixels of the file for each unit: the saved picture is 3200 pixels across
 export const SITE = 'worldshift.org'; // the address printed on the picture, whatever address the page was opened from
 export const COLORS = { bg: '#0f141b', panel: '#171e28', text: '#e6e9ef', muted: '#8a94a6', line: '#2a3240' };
 const SANS = 'system-ui, sans-serif'; // i18n-ignore
@@ -130,11 +131,12 @@ export function frame({ title, subtitle, note = '', credit, path, bodyH, drawBod
   const head = 118;
   const foot = (legendH ? legendH + 24 : 0) + noteLines.length * 28 + (noteLines.length ? 14 : 0) + creditLines.length * 30 + 24 + (beside ? 34 : 66);
   const canvas = document.createElement('canvas');
-  canvas.width = WIDTH;
-  canvas.height = head + bodyH + foot;
+  canvas.width = WIDTH * DENSITY;
+  canvas.height = (head + bodyH + foot) * DENSITY;
   const ctx = canvas.getContext('2d');
+  ctx.scale(DENSITY, DENSITY);
   ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, WIDTH, head + bodyH + foot);
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = COLORS.text;
   ctx.font = font(700, 46, SERIF);

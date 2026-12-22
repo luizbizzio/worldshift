@@ -35,6 +35,7 @@ export function paleoMap(page, route, m) {
   const line1 = CW / 1200; // widths drawn for a canvas of 1200
   const canvas = h('canvas.pal-canvas', { width: CW, height: CH, role: 'img', tabindex: '0' });
   const box = h('div.map-wrap.map-layer.map-paleo', h('div.map', canvas));
+  box.classList.toggle('pal-globe', globe); // a ball keeps its round shape in a full window
   const label = h('output.mv-year.pal-when');
   const range = h('input.mv-range', { type: 'range', min: '0', max: String(OLDEST), step: String(STEP), 'aria-label': tr('Million years ago'), oninput: () => { stop(); show(OLDEST - Number(range.value)); }, onchange: () => save() });
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play to the present'), 'aria-pressed': 'false', html: icon('play'), onclick: () => { if (timer) { stop(); save(); } else play(); } });
@@ -46,7 +47,7 @@ export function paleoMap(page, route, m) {
   const check = (text, on, fn) => h('label.check', h('input', { type: 'checkbox', checked: on || undefined, onchange: (e) => fn(e.target.checked) }), h('span', text));
   const keys = h('span.pal-keys');
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', segmented([['flat', tr('Map')], ['globe', tr('Globe')]], globe ? 'globe' : 'flat', (v) => { globe = v === 'globe'; spin.button.hidden = !globe; setQuery({ view: globe ? 'globe' : '', v: '' }); follow(); draw(); }, tr('Show as')),
+    h('div.ml-controls', segmented([['flat', tr('Map')], ['globe', tr('Globe')]], globe ? 'globe' : 'flat', (v) => { globe = v === 'globe'; box.classList.toggle('pal-globe', globe); spin.button.hidden = !globe; setQuery({ view: globe ? 'globe' : '', v: '' }); follow(); draw(); }, tr('Show as')),
       country),
     h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label),
       h('div.ml-jumps', jumpSelect(tr('Jump to…'), JUMPS.map(([v, text]) => [v, v ? tr('{text} million years ago', { text }) : text]), (v) => { stop(); show(v); save(); }))),

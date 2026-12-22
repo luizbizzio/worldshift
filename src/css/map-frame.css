@@ -217,6 +217,11 @@ html.mx-fullscreen { overflow: hidden; }
 .mx.mx-full .map-wrap .map, .mx.mx-full .mapview > .ts-map { flex: 1; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
 .mx.mx-full .map-wrap .map-svg, .mx.mx-full .ts-svg { width: 100%; height: 100%; }
 .mx.mx-full .au-box { aspect-ratio: auto; }
+/* the two discs share the window, side by side or one over the other, and never run past it */
+.mx.mx-full .au-box { flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+.mx.mx-full .au-disc { flex: 1 1 0; min-width: 0; min-height: 0; max-width: none; display: flex; flex-direction: column; align-items: center; }
+.mx.mx-full .au-canvas { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; height: auto; aspect-ratio: 1; }
+@media (max-aspect-ratio: 1/1) { .mx.mx-full .au-box { flex-direction: column; } }
 .mx .ml-desc { margin: 0 0 10px; font-size: 14px; max-width: 120ch; }
 .mx .ml-desc b { color: var(--text); font-weight: 600; }
 .mx .ml-controls, .mx .mv-controls { margin-bottom: 10px; }
@@ -490,3 +495,6 @@ div.field > .field-label { color: var(--muted); }
 
 /* in full screen nothing scrolls, so the strip kept for the scrollbar would only show as an empty edge */
 html.mx-fullscreen { scrollbar-gutter: auto; overflow: hidden; }
+/* in a full window the globe keeps the shape of its picture, in the middle, instead of being stretched into an oval */
+.mx.mx-full .map-paleo { container-type: size; align-items: center; justify-content: center; }
+.mx.mx-full .map-paleo .map { flex: none; width: min(100cqw, calc(100cqh * 1200 / 692)); height: min(100cqh, calc(100cqw * 692 / 1200)); }

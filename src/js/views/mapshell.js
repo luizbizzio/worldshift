@@ -152,15 +152,25 @@ export function mapShell(main, { current, title, badge = null, layers, fresh = f
   main.appendChild(shell);
   sync();
   if (new URLSearchParams(location.search).get('full') === '1') setFull(true);
-  // keep the panel where it was, and the open map in sight
-  const wanted = scrolled;
-  requestAnimationFrame(() => {
-    panel.scrollTop = wanted;
+  // keep the panel where it was, and the open map in sight: when the page opens and each time the list is opened
+  // (a closed list has no height to scroll in)
+  const reveal = (always) => {
     const on = list.querySelector('[aria-current]');
     if (!on || !panel.clientHeight) return;
-    const top = on.offsetTop - panel.offsetTop;
-    if (top < panel.scrollTop || top > panel.scrollTop + panel.clientHeight - 40) panel.scrollTop = Math.max(0, top - panel.clientHeight / 2);
-  });
+    const p = panel.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (always || r.top < p.top || r.bottom > p.bottom - 8) panel.scrollTop += r.top - p.top - (panel.clientHeight - r.height) / 2;
+  };
+  const wanted = scrolled;
+  requestAnimationFrame(() => { panel.scrollTop = wanted; reveal(false); });
+  // the first layout may still be moving (fonts, the strip of full screen): once more a moment later
+  setTimeout(() => { if (panel.isConnected && panel.scrollTop === wanted) reveal(false); }, 250);
+  const isOpen = () => list.clientHeight > 0; // shown: the list has no height as a closed strip, or hidden on a phone
+  let shut = !isOpen();
+  new MutationObserver(() => {
+    const now = !isOpen();
+    if (shut && !now) requestAnimationFrame(() => reveal(true));
+    shut = now;
+  }).observe(shell, { attributes: true, attributeFilter: ['class'] });
   fitControls(body);
   return body;
 }

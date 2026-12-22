@@ -185,13 +185,14 @@ export function createMap(container, opts) {
   // In full screen the page sends ws:fill: the first view is then cut to the shape of the window (the poles
   // give way), so that the map fills it instead of leaving bands at its sides.
   const BASE = [...VIEW0];
-  let fillOn = false, fitting = 0;
+  let fillOn = false, fitting = 0, outMax = 1; // outMax: how far the view may go out, past the cut one, to show the whole world
   function refit() {
     fitting = 0;
     if (globe || !el.isConnected) return;
     const r = el.getBoundingClientRect();
     const ratio = fillOn && r.width && r.height ? r.width / r.height : 0;
     if (ratio > BASE[2] / BASE[3]) { VIEW0[3] = BASE[2] / ratio; VIEW0[1] = BASE[1] + (BASE[3] - VIEW0[3]) / 2; } else { VIEW0[1] = BASE[1]; VIEW0[3] = BASE[3]; }
+    outMax = VIEW0[3] < BASE[3] ? BASE[3] / VIEW0[3] : 1;
     view = [...VIEW0];
     apply();
   }
@@ -249,11 +250,13 @@ export function createMap(container, opts) {
     return x >= view[0] - ox + mx && x <= view[0] + view[2] + ox - mx && y >= view[1] - oy + mx && y <= view[1] + view[3] + oy - mx;
   }
   // the view never leaves the map: no empty space beyond its edges at any zoom
+  // In full screen the first view is cut (the poles give way) but the whole world can still be reached by zooming out:
+  // the limits are those of the whole map, and a view wider or taller than it stays in the middle.
   function clamp() {
-    view[2] = Math.min(VIEW0[2], Math.max(VIEW0[2] / deepest, view[2]));
+    view[2] = Math.min(VIEW0[2] * outMax, Math.max(VIEW0[2] / deepest, view[2]));
     view[3] = view[2] * (VIEW0[3] / VIEW0[2]);
-    view[0] = Math.min(VIEW0[0] + VIEW0[2] - view[2], Math.max(VIEW0[0], view[0]));
-    view[1] = Math.min(VIEW0[1] + VIEW0[3] - view[3], Math.max(VIEW0[1], view[1]));
+    view[0] = view[2] >= BASE[2] ? BASE[0] + (BASE[2] - view[2]) / 2 : Math.min(BASE[0] + BASE[2] - view[2], Math.max(BASE[0], view[0]));
+    view[1] = view[3] >= BASE[3] ? BASE[1] + (BASE[3] - view[3]) / 2 : Math.min(BASE[1] + BASE[3] - view[3], Math.max(BASE[1], view[1]));
   }
   // smooth transitions for buttons, keys and zoomTo (wheel and drag stay immediate)
   let anim = 0;
@@ -273,7 +276,7 @@ export function createMap(container, opts) {
   function zoomBy(f, cx, cy, smooth = false) {
     const px = cx ?? view[0] + view[2] / 2, py = cy ?? view[1] + view[3] / 2;
     // the zoom stops at its limits, so the point under the pointer stays where it is
-    const nw = Math.min(VIEW0[2], Math.max(VIEW0[2] / deepest, view[2] * f));
+    const nw = Math.min(VIEW0[2] * outMax, Math.max(VIEW0[2] / deepest, view[2] * f));
     const nh = nw * (VIEW0[3] / VIEW0[2]);
     const prev = view;
     view = [px - (px - view[0]) * (nw / view[2]), py - (py - view[1]) * (nh / view[3]), nw, nh];
