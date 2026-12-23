@@ -6,7 +6,9 @@ import { zScores, distance, twins, TWIN_GROUPS } from '../../src/js/engine/simil
 import { rank, positionOf } from '../../src/js/engine/ranking.js';
 import { practical, summary, haversine, purchasingPower, addressOrder, mainEmergency } from '../../src/js/engine/shift.js';
 import { DISCOVERIES, evaluate } from '../../src/js/engine/discover.js';
-import { makeQuestion, rng, QUESTION_TYPES } from '../../src/js/engine/quiz.js';
+import fs from 'node:fs';
+import { makeQuestion, rng, QUESTION_TYPES, setPlaces, photoCountries } from '../../src/js/engine/quiz.js';
+import { hint, askable, countryOfDay, bonusRounds } from '../../src/js/engine/countrygame.js';
 
 const { DB } = loadDB();
 
@@ -114,7 +116,33 @@ test('discoveries are computed from data and internally consistent', () => {
   assert.ok(mdy.includes('US'));
 });
 
+const heritage = JSON.parse(fs.readFileSync(new URL('../../data/processed/layers/heritage.json', import.meta.url), 'utf8'));
+const sites = heritage.rows.map((r) => Object.fromEntries(heritage.cols.map((c, i) => [c, r[i]])));
+
+test('the country of the day: hints, order of the days and questions', () => {
+  setPlaces(sites);
+  const x = hint('PT', 'ES');
+  assert.ok(x.km > 200 && x.km < 700 && x.turn > 45 && x.turn < 100 && x.near > 90, 'Spain is just east of Portugal');
+  assert.deepEqual(hint('BR', 'BR'), { km: 0, turn: 0, near: 100 });
+  const ids = askable(), first = Math.ceil(20800 / ids.length) * ids.length;
+  const day = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const cycle = ids.map((_, i) => countryOfDay(day(first + i)));
+  assert.equal(new Set(cycle).size, ids.length, 'every country once before any comes again');
+  for (const id of ids) {
+    const rounds = bonusRounds(id, 7);
+    assert.ok(rounds.length >= 3, id);
+    assert.deepEqual(rounds, bonusRounds(id, 7), 'the same for everyone');
+    for (const q of rounds.filter((o) => o.options)) {
+      assert.ok(q.options.some((o) => o.id === q.answer), `${id} ${q.kind}`);
+      assert.equal(new Set(q.options.map((o) => o.label ?? o.id)).size, q.options.length, `${id} ${q.kind}: no option twice`);
+    }
+    for (const e of DB.entities) if (!hint(e.id, id)) assert.fail(e.id);
+  }
+});
+
 test('quiz: questions are valid and reproducible', () => {
+  setPlaces(sites);
+  assert.ok(photoCountries().length > 140, 'photographs of most countries');
   const types = Object.keys(QUESTION_TYPES);
   const a = [], b = [];
   const r1 = rng(123), r2 = rng(123);
@@ -130,4 +158,26 @@ test('quiz: questions are valid and reproducible', () => {
       assert.equal(q.answer, x > y ? q.options[0].id : q.options[1].id);
     }
   }
+});
+
+test('the time zones map and the pages of the countries give the same standard time', () => {
+  const { rows, cols } = JSON.parse(fs.readFileSync(new URL('../../data/processed/layers/timezones.json', import.meta.url), 'utf8'));
+  const zone = cols.indexOf('zone'), countries = cols.indexOf('countries'), onMap = {};
+  for (const r of rows) for (const [id] of r[countries]) (onMap[id] ||= new Set()).add(r[zone] * 60);
+  let compared = 0;
+  for (const [id, s] of Object.entries(JSON.parse(fs.readFileSync(new URL('../../data/processed/standards.json', import.meta.url), 'utf8')))) {
+    if (!s.timezones || !onMap[id] || id === 'CN') continue; // zone.tab counts the time many people keep in Xinjiang
+    compared++;
+    for (const v of onMap[id]) assert.ok(s.timezones.offsets.includes(v), `${id}: ${v} minutes on the map, ${s.timezones.offsets} on its page`);
+  }
+  assert.ok(compared > 180, `${compared} countries`);
+});
+
+test('quiz: a question about borders has exactly one right answer', () => {
+  for (let seed = 1; seed <= 1500; seed++) {
+    const q = makeQuestion(rng(seed), ['border']);
+    const right = q.options.filter((o) => DB.byId[q.country].neighbors.includes(o.id));
+    assert.deepEqual(right.map((o) => o.id), [q.answer], q.prompt);
+  }
+  assert.deepEqual(DB.byId.CO.neighbors, ['BR', 'EC', 'PA', 'PE', 'VE']);
 });

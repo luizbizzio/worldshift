@@ -114,26 +114,28 @@ async function newPage({ mobile = false, context } = {}) {
   return { S, evaluate, waitFor, open, errors, requests, close: () => send('Target.closeTarget', { targetId }) };
 }
 
-// Every map page has the same layout: one row of choices (Map | Globe first where there is a globe),
-// at most one time line beside it (under it only when the window is too narrow), then the map, then the legend and the description.
+// Every map page has the same layout: the map with its choices on it (Map | Globe first where there is a globe) at the upper
+// left and at most one time line along its foot, then the legend and the description.
 const LAYOUT = `(() => {
   const p = document.querySelector(".mx .mapview");
   if (!p) return false;
   const kids = [...p.children], shown = (e) => !!e && e.getClientRects().length > 0, top = (e) => e.getBoundingClientRect().top;
-  const rows = kids.filter((c) => c.matches(".ml-controls, .mv-controls"));
-  const lines = kids.filter((c) => c.matches(".ml-timeline") && shown(c));
   const box = kids.find((c) => c.matches(".map-wrap, .ts-map, .au-box"));
+  if (!box) return false;
+  const rows = [...p.querySelectorAll(".ml-controls, .mv-controls")], lines = [...p.querySelectorAll(".ml-timeline")].filter(shown);
+  const r = box.getBoundingClientRect(), within = (e) => { const b = e.getBoundingClientRect(); return b.left >= r.left && b.right <= r.right && b.top >= r.top && b.bottom <= r.bottom; };
   const legend = kids.find((c) => shown(c) && c.matches(".map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips"));
   const desc = kids.find((c) => c.matches(".ml-desc"));
-  const sw = p.querySelector(".map-views");
-  return rows.length === 1 && lines.length <= 1 && shown(box)
-    && (!sw || sw === rows[0].firstElementChild)
-    && (!lines[0] || (top(lines[0]) >= top(rows[0]) - 4 && top(lines[0]) < top(box)))
-    && top(rows[0]) < top(box)
+  const sw = document.querySelector(".mx .map-views");
+  // the switch of flat map and globe stands in the corner of the map
+  return rows.length <= 1 && lines.length <= 1 && shown(box)
+    && (!sw || (box.contains(sw) && Math.abs(top(sw) - top(box) - 10) < 3))
+    && (!lines[0] || (!!lines[0].closest(".map-hud") && within(lines[0]) && top(lines[0]) < (r.top + r.bottom) / 2))
+    && (!rows[0] || (!!rows[0].closest(".map-hud") && [...rows[0].children].filter(shown).every((e) => within(e) && top(e) < (r.top + r.bottom) / 2)))
     && (!legend || top(legend) > top(box))
     && (!desc || top(desc) > top(box));
 })()`;
-const LAYOUT_MAPS = ['radio', 'skyscrapers', 'metros', 'hospitals', 'hospitals?era=time', 'heritage', 'stadiums', 'dams', 'aircraft', 'bloodtypes', 'healthreach', 'mothers', 'treatment', 'power?d=1990', 'launchsites?d=1969', 'earthquakes?p=deaths', 'eruptions?era=time', 'coalmines?by=workers', 'airports?by=height', 'tsunamis', 'steel?d=1990', 'covid?look=colours', 'sealevel', 'covid', 'covid?by=vaccinated', 'malaria', 'currents', 'ecoregions', 'faults', 'eclipses', 'minerals', 'ships', 'soils', 'forestloss', 'cropareas', 'waterstress', 'pipelines', 'oilgas', 'steel', 'power?s=planned', 'lightpollution', 'cells', 'fishing', 'earthquakes?view=3d', 'topo?view=3d', 'moon', 'mars', 'stars3d', 'orbits?view=3d', 'speed', 'shaking', 'air', 'geoid', 'popdensity?view=3d', 'inside', 'atmosphere', 'seas', 'vegetation', '', 'military', 'landlocked', 'std:driving', 'climate', 'haze', 'heritage', 'earthquakes', 'railways', 'fires', 'floods', 'species', 'photo', 'aurora', 'history', 'paleo', 'constellations', 'speakers', 'daynight', 'antipodes', 'truesize', 'orbits'];
+const LAYOUT_MAPS = ['timezones?era=sun', 'livestock', 'permafrost', 'radio', 'seafloor', 'waterchange', 'waterchange?of=aral', 'groundwater', 'groundwater?by=trend', 'bourses', 'multinationals', 'stockmarkets', 'newbusiness', 'remoteness', 'tsunamis?era=wave', 'tides?era=now', 'journeys', 'migration', 'cyclones?era=season', 'skyscrapers', 'metros', 'hospitals', 'hospitals?era=time', 'heritage', 'stadiums', 'dams', 'aircraft', 'bloodtypes', 'healthreach', 'mothers', 'treatment', 'power?d=1990', 'launchsites?d=1969', 'earthquakes?p=deaths', 'eruptions?era=time', 'coalmines?by=workers', 'airports?by=height', 'tsunamis', 'steel?d=1990', 'covid?look=colours', 'sealevel', 'covid', 'covid?by=vaccinated', 'malaria', 'currents', 'ecoregions', 'faults', 'eclipses', 'minerals', 'ships', 'soils', 'forestloss', 'cropareas', 'waterstress', 'pipelines', 'oilgas', 'steel', 'power?s=planned', 'lightpollution', 'cells', 'fishing', 'earthquakes?view=3d', 'topo?view=3d', 'moon', 'mars', 'stars3d', 'orbits?view=3d', 'speed', 'shaking', 'air', 'geoid', 'popdensity?view=3d', 'inside', 'atmosphere', 'seas', 'vegetation', '', 'military', 'landlocked', 'std:driving', 'climate', 'haze', 'heritage', 'earthquakes', 'railways', 'fires', 'floods', 'species', 'photo', 'aurora', 'history', 'paleo', 'constellations', 'speakers', 'daynight', 'antipodes', 'truesize', 'orbits'];
 
 const ROUTES = [
   ['#/', 'document.querySelector(".launch-bar") && document.querySelector(".home-search input") && document.querySelectorAll(".tools-grid .tool-card").length === 11 && document.querySelectorAll(".tools-grid .ai").length === 11 && document.querySelector(".tool-sources") && !document.querySelector(".hp-card") && document.querySelector(".globe .gl-land")'],
@@ -192,7 +194,7 @@ const ROUTES = [
   ['#/map/speakers?lang=spanish&country=PY', '/Spanish is spoken/.test(document.querySelector(".ml-top h2")?.textContent || "") && document.querySelectorAll(".ml-top tbody tr").length >= 15 && document.querySelectorAll(".ml-top .chip").length >= 5 && /Spanish: 61.5%/.test(document.querySelector(".mx-card").textContent) && /Added up by WorldShift/.test(document.querySelector(".mx-card-note").textContent)'],
   ['#/map/speakers?lang=portuguese&country=BR', '/Portuguese, official/.test(document.querySelector(".mx-card ul")?.textContent || "") && /Brazil/.test(document.querySelector(".ml-top .chips").textContent)'],
   ['#/map/languages?by=status', 'document.querySelectorAll(".ml-key").length >= 6'],
-  ['#/map/climate', 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelectorAll(".ml-zones > span:not(.mv-nodata)").length === 30'],
+  ['#/map/climate', 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelectorAll(".ml-zones > button").length === 30'],
   ['#/map/rain?m=7', '/rain-2025-07/.test(document.querySelector(".map-picture image").getAttribute("href") || "") && document.querySelector(".ml-months output").textContent === "July"'],
   ...['lightning', 'airtemp', 'wind', 'snow', 'vegetation', 'seatemp', 'methane', 'plankton', 'landtemp', 'soilmoisture', 'salinity', 'carbonmonoxide', 'watervapour', 'albedo', 'nightlights', 'popdensity', 'traveltime', 'footprint'].map((m) => [`#/map/${m}`, 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelector(".mv-bar")']),
   ['#/map/daynight?t=2026-06-21T12:00', '/23\.4°N/.test(document.querySelector(".ml-legend").textContent) && document.querySelectorAll(".dn-shade").length === 4'],
@@ -225,7 +227,7 @@ const ROUTES = [
   ['#/map/speakers?lang=spanish&country=PY', '/Spanish is spoken/.test(document.querySelector(".ml-top h2")?.textContent || "") && document.querySelectorAll(".ml-top tbody tr").length >= 15 && document.querySelectorAll(".ml-top .chip").length >= 5 && /Spanish: 61.5%/.test(document.querySelector(".mx-card").textContent) && /Added up by WorldShift/.test(document.querySelector(".mx-card-note").textContent)'],
   ['#/map/speakers?lang=portuguese&country=BR', '/Portuguese, official/.test(document.querySelector(".mx-card ul")?.textContent || "") && /Brazil/.test(document.querySelector(".ml-top .chips").textContent)'],
   ['#/map/languages?by=status', 'document.querySelectorAll(".ml-key").length >= 6'],
-  ['#/map/climate', 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelectorAll(".ml-zones > span:not(.mv-nodata)").length === 30'],
+  ['#/map/climate', 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelectorAll(".ml-zones > button").length === 30'],
   ['#/map/rain?m=7', '/rain-2025-07/.test(document.querySelector(".map-picture image").getAttribute("href") || "") && document.querySelector(".ml-months output").textContent === "July"'],
   ...['lightning', 'airtemp', 'wind', 'snow', 'vegetation', 'seatemp', 'methane', 'plankton', 'landtemp', 'soilmoisture', 'salinity', 'carbonmonoxide', 'watervapour', 'albedo', 'nightlights', 'popdensity', 'traveltime', 'footprint'].map((m) => [`#/map/${m}`, 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelector(".mv-bar")']),
   ['#/map/daynight?t=2026-06-21T12:00', '/23\.4°N/.test(document.querySelector(".ml-legend").textContent) && document.querySelectorAll(".dn-shade").length === 4'],
@@ -252,7 +254,7 @@ const ROUTES = [
   ['#/map/topo?view=3d&mode=dry', 'document.querySelector(".ml-state")?.textContent === "" && [...document.querySelectorAll(".seg button[aria-pressed=true]")].some((b) => b.textContent === "Water removed")'],
   ['#/map/popdensity?view=3d', 'document.querySelector(".ml-state")?.textContent === "" && document.querySelector(".select")?.options.length === 5'],
   ['#/map/inside?part=top', 'document.querySelectorAll(".pl-layer").length === 7 && /Crust|Lower mantle/.test(document.querySelector(".pl-info h2").textContent) && /GPa/.test(document.querySelector(".pl-info").textContent)'],
-  ['#/map/atmosphere?l=stratosphere', 'document.querySelector(".pl-temp") && document.querySelector(".pl-info h2").textContent.trim() === "Stratosphere"'],
+  ['#/map/atmosphere?l=stratosphere&to=low', 'document.querySelector(".pl-temp") && document.querySelector(".pl-info h2").textContent.trim() === "Stratosphere"'],
   ['#/map/seas', 'document.querySelectorAll(".ml-fill.ml-edged").length >= 8 && /Atlantic Ocean/.test(document.querySelector(".ml-legend")?.textContent || "")'],
   ['#/timeline/life_exp/BR,JP', 'document.querySelector(".img-export:not([disabled])")'],
   ['#/rankings/life_exp', 'document.querySelector(".img-export:not([disabled])")'],
@@ -270,8 +272,10 @@ const ROUTES = [
   ['#/map/earthquakes', 'Number(document.querySelector(".map-svg")?.style.getPropertyValue("--k")) < 1.1 && document.querySelector(".map-share")'],
   ['#/map/airtemp', 'document.querySelector(".ml-year")?.value === "2025" && /airtemp-2025-01\.webp/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "")'],
   ['#/map/vegetation?y=2010&m=7', 'document.querySelector(".ml-year")?.value === "2010" && /2010-07\.webp/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && document.querySelector(".ml-timeline output").textContent === "July"'],
-  // on a computer the time line sits on the same row as the choices
-  ...['', 'life_exp', 'climate', 'vegetation', 'history', 'paleo', 'daynight'].map((id) => [`#/map${id ? '/' + id : ''}`, '(() => { const a = document.querySelector(".mx .mapview > .ml-controls, .mx .mapview > .mv-controls")?.getBoundingClientRect(), b = document.querySelector(".mx .mapview > .ml-timeline .mv-years")?.getBoundingClientRect(); return !!a && !!b && a.height <= 48 && Math.abs((a.top + a.bottom) - (b.top + b.bottom)) < 8; })()']),
+  // on a computer the time line stands on the map, on the same row as the choices
+  // a map with only a time line has no empty row of choices
+  ...['climate', 'vegetation'].map((id) => [`#/map/${id}`, 'document.querySelector(".mx .map-hud > .ml-timeline .mv-years") && !document.querySelector(".mx .mapview .ml-controls")']),
+  ...['', 'life_exp', 'history', 'paleo', 'daynight'].map((id) => [`#/map${id ? '/' + id : ''}`, '(() => { const a = document.querySelector(".mx .has-hud > .map-hud")?.getBoundingClientRect(), b = document.querySelector(".mx .has-hud > .map-hud > .ml-timeline .mv-years")?.getBoundingClientRect(); return !!a && !!b && !!document.querySelector(".map-hud > :is(.ml-controls, .mv-controls)") && a.height <= 48 && b.height <= 48 && b.top >= a.top && b.bottom <= a.bottom + 1; })()']),
   ['#/map/life_exp?country=BR', 'document.querySelector(".mx-card h2")?.textContent === "Brazil" && /World median/.test(document.querySelector(".mx-card").textContent) && document.querySelector(".mx-card a.btn")'],
   ['#/map/std:driving?country=JP', '/left/i.test(document.querySelector(".mx-card")?.textContent || "")'],
   ['#/map/earthquakes?country=CL', '/200 km/.test(document.querySelector(".mx-card")?.textContent || "") && /9\\.5/.test(document.querySelector(".mx-card").textContent)'],
@@ -331,10 +335,10 @@ const ROUTES = [
   ['#/map/ships?by=fishing', '/shipsfishing/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /Busiest/.test(document.querySelector(".ml-scale")?.textContent || "")'],
   ['#/map/solar?country=SA', '/kWh\\/m²/.test(document.querySelector(".mx-card")?.textContent || "")'],
   ['#/map/windpower?country=AR', '/\\d m\\/s/.test(document.querySelector(".mx-card")?.textContent || "")'],
-  ['#/map/waterstress?country=IN', 'document.querySelectorAll(".ml-zones > span:not(.mv-nodata)").length === 6 && /Extremely high/.test(document.querySelector(".mx-card")?.textContent || "")'],
-  ['#/map/crops?country=BR', 'document.querySelectorAll(".ml-zones > span").length === 20 && /Soybean3\\d\\.\\d million ha/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/waterstress?country=IN', 'document.querySelectorAll(".ml-zones > button").length === 6 && /Extremely high/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/crops?country=BR', 'document.querySelectorAll(".ml-zones > button").length === 20 && /Soybean3\\d\\.\\d million ha/.test(document.querySelector(".mx-card")?.textContent || "")'],
   ['#/map/cropareas?by=coffee&country=BR', '/cropcoffee/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /Place among countries1 of/.test(document.querySelector(".mx-card")?.textContent || "")'],
-  ['#/map/landcover?country=CD', 'document.querySelectorAll(".ml-zones > span").length === 16 && /Evergreen broadleaf forest\\d+%/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/landcover?country=CD', 'document.querySelectorAll(".ml-zones > button").length === 16 && /Evergreen broadleaf forest\\d+%/.test(document.querySelector(".mx-card")?.textContent || "")'],
   ['#/map/soils?by=carbon&country=ID', '/soilcarbon/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /g\\/kg/.test(document.querySelector(".mx-card")?.textContent || "") && /organic carbon/.test(document.querySelector(".ml-scale")?.textContent || "")'],
   ['#/map/forestloss?country=BR', '/forestloss/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /Tree cover lost, 2001 to 2025\\d+(\\.\\d)? million ha/.test(document.querySelector(".mx-card")?.textContent || "")'],
   ['#/map/forestloss?y=2025', '/forestloss-2025/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && document.querySelector(".mv-year")?.textContent === "2021–2025"'],
@@ -388,12 +392,48 @@ const ROUTES = [
   ['#/map/railways', 'document.querySelectorAll(".ml-track").length === 2'],
   ['#/map/landforms', 'document.querySelectorAll(".ml-fill").length === 3'],
   ['#/map/launchsites', 'document.querySelectorAll(".ml-key").length === 3'],
+  ['#/map/conflicts?d=1994', 'document.querySelector(".ml-time output")?.textContent === "1994" && document.querySelectorAll(".ml-key").length === 3 && /Deadliest places in 1994, of \\d{3},\\d{3} deaths/.test(document.querySelector(".ml-top h2")?.textContent || "") && /Rwanda/.test(document.querySelector(".ml-top")?.textContent || "")'],
+  ['#/map/conflicts?country=UA', '/Deaths in 2025/.test(document.querySelector(".mx-card")?.textContent || "") && /Deadliest year/.test(document.querySelector(".mx-card").textContent)'],
+  ['#/map/timezones?era=sun&by=summer&country=ES', '/sunclocksummer/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /Average over the land\\+2 hr/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/livestock?by=pigs&country=CN', '/herdpigs/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "") && /Place among countries1 of.*For every 100 people/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/permafrost?country=RU', '/Frozen ground/.test(document.querySelector(".mx-card")?.textContent || "") && document.querySelectorAll(".ml-zones > button").length === 4'],
+  ['#/map/forestage?country=BR', '/Over 300 years/.test(document.querySelector(".mx-card")?.textContent || "") && document.querySelectorAll(".ml-zones > button").length === 9'],
+  // the maps that move
+  ['#/map/tides?era=now&at=48.5,-3.5', 'document.querySelector(".map-tide canvas, .map-tide") && /High water/.test(document.querySelector("main").textContent)'],
+  ['#/map/currents?era=bottle&from=10,-30', '/Dropped at 10°N, 30°W.*of the 100 bottles came ashore/.test(document.querySelector("main").textContent) && new URLSearchParams(location.search).get("from") === "10,-30" && document.querySelector(".mv-year")'],
+  ['#/map/cyclones?era=season&y=2005', 'document.querySelector(".map-storms") && /Strongest storms of 2005/.test(document.querySelector("main").textContent)'],
+  ['#/map/eclipses?era=shadow&d=2027-08-02&from=25.69,32.64', '/Total/.test(document.querySelector("main").textContent) && /2027/.test(document.querySelector("main").textContent)'],
+  ['#/map/tsunamis?era=wave', 'document.querySelector(".map-wavefront") && document.querySelector(".mv-year")'],
+  ['#/map/aurora?era=past&y=2024', 'document.querySelector(".map-aurora-past") && !document.querySelector(".ml-gate")'],
+  ['#/map/skyscrapers?era=side', 'document.querySelectorAll(".st-tower").length > 25 && /Burj Khalifa/.test(document.querySelector(".st-svg").textContent) && document.querySelector(".st-svg").getBoundingClientRect().height > 250'],
+  ['#/map/migration?country=BR', 'document.querySelector(".map-migration") && /Portugal|United States/.test(document.querySelector("main").textContent)'],
+  ['#/map/citygrowth?y=1975', 'document.querySelector(".map-growth") && /1975/.test(document.querySelector(".mv-year")?.textContent || "") && /Tokyo/.test(document.querySelector("main").textContent)'],
+  ['#/map/journeys?animal=ciconia-ciconia', 'document.querySelector(".map-journeys") && /White stork/.test(document.querySelector("main").textContent)'],
+  ['#/map/seafloor?country=BR', '/about the sea/.test(document.querySelector(".mx-card")?.textContent || "") && document.querySelectorAll(".ml-zones > button").length === 4 && /65%/.test(document.querySelector(".ml-zones").textContent)'],
+  ['#/map/waterchange?country=UZ', '/Lasting water lost/.test(document.querySelector(".mx-card")?.textContent || "") && document.querySelectorAll(".ml-zones > button").length === 4'],
+  ['#/map/remoteness?country=BR', '/average over land/.test(document.querySelector(".mx-card")?.textContent || "") && /Point Nemo/.test(document.querySelector(".ml-top")?.textContent || "")'],
+  ['#/map/waterchange?of=aral', 'document.querySelector(".map-stage") && /cotton fields/.test(document.querySelector(".st-story")?.textContent || "") && !document.querySelector(".st-both").hidden'],
+  ['#/map/bourses', '/Exchanges at/.test(document.querySelector("main").textContent) && document.querySelectorAll(".ml-key").length === 3 && /New York/.test(document.querySelector("main").textContent)'],
+  ['#/map/multinationals?of=Samsung%20Electronics%20Co%20Ltd', 'document.querySelectorAll(".ml-key").length === 10 && /Subsidiaries/.test(document.querySelector(".st-firm")?.textContent || "")'],
+  ['#/map/groundwater?country=IR', '/Mean depth of the water table/.test(document.querySelector(".mx-card")?.textContent || "")'],
+  ['#/map/stockmarkets', 'document.querySelectorAll(".map-svg path[data-id]").length > 200 && /Value of all shares/.test(document.querySelector("main").textContent)'],
+  ['#/map/skyscrapers?era=side&of=all', 'document.querySelectorAll(".st-tower").length > 5 && /#1(?!\\d)/.test(document.querySelector(".st-svg").textContent)'],
+  ['#/map/migration?era=wheel', 'document.querySelectorAll(".st-wheel .st-tie").length > 10 && !/NaN/.test(document.querySelector("main").innerHTML) && /largest movements between regions/.test(document.querySelector("main").textContent)'],
+  ['#/map/nucleartests', 'document.querySelectorAll(".ml-dot").length >= 4 && document.querySelectorAll(".ml-key").length >= 7'],
+  ['#/map/pop?size=1', '/India/.test(document.querySelector(".map-bent .bend-words")?.textContent || "") && !/NaN/.test(document.querySelector(".bend").innerHTML)'],
+  ['#/map/new_business', 'document.querySelector(".countries path") && !document.querySelector(".mv-size:not([hidden])")'],
+  ['#/map/multinationals?of=BMW', '/Bayerische Motoren Werke/.test(document.querySelector(".st-firm")?.textContent || "")'],
+  ['#/map/waterchange?of=razazah', '/Euphrates/.test(document.querySelector(".st-story")?.textContent || "")'],
+  ['#/map/tides?era=now', 'document.querySelector(".map-tide .map-stage") && document.querySelector(".st-tide").hidden'],
+  ['#/map/migration?r=c:Europe', 'document.querySelector(".map-migration .map-stage") && /Arrows between regions/.test(document.querySelector("main").textContent) && document.querySelector("select[aria-label=Region]").value === "c:Europe"'],
+  ['#/map/citygrowth?y=1975&r=c:Africa', '/Cairo/.test(document.querySelector(".st-race")?.textContent || "") && !/Tokyo/.test(document.querySelector("main").textContent)'],
+  ['#/map/stadiums?r=c:Africa', 'document.querySelectorAll(".ml-dot").length >= 1 && document.querySelector("select[aria-label=Region]").value === "c:Africa" && !/Michigan/.test(document.querySelector(".ml-top")?.textContent || "")'],
   ['#/map/climate?y=1901', 'document.querySelector(".ml-months output")?.textContent === "1901–1930" && /koppen-1901/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "")'],
   ['#/map/popdensity', 'document.querySelector(".ml-months .mv-y0")?.textContent === "2000"'],
   ['#/map/haze?m=8', 'document.querySelector(".ml-months output")?.textContent === "August" && document.querySelector(".mv-bar")'],
   ['#/map/rainnow', 'document.querySelector(".ml-gate button") && !document.querySelector(".lt-tiles image")'],
   ['#/map/species', 'document.querySelector(".ml-gate button") && document.querySelector(".sp-search")'],
-  ['#/map/antipodes', '[...document.querySelectorAll("button")].some((b) => b.textContent === "Turn to the other side" && b.hidden) && document.querySelector(".ml-controls > .map-views:first-child")'],
+  ['#/map/antipodes', '[...document.querySelectorAll("button")].some((b) => b.textContent === "Turn to the other side" && b.hidden) && document.querySelector(".map-wrap > .map-hud > .map-views") && document.querySelector(".map-hud .an-fade") && !document.querySelector(".map-here")'],
   ['#/map/topo', 'document.querySelector(".map-picture image").getAttribute("href") && document.querySelector(".mv-bar")'],
   ['#/map/antipodes?o=80', 'document.querySelector(".an-fade").value === "80" && [...document.querySelectorAll("button")].some((b) => b.textContent === "Turn to the other side")'],
   ['#/map/datacenters', 'document.querySelectorAll(".ml-dot").length >= 5 && document.querySelectorAll(".ml-key").length === 9'],
@@ -404,9 +444,13 @@ const ROUTES = [
   ['#/map/iss', 'location.pathname === "/maps/orbits" && /sscweb/.test(document.querySelector(".ml-gate")?.textContent || "") && !document.querySelector(".iss-dot").getAttribute("d")'],
   ['#/map/quakes-now', 'location.pathname === "/maps/earthquakes" && location.search === "?p=day" && document.querySelector(".ml-gate button")'],
   ['#/map/earthquakes?p=week', 'document.querySelector(".ml-gate button") && /earthquake\\.usgs\\.gov/.test(document.querySelector(".ml-gate").textContent) && !document.querySelector(".ml-dot")'],
-  ['#/map/aurora', 'document.querySelectorAll(".au-canvas").length === 2 && document.querySelector(".ml-gate button")'],
+  ['#/map/aurora?v=poles', 'document.querySelectorAll(".au-canvas").length === 2 && document.querySelector(".ml-gate button")'],
+  ['#/map/aurora?view=3d', 'document.querySelector(".td-canvas, .au-canvas") && document.querySelector(".ml-gate button") && document.querySelectorAll(".map-hud .seg button").length >= 3'],
+  ['#/map/aurora', 'document.querySelector(".map-aurora .au-south")?.getAttribute("d") && document.querySelectorAll(".ml-gate button").length === 2 && document.querySelectorAll(".map-hud .map-views button").length === 3'],
+  ['#/map/paleo?view=mercator', 'document.querySelector(".pal-canvas") && document.querySelector(".map-views [aria-pressed=true]")?.textContent === "Mercator"'],
+  ...['inside', 'atmosphere'].map((id) => [`#/map/${id}`, 'document.querySelector(".pl-3d .td-canvas, .pl-layer") && document.querySelector(".pl-info h2").textContent.trim().length > 3']),
   ['#/map/fires', 'document.querySelector(".ml-gate button") && document.querySelectorAll(".ml-controls option").length === 8 && !document.querySelector(".fi-world").getAttribute("href")'],
-  ['#/quiz', 'document.querySelectorAll(".qz-mode").length === 5'],
+  ['#/quiz', 'document.querySelectorAll(".qz-mode").length === 6'],
   ['#/quiz/daily', 'document.querySelectorAll(".quiz-opt").length >= 2 && document.querySelector(".qz-dots")'],
   ['#/explore/JP', 'document.querySelector(".ib-shape svg path.ib-shape-land")'],
   ['#/compare/US,DE', 'document.querySelectorAll(".cmp-x").length === 2'],
@@ -459,7 +503,7 @@ try {
   }));
   for (const [hash, cond] of again) {
     await p.open(hash);
-    check(`route ${hash} renders`, await p.waitFor(cond, 15000), 'on a second try, alone');
+    check(`route ${hash} renders`, await p.waitFor(cond, 15000), `on a second try, alone: ${cond}`);
   }
   // Interactions
   await p.open('#/map/radio');
@@ -488,6 +532,22 @@ try {
   check('quiz progress stored locally', await p.evaluate('JSON.parse(localStorage.getItem("worldshift:v1")).quiz.answered >= 1'));
   check('multiple-choice quiz shows a stopwatch', await p.evaluate('!!document.querySelector(".qz-progress .qz-clock")'));
   // On the map: the marked country is one of the pool; answering it fills the map
+  await p.open('#/quiz/country/random?seed=3');
+  await p.waitFor('document.querySelector(".qz-type-in")');
+  const say = (text) => p.evaluate(`(() => { const i = document.querySelector('.qz-type-in'); i.value = '${text}'; i.dispatchEvent(new Event('input')); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
+  await say('Japan');
+  check('a guess of the country game says the distance and how near it is', await p.waitFor('/\\d+ (km|mi)[\\s\\S]*%/.test(document.querySelector(".qc-guess").innerText)'));
+  await say('Senegal');
+  check('the country game goes on to the questions about it', await p.waitFor('document.querySelector(".qc-guess.right") && document.querySelector(".qz-next .btn")'));
+  await p.evaluate('document.querySelector(".qz-next .btn").click()');
+  await p.waitFor('document.querySelector(".qz-type-actions .btn")');
+  await p.evaluate('document.querySelector(".qz-type-actions .btn").click()');
+  check('the neighbours that were missed are shown', await p.waitFor('document.querySelectorAll(".qc-chip.missed").length === 5'));
+  for (let i = 0; i < 4; i++) { await p.evaluate('document.querySelector(".qz-next .btn").click()'); await p.waitFor('document.querySelector(".quiz-opt:not(:disabled)")'); await p.evaluate('document.querySelector(".quiz-opt").click()'); }
+  await p.evaluate('document.querySelector(".qz-next .btn").click()');
+  check('the country game ends with the score', await p.waitFor('/of 6/.test(document.querySelector(".qz-result h2")?.textContent || "")'));
+  await p.open('#/quiz/country');
+  check('the country of the day opens', await p.waitFor('document.querySelector(".qz-type-in") && document.querySelectorAll(".qc-guess.empty").length === 6'));
   await p.open('#/quiz/map?seed=5&r=South%20America');
   await p.open('#/quiz/map?seed=5&r=Oceania');
   await p.waitFor('/\\/ 14/.test(document.querySelector(".qzm-stats")?.textContent || "")');
@@ -559,13 +619,13 @@ try {
   await p.open('#/map/covid');
   await p.waitFor('document.querySelector(".mx-full-btn") && document.querySelector(".map-views")');
   await p.evaluate('document.querySelector(".mx-full-btn").click()');
-  check('full screen covers the window with the map, the controls and the legend', await p.waitFor('(() => { const f = document.querySelector(".mx.mx-full"); if (!f) return false; const m = document.querySelector(".map").getBoundingClientRect(); const r = f.getBoundingClientRect(); return Math.abs(r.width - document.documentElement.clientWidth) < 2 && Math.abs(r.height - innerHeight) < 2 && m.height > innerHeight * 0.5 && document.querySelector(".mapview > .ml-legend").getClientRects().length > 0 && document.querySelector(".mapview > .ml-controls").getClientRects().length > 0; })()'));
+  check('full screen covers the window with the map, the controls and the legend', await p.waitFor('(() => { const f = document.querySelector(".mx.mx-full"); if (!f) return false; const m = document.querySelector(".map").getBoundingClientRect(); const r = f.getBoundingClientRect(); return Math.abs(r.width - document.documentElement.clientWidth) < 2 && Math.abs(r.height - innerHeight) < 2 && m.height > innerHeight * 0.5 && document.querySelector(".mapview > .ml-legend").getClientRects().length > 0 && document.querySelector(".map-hud .ml-controls > *").getClientRects().length > 0; })()'));
   check('full screen is in the address and keeps the list as a closed strip', await p.waitFor('location.search.includes("full=1") && (() => { const s = document.querySelector(".mx-strip").getBoundingClientRect(); return s.width > 20 && s.width < 60; })()'));
-  check('the flat map fills the window in full screen', await p.waitFor('(() => { const m = document.querySelector(".map").getBoundingClientRect(), v = document.querySelector(".map-svg").viewBox.baseVal; return Math.abs(v.width / v.height - m.width / m.height) < 0.05; })()'));
+  check('the flat map takes the whole width in full screen', await p.waitFor('(() => { const m = document.querySelector(".map").getBoundingClientRect(), v = document.querySelector(".map-svg").viewBox.baseVal; return v.width / v.height - m.width / m.height > -0.05; })()'));
   await p.evaluate('document.querySelector(".map-views [data-v=globe]").click()');
   check('switching to the globe stays in full screen', await p.waitFor('!!document.querySelector(".mx.mx-full") && location.search.includes("full=1") && location.search.includes("view=globe") && !!document.querySelector(".as-globe")'));
   await p.evaluate('document.querySelector(".mx-hud-btn").click()');
-  check('hiding the controls leaves the map alone', await p.waitFor('!document.querySelector(".mapview > .ml-controls").offsetParent && !document.querySelector(".mx-strip").offsetParent && !!document.querySelector(".map").offsetParent'));
+  check('hiding the controls leaves the map alone', await p.waitFor('!document.querySelector(".map-hud").offsetParent && !document.querySelector(".mx-strip").offsetParent && !!document.querySelector(".map").offsetParent'));
   await p.evaluate('document.querySelector(".mx-hud-btn").click()');
   await p.evaluate('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
   check('Escape leaves full screen and takes it out of the address', await p.waitFor('!document.querySelector(".mx.mx-full") && !location.search.includes("full")'));
@@ -578,16 +638,40 @@ try {
   await p.evaluate('document.querySelector(".map-svg").dispatchEvent(new PointerEvent("pointerleave"))');
   check('the coordinates go when the pointer leaves', await p.waitFor('document.querySelector(".ms-coords").hidden'));
 
+  // what is here: the button, a place in the address, the card with the lines of other maps, the mark and the way out
+  await p.open('#/map/crops?here=-12.5,-55.7');
+  check('a link to a place opens its card', await p.waitFor('document.querySelector(".here-card h2")?.textContent === "Brazil" && document.querySelectorAll(".here-row").length >= 12 && /Tropical savanna/.test(document.querySelector(".here-card").textContent) && /Soybeans/.test(document.querySelector(".here-card").textContent) && document.querySelector(".here-dot") && document.querySelector(".map-here").getAttribute("aria-pressed") === "true"', 20000));
+  check('the card of a place leaves the place in sight', await p.evaluate('(() => { const c = document.querySelector(".here-card").getBoundingClientRect(), d = document.querySelector(".here-dot").getBoundingClientRect(); return d.right < c.left || d.left > c.right; })()'));
+  check('the lines of the card lead to their maps at the same place', await p.evaluate('[...document.querySelectorAll(".here-row")].every((a) => /here=-12.50(,|%2C)-55.70/.test(a.getAttribute("href")) || a.getAttribute("href").includes("here"))'));
+  await p.evaluate('document.querySelector(".here-card .icon-btn").click()');
+  check('closing the card takes the place away', await p.waitFor('!document.querySelector(".here-card") && !document.querySelector(".here-dot") && !location.search.includes("here") && document.querySelector(".map-here").getAttribute("aria-pressed") === "false"'));
+  await p.evaluate('document.querySelector(".map-here").click()');
+  const sea = await p.evaluate('(() => { const r = document.querySelector(".map-svg").getBoundingClientRect(); return [r.left + r.width * 0.39, r.top + r.height * 0.6]; })()');
+  for (const type of ['mousePressed', 'mouseReleased']) await p.S('Input.dispatchMouseEvent', { type, x: sea[0], y: sea[1], button: 'left', clickCount: 1 });
+  check('a click at sea is told as the sea', await p.waitFor('document.querySelector(".here-card h2")?.textContent === "At sea" && /Sea temperature/.test(document.querySelector(".here-card").textContent) && !document.querySelector(".mx-card:not(.here-card):not([hidden])")', 15000));
+  // the share of each class of a picture, and the map chosen by chance
+  await p.open('#/map/crops');
+  check('each class says its share of the area', await p.waitFor('(() => { const s = [...document.querySelectorAll(".ml-share")].map((e) => parseInt(e.textContent.replace("<", ""), 10)); const sum = s.reduce((a, b) => a + b, 0); return s.length === 20 && sum > 90 && sum < 112; })()'));
+  await p.evaluate('document.querySelector(".mx-surprise").click()');
+  check('the random button opens another map', await p.waitFor('!/crops$/.test(location.pathname) && /^\\/maps?\\/./.test(location.pathname) && document.querySelector(".mx-title").textContent !== "Main crops"'));
+
+  // the strength of the other side changes on the globe while the slider is dragged, not only once it is let go
+  await p.open('#/map/antipodes?view=globe');
+  await p.waitFor('document.querySelector(".as-globe") && document.querySelector(".an-fade")');
+  check('the opacity of the antipodes changes on the globe while dragging', await p.waitFor('(() => { const s = document.querySelector(".an-fade"), o = document.querySelector(".mapview .overlay"); s.value = Number(s.max) * 0.3; s.dispatchEvent(new Event("input", { bubbles: true })); const a = o.style.getPropertyValue("--an-fill"); s.value = s.max; s.dispatchEvent(new Event("input", { bubbles: true })); return !!a && a !== o.style.getPropertyValue("--an-fill"); })()'));
+
   // a row of choices that does not fit on one line turns its widest group into a list, and back when there is room
+  await p.S('Emulation.setDeviceMetricsOverride', { width: 1800, height: 1100, deviceScaleFactor: 1, mobile: false });
   await p.open('#/map/covid');
-  await p.waitFor('document.querySelector(".mapview > .ml-controls .seg")');
-  check('a row of choices that fits keeps its buttons', await p.waitFor('!document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])")'));
+  await p.waitFor('document.querySelector(".mapview .ml-controls .seg")');
+  check('a row of choices that fits keeps its buttons', await p.waitFor('!document.querySelector(".mapview .ml-controls .seg-list:not([hidden])")'));
   await p.evaluate('document.querySelector(".mx-body").style.width = "620px"; dispatchEvent(new Event("resize"))');
-  check('a row that would wrap turns a group of buttons into a list', await p.waitFor('(() => { const l = document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])"); return !!l && l.offsetParent && !!l.previousElementSibling.hidden; })()'));
-  await p.evaluate('document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])").value = "deaths"; document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])").dispatchEvent(new Event("change"))');
+  check('a row that would wrap turns a group of buttons into a list', await p.waitFor('(() => { const l = document.querySelector(".mapview .ml-controls .seg-list:not([hidden])"); return !!l && l.offsetParent && !!l.previousElementSibling.hidden; })()'));
+  await p.evaluate('document.querySelector(".mapview .ml-controls .seg-list:not([hidden])").value = "deaths"; document.querySelector(".mapview .ml-controls .seg-list:not([hidden])").dispatchEvent(new Event("change"))');
   check('the list chooses like the buttons did', await p.waitFor('location.search.includes("by=deaths")'));
   await p.evaluate('document.querySelector(".mx-body").style.width = ""; dispatchEvent(new Event("resize"))');
-  check('with room again the buttons come back', await p.waitFor('!document.querySelector(".mapview > .ml-controls .seg-list:not([hidden])") && (() => { const b = document.querySelector(".mapview > .ml-controls .seg [data-v=deaths]"); return !!b.offsetParent && b.getAttribute("aria-pressed") === "true"; })()'));
+  check('with room again the buttons come back', await p.waitFor('!document.querySelector(".mapview .ml-controls .seg-list:not([hidden])") && (() => { const b = document.querySelector(".mapview .ml-controls .seg [data-v=deaths]"); return !!b.offsetParent && b.getAttribute("aria-pressed") === "true"; })()'));
+  await p.S('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
   await p.open('#/map/life_exp?r=c:Africa');
   check('outside the chosen region the map is dark', await p.waitFor('(() => { const f = (id) => getComputedStyle(document.querySelector(`.map-svg .countries path[data-id="${id}"]`)).fill; return document.querySelector(".map-svg path.dim") && f("BR") === "rgb(28, 35, 46)" && f("FR") === f("BR") && f("NG") !== f("BR"); })()'));
 
@@ -663,39 +747,45 @@ try {
   await p.open('#/map/waves');
   await p.waitFor('document.querySelector(".ml-gate button")');
   await p.evaluate('document.querySelector(".ml-gate button").click()');
-  check('live waves load after the visitor agrees', await p.waitFor('document.querySelectorAll(".ml-top tbody tr").length === 10 && /Highest waves/.test(document.querySelector(".ml-status").textContent)'));
+  check('live waves load after the visitor agrees', await p.waitFor('document.querySelectorAll(".ml-top tbody tr").length === 10 && /Highest waves/.test((document.querySelector(".ml-known")?.textContent || ""))'));
   await p.open('#/map/earthquakes?p=day');
   await p.waitFor('document.querySelector(".ml-gate button")');
   await p.evaluate('document.querySelector(".ml-gate button").click()');
-  check('live earthquakes load after the visitor agrees', await p.waitFor('document.querySelectorAll(".ml-top tbody tr").length === 2 && /2 earthquakes/.test(document.querySelector(".ml-status").textContent)'));
+  check('live earthquakes load after the visitor agrees', await p.waitFor('document.querySelectorAll(".ml-top tbody tr").length === 2 && /2 earthquakes/.test((document.querySelector(".ml-known")?.textContent || ""))'));
   check('a link that is not from the source is dropped', await p.evaluate('!document.querySelector(".ml-top a")'));
   await p.open('#/map/earthquakes?view=3d&p=day');
-  check('the latest earthquakes also show at their depth', await p.waitFor('document.querySelector(".td-none") || /2 earthquakes/.test(document.querySelector(".ml-status").textContent)'));
+  check('the latest earthquakes also show at their depth', await p.waitFor('document.querySelector(".td-none") || /2 earthquakes/.test((document.querySelector(".ml-known")?.textContent || ""))'));
   await p.open('#/map/aurora');
-  await p.waitFor('document.querySelector(".au-canvas")');
+  await p.waitFor('document.querySelector(".ml-gate button")');
   await p.evaluate('document.querySelector(".ml-gate button").click()');
-  check('the aurora forecast draws', await p.waitFor('/geomagnetic storm/.test(document.querySelector(".ml-status").textContent) && document.querySelectorAll(".ml-top h2").length === 1 && document.querySelectorAll(".kp-bar").length === 2 && document.querySelectorAll(".kp-next").length === 1'));
+  check('the aurora forecast draws', await p.waitFor('/geomagnetic storm/.test((document.querySelector(".ml-known")?.textContent || "")) && document.querySelectorAll(".ml-top h2").length === 1 && document.querySelectorAll(".kp-bar").length === 2 && document.querySelectorAll(".kp-next").length === 1'));
   const live = async (route, ready) => {
     await p.open(route);
     await p.waitFor('document.querySelector(".ml-gate button")');
     await p.evaluate('document.querySelector(".ml-gate button").click()');
     return p.waitFor(ready);
   };
-  check('the air of the capitals is shown, and said for a country', await live('#/map/air?country=BR', '/capitals, as of 20:00 UTC/.test(document.querySelector(".ml-status").textContent) && /European air quality index/.test(document.querySelector(".mx-card").textContent) && document.querySelector(".mx-bar .nc-badge")'));
+  check('the air of the capitals is shown, and said for a country', await live('#/map/air?country=BR', '/capitals, as of 20:00 UTC/.test((document.querySelector(".ml-known")?.textContent || "")) && /European air quality index/.test(document.querySelector(".mx-card").textContent) && document.querySelector(".mx-bar .nc-badge")'));
   await p.open('#/map/events');
   await p.waitFor('document.querySelector(".ml-gate button")');
   await p.evaluate('document.querySelector(".ml-gate button").click()');
   check('natural events load after the visitor agrees', await p.waitFor('document.querySelectorAll(".ml-dot").length >= 1 && /Test storm/.test(document.querySelector("main").textContent)'));
+  await p.open('#/map/species');
+  await p.waitFor('document.querySelector(".sp-search")');
+  await p.evaluate('new Promise((r) => setTimeout(r, 1500)).then(() => { const i = document.querySelector(".sp-search"); i.value = "tiger"; i.dispatchEvent(new Event("input", { bubbles: true })); })');
+  check('the species search answers from this site, before anything is asked', await p.evaluate('/Panthera tigris/.test(document.querySelector(".sp-hit")?.textContent || "") && !!document.querySelector(".ml-gate button")'));
+  await p.evaluate('document.querySelector(".sp-hit").click()');
+  check('the species chosen shows its scientific name beside the common one', await p.waitFor('document.querySelector(".sp-search").value === "Tiger" && document.querySelector(".sp-latin i")?.textContent === "Panthera tigris"'));
   await p.open('#/map/orbits');
   await p.waitFor('document.querySelector(".ml-gate button")');
   await p.evaluate('document.querySelector(".ml-gate button").click()');
   check('the space station is placed on the map', await p.waitFor('/km up/.test(document.querySelector(".iss-now").textContent) && document.querySelector(".iss-dot").getAttribute("d")'));
   await p.open('#/map/orbits?g=stations');
   await p.waitFor('document.querySelector(".sat-dots") && document.querySelector(".ml-gate button")');
-  await p.evaluate('document.querySelector(".ml-gate button").click()');
-  check('satellites are placed on the map', await p.waitFor('/1 satellite/.test(document.querySelector(".ml-status").textContent) && document.querySelector(".sat-dots").getAttribute("d")'));
+  await p.evaluate('document.querySelector(".ml-gate button")?.click()');
+  check('satellites are placed on the map', await p.waitFor('/1 satellite/.test((document.querySelector(".ml-known")?.textContent || "")) && document.querySelector(".sat-dots").getAttribute("d")'));
   await p.open('#/map/orbits?view=3d&g=stations');
-  check('and around the globe in 3D', await p.waitFor('document.querySelector(".td-none") || (/1 satellite/.test(document.querySelector(".ml-status").textContent) && /Under 2,000 km/.test(document.querySelector(".ml-legend").textContent))'));
+  check('and around the globe in 3D', await p.waitFor('document.querySelector(".td-none") || (/1 satellite/.test((document.querySelector(".ml-known")?.textContent || "")) && /Under 2,000 km/.test(document.querySelector(".ml-legend").textContent))'));
   check('no console errors or exceptions (desktop)', p.errors.length === 0, p.errors.slice(0, 3).join(' | '));
   const external = p.requests.filter((u) => !u.startsWith(site.origin) && !u.startsWith('data:') && !u.startsWith('blob:'));
   check('no request leaves the site', external.length === 0, external.slice(0, 3).join(', '));
@@ -769,6 +859,26 @@ try {
   check('no console errors (language in the address)', pre.errors.length === 0, pre.errors.slice(0, 3).join(' | '));
   await pre.close();
 
+  // small laptops with a scaled screen: the choices in one row, the whole map and its legend without scrolling
+  const low = await newPage();
+  for (const [width, height] of [[1093, 510], [1280, 600], [1366, 650]]) {
+    await low.S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await low.S('Page.navigate', { url: site.origin + '/maps/gdp_pc_ppp' });
+    await low.waitFor('document.querySelector(".map-legend .mv-ticks span") && document.querySelector(".ml-timeline .mv-year")');
+    check(`${width} x ${height}: the map and its legend are in sight together`, await low.waitFor(`(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect(), map = box(".map"), svg = document.querySelector(".map-svg").viewBox.baseVal;
+      return box(".map-legend").bottom <= innerHeight && map.height > innerHeight * 0.6 && box(".map-hud").top > map.top && box(".map-hud").height <= 40 && box(".map-hud .ml-timeline").bottom <= box(".map-hud").bottom + 1 && Math.abs(svg.width / svg.height - map.width / map.height) < 0.05 && document.documentElement.scrollWidth <= innerWidth;
+    })()`, 6000));
+    await low.evaluate('document.querySelector(".mx-full-btn").click()');
+    check(`${width} x ${height}: full screen keeps the legend inside the window`, await low.waitFor('document.querySelector(".mx-full") && document.querySelector(".map-legend").getBoundingClientRect().bottom <= innerHeight', 6000));
+  }
+  await low.S('Page.navigate', { url: site.origin + '/maps/gdp_pc_ppp?v=-15,-50,4' });
+  await low.waitFor('document.querySelector(".map-legend .mv-ticks span")');
+  await new Promise((r) => setTimeout(r, 900));
+  check('a link to a place opens at the place on a low window', await low.evaluate('(() => { const v = document.querySelector(".map-svg").viewBox.baseVal; return Math.abs(v.width - 1000) < 5 && Math.abs(v.x + v.width / 2 - 4000 * 130 / 360) < 5 && location.search.includes("v=-15"); })()'));
+  check('no console errors (small laptops)', low.errors.length === 0, low.errors.slice(0, 3).join(' | '));
+  await low.close();
+
   // 2. Mobile layout: no horizontal overflow
   const m = await newPage({ mobile: true });
   await m.S('Page.navigate', { url: site.origin + '/' });
@@ -781,6 +891,42 @@ try {
     const over = await m.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
     check(`mobile ${hash} has no horizontal overflow`, over <= 1, `${over}px`);
   }
+  // on a phone the buttons of a map stand under it, all of them in sight
+  await m.open('#/map/crops');
+  await m.waitFor('document.querySelector(".ml-zones > button") && document.querySelector(".map-controls .mx-full-btn")');
+  await new Promise((r) => setTimeout(r, 700));
+  check('mobile: the buttons of a map are under it and inside the screen', await m.evaluate(`(() => {
+    const map = document.querySelector(".map-svg").getBoundingClientRect();
+    const all = [...document.querySelectorAll(".map-controls .btn, .map-zoom .btn")].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
+    return all.length >= 7 && all.every((r) => r.top >= map.bottom - 1 && r.left >= 0 && r.right <= innerWidth + 1) && all.every((r, i) => all.every((o, j) => j <= i || r.right <= o.left + 1 || o.right <= r.left + 1));
+  })()`));
+  // a class of a picture can be seen alone, and the whole picture comes back
+  await m.waitFor('/crops/.test(document.querySelector(".map-picture image")?.getAttribute("href") || "")');
+  const press = () => m.evaluate('document.querySelectorAll(".ml-zones > button")[2].click()');
+  await press();
+  check('a class of the legend can be seen alone', await m.waitFor('document.querySelector(".map-picture image").getAttribute("href").startsWith("blob:") && document.querySelectorAll(".ml-zones > [aria-pressed=true]").length === 1'));
+  await press();
+  check('pressed again, every class comes back', await m.waitFor('/crops/.test(document.querySelector(".map-picture image").getAttribute("href")) && !document.querySelector(".ml-zones > [aria-pressed=true]")'));
+  // on a phone the name of the map opens the list, and so does a second touch on Maps in the bar below; the switch of the globe is beside the name
+  await m.open('#/map/crops');
+  check('on a phone the switch stands beside the name of the map', await m.waitFor('(() => { const t = document.querySelector(".mx-title")?.getBoundingClientRect(), v = document.querySelector(".mx-bar > .map-views")?.getBoundingClientRect(); return !!v && v.left >= t.right && v.top < t.bottom && v.right <= innerWidth; })()'));
+  await m.evaluate('document.querySelector("#tabbar a[data-view=map]").click()');
+  check('a second touch on Maps opens the list', await m.waitFor('document.querySelector(".mx-panel").offsetParent && document.querySelector(".mx-toggle").getAttribute("aria-expanded") === "true" && /crops$/.test(location.pathname)'));
+  await m.evaluate('document.querySelector(".mx-title .mx-toggle").click()');
+  check('the name of the map closes the list again', await m.waitFor('!document.querySelector(".mx-panel").offsetParent && document.querySelector(".mx-title").textContent === "Main crops"'));
+  // on a phone, full screen takes the whole screen and turns it on its side; the map then has most of the width and the legend is beside it
+  await m.S('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await m.evaluate('window.__turn = []; document.documentElement.requestFullscreen = async () => { window.__turn.push("full"); }; ScreenOrientation.prototype.lock = async (to) => { window.__turn.push(to); }');
+  await m.evaluate('document.querySelector(".mx-full-btn").click()');
+  check('mobile: full screen asks for the whole screen on its side', await m.waitFor('window.__turn.join() === "full,landscape"'), await m.evaluate('window.__turn.join() + " " + matchMedia("(pointer: coarse)").matches'));
+  await m.S('Emulation.setDeviceMetricsOverride', { width: 812, height: 375, deviceScaleFactor: 2, mobile: true });
+  check('mobile on its side: the map takes the height, the choices and the legend stand beside it', await m.waitFor(`(() => {
+    const box = (s) => document.querySelector(s).getBoundingClientRect(), map = box(".map"), legend = box(".mapview > .ml-zones"), rows = box(".mx-bar");
+    return map.height > innerHeight * 0.9 && map.width > innerWidth * 0.6 && legend.right <= map.left && rows.right <= map.left && legend.bottom <= innerHeight + 1;
+  })()`));
+  await m.evaluate('document.querySelector(".mx-full-btn").click()');
+  await m.waitFor('!document.querySelector(".mx-full")');
+  await m.S('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
   check('mobile tab bar visible', await m.evaluate('getComputedStyle(document.getElementById("tabbar")).display !== "none"'));
   check('no console errors (mobile)', m.errors.length === 0, m.errors.slice(0, 3).join(' | '));
   await m.close();

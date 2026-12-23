@@ -1,6 +1,6 @@
 // The scale of a map, in the lower left corner: a bar with a round distance in kilometres over one in miles,
 // worked out where the middle of the map is (a flat map of this projection grows towards the poles).
-import { h } from './ui.js';
+import { h, retext } from './ui.js';
 import { number } from './format.js';
 import { imperial } from './units.js';
 
@@ -22,10 +22,10 @@ export function coordsReadout() {
     el,
     set(lat, lon) {
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90) { el.hidden = true; return; }
-      el.textContent = `${number(lat, 2)}°, ${number(lon, 2)}°`;
-      el.hidden = false;
+      retext(el, `${number(lat, 2)}°, ${number(lon, 2)}°`);
+      if (el.hidden) el.hidden = false;
     },
-    clear() { el.hidden = true; },
+    clear() { if (!el.hidden) el.hidden = true; },
   };
 }
 
@@ -39,7 +39,7 @@ export function unitScale(box, pick) {
       if (!Number.isFinite(perPx) || perPx <= 0) return;
       const { length, text } = pick(perPx * 180);
       bar.style.width = `${Math.max(24, length / perPx).toFixed(0)}px`;
-      bar.textContent = text;
+      retext(bar, text);
     },
   };
 }
@@ -50,17 +50,19 @@ export function mapScale(box) {
   // one bar, in the unit of distance chosen
   const coords = coordsReadout();
   const el = h('div.map-scale', { 'aria-hidden': 'true' }, coords.el, imperial('dist') ? mi : km);
+  let last = 0;
   box.appendChild(el);
   const draw = (bar, perPx, big, small, smallPer) => {
     const length = nice(perPx * 130); // longest bar of about 130 pixels
     const v = length >= 0.001 ? length : perPx * 60;
     const w = Math.max(24, Math.min(140, v / perPx));
     bar.style.width = `${w.toFixed(0)}px`;
-    bar.textContent = fmt(v, big, small, smallPer);
+    retext(bar, fmt(v, big, small, smallPer));
   };
   return {
     set(kmPerPx) {
-      if (!Number.isFinite(kmPerPx) || kmPerPx <= 0) return;
+      if (!Number.isFinite(kmPerPx) || kmPerPx <= 0 || kmPerPx === last) return;
+      last = kmPerPx;
       draw(km, kmPerPx, 'km', 'm', 1000);
       draw(mi, kmPerPx / KM_PER_MILE, 'mi', 'ft', 5280);
     },

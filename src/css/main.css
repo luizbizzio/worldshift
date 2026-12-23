@@ -11,5 +11,8 @@
 @import './tools.css';
 @import './chrome.css';
 @import './map-kinds.css';
+@import './map-sizes.css';
+@import './map-hud.css';
+@import './map-moving.css';
 @import './icons.css';
 @import './print.css';

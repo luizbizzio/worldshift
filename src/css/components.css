@@ -9,6 +9,8 @@
 }
 .btn:hover { background: var(--surface-3); border-color: var(--line-3); text-decoration: none; }
 .btn svg { width: 16px; height: 16px; }
+/* an icon in a span of its own stands on the middle of the button, not on the line of the text */
+.btn > span:has(> svg:only-child) { display: inline-flex; }
 .btn-primary { background: var(--brass); border-color: var(--brass); color: #16120a; font-weight: 600; }
 .btn-primary:hover { background: var(--brass-2); border-color: var(--brass-2); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
@@ -90,6 +92,13 @@ a.chip:hover { color: var(--text); border-color: var(--line-3); text-decoration:
   background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--radius-lg);
   box-shadow: var(--shadow); padding: 5px; min-width: 260px;
 }
+.sl-list { position: fixed; z-index: 96; inset: auto; width: max-content; max-width: min(420px, calc(100vw - 16px)); margin: 0; outline: none; }
+.sl-list .combo-opt { padding: 7px 10px; }
+.sl-list .combo-opt.sl-now { color: var(--text); font-weight: 600; box-shadow: inset 2px 0 0 var(--pa); }
+.sl-list .combo-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
+.sl-list .combo-group { text-transform: none; }
+.picker-all { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; color: var(--pa-text); }
+.picker-all svg { width: 18px; height: 18px; }
 .combo-group { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 9px 4px; font-weight: 600; }
 .combo-opt { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 4px; cursor: pointer; font-size: 14px; color: var(--text-2); }
 .combo-opt[aria-selected="true"], .combo-opt:hover { background: var(--surface-3); color: var(--text); }

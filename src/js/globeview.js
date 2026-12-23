@@ -13,7 +13,8 @@ const K = 0.75; // pixels of the picture per unit of the map
 const EDGE = 85; // the picture reaches this latitude, north and south
 const OCEAN = '#0c141f', LAND = '#243040';
 const NONSCALING = 1.6; // screen widths of lines and dots, in pixels of the picture
-const MAXZOOM = 60; // how many times the ball can be enlarged
+const MAXZOOM = 60; // how many times the ball can be enlarged, unless the map asks for more (`deepest`)
+const SMALLEST = 0.5; // how small the ball can be made, 1 being the whole height of its frame
 const SKIP = new Set(['defs', 'title', 'clipPath', 'pattern', 'radialGradient', 'linearGradient', 'style', 'desc', 'metadata']);
 
 /** A hatch like the flat map's "no data", made once. */
@@ -73,15 +74,44 @@ void main() {
   float rim = 0.45 * clamp(0.6 * dpr + 0.5 - abs(r - 1.0) / px, 0.0, 1.0);
   color = vec4(160.0, 185.0, 215.0, 255.0) / 255.0 * rim + o * (1.0 - rim);
 }`;
-/** A shader program drawing over the whole canvas (a strip of two triangles, attribute `p`), or null. */
-function program(gl, vert, frag) {
+const DOT_VERT = `#version 300 es
+in vec4 v; // sine and cosine of the latitude, sine and cosine of the longitude
+uniform vec2 size;
+uniform vec4 turn; // the same of the place the ball faces
+uniform float R, r;
+out vec2 q;
+void main() {
+  float cd = v.w * turn.w + v.z * turn.z, sd = v.z * turn.w - v.w * turn.z;
+  if (v.x * turn.x + v.y * cd * turn.y <= 0.02) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } // on the far side
+  q = (vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0) * (r + 1.0);
+  gl_Position = vec4((vec2(v.y * sd, v.x * turn.y - v.y * cd * turn.x) * R + q) * 2.0 / size, 0.0, 1.0);
+}`;
+const DOT_FRAG = `#version 300 es
+precision highp float;
+in vec2 q;
+uniform float r;
+uniform vec4 tint;
+out vec4 color;
+void main() { color = tint * clamp(r - length(q) + 0.5, 0.0, 1.0); }`;
+const SHEET_VERT = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0.0, 1.0); }`;
+const SHEET_FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D sheet;
+uniform float alpha;
+out vec4 color;
+void main() { color = texelFetch(sheet, ivec2(gl_FragCoord.xy), 0) * alpha; }`;
+/** A shader program drawing over the whole canvas (a strip of two triangles, attribute `p`; or another at place 0, `at0`), or null. */
+function program(gl, vert, frag, at0 = '') {
   const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, vert));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, frag));
+  if (at0) gl.bindAttribLocation(prog, 0, at0);
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
+  if (at0 !== '') return prog; // with points of its own, or none
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const at = gl.getAttribLocation(prog, 'p');
@@ -107,6 +137,34 @@ function gpuGlobe(canvas, TW, TH) {
   const u = Object.fromEntries(['tex', 'near', 'box', 'size', 'R', 's0', 'c0', 'shift', 'sEdge', 'yN', 'Rm', 'yTop', 'span', 'dpr'].map((k) => [k, gl.getUniformLocation(prog, k)]));
   gl.uniform1i(u.tex, 0);
   gl.uniform1i(u.near, 1);
+  // the dots: a square for each, its place worked out by the card; those of a group that is see-through are drawn solid on a sheet of their
+  // own first, so that where they overlap they are no darker
+  const ballV = gl.createVertexArray();
+  gl.bindVertexArray(ballV);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const pAt = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(pAt);
+  gl.vertexAttribPointer(pAt, 2, gl.FLOAT, false, 0, 0);
+  const dotP = program(gl, DOT_VERT, DOT_FRAG, 'v'), sheetP = program(gl, SHEET_VERT, SHEET_FRAG, null);
+  const du = dotP && Object.fromEntries(['size', 'R', 'turn', 'r', 'tint'].map((k) => [k, gl.getUniformLocation(dotP, k)])), sheetU = sheetP && gl.getUniformLocation(sheetP, 'alpha');
+  const bufs = new Map(); // the places of a group → { vao, buf, n }
+  let sheet = null;
+  function sheetOf(w, h) {
+    if (!sheet) sheet = { t: gl.createTexture(), f: gl.createFramebuffer(), w: 0, h: 0 };
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, sheet.t);
+    if (sheet.w !== w || sheet.h !== h) {
+      sheet.w = w; sheet.h = h;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sheet.f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sheet.t, 0);
+    }
+    gl.activeTexture(gl.TEXTURE0);
+    return sheet;
+  }
+  gl.useProgram(prog);
   const close = gl.createTexture();
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, close);
@@ -125,11 +183,53 @@ function gpuGlobe(canvas, TW, TH) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
       gl.generateMipmap(gl.TEXTURE_2D);
     },
+    /** Whether the card can draw the dots. */
+    dots: !!(dotP && sheetP),
+    /** Groups of dots ({ v: Float32Array of [sin, cos of the latitude, sin, cos of the longitude], rgb, alpha, r: radius in pixels }) over the ball just drawn. */
+    drawDots(groups, { w, h, R, lat0, lon0 }) {
+      for (const [v, b] of bufs) if (!groups.some((g) => g.v === v)) { gl.deleteBuffer(b.buf); gl.deleteVertexArray(b.vao); bufs.delete(v); }
+      if (!groups.length) return;
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      for (const g of groups) {
+        let b = bufs.get(g.v);
+        if (!b) {
+          bufs.set(g.v, b = { vao: gl.createVertexArray(), buf: gl.createBuffer(), n: g.v.length / 4 });
+          gl.bindVertexArray(b.vao);
+          gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
+          gl.bufferData(gl.ARRAY_BUFFER, g.v, gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(0);
+          gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+          gl.vertexAttribDivisor(0, 1);
+        }
+        const apart = g.alpha < 0.999;
+        if (apart) { sheetOf(w, h); gl.bindFramebuffer(gl.FRAMEBUFFER, sheet.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+        gl.useProgram(dotP);
+        gl.bindVertexArray(b.vao);
+        gl.uniform2f(du.size, w, h);
+        gl.uniform1f(du.R, R);
+        gl.uniform4f(du.turn, Math.sin(lat0 * RAD), Math.cos(lat0 * RAD), Math.sin(lon0 * RAD), Math.cos(lon0 * RAD));
+        gl.uniform1f(du.r, g.r);
+        gl.uniform4f(du.tint, ...g.rgb);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, b.n);
+        if (apart) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.useProgram(sheetP);
+          gl.uniform1i(gl.getUniformLocation(sheetP, 'sheet'), 2);
+          gl.uniform1f(sheetU, g.alpha);
+          gl.bindVertexArray(ballV);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+      }
+      gl.disable(gl.BLEND);
+    },
     draw({ w, h, R, lat0, lon0, dpr, ready, yN, Rm, yTop, span, sEdge, box }) {
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (!ready) return;
+      gl.useProgram(prog);
+      gl.bindVertexArray(ballV);
       gl.uniform2f(u.size, w, h);
       gl.uniform4f(u.box, ...(box || [0, 0, 0, 0]));
       gl.uniform1f(u.R, R);
@@ -149,24 +249,49 @@ function gpuGlobe(canvas, TW, TH) {
 }
 
 // A ball of a longitude/latitude picture (180°W to 180°E, 90°N to 90°S) drawn by the graphics card,
-// mixing two pictures; used by the continents through time. Null where WebGL 2 is missing.
+// or the flat map of the whole Earth (Equal Earth) of such a picture, mixing two pictures; used by
+// the continents through time. Null where WebGL 2 is missing.
 const PICTURE = `#version 300 es
 precision highp float;
 uniform sampler2D a, b;
 uniform vec2 size;
-uniform float R, s0, c0, lon0, f;
+uniform float R, s0, c0, lon0, f, S, M;
 out vec4 color;
+const float PI = 3.141592653589793;
+const vec3 empty = vec3(9.0, 13.0, 19.0) / 255.0;
+vec3 look(float lon, float lat) {
+  vec2 uv = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
+  return mix(textureLod(a, uv, 0.0).rgb, textureLod(b, uv, 0.0).rgb, f);
+}
+// Equal Earth, S pixels to a unit
+void flatMap() {
+  vec2 p = (gl_FragCoord.xy - size * 0.5) / S;
+  float Y = clamp(p.y, -1.3173627, 1.3173627), t = Y, d = 1.0;
+  for (int i = 0; i < 7; i++) {
+    float t2 = t * t, t6 = t2 * t2 * t2;
+    d = 1.340264 - 0.243318 * t2 + t6 * (0.006251 + 0.034164 * t2);
+    t -= (t * (1.340264 - 0.081106 * t2 + t6 * (0.000893 + 0.003796 * t2)) - Y) / d;
+  }
+  float k = 0.8660254 * d / cos(t), lon = p.x * k;
+  float inside = clamp((PI - abs(lon)) / k * S + 0.5, 0.0, 1.0) * clamp((1.3173627 - abs(p.y)) * S + 0.5, 0.0, 1.0);
+  color = vec4(mix(empty, look(clamp(lon, -PI, PI), asin(clamp(sin(t) / 0.8660254, -1.0, 1.0))), inside), 1.0);
+}
+// Mercator as far as 80 degrees, S pixels to a radian
+void mercator() {
+  vec2 p = (gl_FragCoord.xy - size * 0.5) / S;
+  float inside = clamp((PI - abs(p.x)) * S + 0.5, 0.0, 1.0) * clamp((2.4362461 - abs(p.y)) * S + 0.5, 0.0, 1.0);
+  color = vec4(mix(empty, look(clamp(p.x, -PI, PI), 2.0 * atan(exp(p.y)) - PI * 0.5), inside), 1.0);
+}
 void main() {
+  if (M > 0.0) { mercator(); return; }
+  if (S > 0.0) { flatMap(); return; }
   vec2 q = (gl_FragCoord.xy - size * 0.5) / R;
   float r = length(q);
-  vec3 empty = vec3(9.0, 13.0, 19.0) / 255.0;
   float inside = clamp((1.0 - r) * R + 0.5, 0.0, 1.0);
   float z = sqrt(max(0.0, 1.0 - min(r * r, 1.0)));
   float lon = lon0 + atan(q.x, z * c0 - q.y * s0);
   float lat = asin(clamp(z * s0 + q.y * c0, -1.0, 1.0));
-  vec2 uv = vec2(fract(lon / 6.283185307179586 + 0.5), 0.5 - lat / 3.141592653589793);
-  vec3 c = mix(textureLod(a, uv, 0.0).rgb, textureLod(b, uv, 0.0).rgb, f);
-  color = vec4(mix(empty, c, inside), 1.0);
+  color = vec4(mix(empty, look(lon, lat), inside), 1.0);
 }`;
 export function gpuSphere(w, h, TW, TH) {
   const canvas = document.createElement('canvas');
@@ -176,31 +301,35 @@ export function gpuSphere(w, h, TW, TH) {
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < Math.max(TW, TH)) return null;
   const prog = program(gl, VERT, PICTURE);
   if (!prog) return null;
-  const textures = [0, 1].map((unit) => {
+  // the last pictures shown stay in the memory of the graphics card: { t, img, used }
+  const held = Array.from({ length: 6 }, () => {
     const t = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return t;
+    return { t, img: null, used: 0 };
   });
-  const u = Object.fromEntries(['a', 'b', 'size', 'R', 's0', 'c0', 'lon0', 'f'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+  let turnOf = 0;
+  const u = Object.fromEntries(['a', 'b', 'size', 'R', 's0', 'c0', 'lon0', 'f', 'S', 'M'].map((k) => [k, gl.getUniformLocation(prog, k)]));
   gl.uniform1i(u.a, 0);
   gl.uniform1i(u.b, 1);
-  const held = [null, null];
-  const put = (unit, pixels) => {
-    if (held[unit] === pixels) return;
-    held[unit] = pixels;
+  const put = (unit, img) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, TW, TH, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(pixels.buffer));
+    let slot = held.find((s) => s.img === img);
+    const fresh = !slot;
+    slot ||= held.reduce((x, y) => (y.used < x.used ? y : x));
+    slot.used = ++turnOf;
+    gl.bindTexture(gl.TEXTURE_2D, slot.t);
+    if (fresh) { slot.img = img; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }
   };
   return {
-    /** The canvas with pictures `a` and `b` (RGBA pixels) mixed by `f`, `turn` [lon, lat] in the middle. */
-    draw(a, b, f, [lon0, lat0]) {
+    /** The canvas with pictures `a` and `b` mixed by `f`: a ball with `turn` [lon, lat] in the middle, or flat (`scale` pixels to a unit of Equal Earth, or of Mercator). */
+    draw(a, b, f, [lon0, lat0], scale = 0, mercator = false) {
       put(0, a); put(1, b);
+      gl.uniform1f(u.S, scale);
+      gl.uniform1f(u.M, mercator ? 1 : 0);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(u.size, w, h);
       gl.uniform1f(u.R, h * 0.48);
@@ -220,7 +349,7 @@ export function gpuSphere(w, h, TW, TH) {
  * hit: { probe(x, y, unitsPerPixel, clientX, clientY), point(x, y, unitsPerPixel, pointerType), leave() } in map units.
  * Returns { zoomBy(f), zoomTo(bbox), reset(), turnBy(dlon, dlat), center(), destroy() }.
  */
-export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) {
+export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale, deepest = MAXZOOM }) {
   const md = mapData(), W = md.width;
   const Rm = W / (2 * Math.PI);
   const yN = Rm * Math.log(Math.tan(Math.PI / 4 + (md.latN * Math.PI) / 360));
@@ -378,18 +507,31 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
     const color = paintOf(cs.stroke);
     if (color) dotGroups.push({ v: held.v, color, alpha: a * Number(cs.strokeOpacity), s: parseFloat(el.style.getPropertyValue('--s')) || 3, edge: el.classList.contains('ml-dot-edge') });
   }
-  /** The dots over the ball, in the order they were painted. */
+  const tints = new Map(); // a colour of the page → its parts from 0 to 1, multiplied by how solid it is
+  function tintOf(colour) {
+    if (!tints.has(colour)) {
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+      c.fillStyle = colour; c.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = c.getImageData(0, 0, 1, 1).data;
+      tints.set(colour, [r, g, b, 255].map((v) => (v * a) / 65025));
+    }
+    return tints.get(colour);
+  }
+  /** The dots over the ball, in the order they were painted, as large as on the flat map at this enlargement (layermap.js sets --dot the same way). */
   function drawDots(dpr) {
     const w = canvas.width, h = canvas.height;
+    const wide = Math.min(3.6, zoom ** 0.42) * Math.max(0.55, Math.min(1, (box.clientWidth || 820) / 760));
+    if (gpu?.dots) {
+      gpu.drawDots(dotGroups.map((g) => ({ v: g.v, rgb: tintOf(g.color), alpha: g.alpha, r: ((g.s * wide) / 2 + (g.edge ? 0.8 : 0)) * dpr })), { w, h, R: radius(), lat0, lon0 });
+      return;
+    }
     if (dotsCanvas.width !== w || dotsCanvas.height !== h) { dotsCanvas.width = w; dotsCanvas.height = h; }
     const g = dotsCanvas.getContext('2d');
     g.clearRect(0, 0, w, h);
     if (!dotGroups.length) return;
     const R = radius(), s0 = Math.sin(lat0 * RAD), c0 = Math.cos(lat0 * RAD), sl0 = Math.sin(lon0 * RAD), cl0 = Math.cos(lon0 * RAD);
-    // as large as on the flat map at this enlargement (layermap.js sets --dot the same way)
-    const grow = Math.min(3.6, zoom ** 0.42) * Math.max(0.55, Math.min(1, (box.clientWidth || 820) / 760));
     for (const grp of dotGroups) {
-      const r = ((grp.s * grow) / 2 + (grp.edge ? 0.8 : 0)) * dpr, v = grp.v;
+      const r = ((grp.s * wide) / 2 + (grp.edge ? 0.8 : 0)) * dpr, v = grp.v;
       g.globalAlpha = grp.alpha;
       g.fillStyle = grp.color;
       g.beginPath();
@@ -645,6 +787,7 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
   let drag = null, moved = false, pinch = null;
   // the play button, under the zoom buttons (only a globe has it)
   const spin = spinner((d) => {
+    if (zoom > 4) return; // from close up the ground would run away
     lon0 += d;
     const was = rough;
     rough = true; // the processor draws fewer pixels while the globe turns
@@ -660,20 +803,22 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
     drag = { x: e.clientX, y: e.clientY, lon: lon0, lat: lat0 };
     moved = false;
     if (pointers.size === 2) { const [p, q] = [...pointers.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), zoom }; }
-    hit.leave();
   });
   canvas.addEventListener('pointermove', (e) => {
     if (pointers.has(e.pointerId)) {
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
       if (pinch && pointers.size === 2) {
         const [p, q] = [...pointers.values()];
-        zoom = Math.max(1, Math.min(MAXZOOM, (pinch.zoom * Math.hypot(p[0] - q[0], p[1] - q[1])) / Math.max(1, pinch.d)));
+        zoom = Math.max(SMALLEST, Math.min(deepest, (pinch.zoom * Math.hypot(p[0] - q[0], p[1] - q[1])) / Math.max(1, pinch.d)));
+        if (!moved) hit.leave();
         moved = true; rough = true; later();
         return;
       }
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-      if (moved) {
+      // a press that hardly moves is a click: what is said of the place stays as it is
+      if (!moved && Math.abs(dx) + Math.abs(dy) <= 4) return;
+      if (!moved) { moved = true; hit.leave(); }
+      {
         const k = Math.min(2, devicePixelRatio || 1), per = 1 / (radius() / k) / RAD;
         lon0 = drag.lon - dx * per;
         lat0 = Math.max(-85, Math.min(85, drag.lat + dy * per));
@@ -715,15 +860,16 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
     anim = requestAnimationFrame(step);
   }
   function zoomBy(f, smooth = true) {
-    const z = Math.max(1, Math.min(MAXZOOM, zoom * f));
+    const z = Math.max(SMALLEST, Math.min(deepest, zoom * f));
     if (smooth) glide(lon0, lat0, z, 250); else { zoom = z; later(); }
   }
   const lonOf = (x) => (x / W) * 360 - 180;
   const latOf = (y) => (2 * Math.atan(Math.exp((yN - y) / Rm)) - Math.PI / 2) / RAD;
   function zoomTo(b) {
+    spin.settle();
     const lon = lonOf((b[0] + b[2]) / 2), lat = latOf((b[1] + b[3]) / 2);
     const wide = Math.max(((b[2] - b[0]) / W) * 360 * Math.cos(lat * RAD), latOf(b[1]) - latOf(b[3]));
-    glide(lon, Math.max(-70, Math.min(70, lat)), Math.max(1, Math.min(8, 60 / Math.max(1, wide))));
+    glide(lon, Math.max(-70, Math.min(70, lat)), deepest > MAXZOOM ? Math.min(deepest, 140 / wide) : Math.max(1, Math.min(8, 60 / Math.max(1, wide))));
   }
   const ro = new ResizeObserver(() => later());
   ro.observe(box);
@@ -735,8 +881,10 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale }) 
     /** The ball and its dots, as they are on screen. */
     snapshot() { return [canvas, dotsCanvas]; },
     turnBy: (dlon, dlat) => glide(lon0 + dlon, Math.max(-85, Math.min(85, lat0 + dlat)), zoom, 250),
-    turnTo: (lon, lat) => glide(lon, Math.max(-85, Math.min(85, lat)), zoom),
+    turnTo: (lon, lat) => { spin.settle(); glide(lon, Math.max(-85, Math.min(85, lat)), zoom); },
     center: () => [lon0, lat0],
+    /** The ball on screen: the place it faces and its radius in pixels of the page. */
+    sphere: () => ({ lon: lon0, lat: lat0, r: radius() / Math.min(2, devicePixelRatio || 1) }),
     destroy() {
       gone = true;
       clearTimeout(settle); clearTimeout(again); clearTimeout(holdEnd); clearTimeout(resting);

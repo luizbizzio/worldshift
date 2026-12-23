@@ -1,17 +1,22 @@
 // The point maps and picture maps of /map (registry in maplayers.js).
 //   /map/earthquakes   /map/rain?m=7 (month)   /map/languages?by=status
-import { DB, mapData } from '../data.js';
+import { DB, mapData, inRegion } from '../data.js';
+import { regionSelect, zoomRegion } from './common.js';
 import { convert } from '../units.js';
-import { h, clear, icon, flagHTML, esc, segmented } from '../ui.js';
+import { measure } from '../units-text.js';
+import { h, clear, icon, flagHTML, esc, segmented, yearOut } from '../ui.js';
 import { createMap, project, unproject } from '../map.js';
 import { setQuery, go, globeQuery } from '../router.js';
-import { loadPoints, loadLayer, pictureURL, rasterOf, assetURL, loadTables } from '../maplayers.js';
+import { dayText, loadPoints, loadLayer, pictureURL, rasterOf, assetURL, loadTables } from '../maplayers.js';
 import { tileLayer, onScreen } from './tiles.js';
 import { preload } from '../preload.js';
 import { countryFocus } from './countrycard.js';
 import { speakerMap } from './speakmap.js';
 import { pointSummary, pictureSummary, levelReader } from './countrystats.js';
 import { number } from '../format.js';
+import { REST, standOut } from '../engine/scale.js';
+import { flowLines } from '../moving/flow.js';
+import { placesOf } from '../moving/then.js';
 import { tr, td } from '../i18n.js';
 
 const MONTHS = [tr('January'), tr('February'), tr('March'), tr('April'), tr('May'), tr('June'), tr('July'), tr('August'), tr('September'), tr('October'), tr('November'), tr('December')];
@@ -28,7 +33,8 @@ export function layerTip({ id, title, lines, photo }) {
 export function metaLine(m) {
   const s = DB.sources[m.src];
   const lines = m.lineSrc ? DB.sources[m.lineSrc] : null;
-  return h('p.ml-meta', m.when ? `${m.when}. ` : null, m.note ? `${m.note} ` : null,
+  const when = m.when === true ? dayText(s.version) : m.when; // true: the day the file was made
+  return h('p.ml-meta', when ? `${when}${when.endsWith('.') ? '' : '.'} ` : null, m.note ? `${m.note} ` : null,
     // some publishers ask for the licence to be linked beside the map (m.linkLicense)
     tr('Source: '), h('a', { href: s.url, target: '_blank', rel: 'noopener' }, td(s.name)),
     m.linkLicense ? [' (', h('a', { href: s.licenseUrl, target: '_blank', rel: 'license noopener' }, td(s.license)), ')'] : ` (${td(s.license)})`, // i18n-ignore
@@ -69,10 +75,24 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
   let decade = route.query.d === 'all' ? null : Number(route.query.d) || m.decade || null, timer = 0;
   // maps of things in several states (m.states: [key, label]) show one state at a time: ?s=planned
   let state = m.states ? (m.states.find(([k]) => k === route.query.s) || m.states[0])[1] : null;
+  // m.everyYear: the slider goes year by year, over rows that have a year each
+  const span = m.yearly || m.everyYear ? 1 : 10;
   // m.yearly: rows carry what happened in each year (r.years), and the slider goes year by year
-  const dated = (r) => (m.yearly ? !!r.years[decade] : r.year != null && (m.cumulative ? r.year < decade + 10 : r.year >= decade && r.year < decade + 10));
-  const inTime = (r) => (decade == null || dated(r)) && (state == null || r.state === state);
-  const stamp = () => { if (m.yearly) for (const r of rows) r.now = decade == null ? null : r.years[decade] || null; };
+  const dated = (r) => (m.yearly ? !!r.years[decade] : r.year != null && (m.cumulative ? r.year < decade + span : r.year >= decade && r.year < decade + span));
+  // m.regions: a box beside the other choices shows the places of one continent or part of it alone: ?r=c:Asia
+  let region = m.regions ? route.query.r || '' : '';
+  const inPlace = (r) => {
+    if (!region) return true;
+    if (r.land === undefined) r.land = DB.byId[r.country] ? r.country : landOf(r.x, r.y);
+    return !!r.land && inRegion(DB.byId[r.land], region);
+  };
+  /** The country of a place whose data does not say it: the one under it, or the nearest within some 60 km (piers, islands). */
+  const landOf = (x, y) => {
+    for (const d of [0, 2, 5, 9, 14]) for (let i = 0; i < (d ? 8 : 1); i++) { const id = map.countryAt(x + d * Math.cos((i * Math.PI) / 4), y + d * Math.sin((i * Math.PI) / 4)); if (id) return id; }
+    return null;
+  };
+  const inTime = (r) => (decade == null || dated(r)) && (state == null || r.state === state) && inPlace(r);
+  const stamp = () => { if (m.yearly) for (const r of rows) { r.now = decade == null ? null : r.years[decade] || null; r.when = decade; } };
   if (m.states) {
     page.append(h('div.ml-controls', segmented(m.states.map(([k, label]) => [k, td(label)]), m.states.find(([, label]) => label === state)[0], (k) => {
       state = m.states.find(([key]) => key === k)[1];
@@ -81,7 +101,16 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
       if (rows) { timeline(); ring(); draw(); topList(); }
     }, tr('Which ones'))));
   }
-  if (m.eras) page.append(h('div.ml-controls', segmented(m.eras, m.era || m.eras[0][0], (v) => go('map', [m.id], { era: v === m.eras[0][0] ? '' : v, country: focus?.id || '', ...globeQuery() }), m.erasLabel || tr('Which view'))));
+  if (m.eras) {
+    const eras = segmented(m.eras, m.era || m.eras[0][0], (v) => go('map', [m.id], { era: v === m.eras[0][0] ? '' : v, country: focus?.id || '', ...globeQuery() }), m.erasLabel || tr('Which view'));
+    const row = page.querySelector(':scope > .ml-controls');
+    if (row) row.prepend(eras); else page.append(h('div.ml-controls', eras)); // first, where the moving view has it too
+  }
+  if (m.regions) {
+    const where = regionSelect(region, (v) => { region = v; setQuery({ r: v }); pinned = spot = null; map.update({}); if (rows) { ring(); draw(); topList(); } zoomRegion(map, region); });
+    const row = page.querySelector(':scope > .ml-controls');
+    if (row) row.append(where); else page.append(h('div.ml-controls', where));
+  }
   const creditsEl = h('div');
   // m.play: the stations of a radio map are played from here
   const player = m.play ? radioPlayer(() => randomStation()) : null;
@@ -98,7 +127,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     if (!shots.has(q)) shots.set(q, h('img.tt-img', { src: assetURL(`photos/${q}.webp`), alt: '', width: 240, height: 180, decoding: 'async' }));
     return { img: shots.get(q), credit: tr('Photo: {author}, {licence}', { author, licence: td(licence) }) };
   };
-  let rows = null, gone = false, spot = null, pinned = null, focus = null;
+  let rows = null, gone = false, spot = null, pinned = null, focus = null, flow = null;
   let linesPath = '';
 
   const ring = () => {
@@ -152,7 +181,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     return best || area;
   }
   const map = createMap(box, { globe: true, urlView: true, exportable: true,
-    fill: () => '#243040',
+    fill: (id) => (inRegion(DB.byId[id], region) ? '#243040' : '#18202b'),
     overlay: () => '<g class="ml-fills"></g><path class="ml-areas"/><path class="ml-lines"/><g class="ml-tracks"></g><g class="ml-dots"></g><path class="ml-ring" style="display:none"/>',
     // dots grow a little with the zoom and shrink on small screens
     onView: (k) => {
@@ -236,7 +265,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     if (m.legend) legendEl.append(h('span.ml-label', m.legend));
     legendEl.append(...c.list.filter((x) => total[x.label]).map((x) => toggle(x.label, x.label, dot(x), total[x.label])));
     if (m.lines) legendEl.append(toggle('#lines', m.lines.label, h('i.ml-ln')));
-    legendEl.append(h('span.ml-hint', tr('Click a class to hide it')));
+    if (flow) legendEl.append(flow.key);
   }
 
   function detail() {
@@ -279,6 +308,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     const list = [...rows].filter((r) => top.by(r) > 0 && inTime(r)).sort((a, b) => top.by(b) - top.by(a)).slice(0, 10);
     if (!list.length) return;
     const when = decade == null || m.cumulative ? top.title
+      : top.inYear ? top.inYear(decade, rows)
       : m.yearly ? tr('{title} in {decade}, of {n} launches', { title: top.title, decade, n: number(rows.reduce((s, r) => s + (r.years[decade]?.[0] || 0), 0)) })
         : tr('{title} in the {decade}s', { title: top.title.replace(/ (since|from) \d{4}.*$/, ''), decade });
     after.appendChild(h('section.ml-top', h('h2', when),
@@ -353,6 +383,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
       topList();
       credits();
       if (randomBtn) randomBtn.disabled = false;
+      if (region) { zoomRegion(map, region); }
       focus.refresh();
       onRows?.();
       if (m.parts) { gathered = rows; shownParts = ''; detail(); }
@@ -364,7 +395,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
       onFail?.();
     });
   }
-  const decadeName = () => (decade == null ? tr('All years') : m.yearly ? String(decade) : m.cumulative ? tr('Up to {year}', { year: decade + 9 }) : `${decade}s`);
+  const decadeName = () => (decade == null ? tr('All years') : m.yearly ? String(decade) : m.cumulative ? tr('Up to {year}', { year: decade + span - 1 }) : span === 1 ? String(decade) : `${decade}s`);
   // ?d= is left out for what the map opens on
   function saveDecade() { setQuery({ d: decade === (m.decade || null) ? '' : decade ?? 'all' }); }
   /** The decade slider: "All years", then each decade with events, and a play button. */
@@ -377,14 +408,14 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     // m.timed: the states whose years are known well enough for a timeline
     const ys = m.yearly ? mine.flatMap((r) => Object.keys(r.years).map(Number)) : m.decades && (!m.timed || m.timed.includes(state)) ? mine.map((r) => r.year).filter(Number.isFinite) : [];
     if (!ys.length || (!m.undated && !m.yearly && ys.length < mine.length * 0.9) || Math.max(...ys) - Math.min(...ys) < 20) { timeEl.hidden = true; decade = null; return; }
-    const by = m.yearly ? 1 : 10;
+    const by = span;
     const first = Math.max(m.since || -Infinity, Math.floor(Math.min(...ys) / by) * by), lastD = Math.floor(Math.max(...ys) / by) * by;
     const steps = [null];
     for (let d = first; d <= lastD; d += by) steps.push(d);
     if (!steps.includes(decade)) decade = null;
     stamp();
-    const label = h('output.mv-year');
-    const range = h('input.mv-range', { type: 'range', min: '0', max: String(steps.length - 1), step: '1', value: String(steps.indexOf(decade)), 'aria-label': m.yearly ? tr('Year') : tr('Decade') });
+    const label = yearOut('');
+    const range = h('input.mv-range', { type: 'range', min: '0', max: String(steps.length - 1), step: '1', value: String(steps.indexOf(decade)), 'aria-label': span === 1 ? tr('Year') : tr('Decade') });
     const set = (i, save) => {
       decade = steps[i];
       range.value = String(i);
@@ -397,7 +428,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
       if (save) saveDecade();
     };
     const halt = () => { clearTimeout(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.innerHTML = icon('play'); };
-    const play = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': (m.yearly ? tr('Play through the years') : tr('Play through the decades')), 'aria-pressed': 'false', html: icon('play'), onclick: () => {
+    const play = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': (span === 1 ? tr('Play through the years') : tr('Play through the decades')), 'aria-pressed': 'false', html: icon('play'), onclick: () => {
       if (timer) { halt(); saveDecade(); return; }
       play.setAttribute('aria-pressed', 'true');
       play.innerHTML = icon('pause');
@@ -405,19 +436,21 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
         if (gone) return;
         const i = steps.indexOf(decade);
         set(i >= steps.length - 1 ? 1 : i + 1);
-        timer = setTimeout(tick, m.yearly ? 700 : 1200);
+        timer = setTimeout(tick, m.everyYear ? 450 : m.yearly ? 700 : 1200);
       };
       tick();
     } });
     range.addEventListener('input', () => { halt(); set(Number(range.value)); });
     range.addEventListener('change', saveDecade);
     label.textContent = decadeName();
-    timeEl.append(h('div.mv-years.ml-months', play, h('span.mv-y0', tr('All')), range, h('span.mv-y1', m.yearly ? String(lastD) : `${lastD}s`), label));
+    timeEl.append(h('div.mv-years.ml-months', play, h('span.mv-y0', tr('All')), range, h('span.mv-y1', span === 1 ? String(lastD) : `${lastD}s`), label));
     timeEl.hidden = false;
   }
 
+  // m.flow: little lines that run over the map
+  flow = m.flow ? flowLines(map, legendEl, m.flow) : null;
   if (!wait) reload();
-  return { box, reload, stop: () => { gone = true; clearTimeout(timer); clearTimeout(partsSoon); player?.stop(); } };
+  return { box, reload, stop: () => { gone = true; flow?.stop(); clearTimeout(timer); clearTimeout(partsSoon); player?.stop(); } };
 }
 
 // The sound level stays as the visitor set it while the site is open
@@ -506,7 +539,7 @@ function radioPlayer(onRandom) {
       current = src || '';
       if (!src) {
         halt();
-        state.textContent = r.url ? tr('This browser cannot play this kind of stream.') : tr('This station cannot be played here: its stream is not secure.');
+        state.textContent = tr('This browser cannot play this kind of stream.');
         return;
       }
       connect();
@@ -560,28 +593,46 @@ function pictureMap(page, route, m) {
   const has = (f) => !past || past[year].includes(frames[f]);
   const when = (f) => (past ? `${MONTHS[f]} ${year}` : labelOf(f));
   const levels = levelReader(R);
+  const shareEls = []; // where the legend writes how much of the area each class takes
 
   const box = h('div.map-wrap.map-layer.map-picture');
   const note = h('p.ml-state', { role: 'status' });
   page.append(h('p.ml-desc', m.desc));
-  if (variant) {
-    page.append(h('div.ml-controls', segmented(Object.entries(m.variants).map(([k, v]) => [k, v[1]]), variant,
-      (v) => go('map', [m.id], { by: v === Object.keys(m.variants)[0] ? '' : v, country: focus?.id || '', ...globeQuery() }), m.variantLabel || tr('Which network'))));
-  }
+  const looks = m.eras ? segmented(m.eras, m.era || m.eras[0][0], (v) => go('map', [m.id], { era: v === m.eras[0][0] ? '' : v, ...globeQuery() }), m.erasLabel || tr('Which view')) : null;
+  const which = variant ? segmented(Object.entries(m.variants).map(([k, v]) => [k, v[1]]), variant,
+      (v) => go('map', [m.id], { era: m.era || '', by: v === Object.keys(m.variants)[0] ? '' : v, country: focus?.id || '', ...globeQuery() }), m.variantLabel || tr('Which network')) : null;
+  if (looks || which) page.append(h('div.ml-controls', looks, which));
   if (frames.length) page.append(frameControls());
-  page.append(box, note, legend(), metaLine(m));
+  // places with pictures of their own over the years, laid on the map (m.places)
+  const own = m.places ? placesOf(route) : null;
+  if (own) page.append(...own.rows);
+  const colours = legend();
+  if (own) colours.append(...own.keys);
+  page.append(box, note, colours, ...(own ? [own.story] : []), metaLine(m));
+  // single places worth knowing (m.spots; R.spots: [name, longitude, latitude, value]), marked and listed under the map
+  const spots = (m.spots && R.spots ? R.spots : []).map(([k, lon, lat, v]) => { const [x, y] = project(lon, lat, W, H); return { name: m.spots.names?.[k] || k, v, x, y }; }).sort((a, b) => b.v - a.v);
+  if (spots.length) page.append(h('section.ml-top', h('h2', m.spots.title), h('div.table-wrap', h('table.data',
+    h('thead', h('tr', h('th', '#'), m.spots.head.map((t) => h('th', t)), h('th', { 'aria-label': tr('Map') }))),
+    h('tbody', spots.map((r, i) => h('tr', h('td.muted', String(i + 1)), h('td', h('b', m.spots.value?.(r.v) ?? measure(r.v, 'km'))), h('td', r.name),
+      h('td.v', h('button.btn.btn-sm', { type: 'button', onclick: () => { map.zoomTo([r.x - 330, r.y - 190, r.x + 330, r.y + 190]); box.scrollIntoView({ block: 'nearest' }); } }, tr('Show'))))))))));
 
   const land = Object.values(md.shapes).map((s) => s.d).join('') + md.background.map((b) => b.d).join('');
   const zoneText = (z) => `${DB.extras.koppen[z] || z} (${z})`;
   let focus = null, sharp = null; // sharper tiles of the picture (m.sharp), shown as it is enlarged
-  const map = createMap(box, { globe: true, urlView: true, exportable: true,
-    onSelect: (id) => focus.select(id),
+  let used = false; // a click that a place took is not one on the country under it
+  const map = createMap(box, { globe: true, urlView: true, exportable: true, facing: m.facing, maxZoom: own ? 1500 : undefined, deepGlobe: own ? 1500 : undefined, onGlobe: () => own?.turn(),
+    onPoint: own ? (x, y, id, scale) => { used = own.press(x, y, scale); } : undefined,
+    onSelect: (id) => { if (!used) focus.select(id); used = false; },
     onView: () => sharp?.refresh(),
     fill: () => 'transparent',
     // what the picture leaves empty is hatched like "No data" on the country maps: the land (the usual case), the sea
     // (m.gapOn = 'sea', for the maps of the sea) or both (m.gapOn = 'all', for fields that cover everything)
-    under: () => `<pattern id="gap" patternUnits="userSpaceOnUse" width="44" height="44" patternTransform="rotate(45)"><rect width="44" height="44" fill="#242c37"/><line x1="0" y1="0" x2="0" y2="44" stroke="#46536a" stroke-width="16"/></pattern>${m.gap && (m.gapOn === 'sea' || m.gapOn === 'all') ? `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#gap)"/>` : ''}<path class="ml-land" transform="scale(${1 / (md.res || 1)})" d="${land}" style="${m.gap && m.gapOn !== 'sea' ? 'fill:url(#gap)' : m.land ? `fill:${m.land}` : ''}"/><image x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`,
-    probe: (x, y, id) => {
+    under: () => `<pattern id="gap" patternUnits="userSpaceOnUse" width="44" height="44" patternTransform="rotate(45)"><rect width="44" height="44" fill="#242c37"/><line x1="0" y1="0" x2="0" y2="44" stroke="#46536a" stroke-width="16"/></pattern>${m.gap && (m.gapOn === 'sea' || m.gapOn === 'all') ? `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#gap)"/>` : ''}<path class="ml-land" transform="scale(${1 / (md.res || 1)})" d="${land}" style="${m.gap && m.gapOn !== 'sea' ? 'fill:url(#gap)' : m.land ? `fill:${m.land}` : ''}"/><image x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${spots.length ? `<path class="ml-dot-edge" data-gdot d="${spots.map((r) => `M${r.x.toFixed(1)} ${r.y.toFixed(1)}h0`).join('')}" style="--s:9"/><path class="ml-dot" data-gdot d="${spots.map((r) => `M${r.x.toFixed(1)} ${r.y.toFixed(1)}h0`).join('')}" style="--s:9;stroke:#fff"/>` : ''}`,
+    probe: (x, y, id, scale) => {
+      const place = own?.probe(x, y, scale || 1);
+      if (place) return layerTip(place);
+      const spot = spots.find((r) => Math.hypot(r.x - x, r.y - y) < 9 * Math.min(1.2, scale || 1));
+      if (spot) return layerTip({ title: spot.name, lines: [m.value(spot.v)] });
       const i = levelAt(x, y);
       // m.blank: what an uncoloured place of the picture means, where that is a finding too
       const said = i != null ? (m.names ? m.names[R.values[i] - 1] : m.zones ? zoneText(m.zones[R.values[i] - 1]) : m.value ? m.value(R.values[i]) : null) : ctx && y >= 0 && y < H && x >= 0 && x < W ? m.blank : null;
@@ -642,6 +693,54 @@ function pictureMap(page, route, m) {
 
   // the value under the pointer is read back from the colour of the picture
   let ctx = null, drawn = 0; // the pixels of the picture on screen, and its month
+
+  // ── one class alone: with twenty colours on a map, the surest way to see where one of them is ──
+  let alone = null, alonePicture = '';
+  const bytes = (hex) => { const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)); return (0xff000000 | (b << 16) | (g << 8) | r) >>> 0; }; // as the canvas keeps them, last to first
+  /** The picture with every class but one in dark grey, and that one in a colour that shows, as an address the map can show. */
+  function pictureOf(i) {
+    const c = document.createElement('canvas');
+    c.width = R.w; c.height = R.h;
+    const to = c.getContext('2d'), data = ctx.getImageData(0, 0, R.w, R.h), px = new Uint32Array(data.data.buffer);
+    const kept = bytes(R.colors[i]), shown = bytes(standOut(R.colors[i])), rest = bytes(REST);
+    for (let at = 0; at < px.length; at++) if (px[at] >>> 24) px[at] = px[at] === kept ? shown : rest;
+    to.putImageData(data, 0, 0);
+    return new Promise((ok) => c.toBlob((blob) => ok(URL.createObjectURL(blob)), 'image/png'));
+  }
+  async function showAlone(i) {
+    if (!ctx) return;
+    alone = alone === i ? null : i;
+    [...page.querySelectorAll('.ml-zones > button')].forEach((b, j) => {
+      b.setAttribute('aria-pressed', String(j === alone));
+      b.querySelector('.ml-sw').style.background = j === alone ? standOut(R.colors[j]) : R.colors[j]; // the legend and the map agree
+    });
+    const wanted = alone, url = wanted == null ? '' : await pictureOf(wanted);
+    if (gone || wanted !== alone) { if (url) URL.revokeObjectURL(url); return; }
+    if (alonePicture) URL.revokeObjectURL(alonePicture);
+    alonePicture = url;
+    img.setAttribute('href', url || urlOf(frame));
+    sharpOf(url ? '' : sharpName(frame)); // the sharper tiles hold every class
+  }
+  // how much of the area in colour each class takes: a pixel covers less ground the further it is from the equator,
+  // so its row says how much it counts for. Every second pixel of every second row is plenty for a whole number.
+  function shares() {
+    if (gone || !ctx || !shareEls.length) return;
+    // the shares counted on the full data, where the picture draws small things larger than they are
+    if (R.share) { shareEls.forEach((e, i) => { e.textContent = ` ${number(R.share[i], R.share[i] < 10 ? 1 : 0)}%`; }); return; }
+    const sum = new Float64Array(R.values.length);
+    for (let row = 0; row < R.h; row += 2) {
+      const lat = unproject(0, ((row + 0.5) / R.h) * H, W, H)[1], area = Math.cos((lat * Math.PI) / 180) ** 2;
+      const data = ctx.getImageData(0, row, R.w, 1).data;
+      for (let i = 0; i < data.length; i += 8) { const at = levels.at(data, i); if (at !== null) sum[at] += area; }
+    }
+    const all = sum.reduce((a, b) => a + b, 0);
+    shareEls.forEach((e, i) => { const pc = all ? (sum[i] / all) * 100 : 0; e.textContent = ` ${pc && pc < 0.5 ? `<${number(1)}` : number(pc)}%`; });
+  }
+  /** A class of the legend, as a button that shows it alone. */
+  function classKey(i, ...text) {
+    return h('button', { type: 'button', 'aria-pressed': 'false', title: tr('Click a class to see it alone'), onclick: () => showAlone(i) }, h('i.ml-sw', { style: { background: R.colors[i] } }), ...text, shareEls[i] = h('span.ml-share', { title: tr('%: share of the area in colour') }));
+  }
+
   function levelAt(x, y) {
     if (!ctx || x < 0 || y < 0 || x >= W || y >= H) return null;
     return levels.at(ctx.getImageData(Math.floor((x / W) * R.w), Math.floor((y / H) * R.h), 1, 1).data, 0);
@@ -700,6 +799,8 @@ function pictureMap(page, route, m) {
       ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(i, 0, 0);
       drawn = f;
+      setTimeout(shares, 0);
+      if (alone !== null) { const i = alone; alone = null; showAlone(i); } // the class looked at alone, in the picture of this year
       focus.refresh();
     }).catch(() => { if (!gone) note.textContent = tr('This picture could not be loaded. Check the connection and open the map again.'); });
   }
@@ -710,7 +811,7 @@ function pictureMap(page, route, m) {
     const save = () => setQuery(years ? { [key]: frame === (R.start ?? last) ? '' : frames[frame] } : { m: frame ? frame + 1 : '', ...(past ? { y: year === newest ? '' : year } : {}) });
     const pickYear = past ? h('select.select.ml-year', { 'aria-label': tr('Year'), onchange: () => { stop(); year = pickYear.value; save(); show(frame); lookAhead(); } },
       Object.keys(past).sort().reverse().map((y) => h('option', { value: y, selected: y === year }, y))) : null;
-    label = h('output.mv-year');
+    label = yearOut('', '', frames.map((_, i) => labelOf(i)));
     range = h('input.mv-range', { type: 'range', min: '0', max: String(last), step: '1', value: String(frame), 'aria-label': years && !m.byMonth ? tr('Year') : tr('Month'), oninput: (e) => { stop(); show(Number(e.target.value)); }, onchange: save });
     playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': years && !m.byMonth ? tr('Play through the years') : tr('Play through the months'), 'aria-pressed': 'false', html: icon('play'), onclick: () => {
       if (timer) { stop(); save(); return; }
@@ -731,16 +832,18 @@ function pictureMap(page, route, m) {
   }
   focus = countryFocus(box, map, (id) => (ctx ? pictureSummary(m, R, id, read, frames.length ? when(drawn) : null) : null), route.query.country);
   if (R.tables || m.id === 'cells') loadTables().then(() => { if (!gone) focus.refresh(); }).catch((err) => console.warn(err));
+  const flow = m.flow ? flowLines(map, page.querySelector(':scope > .mv-legend'), { ...m.flow, frame: () => frame }) : null;
+  own?.start(map, box, !!route.query.v);
   show(frame);
   lookAhead();
 
   function legend() {
     const gap = m.gap ? h('span.mv-nodata', h('i.hatch-sw'), m.gap) : null;
     if (m.names) {
-      return h('div.ml-zones', R.values.map((v, i) => h('span', h('i.ml-sw', { style: { background: R.colors[i] } }), m.names[v - 1])), gap);
+      return h('div.ml-zones', R.values.map((v, i) => classKey(i, m.names[v - 1])), gap);
     }
     if (m.zones) {
-      return h('div.ml-zones', R.values.map((v, i) => h('span', h('i.ml-sw', { style: { background: R.colors[i] } }), DB.extras.koppen[m.zones[v - 1]], h('span.muted', m.zones[v - 1]))), gap);
+      return h('div.ml-zones', R.values.map((v, i) => classKey(i, DB.extras.koppen[m.zones[v - 1]], h('span.muted', m.zones[v - 1]))), gap);
     }
     // a last level with a colour of its own (the ice caps) is not part of the scale
     const n = R.values.length - (m.cap ? 1 : 0);
@@ -756,8 +859,8 @@ function pictureMap(page, route, m) {
     const bar = `linear-gradient(90deg, ${Array.from({ length: k }, (_, j) => R.colors[Math.round((j * (n - 1)) / (k - 1))]).join(', ')})`;
     return h('div.mv-legend.ml-scale', m.ends ? h('span.mv-end', m.ends[0]) : null,
       h('div.mv-bar-wrap', h('div.mv-bar', { style: { background: bar } }),
-        m.ticks ? h('div.mv-ticks.ml-ticks', m.ticks.map((v) => h('span', { style: { left: `${(at(v) * 100).toFixed(1)}%` } }, m.tick ? m.tick(v) : number(Math.round(convert(v, m.unit).v))))) : null),
+        m.ticks ? h('div.mv-ticks.ml-ticks', m.ticks.map((v) => h('span', { style: { left: `${(at(v) * 100).toFixed(1)}%` } }, m.tick ? m.tick(v) : number(convert(v, m.unit).v, Math.min(2, (String(v).split('.')[1] || '').length))))) : null),
       m.ends ? h('span.mv-end', m.ends[1]) : h('span.mv-unit', convert(0, m.unit).unit), cap, gap);
   }
-  return () => { gone = true; stop(); ahead(); sharp?.clear(); };
+  return () => { gone = true; own?.stop(); flow?.stop(); stop(); ahead(); sharp?.clear(); if (alonePicture) URL.revokeObjectURL(alonePicture); };
 }

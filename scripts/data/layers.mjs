@@ -8,11 +8,12 @@ import { compileEnergy, countryLookup } from './energy.mjs';
 import { compileIndustry } from './industry.mjs';
 import { RAW, PROCESSED, readJSON, writeJSON, parseCSV, parseCSVObjects, sig, log } from '../lib/util.mjs';
 import { buildPaleo } from './paleo.mjs';
-import { mergeTall, countryFinder, EXTRACT } from './tall.mjs';
+import { mergeTall, plainer, review, countryFinder, EXTRACT } from './tall.mjs';
 import { buildSky } from './sky.mjs';
 import { buildPlaces } from './places.mjs';
 import { buildRadio } from './radio.mjs';
 import { buildDetail } from './detail.mjs';
+import { buildConflicts } from './conflicts.mjs';
 import { buildEclipses } from './eclipses.mjs';
 import { buildCovid, buildCovidPlaces, buildCovidVaccines } from './covid.mjs';
 import { parsePorts } from './ports.mjs';
@@ -79,7 +80,7 @@ function airports() {
 }
 
 /** Which country a point lies in (Natural Earth outlines), or ''. */
-function locator() {
+export function locator() {
   const shapes = readJSON(path.join(RAW, 'naturalearth', 'ne_50m_admin_0_countries.geojson')).features.map((f) => {
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
     return { id: f.properties.ISO_A2_EH, polys: polys.map((p) => ({ p, box: p[0].reduce(([a, b, c, d], [x, y]) => [Math.min(a, x), Math.min(b, y), Math.max(c, x), Math.max(d, y)], [180, 90, -180, -90]) })) };
@@ -178,7 +179,8 @@ function cyclones() {
   const storms = new Map();
   for (let i = 2; i < lines.length; i++) {
     const c = lines[i].split(',');
-    if (c.length < 30 || c[TRACK] !== 'main' || !/ (00|06|12|18):00:00$/.test(c[TIME])) continue;
+    if (c.length < 30 || !['main', 'PROVISIONAL', 'US-PROVISIONAL'].includes(c[TRACK]) || // the last two seasons are provisional
+       !/ (00|06|12|18):00:00$/.test(c[TIME])) continue;
     if (!storms.has(c[SID])) storms.set(c[SID], { season: Number(c[SEASON]), basin: c[BASIN], name: c[NAME], pts: [], wind: 0, pres: null, at: null });
     const s = storms.get(c[SID]);
     const lon = parseFloat(c[LON]), lat = parseFloat(c[LAT]), wind = parseFloat(c[WIND]), pres = parseFloat(c[PRES]);
@@ -296,29 +298,6 @@ function ports() {
     placed.push(p);
   }
   return { cols: ['lon', 'lat', 'rank', 'name', 'teu', 'year'], rows: rows.map((r) => [deg(r.at[0]), deg(r.at[1]), r.rank, r.name, r.teu, r.year]).sort((a, b) => (a[4] || 0) - (b[4] || 0) || b[2] - a[2]) };
-}
-// Natural Earth's text of places is incomplete (UTC-3 names only Greenland, though it covers Brazil and
-// Argentina), so the countries of each zone are those with towns inside it: [code, only part of it]
-export function timezones() {
-  const rows = areaRows('ne_10m_time_zones', (p) => [p.zone, p.time_zone, p.places || ''], 0.02);
-  const inside = ([x, y], ring) => {
-    let odd = false;
-    for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
-      if ((ring[i + 1] > y) !== (ring[j + 1] > y) && x < ((ring[j] - ring[i]) * (y - ring[i + 1])) / (ring[j + 1] - ring[i + 1]) + ring[i]) odd = !odd;
-    }
-    return odd;
-  };
-  const towns = NE('ne_10m_populated_places').map((f) => [f.properties.ISO_A2, f.geometry.coordinates]).filter(([id]) => /^[A-Z]{2}$/.test(id));
-  const total = {};
-  for (const [id] of towns) total[id] = (total[id] || 0) + 1;
-  const found = rows.map((r) => {
-    const here = {};
-    for (const [id, at] of towns) if (r[5].some((ring) => inside(at, ring))) here[id] = (here[id] || 0) + 1;
-    return here;
-  });
-  // a single town out of many is a border drawn roughly, not a part of the country
-  const out = rows.map((r, i) => [...r, Object.entries(found[i]).filter(([id, n]) => id !== 'AQ' && (n > 1 || n / total[id] > 0.05)).map(([id, n]) => [id, n / total[id] < 0.95 ? 1 : 0])]);
-  return { cols: ['lon', 'lat', 'zone', 'utc', 'places', 'area', 'countries'], rows: out.sort((a, b) => a[2] - b[2]) };
 }
 const REGION = { Desert: 'Deserts', 'Range/mtn': 'Mountain ranges', Plateau: 'Plateaus' };
 function landforms() {
@@ -491,19 +470,24 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   const keep = path.join(PROCESSED, '.layers-photos');
   const madeHere = fs.existsSync(path.join(RAW, 'place-photos', 'webp'));
   fs.rmSync(keep, { recursive: true, force: true });
+  const shapes = fs.readFileSync(path.join(dst, 'towershapes.json')); // from the tiles of OpenFreeMap (scripts/data/towershapes.mjs), run by hand
   if (!madeHere && fs.existsSync(path.join(dst, 'photos'))) fs.renameSync(path.join(dst, 'photos'), keep);
   fs.rmSync(dst, { recursive: true, force: true });
   fs.mkdirSync(dst, { recursive: true });
+  fs.writeFileSync(path.join(dst, 'towershapes.json'), shapes);
   buildDetail(dst, ids); // what the maps add as they are enlarged: sharper coasts, state borders, water, roads, railways, cities
   const points = { earthquakes: earthquakes(), eruptions: eruptions(), eruptionlist: eruptionlist(), quakedeaths: quakedeaths(), tsunamis: tsunamis(), airports: airports(), languages: languages(), fossils: fossils(), datacenters: datacenters(), cyclones: cyclones(), rivers: rivers(),
-    railways: railways(), roads: roads(), ports: ports(), timezones: timezones(), landforms: landforms(), glaciers: glaciers(), reefs: reefs(), seas: seas(), faults: faults(), eclipses: buildEclipses(), radio: buildRadio(ids), ...buildPlaces() };
+    railways: railways(), roads: roads(), ports: ports(), landforms: landforms(), glaciers: glaciers(), reefs: reefs(), seas: seas(), faults: faults(), eclipses: buildEclipses(), radio: buildRadio(ids), conflicts: buildConflicts(locator(), ids), ...buildPlaces() };
   writeJSON(path.join(dst, 'paleo.json'), buildPaleo(caps, points.fossils), false); // adds the plate of each fossil place
   writeJSON(path.join(dst, 'sky.json'), buildSky(), false);
   buildHistory(dst);
   for (const [id, data] of Object.entries(points)) writeJSON(path.join(dst, `${id}.json`), data, false);
   let photos = 0;
   fs.mkdirSync(path.join(dst, 'photos'), { recursive: true });
-  points.skyscrapers = mergeTall(points.skyscrapers, readJSON(EXTRACT), countryFinder()); // with OpenStreetMap's tall buildings
+  // with those Wikidata files under another kind, and OpenStreetMap's
+  if (fs.existsSync(path.join(RAW, 'places', 'tallbuildings.json'))) points.skyscrapers = mergeTall(points.skyscrapers, plainer(readJSON(path.join(RAW, 'places', 'tallbuildings.json')).results.bindings), countryFinder());
+  points.skyscrapers = mergeTall(points.skyscrapers, readJSON(EXTRACT), countryFinder());
+  points.skyscrapers.rows = review(points.skyscrapers.rows);
   for (const id of ['heritage', 'stadiums', 'dams', 'skyscrapers']) {
     const at = points[id].cols.indexOf('photo');
     for (const r of points[id].rows) {
@@ -526,6 +510,8 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   for (const f of fs.readdirSync(src).filter((x) => x.endsWith('.webp')).sort()) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   // the height grids of the 3D maps (scripts/python/build_grids.py, build_planets.py) and the planets' names
   for (const f of ['grids.json', 'planets.json', 'moon-names.json', 'mars-names.json', 'mercury-names.json', 'venus-names.json', 'saturn.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  // the species that the search of the species map answers at once (scripts/fetch-species.mjs)
+  for (const f of fs.readdirSync(path.join(RAW, 'gbif', 'out')).sort()) fs.copyFileSync(path.join(RAW, 'gbif', 'out', f), path.join(dst, f));
   // which flags fish in each half-degree square, month by month (scripts/python/build_nc.py)
   for (const f of fs.readdirSync(src).filter((x) => /^fishing-flags-\w+\.json$/.test(x)).sort()) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   // the sharper tiles of the picture maps (scripts/python/build_sharp.py), and which of them there are
@@ -538,13 +524,16 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   writeJSON(path.join(dst, 'sharp.json'), sharp, false);
   // layers compiled from large files by scripts/python/build_world.py
   fs.cpSync(path.join(src, 'hospitals'), path.join(dst, 'hospitals'), { recursive: true });
-  for (const f of ['ecoregions.json', 'mining.json', 'currents.json', 'hospitals.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  for (const f of ['ecoregions.json', 'mining.json', 'currents.json', 'hospitals.json', 'timezones.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   writeJSON(path.join(dst, 'slabs.json'), slabs(), false);
   writeJSON(path.join(dst, 'stars3d.json'), nearStars(), false);
+  // the maps that move (scripts/python/build_stories.py, the tides of build_world.py and the companies of build_companies.py)
+  for (const f of ['flow-sea.json', 'flow-wind.json', 'seasons.json', 'shadows.json', 'seadepth.json', 'kp.json', 'migration.json', 'citygrowth.json', 'nucleartests.json', 'journeys.json', 'tides.json', 'multinationals.json', 'bourses.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  for (const d of ['seasons', 'migration']) fs.cpSync(path.join(src, d), path.join(dst, d), { recursive: true });
   const rasters = readJSON(path.join(src, 'rasters.json'));
   // the pictures of the non-commercial sources (scripts/python/build_nc.py), of the mobile network cells
   // (scripts/python/build_cells.py) and of the large files of scripts/python/build_world.py
-  for (const f of ['ookla.json', 'gem.json', 'gfw.json', 'cells.json', 'light.json', 'shipdensity.json', 'solaratlas.json', 'windatlas.json', 'aqueduct.json', 'cropgrids.json', 'landcover.json', 'soilgrids.json', 'hansen.json', 'etopo.json', 'malaria.json', 'healthaccess.json', 'gaia.json']) Object.assign(rasters, readJSON(path.join(src, f)).rasters);
+  for (const f of ['ookla.json', 'gem.json', 'gfw.json', 'cells.json', 'light.json', 'shipdensity.json', 'solaratlas.json', 'windatlas.json', 'aqueduct.json', 'cropgrids.json', 'landcover.json', 'gami.json', 'soilgrids.json', 'hansen.json', 'etopo.json', 'malaria.json', 'healthaccess.json', 'gaia.json', 'got.json', 'gebco.json', 'gsw.json', 'remote.json', 'groundwater.json', 'tzbb.json', 'glw.json', 'permafrost.json']) Object.assign(rasters, readJSON(path.join(src, f)).rasters);
   // the figures of each country are kept apart: only a map or a country page that shows them asks
   const tables = {};
   for (const [name, r] of Object.entries(rasters)) {

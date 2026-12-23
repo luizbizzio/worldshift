@@ -5,7 +5,7 @@ import { DB, mapData } from '../data.js';
 import { h, segmented } from '../ui.js';
 import { createMap, project } from '../map.js';
 import { go, setQuery, globeQuery } from '../router.js';
-import { issMap } from './issmap.js';
+import { issMap, stationRows } from './issmap.js';
 import { number } from '../format.js';
 import { loadSatellites } from '../live.js';
 import { orbitOf, positionOf, minutes } from '../engine/satellite.js';
@@ -33,20 +33,33 @@ export async function records(group) {
   return fresh;
 }
 
+/**
+ * Asks for the other lists one after the other, so that each is there when it is chosen: the largest last, and none
+ * for a visitor who saves data. A list younger than two hours is not asked for again.
+ */
+let warming = false;
+export async function warmOrbits() {
+  if (warming || navigator.connection?.saveData) return;
+  warming = true;
+  try {
+    for (const [group] of GROUPS) await (group ? records(group) : stationRows());
+  } catch { /* the source limits how often it is asked: the rest waits until it is chosen */ } finally { warming = false; }
+}
+
 export function satMap(page, route, m) {
   const group = GROUPS.some(([k]) => k === route.query.g) ? route.query.g : '';
   const choose = segmented(GROUPS, group, (g) => go('map', ['orbits'], { g, country: new URLSearchParams(location.search).get('country') || '', ...globeQuery() }, { replace: true }), tr('Which satellites'));
-  if (!group) return issMap(page, route, { ...m, ...m.iss }, choose);
+  if (!group) return issMap(page, route, { ...m, ...m.iss }, choose, warmOrbits);
   const md = mapData(), W = md.width, H = md.height;
   let picked = Number(route.query.sat) || 0;
   let list = [], at = 0, gone = false, timer = 0, focus = null, started = false;
-  const status = statusBar(() => load());
+  const status = statusBar();
   const box = h('div.map-wrap.map-layer.map-day.map-sat');
   const names = h('datalist', { id: 'sat-names' });
   const find = h('input.input.sat-find', { type: 'search', list: 'sat-names', placeholder: tr('Find a satellite'), 'aria-label': tr('Find a satellite'), disabled: true, onchange: () => { const s = list.find((x) => x.o.name === find.value); if (s) pick(s.o.id); } });
   const info = h('p.iss-now', { 'aria-live': 'polite' });
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', choose, find, names, status.el),
+    h('div.ml-controls', choose, find, names),
     box, info, metaLine(m));
 
   const map = createMap(box, { globe: true, exportable: true,
@@ -63,6 +76,7 @@ export function satMap(page, route, m) {
       else if (id) focus.select(id);
     },
   });
+  status.over(box);
   const el = (c) => box.querySelector(c);
   const spot = (lon, lat) => project(lon, lat, W, H);
   const shown = (g) => g.lat <= md.latN + 2 && g.lat >= md.latS - 2;
@@ -114,7 +128,7 @@ export function satMap(page, route, m) {
 
   function load() {
     started = true;
-    status.set(tr('Asking for the orbits…'), false);
+    status.ask(tr('Asking for the orbits…'));
     records(group).then((r) => {
       if (gone) return;
       at = r.at;
@@ -122,10 +136,11 @@ export function satMap(page, route, m) {
       names.textContent = '';
       names.append(...list.map((s) => s.o.name).sort().map((n) => h('option', { value: n })));
       find.disabled = false;
-      status.set(`${trn(list.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`);
+      status.done(`${trn(list.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`);
       tick();
       focus.refresh();
-    }).catch(() => { if (!gone) status.set(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host })); });
+      warmOrbits();
+    }).catch(() => { if (!gone) status.fail(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host }), load); });
   }
 
   /** What is above the capital of a country now. */

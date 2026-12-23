@@ -1,12 +1,15 @@
 // /map/inside and /map/atmosphere: the Earth cut open, and the air above it, drawn from the
 // reference models of ../engine/planet.js. A part of the picture chosen (or pointed at) is told
-// about beside it.  ?l=outer-core  ?part=top (the outer 800 km)  ?to=space (up to 10,000 km)
+// about beside it.  In 3D unless a drawing is asked for:
+// ?l=outer-core  ?part=all (the whole Earth) or top (the outer 800 km)  ?to=low (100 km) or space (up to 10,000 km)
 import { h, segmented, clear } from '../ui.js';
 import { setQuery } from '../router.js';
 import { number } from '../format.js';
 import { metaLine } from './layermap.js';
 import { inside, air, AIR_TOP, RADIUS } from '../engine/planet.js';
-import { addSvgExport } from '../sceneexport.js';
+import { addSvgExport, addSceneExport } from '../sceneexport.js';
+import { scene3d, direction } from '../gl3d.js';
+import { hex, labels } from './threekit.js';
 import { tr } from '../i18n.js';
 
 const km = (v) => `${number(v, v % 1 ? 1 : 0)} km`;
@@ -37,14 +40,19 @@ const AIR_LAYERS = [
 ];
 const MARKS = [[8.85, tr('Mount Everest, 8.85 km')], [100, tr('Kármán line, 100 km: where space is often said to begin')], [420, tr('International Space Station, about 420 km')]];
 
+// In 3D: the Earth to scale with a quarter taken out; the air in layers of the thickness given here
+// (in radii of the picture) around a smaller Earth, since to scale the lower ones could not be seen
+const GROUND = 0.56, AIR_TOPS = [0.64, 0.72, 0.8, 0.9, 1];
+
 const W = 800, HEIGHT = 692;
 const text = (x, y, s, cls = '', anchor = 'start') => `<text class="pl-t ${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
 
 export function planetMap(page, route, m) {
   const isAir = m.id === 'atmosphere';
-  let part = isAir ? (route.query.to === 'space' ? 'space' : 'low') : route.query.part === 'top' ? 'top' : 'all';
+  let part = (isAir ? ['low', 'space'] : ['all', 'top']).find((v) => v === (isAir ? route.query.to : route.query.part)) || '3d';
+  let scene = null, names = null;
   let picked = route.query.l || null;
-  const layers = () => (isAir ? (part === 'low' ? AIR_LAYERS.slice(0, 4) : AIR_LAYERS) : PARTS[part]);
+  const layers = () => (isAir ? (part === 'low' ? AIR_LAYERS.slice(0, 4) : AIR_LAYERS) : PARTS[part] || PARTS.all);
   const chosen = () => layers().find((l) => l.id === picked) || layers()[isAir ? 0 : layers().length - 1];
 
   const svgBox = h('div.pl-svg');
@@ -53,11 +61,10 @@ export function planetMap(page, route, m) {
   const box = h('div.map-wrap.pl-box', svgBox, h('div.pl-side', info, read));
   const legend = h('div.ml-legend');
   const choose = isAir
-    ? segmented([['low', tr('Up to 100 km')], ['space', tr('Up to 10,000 km')]], part, (v) => { part = v; setQuery({ to: v === 'space' ? 'space' : '' }); draw(); }, tr('How high'))
-    : segmented([['all', tr('Whole Earth')], ['top', tr('Outer 800 km')]], part, (v) => { part = v; picked = null; setQuery({ part: v === 'top' ? 'top' : '', l: '' }); draw(); }, tr('How deep'));
+    ? segmented([['3d', '3D'], ['low', tr('Up to 100 km')], ['space', tr('Up to 10,000 km')]], part, (v) => { part = v; setQuery({ to: v === '3d' ? '' : v }); draw(); }, tr('How high'))
+    : segmented([['3d', '3D'], ['all', tr('Whole Earth')], ['top', tr('Outer 800 km')]], part, (v) => { part = v; picked = null; setQuery({ part: v === '3d' ? '' : v, l: '' }); draw(); }, tr('How deep'));
   const row = h('div.ml-controls', choose);
   page.append(h('p.ml-desc', m.desc), row, box, legend, metaLine(m));
-  addSvgExport(row, page, () => svgBox.querySelector('svg'), { drop: 'title, .pl-hit' });
 
   // ── the pictures ──
   let at = () => null; // a point of the picture → its depth or height in km, or null
@@ -151,7 +158,7 @@ export function planetMap(page, route, m) {
   }
   const pressure = (pa) => (pa >= 100 ? `${number(pa / 100, pa < 10000 ? 1 : 0)} hPa` : `${number(pa, pa < 1 ? 3 : 1)} Pa`);
   function reading(v) {
-    if (v == null) { read.textContent = isAir ? tr('Point at a height to read it.') : tr('Point at a depth to read it.'); return; }
+    if (v == null) { read.textContent = scene && isAir ? tr('Not to scale: the layers are drawn much thicker than they are.') : isAir ? tr('Point at a height to read it.') : tr('Point at a depth to read it.'); return; }
     if (!isAir) {
       const p = inside(v);
       read.textContent = tr('At {depth} km deep: density {density} g/cm³, pressure {pressure} GPa ({times} times the air pressure at sea level).', { depth: number(v, v < 100 ? 1 : 0), density: number(p.density, 2), pressure: number(p.pressure, p.pressure < 10 ? 2 : 0), times: number(p.pressure * 9869, 0) });
@@ -163,7 +170,63 @@ export function planetMap(page, route, m) {
   }
   function choosePart(id) { picked = id; setQuery({ l: id }); draw(); }
 
+  // ── in 3D ──
+  /** The radius of a depth or a height in the picture, and back. */
+  const radiusOf = (v) => {
+    if (!isAir) return 1 - v / RADIUS;
+    const k = Math.max(0, AIR_LAYERS.findIndex((l) => v <= l.to)), l = AIR_LAYERS[k], from = k ? AIR_TOPS[k - 1] : GROUND;
+    return from + ((v - l.from) / (l.to - l.from)) * (AIR_TOPS[k] - from);
+  };
+  const valueOf = (r) => {
+    if (!isAir) return Math.max(0, (1 - r) * RADIUS);
+    const k = Math.max(0, AIR_TOPS.findIndex((top) => r <= top)), l = AIR_LAYERS[k], from = k ? AIR_TOPS[k - 1] : GROUND;
+    return l.from + ((r - from) / (AIR_TOPS[k] - from)) * (l.to - l.from);
+  };
+  const layerAt = (v) => layers().findLast((l) => v >= l.from) || layers()[0];
+  // from the outside in, as the picture asks for them
+  const shown = () => (isAir ? AIR_LAYERS.map((l, i) => ({ r: AIR_TOPS[i], colour: hex(l.color).map((c) => Math.min(255, c * 1.35 + 14)), l })).reverse() : PARTS.all.map((l) => ({ r: radiusOf(l.from), colour: hex(l.color), l })));
+  function draw3d() {
+    if (!scene) {
+      clear(svgBox);
+      svgBox.classList.add('pl-3d');
+      const under = (e) => { const t = scene.touch(e); return !t || (t.on === 'whole' && isAir) || (t.on === 'outside' && !isAir) ? null : t; };
+      scene = scene3d(svgBox, { still: true, start: [45, 24], radius: 0, land: 'rgba(104, 138, 112, .95)', label: m.label,
+        onRender: () => names?.place(),
+        onPoint: (e) => {
+          const t = under(e);
+          const v = !t ? null : t.on === 'whole' ? RADIUS : t.on === 'outside' ? AIR_LAYERS[4].to : valueOf(t.r);
+          scene.cut(null, { mark: t?.on === 'side' ? t.r : null });
+          reading(t?.on === 'side' ? v : null);
+          if (v != null && e.type === 'pointerup') { choosePart(layerAt(v).id); reading(t.on === 'side' ? v : null); }
+        },
+        onLeave: () => { scene?.cut(null, { mark: null }); reading(null); } });
+      if (!scene) { svgBox.classList.remove('pl-3d'); part = isAir ? 'low' : 'all'; clear(svgBox); return false; } // no 3D graphics here: the drawing
+      scene.frame(1.1);
+      names = labels(() => scene, (front) => front > -0.2);
+      svgBox.append(names.el);
+      addSceneExport(svgBox, page);
+      // the names stand on the two sides of the cut, each at its own height
+      const list = shown();
+      names.set(list.map(({ r, l }, i) => {
+        const mid = l.id === 'crust' ? 0.997 : (r + (list[i + 1]?.r ?? (isAir ? GROUND : 0))) / 2;
+        return { at: direction((isAir ? [50, 35, 21, 6, -11] : [45, 27, 10, -27, 0])[i], 90).map((v) => v * mid), text: l.name };
+      }));
+    }
+    const list = shown();
+    scene.cut(list, isAir ? { whole: GROUND, skin: 0.16, mapped: 2, chosen: list.findIndex((x) => x.l.id === chosen().id) }
+      : { whole: list[4].r, skin: 1, mapped: 1, chosen: list.findIndex((x) => x.l.id === chosen().id) });
+    return true;
+  }
+
   function draw() {
+    if (part !== '3d' && scene) { scene.destroy(); scene = null; names = null; svgBox.classList.remove('pl-3d'); }
+    if (part !== '3d' || !draw3d()) drawFlat();
+    clear(legend);
+    legend.append(...layers().map((l) => h('button.btn.btn-sm.pl-key', { type: 'button', 'aria-pressed': String(l.id === chosen().id), onclick: () => choosePart(l.id) }, h('i.ml-sw', { style: { background: l.color } }), l.name)));
+    tell();
+    reading(null);
+  }
+  function drawFlat() {
     svgBox.innerHTML = `<svg viewBox="0 0 ${W} ${HEIGHT}" role="img" aria-label="${m.label}">${isAir ? drawAir() : drawInside()}<g class="pl-hover"></g></svg>`;
     const svg = svgBox.querySelector('svg'), hover = svg.querySelector('.pl-hover');
     const value = (e) => {
@@ -179,11 +242,10 @@ export function planetMap(page, route, m) {
       choosePart(l.id);
       reading(v);
     });
-    clear(legend);
-    legend.append(...layers().map((l) => h('button.btn.btn-sm.pl-key', { type: 'button', 'aria-pressed': String(l.id === chosen().id), onclick: () => choosePart(l.id) }, h('i.ml-sw', { style: { background: l.color } }), l.name)));
-    tell();
-    reading(null);
+    const controls = h('div.map-controls');
+    svgBox.append(controls);
+    addSvgExport(controls, page, () => svgBox.querySelector('svg'), { drop: 'title, .pl-hit' });
   }
   draw();
-  return () => {};
+  return () => { scene?.destroy(); };
 }

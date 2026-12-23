@@ -81,8 +81,7 @@ function countryPage(e) {
     ['Weekend', s.weekend && (s.weekend[0] === s.weekend[1] ? WD[s.weekend[0]] : `${WD[s.weekend[0]]} and ${WD[s.weekend[1]]}`)],
     ['Measurement', s.measurement && `${s.measurement === 'metric' ? 'Metric' : s.measurement === 'US' ? 'US customary' : 'Imperial and metric'}, ${s.temperature === 'fahrenheit' ? '°F' : '°C'}`],
     ['Paper size', s.paper],
-    ['Minimum paid leave', laws.leave && `${laws.leave.days} working days${laws.leave.holidays ? ` plus ${laws.leave.holidays} public holidays` : ''}`],
-    ['Minimum driving age', laws.driveAge],
+    ['Minimum paid leave', laws.leave && `${laws.leave.days}${laws.leave.later ? ` to ${laws.leave.later}` : ''} working days${laws.leave.holidays ? ` plus ${laws.leave.holidays} public holidays` : ''}`],
     ['GDP per person (PPP)', gdp && `$${nf.format(Math.round(gdp[0]))} (${gdp[1]})`],
     ['Life expectancy', life && `${num(life[0], 1)} years (${life[1]})`],
     ['Average temperature', temp && `${num(temp[0], 1)} °C`],
@@ -141,7 +140,7 @@ ${crumbLine([['WorldShift', '/'], ['Passports', '/passports'], [e.name]])}
 <div class="seo-head"><span class="seo-flag">${flagSVG(r.id)}</span><div><h1>Passport of ${esc(e.name)}</h1><p>Ranked ${r.rank} of ${total} by visa-free access</p></div></div>
 <p class="seo-lead">Holders of an ordinary passport from ${esc(e.name)} can visit ${r.free} destinations without a visa and ${r.easy} more with a visa on arrival or an online visa. ${r.req} destinations require a visa in advance.${fm ? ` Citizens also have freedom of movement (the right to live and work) in ${Object.keys(fm).length} other countries (${esc(listText([...new Set(Object.values(fm).flat())].map((a) => agName[a] || a)))}).` : ''}</p>
 ${lists.map(([label, l]) => `<h2>${esc(label)} (${l.length})</h2><ul class="seo-cols">${l.map(([d, x]) => `<li><a href="${cUrl(d)}">${esc(byId[d].name)}</a>${x[1] ? ` <span>${esc(x[1])}</span>` : ''}</li>`).join('')}</ul>`).join('\n')}
-<p class="seo-note">Visa rules from <a href="https://en.wikipedia.org/w/index.php?oldid=${p.rev}">Wikipedia, “${esc(p.title)}”</a> (CC BY-SA 4.0), for short visits with an ordinary passport. Rules change often: confirm with official sources before travelling.</p>
+<p class="seo-note">Visa rules from <a href="https://en.wikipedia.org/w/index.php?oldid=${p.rev}">Wikipedia, “${esc(p.title)}”</a> (CC BY-SA 4.0), mostly citing Timatic, for short visits with an ordinary passport. Rules change often: confirm with official sources before travelling.</p>
 <p><a href="${cUrl(r.id)}">Guide to ${esc(e.name)}</a> · <a href="/passports">All passports</a></p>`;
   write(pUrl(r.id), {
     title: `Passport of ${e.name}: ${r.free} visa-free countries, ranked ${r.rank} of ${total} | WorldShift`,
@@ -159,7 +158,7 @@ const SECTIONS = [
   ['rankings', 'Country rankings', 'Rank every country on more than 180 indicators from open data, with sources and years for every value.'],
   ['timeline', 'How countries changed over time', 'Charts of how countries changed over decades: income, life expectancy, emissions, population and more, from open data.'],
   ['twin', 'Country twins: which countries are most alike', 'Find the countries most similar to any country across income, health, education, climate and everyday life.'],
-  ['quiz', 'Country quiz: daily and unlimited', 'A daily country quiz and an unlimited mode with questions on flags, shapes, capitals, driving sides and real data.'],
+  ['quiz', 'Country quiz: daily and unlimited', 'A country to find every day by its shape, a daily round and an unlimited mode with photos, flags, shapes, capitals and real data.'],
   ['data', 'Data and API: download country data as CSV or JSON', 'Download any indicator for any country as CSV or JSON, or use the free static API at /api/v1/: population, income, prices, health, education, environment and more.'],
   ['sources', 'Sources and method', 'Every source WorldShift uses, with licences, retrieval dates and how the data is processed.'],
 ];

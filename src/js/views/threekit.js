@@ -2,7 +2,7 @@
 // height grids and the pictures of the world map read back onto the nodes of a grid.
 import { imperial } from '../units.js';
 import { mapData } from '../data.js';
-import { h, showTip, hideTip } from '../ui.js';
+import { h, clear, showTip, hideTip } from '../ui.js';
 import { number } from '../format.js';
 import { loadLayer, assetURL } from '../maplayers.js';
 import { unproject, project } from '../map.js';
@@ -144,4 +144,40 @@ export function nodesOfPicture(R, url) {
     img.onerror = () => fail(new Error(url));
     img.src = url;
   });
+}
+
+/** A ball of one colour, for maps whose subject lies inside or above it. */
+export function plain(scene, colour) {
+  const w = 180, hh = 91, colours = new Uint8Array(w * hh * 3);
+  for (let i = 0; i < w * hh; i++) colours.set(colour, i * 3);
+  scene.surface({ w, h: hh }, new Float32Array(w * hh), colours);
+}
+
+/** Names floating over the globe: list of { at, text }, the most important first (one that would
+ *  cover an earlier one is left out); `seen(depth)` says whether a place shows at all.
+ *  Returns { el, set(list), place() }. */
+export function labels(sceneOf, seen = () => true) {
+  const el = h('div.td-labels', { 'aria-hidden': 'true' });
+  let list = [];
+  function place() {
+    const scene = sceneOf();
+    if (!scene) return;
+    const taken = [], wide = el.clientWidth;
+    for (const l of list) {
+      const [at, y, front] = scene.screen(l.at);
+      // a name near the right edge moves in rather than being cut by it
+      const x = wide ? Math.min(at, Math.max(0, wide - 26 - l.text.length * 6.6)) : at;
+      const box = [x + 6, y - 9, x + 22 + l.text.length * 6.2, y + 9];
+      const show = seen(front) && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+      l.node.hidden = !show;
+      if (!show) continue;
+      taken.push(box);
+      l.node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+  }
+  return {
+    el,
+    place,
+    set(next) { clear(el); list = next.map((l) => ({ ...l, node: h('span.td-label', l.text) })); el.append(...list.map((l) => l.node)); place(); },
+  };
 }

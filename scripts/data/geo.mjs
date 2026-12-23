@@ -169,6 +169,10 @@ export function buildMap(entityIds) {
     const list = [...owners].sort();
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) pairs.add(`${list[i]}|${list[j]}`);
   }
+  // what the drawn outlines get wrong, checked against the land boundaries of the CIA World Factbook: Namibia and Zimbabwe only come
+  // within 200 m of each other; Ceuta and Melilla, Gibraltar and the coast of Somalia next to Djibouti do have a border
+  pairs.delete('NA|ZW');
+  for (const p of ['ES|MA', 'ES|GI', 'DJ|SO']) pairs.add(p);
   const neighbors = {};
   for (const p of pairs) {
     const [a, b] = p.split('|');
@@ -227,7 +231,7 @@ function loadProvinces(a3ToCode) {
   const out = {};
   for (const f of JSON.parse(fs.readFileSync(p, 'utf8')).features) {
     const code = a3ToCode[f.properties.ADM0_A3];
-    if (!code || f.properties.FEATURECLA !== 'Admin-1 boundary' || !f.geometry) continue;
+    if (!code || /indicator/i.test(String(f.properties.FEATURECLA)) || !f.geometry) continue;
     const g = f.geometry;
     for (const line of g.type === 'LineString' ? [g.coordinates] : g.coordinates) (out[code] ||= []).push(line);
   }

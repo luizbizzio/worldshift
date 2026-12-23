@@ -116,7 +116,8 @@ export function buildDetail(dst, entityIds) {
 
   // borders inside countries: the lines Natural Earth marks as boundaries of states, provinces and regions
   // (Natural Earth's own zoom levels are for web maps that go much deeper: the larger divisions go in the first path, the finer in the second)
-  const inner = (p) => !/meta bounds|indicator/i.test(String(p.FEATURECLA || ''));
+  // ("statistical meta bounds" are borders of states too, where two groups of states meet: Colorado and Kansas, half the provinces of China)
+  const inner = (p) => !/indicator/i.test(String(p.FEATURECLA || ''));
   const near = (p) => (Number(p.MIN_ZOOM) || 0) <= 6.7;
   put('regions', { res: DETAIL_RES, main: cells(lines('ne_10m_admin_1_states_provinces_lines', (p) => inner(p) && near(p)), false), fine: cells(lines('ne_10m_admin_1_states_provinces_lines', (p) => inner(p) && !near(p)), false) });
 

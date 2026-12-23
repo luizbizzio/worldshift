@@ -1,5 +1,5 @@
 // Shared building blocks for views.
-import { DB, val, stats, continents, subregions, isNC, normalize } from '../data.js';
+import { DB, val, stats, continents, subregions, inRegion, isNC, normalize } from '../data.js';
 import { h, icon, infoButton, yearTag, clear, combobox, ncBadge } from '../ui.js';
 import { setQuery } from '../router.js';
 import { fmtParts } from '../format.js';
@@ -99,6 +99,14 @@ export function regionSelect(value, onChange) {
     sel.appendChild(g);
   }
   return sel;
+}
+
+/** Brings a region chosen in regionSelect into view, or the whole world. The countries with land far away do not count for a whole continent. */
+export function zoomRegion(map, region) {
+  if (!region) { map.reset(); return; }
+  const ids = DB.entities.filter((e) => inRegion(e, region)).map((e) => e.id).filter((id) => !['RU', 'FR', 'US', 'NO', 'NZ', 'GL', 'KI', 'FJ'].includes(id) || region.startsWith('s:'));
+  const bb = map.bboxOf(ids);
+  if (bb) map.zoomTo(bb);
 }
 
 export const STATUS_LABEL = { un_member: tr('UN member state'), un_observer: tr('UN observer state'), partially_recognized: tr('Partially recognized'), territory: tr('Territory') };

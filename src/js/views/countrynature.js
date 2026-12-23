@@ -13,7 +13,7 @@ import { ringsOf, kmPerUnit } from './countrycard.js';
 import { pointSummary, pictureSummary, nearby, outline, levelReader, zoneShares, percent } from './countrystats.js';
 import { tr, td } from '../i18n.js';
 
-const BLOOD = ['O+', 'A+', 'B+', 'AB+', 'O−', 'A−', 'B−', 'AB−']; // as scripts/data/blood.mjs keeps them
+const BLOOD = [['blood_o', tr('Group O')], ['blood_a', tr('Group A')], ['blood_b', tr('Group B')], ['blood_ab', tr('Group AB')], ['blood_neg', tr('Rh negative')]];
 const HAZARDS = ['hazard_natural', 'hazard_quake', 'hazard_flood', 'hazard_cyclone', 'hazard_drought', 'low_land', 'low_elev'];
 const RATIO = 1.7;
 
@@ -169,9 +169,11 @@ export function healthFigures(id) {
       c.v?.[end] != null ? [tr('At least one vaccine dose'), `${number(c.v[end], 1)}%`] : null],
       note: tr('From January 2020 to {end} (Johns Hopkins University; Our World in Data).', { end: dayText(d.weeks[end]) }) } : null;
     const s = DB.standards[id];
-    const blood = s?.bloodShares ? { rows: [[tr('Most common type'), s.blood], ...BLOOD.map((t, i) => [t, s.bloodShares[i]]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([t, v]) => [tr('Share of {a}', { a: t }), `${number(v, v < 10 ? 1 : 0)}%`])], note: tr('From studies of different years, as Wikipedia gathers them.') } : null;
+    const from = s?.bloodSource;
+    const blood = from ? { rows: [[tr('Most common type'), s.blood], ...BLOOD.map(([key, label]) => { const v = DB.values[key]?.[id]?.[0]; return v == null ? null : [label, `${number(v, v < 10 ? 1 : 0)}%`]; }).filter(Boolean)],
+      note: [h('a', { href: from.url, target: '_blank', rel: 'noopener' }, from.name === 'Published study' ? tr('Published study') : from.name), ` (${from.year})`, from.place ? `, ${tr('measured in {place}', { place: from.place })}` : '', '.'] } : null;
     const blocks = [ofMap(id, 'covid', 'COVID-19', covid), ofMap(id, 'malaria', tr('Malaria'), picture(id, 'malaria', 'malaria')), ofMap(id, 'bloodtypes', tr('Blood types'), blood), ofMap(id, 'hospitals', tr('Hospitals'), hospitals), ofMap(id, 'healthreach', tr('Reaching a hospital'), reachSummary(id))].filter(Boolean);
-    return blocks.length ? [h('div.cn-cols', blocks), h('p.cn-src', tr('Sources: '), source('jhucovid'), ', ', source('owidvax'), ', ', source('malaria'), ', ', source('wikiblood'), ', ', source('osmhospitals'), ', ', source('healthaccess'), '.')] : [h('p.muted', tr('No health figures for this country.'))];
+    return blocks.length ? [h('div.cn-cols', blocks), h('p.cn-src', tr('Sources: '), source('jhucovid'), ', ', source('owidvax'), ', ', source('malaria'), ', ', source('bloodgroups'), ', ', source('osmhospitals'), ', ', source('healthaccess'), '.')] : [h('p.muted', tr('No health figures for this country.'))];
   }));
 }
 

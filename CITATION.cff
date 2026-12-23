@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "WorldShift"
+type: software
+authors:
+  - given-names: Luiz
+    family-names: Bizzio
+    orcid: "https://orcid.org/0009-0007-3653-0926"
+abstract: "An open data platform for exploring and comparing countries through interactive maps, statistics, rankings, and historical trends."
+repository-code: "https://github.com/luizbizzio/worldshift"
+license: Apache-2.0
+keywords:
+  - open data
+  - data visualization
+  - economics
+  - statistics
+  - geography

@@ -79,7 +79,7 @@ export async function fetchPlacePhotos({ force = false } = {}) {
       if (!FREE_LICENCE.test(licence) || m.NonFree?.value === 'true' || (m.Restrictions?.value || '').trim() || !/^image\/(jpeg|png|webp)$/.test(info.mime || '') || !info.thumburl) continue;
       found[q] = {
         file: p.title, page: info.descriptionurl, thumb: info.thumburl, licence, licenceUrl: m.LicenseUrl?.value || '',
-        author: stripTags(m.Artist?.value || '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 110) || 'Unknown author',
+        author: stripTags(m.Artist?.value || '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 110).replace('Unknown authorUnknown author', 'Unknown author') || 'Unknown author',
       };
     }
     await sleep(500);

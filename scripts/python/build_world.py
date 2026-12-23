@@ -12,6 +12,7 @@ downloaded into data/raw and writes the light layer the site draws into data/raw
   crops       CROPGRIDS: the main crop of each square -> crops.webp, and where nine large crops
               grow -> crop*.webp; tiles and cropgrids.json (needs h5py)
   landcover   NASA's MODIS land cover of one year -> landcover.webp, tiles, landcover.json
+  forestage   GAMI: the age of the forests -> forestage.webp and gami.json (needs h5py and landcover's files)
   soils       SoilGrids: acidity, organic carbon, clay and sand of the topsoil -> soil*.webp, tiles,
               soilgrids.json
   currents    NOAA drifter climatology -> currents.json (lines that follow the mean current)
@@ -22,11 +23,22 @@ downloaded into data/raw and writes the light layer the site draws into data/raw
   gaia        GAIA, monthly flights 2019 to 2021 -> aircraft-MONTH.webp and gaia.json
   hospitals   OpenStreetMap hospitals -> hospitals.json (gathered squares and country counts) and
               hospitals/*.json (each hospital, by squares of ten degrees)
+  seafloor    GEBCO's grid of how each depth was found -> seafloor.webp, tiles and gebco.json
+  waterchange JRC Global Surface Water, 1984 to 2024 -> waterchange.webp, tiles and gsw.json
+  groundwater the coupled VIC-WUR and MODFLOW 6 model -> waterdepth.webp and recharge.webp; the aquifers of Jasechko et al.
+              (2024) -> aquifers.webp and its tiles; groundwater.json (needs h5py and openpyxl)
+  remoteness  the distance to the coast from Natural Earth -> remoteness.webp, tiles and remote.json (needs scipy)
+  clocks      Timezone Boundary Builder and the tz database -> timezones.json (the zones and their countries),
+              sunclock*.webp and their tiles: how far the clock runs ahead of the Sun (needs tzdata)
+  livestock   FAO's Gridded Livestock of the World -> herd*.webp, tiles and glw.json
+  permafrost  Obu et al.: the share of the ground that is frozen all year -> permafrost.webp, tiles and permafrost.json
+              (needs tifffile)
   windfetch   asks the Global Wind Atlas file (14 GB) for its 2 km overview alone
   wind        its mean wind speed 100 m up -> windpower.webp, tiles, windatlas.json
 
 Usage: python scripts/python/build_world.py NAME   (requires Pillow and numpy)
 """
+import base64
 import io
 import json
 import math
@@ -498,7 +510,7 @@ def hexes(colors):
 # ── Water stress ────────────────────────────────────────────────────────────
 
 # the classes of Aqueduct's baseline water stress, in the order of the map's legend
-WATER_COLORS = ["#2f8f9d", "#8fbf7f", "#e6cf5c", "#ee8f45", "#cf3f4f", "#8d8173"]
+WATER_COLORS = ["#2a68d8", "#45c4d0", "#f9f0a0", "#ef8f1f", "#ad1428", "#7c8188"]
 
 
 def multipolygon(wkb):
@@ -572,10 +584,10 @@ def water():
 # ── Crops ───────────────────────────────────────────────────────────────────
 
 # the crops with a colour of their own on the map of main crops, in the order of its legend
-MAIN_CROPS = [("wheat", "#e8c35a"), ("maize", "#f2f06b"), ("rice", "#4fc2e0"), ("soybean", "#6fbf5f"), ("barley", "#c99a6b"), ("sorghum", "#d9703f"),
-              ("millet", "#b8863b"), ("cassava", "#c08bea"), ("potato", "#a77b5f"), ("sugarcane", "#9be3b0"), ("cotton", "#f4f1ea"), ("oilpalm", "#1f8a6a"),
-              ("rapeseed", "#c9d93a"), ("sunflower", "#ff9f43"), ("groundnut", "#e08f8f"), ("bean", "#8e6fd0"), ("coffee", "#a0522d"), ("cocoa", "#d4527a"), ("olive", "#7d8c3c")]
-OTHER_CROP = "#7f8ca0"
+MAIN_CROPS = [("wheat", "#ffc83d"), ("maize", "#e5432f"), ("rice", "#2ca2f7"), ("soybean", "#60ca90"), ("barley", "#c8b9ff"), ("sorghum", "#802392"),
+              ("millet", "#8d4b00"), ("cassava", "#8a5cf1"), ("potato", "#e680c5"), ("sugarcane", "#b5fcd4"), ("cotton", "#ffffff"), ("oilpalm", "#38a19d"),
+              ("rapeseed", "#34faa6"), ("sunflower", "#c38b71"), ("groundnut", "#ffa8be"), ("bean", "#3a4cd1"), ("coffee", "#96223b"), ("cocoa", "#d2098e"), ("olive", "#5d831a")]
+OTHER_CROP = "#5b6676"
 # the crops with a map of where they grow
 SHOWN_CROPS = ["wheat", "maize", "rice", "soybean", "sugarcane", "cotton", "oilpalm", "coffee", "cocoa"]
 SHARE_EDGES = [0.2, 0.5, 1, 2, 4, 7, 10, 15, 20, 30, 45, 70, 1000]
@@ -658,8 +670,8 @@ def crops():
 
 # the classes of the International Geosphere-Biosphere Programme as NASA numbers them (1 to 16;
 # water is left blank), in colours for a dark page
-COVER_COLORS = ["#1f6b3a", "#2f9e44", "#7fae3a", "#8fd16a", "#4f8f62", "#a9788a", "#d9c7a0", "#b9b04a", "#e3a93f", "#cfd97a",
-                "#47a3b5", "#f2e36b", "#ef4f5f", "#a89a58", "#eef4fa", "#9a9186"]
+COVER_COLORS = ["#0a625d", "#178032", "#8c924c", "#8dc886", "#2fa89c", "#a03889", "#fbccae", "#8a3f12", "#ff9340", "#d6ec5a",
+                "#2eb4f5", "#b069f2", "#d03934", "#6a5bc2", "#ffffff", "#75716f"]
 
 
 def cover_classes(file):
@@ -710,6 +722,80 @@ def landcover():
                                          for i, code in enumerate(names.codes) if i and table[i, 1:].sum() > 0 and code not in nc.TOO_SMALL}
     nc.finish("landcover", {})
     print(f"[worldshift] land cover: {len(bl.meta['landcover']['countries'])} countries")
+
+
+# ── Age of the forests ──────────────────────────────────────────────────────
+
+# GAMI's twelve classes of age, joined in nine: the number of its classes in each, and a colour, young to old
+AGES = [(1, "#fbe983"), (1, "#c6d957"), (1, "#7fc866"), (1, "#36ae7c"), (1, "#0f8f8f"), (2, "#1f74b0"), (3, "#4a57c4"), (1, "#8245c9"), (1, "#d23fae")]
+# the classes of land cover that are wooded: five forests, woody savanna and savanna
+WOODED = [1, 2, 3, 4, 5, 8, 9]
+# GAMI 2.1 has nothing for one block of ten degrees, the north-east of Brazil (rows and columns of its squares):
+# version 2.0 has it, and gives nine squares in ten of the land around it the same class
+AGE_GAP = np.s_[900:1000, 1300:1400]
+
+
+def forest_shares(version, rows=slice(0, 1800), columns=slice(0, 3600)):
+    """The share of each class of age in each square: the mean of the twenty runs of the model, in 2010 and 2020."""
+    import h5py
+    with h5py.File(RAW / "gami" / f"GAMIv{version}_2010-2020_class_fraction_0deg10.nc") as f:
+        data = f["forest_age"]
+        if data.shape != (20, 12, 1800, 3600, 2) or f["latitude"][0] < 0 or [int(v) for v in f["time"][:]] != [0, 3652]:
+            raise ValueError("unexpected layout of GAMI")
+        share = np.zeros((12, rows.stop - rows.start, columns.stop - columns.start, 2), np.float32)
+        for m in range(0, 20, 4):
+            for r in range(rows.start, rows.stop, 450):
+                end = min(r + 450, rows.stop)
+                part = data[m:m + 4, :, r:end, columns]
+                share[:, r - rows.start:end - rows.start] += np.where(np.isfinite(part) & (part >= 0), part, 0).sum(0) / 20
+    return share
+
+
+def forestage():
+    share, older = forest_shares("2-1"), forest_shares("2-0", *AGE_GAP)
+    block = share[(slice(None), *AGE_GAP)]
+    share[(slice(None), *AGE_GAP)] = np.where(block.sum(0) > 0.5, block, older)
+    starts = np.cumsum([0] + [n for n, _ in AGES])[:-1]
+    share = np.add.reduceat(share, starts, axis=0)
+    total = share.sum(0)
+    known = total > 0.5
+    # the class half of the forest of the square has not outlived: the median age
+    half = (np.cumsum(share[..., 1], 0) >= total[..., 1] / 2).argmax(0) + 1
+    grid = np.where(known[..., 1], half, 0).astype(np.uint8)
+    # squares with hardly any wood in the land cover of NASA (under a tenth of their points) are left blank
+    fine = np.zeros((1800, 3600), np.float32)
+    folder, side, points = RAW / "landcover" / "4", 1024, 4
+    whole = np.zeros((16 * side, 16 * side), bool)
+    for file in folder.glob("*.png"):
+        x, y = (int(v) for v in file.stem.split("-"))
+        whole[y * side:(y + 1) * side, x * side:(x + 1) * side] = np.isin(cover_classes(file), WOODED)
+    size = 16 * side
+    for i in range(points):
+        lat = np.radians(90 - (np.arange(1800) + (i + 0.5) / points) * 0.1)
+        row = np.clip(((1 - np.log(np.tan(np.pi / 4 + lat / 2)) / np.pi) / 2 * size).astype(int), 0, size - 1)
+        for j in range(points):
+            col = ((np.arange(3600) + (j + 0.5) / points) / 3600 * size).astype(int)
+            fine += whole[row][:, col] / points ** 2
+    grid[fine < 0.1] = 0
+    aged = grid > 0
+    lon, lat = bl.grid(3600)
+    col = np.clip(((lon + 180) / 0.1).astype(int), 0, 3599)
+    row = np.clip(((90 - lat) / 0.1).astype(int), 0, 1799)
+    colors = hexes([c for _, c in AGES])
+    nc.write("forestage", grid[row][:, col], "median age of the forest", list(range(1, len(AGES) + 1)), colors)
+    # the wooded land of each country by age, each square by the wood in it and its true area
+    codes, land = country_grid(0.1)
+    area = fine * np.cos(np.radians(90 - (np.arange(1800) + 0.5) * 0.1))[:, None]
+    countries = {}
+    for year in (0, 1):
+        weight = np.where(known[..., year] & aged, area, 0)
+        table = np.stack([np.bincount(land.ravel(), (share[k, ..., year] * weight).ravel(), len(codes)) for k in range(len(AGES))], 1)
+        for i, code in enumerate(codes):
+            if i and code not in nc.TOO_SMALL and table[i].sum() > 0.1:
+                countries.setdefault(code, []).append([round(float(100 * v / table[i].sum()), 1) for v in table[i]])
+    bl.meta["forestage"]["countries"] = {code: v for code, v in countries.items() if len(v) == 2}
+    nc.finish("gami", {})
+    print(f"[worldshift] forest age: {int(aged.sum()):,} squares, {len(countries)} countries")
 
 
 # ── Soils ───────────────────────────────────────────────────────────────────
@@ -1018,5 +1104,624 @@ def hospitals():
     print(f"[worldshift] hospitals: {len(rows):,} hospitals, {len(gathered):,} gathered squares, {len(parts)} files, {len(countries)} countries")
 
 
+# ── Tides ───────────────────────────────────────────────────────────────────
+
+# NASA's GOT5.5 on an eighth of a degree: amplitude (cm) and Greenwich phase lag (degrees) of each constituent
+TIDE_EDGES = [0, 0.2, 0.4, 0.6, 0.8, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 25]
+bl.RAMPS["tides"] = ("lin", [(0, "#14264a"), (0.5, "#1f4f8c"), (1, "#2487b5"), (2, "#35bfa9"), (3, "#9fdc62"), (5, "#ffd84a"), (7, "#ff8a3c"), (10, "#e5265f"), (14, "#f7b6dc")])
+TIDE_PARTS = ["m2", "s2", "n2", "k2", "k1", "o1", "p1"]
+
+
+def tides():
+    """The range of the tide at its strongest in a normal fortnight, and its main constituents on 1 degree for the tide of any hour."""
+    import h5py
+    waves, size, lat = {}, {}, None
+    for k in TIDE_PARTS:
+        with h5py.File(RAW / "got" / "x" / "GOT5.5" / "ocean_tides" / f"{k}.nc") as f:
+            a, g = f["amplitude"][:].astype(np.float64) / 100, np.radians(f["phase"][:].astype(np.float64))
+            lat = f["latitude"][:]
+        a[a > 100] = np.nan
+        size[k], waves[k] = a, a * np.exp(-1j * g)
+    # where the tide comes twice a day the springs add M2 and S2, where it comes once a day K1 and O1
+    high = 2 * np.maximum(size["m2"] + size["s2"], size["k1"] + size["o1"])
+    # nodes from -90 to 90 and from 0 to 359.875: as squares from the north and from -180
+    grid = np.roll(high[1:][::-1], 1440, axis=1).astype(np.float32)
+    grid_picture("tides", grid, -180 - 0.0625, 90 + 0.0625, 0.125, TIDE_EDGES, "m", levels=())
+    tide_waves(waves, lat)
+    bl.meta["tides"].pop("countries", None)  # a map of the sea has no figures by country
+    bl.meta["tides"]["colors"] = ["#%02x%02x%02x" % tuple(c) for c in bl.meta["tides"]["colors"]]
+    (bl.OUT / "got.json").write_text(json.dumps({"rasters": {"tides": bl.meta["tides"]}}, separators=(",", ":")) + "\n", encoding="utf8")
+
+
+def tide_waves(waves, lat):
+    """The main constituents on a grid of 1 degree, for the tide of any hour."""
+    step, lats, lons = 1, np.arange(89.5, -90, -1), np.arange(-179.5, 180, 1)
+    out = {}
+    for k, z in waves.items():
+        rows = []
+        for y in lats:
+            j = np.flatnonzero(np.abs(lat - y) <= step / 2)
+            line = z[j]
+            cells = [line[:, np.arange(round((x - step / 2) * 8), round((x + step / 2) * 8) + 1) % 2880] for x in lons]
+            rows.append([np.nanmean(c) if np.isfinite(c).mean() > 0.12 else np.nan for c in cells])
+        z = np.array(rows)
+        # the square root keeps the small tides as well as the great ones
+        unit = max(np.nanmax(np.abs(z.real)), np.nanmax(np.abs(z.imag))) / 127 ** 2
+        parts = [np.where(np.isfinite(v), np.sign(v) * np.round(np.sqrt(np.abs(v) / unit)), -128) for v in (z.real, z.imag)]
+        out[k] = {"unit": float(f"{unit:.6g}"), "grid": base64.b64encode(np.concatenate(parts).astype(np.int8).tobytes()).decode("ascii")}
+    save_json("tides", {"w": len(lons), "h": len(lats), "lat0": lats[0], "lon0": lons[0], "step": step, "waves": out})
+
+
+def block_shares(arr, k, kinds):
+    """The share of the squares of `arr` that hold each of `kinds`, in blocks of k × k: (kinds, rows, columns)."""
+    rows, cols = arr.shape[0] // k, arr.shape[1] // k
+    out = np.zeros((len(kinds), rows, cols), np.float32)
+    band = max(1, 480 // k)
+    for r in range(0, rows, band):
+        part = arr[r * k:(r + band) * k, :cols * k]
+        part = part.reshape(part.shape[0] // k, k, cols, k)
+        for i, kind in enumerate(kinds):
+            out[i, r:r + band] = (part == kind).sum((1, 3), dtype=np.uint16) / (k * k)
+    return out
+
+
+# ── The floor of the sea already measured ───────────────────────────────────
+
+FLOOR = ["#2fd3c0", "#f0b94a", "#8c7bd8", "#33425c"]
+
+
+def seafloor():
+    """GEBCO's Type Identifier grid (15 seconds of arc): how the depth of each square was found. Classes: 1 swept by a
+    multibeam sonar or a lidar, 2 single soundings, 3 taken from charts or older grids, 4 not measured, only estimated."""
+    import tifffile
+    kinds = np.full(256, 4, np.uint8)
+    kinds[[0, 255]] = 0  # land
+    kinds[[11, 15, 16, 17]] = 1
+    kinds[[10, 12, 13, 14]] = 2
+    kinds[[42, 43, 70, 71, 72]] = 3
+    whole = np.zeros((43200, 86400), np.uint8)
+    with zipfile.ZipFile(RAW / "gebco" / "gebco_2026_tid_geotiff.zip") as z:
+        for name in z.namelist():
+            found = re.search(r"_n(-?[\d.]+)_s(-?[\d.]+)_w(-?[\d.]+)_e(-?[\d.]+)_geotiff\.tif$", name)
+            if not found:
+                continue
+            north, _, west, _ = (float(v) for v in found.groups())
+            part = tifffile.imread(io.BytesIO(z.read(name)))
+            r, c = round((90 - north) * 240), round((west + 180) * 240)
+            whole[r:r + part.shape[0], c:c + part.shape[1]] = kinds[part.astype(np.uint8)]
+    cell = np.cos(np.radians(90 - (np.arange(43200) + 0.5) / 240))
+    count = np.stack([np.bincount(row, minlength=5) for row in whole], 1)
+    area = (count * cell).sum(1)
+    share = [round(float(100 * v / area[1:].sum()), 1) for v in area[1:]]
+
+    thirds = block_shares(whole, 3, (1, 2, 3, 4))
+
+    def classes(k):
+        """The class of blocks of 3k × 3k squares."""
+        c, rows, cols = thirds.shape
+        s = thirds.reshape(c, rows // k, k, cols // k, k).mean((2, 4)) if k > 1 else thirds
+        sea = s.sum(0)
+        # a ship's track is narrower than a square of the world map: a third of the square is enough to show it
+        out = np.where(s[0] + s[1] > sea / 3, np.where(s[0] >= s[1], 1, 2), np.where(s[2] > s[3], 3, 4)).astype(np.uint8)
+        out[sea < 0.5] = 0
+        return out
+
+    coarse, middle, fine = classes(8), classes(2), classes(1)
+    lon, lat = bl.grid(3600)
+    pick = lambda arr, a, b: arr[np.clip(((90 - a) / 180 * arr.shape[0]).astype(int), 0, arr.shape[0] - 1)][:, np.clip(((b + 180) / 360 * arr.shape[1]).astype(int), 0, arr.shape[1] - 1)]
+    nc.write("seafloor", pick(coarse, lat, lon), "how the depth was found", list(range(1, 5)), hexes(FLOOR))
+
+    def square(z, x, y):
+        a = bs.rows_of(z, y)
+        out = pick(middle if z == 4 else fine, a, bs.cols_of(z, x))
+        out[~bs.inside(a)] = 0
+        return out
+
+    bs.cut("seafloor", square, FLOOR)
+    bl.meta["seafloor"]["share"] = share
+    nc.finish("gebco", {})
+    print(f"[worldshift] sea floor: measured {share[0] + share[1]:.1f}% ({share})")
+
+
+# ── Water that came and went ────────────────────────────────────────────────
+
+# the classes of the map: water that stayed, new water, lost water, water of some seasons only
+WATERS = ["#2f6fd0", "#35e08c", "#ff5a4a", "#7fc4e8"]
+# the transitions of the Global Surface Water explorer by the colour of its tiles
+TRANSITIONS = {"0000dd": 1, "22b14c": 2, "ff8b37": 2, "93073e": 3, "ffdd66": 3, "99d9ea": 4, "b5e61d": 5, "ebb4bb": 6}
+
+
+def water_classes(whole, k):
+    """The class shown for blocks of k × k points: what changed first, for it is small beside what did not."""
+    same, new, gone, *seasons = block_shares(whole, k, (1, 2, 3, 4, 5, 6))
+    some = sum(seasons)
+    least = {1: 0.5, 2: 0.3, 4: 0.12}.get(k, 0.04)
+    return np.where((np.maximum(new, gone) >= least) & (np.maximum(new, gone) > same * 0.25), np.where(new >= gone, 2, 3), np.where(same >= 0.3, 1, np.where(some >= 0.3, 4, 0))).astype(np.uint8)
+
+
+WATER = {}  # what each process keeps: the grid of countries and the outlines of the land
+
+
+def water_setup(codes, land):
+    n, rings = 65536, []
+    for name in ("ne_10m_land", "ne_10m_minor_islands"):
+        for f in json.loads((RAW / "naturalearth" / f"{name}.geojson").read_text(encoding="utf8"))["features"]:
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                for i, r in enumerate(poly):
+                    r = np.array(r, float)[:, :2]
+                    if i and 46 < r[:, 0].mean() < 55 and 36 < r[:, 1].mean() < 48:
+                        continue  # the Caspian Sea counts as a lake
+                    y = (1 - np.arcsinh(np.tan(np.radians(np.clip(r[:, 1], -85, 85)))) / np.pi) / 2 * n
+                    rings.append((i > 0, y.min(), y.max(), np.stack([(r[:, 0] + 180) / 360 * n, y], 1)))
+    WATER.update(codes=codes, land=land, rings=sorted(rings, key=lambda r: r[0]))
+
+
+def water_row(y):
+    """One row of tiles: its classes in blocks of 2, 4 and 16 points, and the km² gained, lost and kept by country."""
+    side, n = 256, 65536
+    keys = np.array([int(k, 16) for k in TRANSITIONS])
+    order = np.argsort(keys)
+    kinds, keys = np.array(list(TRANSITIONS.values()), np.uint8)[order], keys[order]
+    whole = np.zeros((side, n), np.uint8)
+    for x in range(256):
+        file = RAW / "gsw" / "8" / f"{x}-{y}.png"
+        size = file.stat().st_size if file.exists() else 0
+        if size < 10:
+            whole[:, x * side:(x + 1) * side] = 1 if size == 3 else 0  # "sea": all water; empty: nothing there
+            continue
+        p = np.asarray(Image.open(file).convert("RGBA")).astype(np.uint32)
+        code = (p[..., 0] << 16) | (p[..., 1] << 8) | p[..., 2]
+        at = np.clip(np.searchsorted(keys, code), 0, len(keys) - 1)
+        whole[:, x * side:(x + 1) * side] = np.where((keys[at] == code) & (p[..., 3] > 0), kinds[at], 0)
+    # the sea is left to the map underneath: water that stayed outside the coasts of Natural Earth
+    shore = Image.new("L", (n, side))
+    pen = ImageDraw.Draw(shore)
+    for hole, top, foot, ring in WATER["rings"]:
+        if top < (y + 1) * side and foot > y * side:
+            pen.polygon([(a, b - y * side) for a, b in ring], fill=0 if hole else 1)
+    whole[(whole == 1) & (np.asarray(shore) == 0)] = 0
+    codes, land = WATER["codes"], WATER["land"]
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (np.arange(y * side, (y + 1) * side) + 0.5) / n))))
+    row, col = np.clip(((90 - lat) / 0.1).astype(int), 0, 1799), np.clip(((np.arange(n) + 0.5) / n * 3600).astype(int), 0, 3599)
+    # km² of lasting water that each country gained and lost: a point stands for the ground around it
+    ground = (40075.017 * np.cos(np.radians(lat)) / n) ** 2
+    areas = np.zeros((6, len(codes)))
+    for r in range(side):
+        line = land[row[r]][col]
+        if -60 < lat[r] < 80:
+            for i, k in enumerate((2, 3, 1, 4, 5, 6)):
+                areas[i] += np.bincount(line[whole[r] == k], minlength=len(codes)) * ground[r]
+    return y, [water_classes(whole, k) for k in (2, 4, 16)], areas
+
+
+def waterchange():
+    """The JRC's Global Surface Water 1984 to 2024: its tiles of level 8 (a point every 600 m at the equator)."""
+    from concurrent.futures import ProcessPoolExecutor
+    codes, land = country_grid(0.1)
+    n = 65536
+    fine, middle, coarse = (np.zeros((n // k, n // k), np.uint8) for k in (2, 4, 16))
+    areas = np.zeros((6, len(codes)))
+    with ProcessPoolExecutor(8, initializer=water_setup, initargs=(codes, land)) as pool:
+        for y, found, km2 in pool.map(water_row, range(28, 190)):
+            for into, part in zip((fine, middle, coarse), found):
+                into[y * len(part):(y + 1) * len(part)] = part
+            areas += km2
+    gained, lost, stayed = areas[:3]
+    share = [float(areas[i].sum()) for i in ([2], [0], [1], [3, 4, 5])]
+    levels = {4: middle, 5: fine}
+    lon, lat = bl.grid(3600)
+    r = ((1 - np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)) / np.pi) / 2 * coarse.shape[0]).astype(int)
+    nc.write("waterchange", coarse[r][:, ((lon + 180) / 360 * coarse.shape[1]).astype(int)], "what became of the water", list(range(1, 5)), hexes(WATERS))
+
+    def square(z, x, y):
+        out = levels[z][y * 1024:(y + 1) * 1024, x * 1024:(x + 1) * 1024].copy()
+        out[~bs.inside(bs.rows_of(z, y))] = 0
+        return out
+
+    bs.cut("waterchange", square, WATERS)
+    bl.meta["waterchange"]["countries"] = {code: [round(float(gained[i])), round(float(lost[i])), round(float(stayed[i]))] for i, code in enumerate(codes)
+                                           if i and code not in nc.TOO_SMALL and gained[i] + lost[i] + stayed[i] >= 20}
+    bl.meta["waterchange"]["share"] = [round(100 * v / sum(share), 1) for v in share]
+    nc.finish("gsw", {})
+    print(f"[worldshift] water: gained {gained[1:].sum():,.0f} km², lost {lost[1:].sum():,.0f} km²")
+
+
+# ── Far from the coast ──────────────────────────────────────────────────────
+
+REMOTE_EDGES = [0, 25, 50, 100, 200, 300, 450, 600, 800, 1000, 1250, 1500, 1750, 2000, 2300, 2800]
+bl.RAMPS["remoteness"] = ("lin", [(0, "#16324a"), (100, "#1f5f7a"), (300, "#2f9a8f"), (600, "#8cc46a"), (1000, "#f0cf55"), (1500, "#ee8a42"), (2000, "#d1436a"), (2600, "#8a35b8")])
+
+
+DEPTH_EDGES = [0, 1, 2.5, 5, 10, 20, 40, 80, 160, 320, 640, 5000]
+bl.RAMPS["waterdepth"] = ("log", [(0.5, "#dff7ff"), (2, "#86d8f0"), (7, "#3aa0dc"), (15, "#2c6fc2"), (30, "#4a55a8"), (60, "#7b4b8f"), (120, "#a5566a"), (240, "#b8743f"), (480, "#8a6a35"), (2500, "#5b4a30")])
+RECHARGE_EDGES = [0, 2, 10, 25, 50, 100, 200, 300, 500, 800, 7000]
+bl.RAMPS["recharge"] = ("log", [(1, "#4b3b2c"), (6, "#8a6a3c"), (18, "#c9a552"), (40, "#e6dd8c"), (75, "#a9d58e"), (150, "#58b99a"), (250, "#2f93b0"), (400, "#2d67b5"), (650, "#3f459c"), (3000, "#62308a")])
+# metres a year the water of an aquifer sinks (below zero it rises), and the colours of the classes between
+SINK_EDGES = [-0.5, -0.1, 0.1, 0.5, 1]
+SINK_COLORS = ["#1f6fd6", "#6fbdf0", "#8d97a5", "#f2c14e", "#ea7a2f", "#c81e3a"]
+
+
+def groundwater():
+    """How deep the water in the ground lies, how much rain and snow reach it in a year, and whether the water of the aquifers
+    with wells rises or sinks."""
+    import h5py
+    import openpyxl
+    folder = RAW / "groundwater"
+    for ident, file, name, edges, unit in (("waterdepth", "water_table_depth.nc", "water_table_depth", DEPTH_EDGES, "m"), ("recharge", "recharge.nc", "annual_recharge", RECHARGE_EDGES, "mm a year")):
+        with h5py.File(folder / file) as h:
+            grid = h[name][:][::-1].astype(np.float32)
+        if grid.shape != (1680, 4320) or np.isfinite(grid).sum() < 2e6:
+            raise ValueError(f"{file} is not as expected")
+        values = bl.mids(edges)
+        nc.write(ident, bl.levels_of(bl.from_latlon(grid, 3600, 84, -56), edges), unit, values, bl.palette(ident, values))
+        bl.meta[ident]["countries"] = country_means(grid, -180, 84, 1 / 12)
+    # the aquifers: the median trend of the wells of each, from table 16 of the study
+    with zipfile.ZipFile(folder / "tables.zip") as z:
+        sheet = openpyxl.load_workbook(io.BytesIO(z.read("Supplementary_Table_16.xlsx")), read_only=True).active
+        about = {r[0]: (r[4], r[2], r[1]) for r in sheet.iter_rows(min_row=2, values_only=True) if r[0]}
+    step, shapes, spots, missed = 0.02, [], [], 0
+    with zipfile.ZipFile(folder / "aq.zip") as z:
+        with z.open("jasechko_et_al_2024_aquifers.dbf") as f:
+            names = list(shp.table(f))
+        with z.open("jasechko_et_al_2024_aquifers.shp") as f:
+            for record, rings in zip(names, shp.polygons(f)):
+                own, wider = record["Aquifer"], record["Broader"]
+                found = about.get(own) or about.get(f"{own} ({wider})")
+                if not found or not rings:
+                    missed += 1
+                    continue
+                sinks, wells, size = found
+                level = int(np.digitize(sinks, SINK_EDGES)) + 1
+                shapes.append((sum(abs(shp.area(r)) for r in rings), level, rings))
+                if wells >= 20 and size >= 1000:
+                    big = max(rings, key=lambda r: abs(shp.area(r)))
+                    lon, lat = (big.min(0) + big.max(0)) / 2
+                    spots.append([own, round(float(lon), 2), round(float(lat), 2), round(float(sinks), 2)])
+    if len(shapes) < 1600:
+        raise ValueError(f"only {len(shapes)} aquifers, {missed} without a trend")
+    drawn = Image.new("L", (round(360 / step), round(180 / step)), 0)
+    pen = ImageDraw.Draw(drawn)
+    for _, level, rings in sorted(shapes, key=lambda p: -p[0]):
+        for ring in sorted(rings, key=lambda r: shp.area(r)):  # the outer rings, which count below zero, before the holes
+            pts = [((x + 180) / step, (90 - y) / step) for x, y in ring]
+            if len(pts) >= 3 and shp.area(ring) < 0:
+                pen.polygon(pts, fill=level)
+    class_picture("aquifers", "groundwater", np.array(drawn), -180.0, 90.0, step, hexes(SINK_COLORS), "class of the trend of the water level", levels=(4, 5))
+    counts = np.bincount([s[1] for s in shapes], minlength=7)[1:]
+    bl.meta["aquifers"]["share"] = [round(float(100 * c / counts.sum()), 1) for c in counts]
+    bl.meta["aquifers"]["spots"] = sorted(spots, key=lambda s: -s[3])[:15]
+    nc.finish("groundwater", {})
+    print(f"[worldshift] groundwater: {len(shapes)} aquifers, {missed} without a trend; {counts.tolist()}")
+
+
+def remoteness():
+    """How far each point of the land is from the sea, and each point of the sea from any land, along the globe. The
+    Caspian Sea counts as a lake."""
+    from scipy.spatial import cKDTree
+    step = 0.1
+    ball = lambda lon, lat: np.stack([np.cos(np.radians(lat)) * np.cos(np.radians(lon)), np.cos(np.radians(lat)) * np.sin(np.radians(lon)), np.sin(np.radians(lat))], -1)
+    rings = []
+    for name in ("ne_10m_land", "ne_10m_minor_islands"):
+        for f in json.loads((RAW / "naturalearth" / f"{name}.geojson").read_text(encoding="utf8"))["features"]:
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                rings += [(np.array(r, float)[:, :2], i > 0) for i, r in enumerate(poly)]
+    k = 2
+    picture = Image.new("1", (3600 * k, 1800 * k))
+    pen = ImageDraw.Draw(picture)
+    coast = []
+    for hole in (False, True):
+        for r, inner in rings:
+            if inner != hole or (hole and 46 < r[:, 0].mean() < 55 and 36 < r[:, 1].mean() < 48):
+                continue
+            pen.polygon([((x + 180) / step * k, (90 - y) / step * k) for x, y in r], fill=0 if hole else 1)
+            # points every 5 km along the coast; not along the edges of the sheet
+            for (x0, y0), (x1, y1) in zip(r, r[1:]):
+                if (abs(x0) > 179.99 and abs(x1) > 179.99) or (y0 < -89 or y1 < -89):
+                    continue
+                n = max(1, int(np.hypot((x1 - x0) * np.cos(np.radians(y0)), y1 - y0) * 111 / 5))
+                t = np.arange(n) / n
+                coast.append(np.stack([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t], -1))
+    land = np.asarray(picture)[k // 2::k, k // 2::k]
+    coast = np.concatenate(coast)
+    tree = cKDTree(ball(coast[:, 0], coast[:, 1]))
+    lon, lat = (np.arange(3600) + 0.5) * step - 180, 90 - (np.arange(1800) + 0.5) * step
+    far = np.zeros((1800, 3600), np.float32)
+    for r in range(0, 1800, 100):
+        gap, _ = tree.query(ball(*np.meshgrid(lon, lat[r:r + 100])), workers=-1)
+        far[r:r + 100] = 2 * 6371 * np.arcsin(gap / 2)
+    grid_picture("remoteness", far, -180, 90, step, REMOTE_EDGES, "km from the coast")
+    # the farthest point of each part of the world, found again on a grid of a kilometre or so
+    spots = []
+    boxes = {"sea": (-180, 180, -80, 80), "eurasia": (40, 120, 20, 65), "africa": (-18, 50, -30, 32), "northamerica": (-130, -65, 25, 70), "southamerica": (-75, -40, -35, 8), "australia": (113, 154, -39, -12), "antarctica": (-180, 180, -90, -65)}
+    for name, (w, e, s, n) in boxes.items():
+        where = (land if name != "sea" else ~land) & ((lon >= w) & (lon <= e))[None, :] & ((lat >= s) & (lat <= n))[:, None]
+        r, c = np.unravel_index(np.where(where, far, 0).argmax(), far.shape)
+        x, y = np.meshgrid(lon[c] + np.linspace(-0.3, 0.3, 61), np.clip(lat[r] + np.linspace(-0.3, 0.3, 61), -90, 90))
+        gap, _ = tree.query(ball(x, y))
+        i = np.unravel_index(gap.argmax(), gap.shape)
+        spots.append([name, round(float(x[i]), 2), round(float(y[i]), 2), round(float(2 * 6371 * np.arcsin(gap[i] / 2)))])
+    bl.meta["remoteness"]["spots"] = spots
+    bl.meta["remoteness"]["colors"] = ["#%02x%02x%02x" % tuple(c) for c in bl.meta["remoteness"]["colors"]]
+    (bl.OUT / "remote.json").write_text(json.dumps({"rasters": {"remoteness": bl.meta["remoteness"]}}, separators=(",", ":")) + "\n", encoding="utf8")
+    print(spots)
+
+
+# ── The clock and the Sun ───────────────────────────────────────────────────
+
+CLOCK_VALUES = list(range(-60, 181, 10))  # minutes the clock is ahead of the Sun: the middle of each class
+bl.RAMPS["sunclock"] = ("lin", [(-60, "#3f5fd8"), (-30, "#5aa6e8"), (-10, "#a9d6e6"), (0, "#f2f0e4"), (20, "#f8dc8a"), (45, "#f5a94a"), (75, "#e76a3c"), (105, "#c2335a"), (140, "#7d2a86"), (180, "#3d1f6b")])
+
+
+def split(ring, over, x, y):
+    """The side of a ring that holds a point, once the edge of another ring has cut it from side to side."""
+    mine = {tuple(p): i for i, p in enumerate(ring[:-1].tolist())}
+    edge = over[:-1].tolist()
+    first = next(i for i, p in enumerate(edge) if tuple(p) in mine)
+    edge = edge[first:] + edge[:first + 1]
+    shared = [i for i, p in enumerate(edge) if tuple(p) in mine]
+    # the stretch that runs through the ring: the longest one between two shared points that lies inside it
+    a, b = max(((a, b) for a, b in zip(shared, shared[1:]) if b - a > 1 and shp.inside(ring, *edge[(a + b) // 2])), key=lambda p: p[1] - p[0])
+    cut, i, j, n = edge[a:b + 1], mine[tuple(edge[a])], mine[tuple(edge[b])], len(ring) - 1
+    around = lambda start, end: [ring[k % n].tolist() for k in range(start, end + (n if end < start else 0) + 1)]
+    sides = [np.array(cut + around(j, i)[1:]), np.array(cut[::-1] + around(i, j)[1:])]
+    return next(r for r in sides if shp.inside(r, x, y))
+
+
+def clocks():
+    """The time zones as they are now, with the countries of each (timezones.json), and how far the clock of each place on
+    land runs ahead of the Sun, in standard and in summer time (sunclock.webp, sunclocksummer.webp)."""
+    import datetime
+    import zoneinfo
+    zoneinfo.reset_tzpath(to=[])  # the rules of the tzdata package, the same edition as the boundaries
+    with zipfile.ZipFile(RAW / "tzbb" / "timezones-with-oceans-now.geojson.zip") as z:
+        features = json.loads(z.read(z.namelist()[0]))["features"]
+    if len(features) < 55:
+        raise ValueError(f"only {len(features)} time zones read")
+
+    def minutes(name, month):
+        at = datetime.datetime(CLOCK_YEAR, month, 15, 12, tzinfo=datetime.timezone.utc).astimezone(zoneinfo.ZoneInfo(name))
+        return round(at.utcoffset().total_seconds() / 60)
+
+    # Xinjiang is in two zones of the file: the time of Beijing, which is the legal one, and the one many people there keep
+    rings_of = lambda name: next(f["geometry"]["coordinates"] for f in features if f["properties"]["tzid"] == name)
+    holds = lambda polys, x, y: next(p for p in polys if shp.inside(np.array(p[0], float), x, y))
+    local, legal = holds(rings_of("Asia/Dhaka"), 87.6, 43.8), holds(rings_of("Asia/Manila"), 87.6, 43.8)
+    local[0] = split(np.array(local[0], float), np.array(legal[0], float), 74.6, 42.87).tolist()
+    if shp.inside(np.array(local[0]), 87.6, 43.8):
+        raise ValueError("Xinjiang could not be told from Kyrgyzstan")
+
+    names = [line.split("\t")[2].strip() for line in (RAW / "tz" / "zone.tab").read_text(encoding="utf8").splitlines() if line and line[0] != "#"]
+    save_json("offsets", {name: [minutes(name, 1), minutes(name, 7)] for name in names})  # for the pages of the countries
+
+    step, size = 0.02, (18000, 9000)
+    picture = Image.new("L", size, 0)
+    pen = ImageDraw.Draw(picture)
+    zones, painted = [], []
+    for f in features:
+        winter, summer = sorted((minutes(f["properties"]["tzid"], 1), minutes(f["properties"]["tzid"], 7)))
+        g = f["geometry"]
+        polys = [[np.array(r, float)[:, :2] for r in p] for p in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]])]
+        zones.append((winter, summer, polys))
+        painted += [(abs(shp.area(p[0])), len(zones), p[0]) for p in polys]
+    # large areas first, so that a zone inside another one is drawn over it
+    for _, number, ring in sorted(painted, key=lambda p: -p[0]):
+        pen.polygon([((x + 180) / step, (90 - y) / step) for x, y in ring], fill=number)
+    zone = np.asarray(picture)
+
+    # the countries with towns in each zone, leaving out the towns by a border unless the country has no other
+    towns = json.loads((RAW / "naturalearth" / "ne_10m_populated_places.geojson").read_text(encoding="utf8"))["features"]
+    here = {}
+    for t in towns:
+        code, (x, y) = {"TKL": "TK", "NIU": "NU"}.get(t["properties"]["ADM0_A3"], t["properties"]["ISO_A2"]), t["geometry"]["coordinates"][:2]
+        if re.fullmatch("[A-Z]{2}", code or "") and code != "AQ":
+            r, c = int((90 - y) / step), int((x + 180) / step)
+            around = zone[max(0, r - 5):r + 6, max(0, c - 5):c + 6]
+            here.setdefault(code, []).append((int(zone[r, min(17999, c)]), bool((around == around[0, 0]).all())))
+    share = {}
+    for code, found in here.items():
+        sure = [n for n, clear in found if clear] or [n for n, _ in found]
+        for n in set(sure):
+            share.setdefault(n, []).append([code, 0 if sure.count(n) / len(sure) >= 0.95 else 1])
+    land = Image.new("1", size)
+    pen = ImageDraw.Draw(land)
+    for name in ("ne_10m_land", "ne_10m_minor_islands"):
+        for f in json.loads((RAW / "naturalearth" / f"{name}.geojson").read_text(encoding="utf8"))["features"]:
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                for i, r in enumerate(poly):
+                    pen.polygon([((p[0] + 180) / step, (90 - p[1]) / step) for p in r], fill=0 if i else 1)
+    land = np.asarray(land) & (zone > 0)
+    # a zone without a town on the list, such as that of Easter Island, goes by its land
+    codes, country = country_grid(0.1)
+    dry = np.where(land[2::5, 2::5], country, 0)
+    for n in range(1, len(zones) + 1):
+        if n not in share:
+            at = dry[zone[2::5, 2::5] == n]
+            share[n] = [[codes[i], int((at == i).sum() < 0.95 * (dry == i).sum())] for i in np.unique(at[at > 0]) if codes[i] != "AQ"]
+    held = [c for found in share.values() for c, _ in found]
+    share = {n: [[c, int(part or held.count(c) > 1)] for c, part in found] for n, found in share.items()}
+    rows, own = [], {}
+    for n, (winter, summer, polys) in enumerate(zones, 1):
+        found = sorted(share.get(n, []))
+        for c, _ in found:
+            own.setdefault(c, set()).add(n)
+        rings = []
+        for p in polys:
+            for i, r in enumerate(p):
+                small = abs(shp.area(r)) < 0.02
+                if small and (i or len(polys) > 12):
+                    continue
+                kept = shp.simplify_ring(r, 0.03)
+                if len(kept) >= 4:
+                    rings.append(kept if (shp.area(kept) < 0) == (i == 0) else kept[::-1])  # holes run the other way
+        big = max(rings, key=len)
+        lon, lat = (big.min(0) + big.max(0)) / 2
+        rows.append([round(float(lon), 2), round(float(lat), 2), winter / 60, summer / 60, [flat(r) for r in rings], found])
+    rows.sort(key=lambda r: r[2])
+    save_json("timezones", {"cols": ["lon", "lat", "zone", "summer", "area", "countries"], "rows": rows})
+
+    lon = ((np.arange(size[0]) + 0.5) * step - 180).astype(np.float32)
+    edges = [-1000] + [v + 5 for v in CLOCK_VALUES[:-1]] + [1000]
+    colors = bl.palette("sunclock", CLOCK_VALUES)
+    weight = np.cos(np.radians(90 - (np.arange(1800) + 0.5) * 0.1))
+    for ident, which in (("sunclock", 0), ("sunclocksummer", 1)):
+        of = np.array([0] + [z[which] for z in zones], np.float32)
+        ahead = of[zone] - lon * 4  # the Sun takes four minutes for a degree
+        ahead = (ahead + 720) % 1440 - 720  # across the date line the day differs, the hour does not
+        grid = bl.levels_of(np.where(land, ahead, np.nan), edges).astype(np.uint8)
+        print(ident, "from", float(ahead[land].min()), "to", float(ahead[land].max()))
+        class_picture(ident, "tzbb", grid, -180.0, 90.0, step, colors, "minutes the clock is ahead of the Sun")
+        bl.meta[ident]["values"] = CLOCK_VALUES
+        some, inside, countries = ahead[2::5, 2::5], zone[2::5, 2::5], {}
+        for i, code in enumerate(codes):
+            if not i or code == "AQ":
+                continue
+            r, c = np.nonzero(country == i)
+            if code in own:
+                good = np.isin(inside[r, c], list(own[code]))
+                r, c = r[good], c[good]
+            if len(r):
+                v = some[r, c]
+                countries[code] = [round(float(np.average(v, weights=weight[r]))), round(float(v.min())), round(float(v.max()))]
+        bl.meta[ident]["countries"] = countries
+    nc.finish("tzbb", {})
+
+
+CLOCK_YEAR = 2027  # the rules that hold after the changes of 2026 (Canada, Cuba)
+
+
+# ── Livestock ───────────────────────────────────────────────────────────────
+
+ANIMALS = [("cattle", "CTL", 1), ("buffaloes", "BFL", 1), ("pigs", "PGS", 1), ("sheep", "SHP", 1), ("goats", "GTS", 1), ("chickens", "CHK", 20)]
+HERD_EDGES = [0.5, 1, 2, 5, 10, 20, 40, 70, 100, 150, 250, 500, 100000]
+HERD_VALUES = [0.75, 1.5, 3.5, 7.5, 15, 30, 55, 85, 125, 200, 350, 600]
+bl.RAMPS["herd"] = ("log", [(0.7, "#2b2f3f"), (3, "#4a4470"), (10, "#7c4a8c"), (30, "#b9527f"), (80, "#e8735f"), (180, "#f7ae58"), (600, "#fff3b8")])
+
+
+def livestock():
+    step = 1 / 12
+    codes, land = country_grid(step)
+    cell = (step * 111.32) ** 2 * np.cos(np.radians(90 - (np.arange(2160) + 0.5) * step))[:, None]
+    colors = bl.palette("herd", HERD_VALUES)
+    for name, code, scale in ANIMALS:
+        with Image.open(RAW / "glw" / f"{code}.tif") as im:  # packed in a way only Pillow reads
+            heads = np.array(im)
+        if heads.shape != land.shape:
+            raise ValueError(f"unexpected layout of {code}")
+        heads = np.where(np.isfinite(heads) & (heads > 0), heads, 0).astype(np.float32)  # animals per km2
+        edges = [e * scale for e in HERD_EDGES]
+        ident = f"herd{name}"
+        levels = lambda v, e=edges: bl.levels_of(np.where(v < e[0], np.nan, v), e)
+        nc.write(ident, levels(bl.from_latlon(heads, 3600)), "animals per km2", [v * scale for v in HERD_VALUES], colors)
+        by_country = np.bincount(land.ravel(), (heads * cell).ravel(), len(codes))
+        bl.meta[ident]["countries"] = {c: round(float(by_country[i] / 1000), 1) for i, c in enumerate(codes) if i and c not in nc.TOO_SMALL and by_country[i] >= 100}
+        bs.cut(ident, bs.of_grid(lambda z, a=heads: (a, step), -180.0, 90.0, levels), colors, levels=(3,))
+        print(f"[worldshift] {name}: {(heads * cell).sum() / 1e6:,.0f} million, {len(bl.meta[ident]['countries'])} countries")
+    nc.finish("glw", {})
+
+
+# ── Permafrost ──────────────────────────────────────────────────────────────
+
+FROZEN = ["#6a4fd6", "#3f8fe8", "#5fd0dd", "#d9f3e4"]  # over 90% of the ground frozen, 50 to 90, 10 to 50, under 10
+A, F = 6378137.0, 1 / 298.257223563
+E2 = F * (2 - F)
+E = math.sqrt(E2)
+_t = lambda lat: np.tan(np.pi / 4 - lat / 2) / ((1 - E * np.sin(lat)) / (1 + E * np.sin(lat))) ** (E / 2)
+_m = lambda lat: np.cos(lat) / np.sqrt(1 - E2 * np.sin(lat) ** 2)
+
+
+def polar(sign):
+    """Polar stereographic, true at 71 degrees (EPSG:3995 in the north, EPSG:3031 in the south)."""
+    k = A * _m(math.radians(71)) / _t(math.radians(71))
+    return lambda lon, lat: (k * _t(sign * lat) * np.sin(lon), -sign * k * _t(sign * lat) * np.cos(lon))
+
+
+def conic(lon0, first, second, lat0):
+    """Lambert's conformal conic with two standard parallels."""
+    a, b, c = (math.radians(v) for v in (first, second, lat0))
+    n = (math.log(_m(a)) - math.log(_m(b))) / (math.log(_t(a)) - math.log(_t(b)))
+    f = _m(a) / (n * _t(a) ** n)
+    r0 = A * f * _t(c) ** n
+    return lambda lon, lat: (A * f * _t(lat) ** n * np.sin(n * (lon - math.radians(lon0))), r0 - A * f * _t(lat) ** n * np.cos(n * (lon - math.radians(lon0))))
+
+
+def utm_south(lon0):
+    """Universal Transverse Mercator, south of the equator."""
+    ep = E2 / (1 - E2)
+
+    def to(lon, lat):
+        n = A / np.sqrt(1 - E2 * np.sin(lat) ** 2)
+        t, c, a = np.tan(lat) ** 2, ep * np.cos(lat) ** 2, (lon - math.radians(lon0)) * np.cos(lat)
+        m = A * ((1 - E2 / 4 - 3 * E2 ** 2 / 64 - 5 * E2 ** 3 / 256) * lat - (3 * E2 / 8 + 3 * E2 ** 2 / 32 + 45 * E2 ** 3 / 1024) * np.sin(2 * lat)
+                 + (15 * E2 ** 2 / 256 + 45 * E2 ** 3 / 1024) * np.sin(4 * lat) - 35 * E2 ** 3 / 3072 * np.sin(6 * lat))
+        x = 0.9996 * n * (a + (1 - t + c) * a ** 3 / 6 + (5 - 18 * t + t ** 2 + 72 * c - 58 * ep) * a ** 5 / 120) + 500000
+        y = 0.9996 * (m + n * np.tan(lat) * (a ** 2 / 2 + (5 - t + 9 * c + 4 * c ** 2) * a ** 4 / 24)) + 10000000
+        return x, y
+    return to
+
+
+# file, its projection, and the box it is read for: west, east, south, north
+FROST_PARTS = [("NH", polar(1), (-180, 180, 24, 84)), ("ANT", polar(-1), (-180, 180, -62, -45)), ("AND", conic(-60, -5, -42, -32), (-82, -60, -56, 13)),
+               ("AFR", conic(25, 20, -23, 0), (28, 42, -5, 15)), ("NZ", utm_south(171), (165, 179, -48, -34))]
+
+
+def frost_share(name):
+    """The share of each square of a kilometre that is frozen, in percent (0 = none, 255 = nothing said), and where the file starts."""
+    import tifffile
+    with zipfile.ZipFile(RAW / "permafrost" / f"{name}.zip") as z:
+        inner = next(n for n in z.namelist() if n.endswith(".tif"))
+        held = RAW / "permafrost" / "unpacked.tif"
+        with z.open(inner) as f, open(held, "wb") as g:
+            shutil.copyfileobj(f, g, 1 << 24)
+    percent = lambda v: np.where(np.isfinite(v) & (v >= 0) & (v <= 1), np.ceil(np.clip(np.nan_to_num(v, nan=0, posinf=0, neginf=0), 0, 1) * 100), 255).astype(np.uint8)
+    try:
+        with tifffile.TiffFile(held) as tf:
+            page = tf.pages[0]
+            scale, tie = page.tags["ModelPixelScaleTag"].value[0], page.tags["ModelTiepointTag"].value
+            if page.compression == 1:
+                out = np.full(page.shape, 255, np.uint8)
+                for data, (_, _, y, x, _), shape in page.segments():
+                    if data is not None:
+                        part = out[y:y + shape[1], x:x + shape[2]]
+                        part[:] = percent(data[0, :part.shape[0], :part.shape[1], 0])
+                return out, tie[3], tie[4], scale
+        with Image.open(held) as im:
+            return percent(np.array(im)), tie[3], tie[4], scale
+    finally:
+        held.unlink()
+
+
+def permafrost():
+    step = 0.02
+    grid = np.zeros((9000, 18000), np.uint8)
+    lons, lats = (np.arange(18000) + 0.5) * step - 180, 90 - (np.arange(9000) + 0.5) * step
+    for name, to, (west, east, south, north) in FROST_PARTS:
+        share, x0, y0, size = frost_share(name)
+        cols = np.flatnonzero((lons > west) & (lons < east))
+        for r in np.flatnonzero((lats > south) & (lats < north)):
+            x, y = to(np.radians(lons[cols]), np.full(len(cols), math.radians(lats[r])))
+            c, k = np.floor((x - x0) / size).astype(int), np.floor((y0 - y) / size).astype(int)
+            ok = (c >= 0) & (c < share.shape[1]) & (k >= 0) & (k < share.shape[0])
+            v = share[k[ok], c[ok]]
+            grid[r, cols[ok]] = np.maximum(grid[r, cols[ok]], np.where(v == 255, 0, v))
+        print(name, share.shape, "squares with some:", int(((share > 0) & (share < 255)).sum()), "km2 frozen, in thousands:", round(float(share[share < 255].sum() / 100 * (size / 1000) ** 2 / 1000)))
+    kinds = np.select([grid > 90, grid > 50, grid > 10, grid > 0], [1, 2, 3, 4], 0).astype(np.uint8)
+    class_picture("permafrost", "permafrost", kinds, -180.0, 90.0, step, hexes(FROZEN), "share of the ground that is frozen")
+    # each class as a share of the land of a country, and the frozen ground itself in thousands of km2
+    codes, land = country_grid(0.1)
+    cell = (0.1 * 111.32) ** 2 * np.cos(np.radians(90 - (np.arange(1800) + 0.5) * 0.1))[:, None]
+    small = np.stack([(kinds == k).reshape(1800, 5, 3600, 5).mean((1, 3)) for k in range(1, 5)])
+    frozen = grid.reshape(1800, 5, 3600, 5).mean((1, 3)) / 100
+    whole = np.bincount(land.ravel(), np.broadcast_to(cell, land.shape).ravel(), len(codes))
+    table = np.stack([np.bincount(land.ravel(), (s * cell).ravel(), len(codes)) for s in small], 1)
+    ground = np.bincount(land.ravel(), (frozen * cell).ravel(), len(codes))
+    bl.meta["permafrost"]["countries"] = {code: [*(round(float(100 * v / whole[i]), 2) for v in table[i]), round(float(ground[i] / 1000), 1)]
+                                          for i, code in enumerate(codes) if i and code not in nc.TOO_SMALL and table[i].sum() >= 100}
+    nc.finish("permafrost", {})
+    print({k: v for k, v in sorted(bl.meta["permafrost"]["countries"].items(), key=lambda p: -p[1][4])[:12]})
+
+
 if __name__ == "__main__":
-    {"ecoregions": ecoregions, "mining": mining, "ships": ships, "solar": solar, "windfetch": windfetch, "wind": wind, "water": water, "crops": crops, "landcover": landcover, "soils": soils, "currents": currents, "malaria": malaria, "healthaccess": healthaccess, "hospitals": hospitals, "gaia": gaia}[sys.argv[1]](*sys.argv[2:])
+    {"tides": tides, "ecoregions": ecoregions, "mining": mining, "ships": ships, "solar": solar, "windfetch": windfetch, "wind": wind, "water": water, "crops": crops, "landcover": landcover, "forestage": forestage, "soils": soils, "currents": currents, "malaria": malaria, "healthaccess": healthaccess, "hospitals": hospitals, "gaia": gaia, "seafloor": seafloor, "waterchange": waterchange, "remoteness": remoteness, "groundwater": groundwater, "clocks": clocks, "livestock": livestock, "permafrost": permafrost}[sys.argv[1]](*sys.argv[2:])

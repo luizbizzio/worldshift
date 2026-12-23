@@ -16,7 +16,7 @@ import { ITEMS_QUERY, PROPERTY_QUERIES, pickItems } from './wikidata-queries.mjs
 
 export const VERSIONS = {
   cldr: '48.0.0', // matches the CLDR version bundled with Node 26 ICU (used for formatting examples)
-  tz: '2026c',
+  tz: '2026f',
   naturalEarth: 'v5.1.2',
   libphonenumber: 'v9.0.44',
   libaddressinput: '81eb9628382b07d371d8ea0b11badf7de3857fd5',
@@ -61,6 +61,8 @@ const OWID_GRAPHER = [
   'electoral-democracy-index',
   'freedom-of-expression-index',
   'human-rights-index-vdem',
+  // Federation of American Scientists (CC BY 4.0) via Our World in Data
+  'nuclear-warhead-stockpiles',
   'population-with-un-projections',
 ];
 
@@ -314,6 +316,9 @@ const SOURCES = {
       if (readJSON(dest).length < PAGE) break;
       await new Promise((r) => setTimeout(r, 1500));
     }
+    // which of them a browser can play, asked again only for a new list
+    const dir = path.join(RAW, 'radiobrowser'), age = (f) => (fs.existsSync(path.join(dir, f)) ? fs.statSync(path.join(dir, f)).mtimeMs : 0);
+    if (age('checked.json') < age('stations-0.json')) execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-radio.mjs')], { stdio: 'inherit', env: { ...process.env, UV_THREADPOOL_SIZE: '128' } });
   },
   // Daily ERA5 weather at each capital (2021–2024) from Open-Meteo's historical API (data CC BY 4.0).
   // Needs data/processed/standards.json for capital coordinates (run build-data once first).
@@ -433,6 +438,15 @@ const SOURCES = {
       await get('eclipses', file, `https://eclipse.gsfc.nasa.gov/SEpath/${table}`);
       await new Promise((r) => setTimeout(r, 400));
     }
+    // the elements of each, from which the shadow of any minute is worked out
+    const names = eclipseTables(fs.readFileSync(catalogue, 'latin1')).map((t) => t.split('/')[1].replace('path.html', ''));
+    if (keptBuilt('eclipses', names.map((n) => `eclipses/elements/${n}.html`), { files: ['shadows.json'] })) return;
+    for (const n of names) {
+      if (!force && fs.existsSync(path.join(RAW, 'eclipses', 'elements', `${n}.html`)) && manifest[`eclipses/elements/${n}.html`]) continue;
+      await get('eclipses', `elements/${n}.html`, `https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm${Number(n.slice(2, 6)) <= 2050 ? 2001 : 2051}/${n}beselm.html`);
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    run('build_stories.py', 'shadows');
   },
   async ilo() {
     for (const id of ILO_INDICATORS) {
@@ -472,19 +486,31 @@ const SOURCES = {
   async wup() {
     // UN DESA World Urbanization Prospects 2025: cities (urban centres) by Degree of Urbanisation (CC BY 3.0 IGO)
     await get('wup', 'WUP2025-DB-DEGURBA-Cities-Population-Surface-Data.csv.gz', 'https://population.un.org/wup/assets/Download/Cities/WUP2025-DB-DEGURBA-Cities-Population-Surface-Data.csv.gz');
+    run('build_stories.py', 'cities');
   },
   async geonames() {
     // GeoNames cities with more than 15,000 inhabitants (CC BY 4.0)
     await get('geonames', 'cities15000.zip', 'https://download.geonames.org/export/dump/cities15000.zip');
   },
   async unesco() {
-    // UNESCO World Heritage Sites as recorded in Wikidata (CC0)
-    const query = `SELECT ?site ?siteLabel ?country ?whs WHERE { ?site wdt:P757 ?whs ; wdt:P1435 wd:Q9259 . OPTIONAL { ?site wdt:P17 ?country } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }`;
-    await get('wikidata', 'unesco.json', 'https://query.wikidata.org/sparql', {
-      method: 'POST',
-      headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ query }).toString(),
-    });
+    // UNESCO's World Heritage List (CC BY-SA 4.0)
+    await get('whc', 'whc001.json', 'https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json');
+  },
+  async ucdp() {
+    // UCDP Georeferenced Event Dataset, version 26.1 (CC BY 4.0): every event with deaths since 1989
+    await get('ucdp', 'ged261-csv.zip', 'https://ucdp.uu.se/downloads/ged/ged261-csv.zip');
+  },
+  async gdat() {
+    // Global Dam Tracker 1 (CC BY 4.0): a shapefile in a ZIP
+    await get('gdat', 'GDAT_v1.zip', 'https://zenodo.org/api/records/7616852/files/GDAT_data_v1.zip/content');
+  },
+  async meteorites() {
+    // the Meteoritical Society's list as NASA published it; NASA's own download stopped, so it is the copy of the Internet Archive
+    await get('meteorites', 'landings.csv', 'https://web.archive.org/web/20250202095648id_/https://data.nasa.gov/api/views/gh4g-9sfh/rows.csv');
+  },
+  async workers() {
+    // World Bank, Employing Workers (CC BY 4.0): paid annual leave
+    await get('employing-workers', 'panel.xlsx', 'https://www.worldbank.org/content/dam/misc/employing-workers/EW04-20_Panel_Dataset_Regulations-of-Employment_2003-2019.xlsx');
   },
   async ports() {
     // the busiest container ports of the English Wikipedia (CC BY-SA 4.0) and, for each of their
@@ -602,15 +628,8 @@ const SOURCES = {
   async stars() {
     await get('hyg', 'hyg_v44.csv.gz', 'https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz');
   },
-  async wikinukes() {
-    // nuclear warheads by country: two English Wikipedia articles (CC BY-SA 4.0)
-    for (const [file, page] of [['history.json', 'Historical_nuclear_weapons_stockpiles_and_nuclear_tests_by_country'], ['list.json', 'List_of_states_with_nuclear_weapons']]) {
-      await get('nukes', file, `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&redirects=1&page=${page}&prop=wikitext|revid`);
-    }
-  },
   async places() {
-    // places mapped from Wikidata (CC0): World Heritage sites with the year they were listed and
-    // their criteria, large stadiums, high dams, astronomical observatories and lighthouses
+    // places mapped from Wikidata (CC0): large stadiums, astronomical observatories and lighthouses
     const post = (query) => ({ method: 'POST', headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query }).toString() });
     const label = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }';
     const QUERIES = {
@@ -621,9 +640,10 @@ const SOURCES = {
       caves: `SELECT ?c ?cLabel ?coord ?len ?depth WHERE { ?c wdt:P31/wdt:P279* wd:Q35509 ; wdt:P625 ?coord . OPTIONAL { ?c p:P2043/psn:P2043/wikibase:quantityAmount ?len } OPTIONAL { ?c p:P4511/psn:P4511/wikibase:quantityAmount ?depth } ${label} }`,
       sinkholes: `SELECT ?c ?cLabel ?coord ?depth WHERE { ?c wdt:P31/wdt:P279* wd:Q188734 ; wdt:P625 ?coord . OPTIONAL { ?c p:P4511/psn:P4511/wikibase:quantityAmount ?depth } ${label} }`,
       canyons: `SELECT ?c ?cLabel ?coord ?len ?depth WHERE { ?c wdt:P31/wdt:P279* wd:Q150784 ; wdt:P625 ?coord . OPTIONAL { ?c p:P2043/psn:P2043/wikibase:quantityAmount ?len } OPTIONAL { ?c p:P4511/psn:P4511/wikibase:quantityAmount ?depth } ${label} }`,
-      meteorites: `SELECT ?m ?mLabel ?coord ?mass ?found ?fell WHERE { ?m wdt:P31/wdt:P279* wd:Q60186 ; wdt:P625 ?coord ; p:P625/psv:P625/wikibase:geoGlobe wd:Q2 . OPTIONAL { ?m p:P2067/psn:P2067/wikibase:quantityAmount ?mass } OPTIONAL { ?m wdt:P575 ?found } OPTIONAL { ?m wdt:P585 ?fell } ${label} }`,
       hospitals: `SELECT ?h ?hLabel ?coord ?inc WHERE { ?h wdt:P31/wdt:P279* wd:Q16917 ; wdt:P625 ?coord ; wdt:P571 ?inc . ${label} }`,
       skyscrapers: `SELECT ?s ?sLabel ?coord ?h ?fl ?inc ?open ?iso WHERE { ?s wdt:P31/wdt:P279* wd:Q11303 ; wdt:P625 ?coord ; p:P2048/psn:P2048/wikibase:quantityAmount ?h . FILTER(?h >= 150) OPTIONAL { ?s wdt:P1101 ?fl } OPTIONAL { ?s wdt:P571 ?inc } OPTIONAL { ?s wdt:P1619 ?open } OPTIONAL { ?s wdt:P17/wdt:P297 ?iso } ${label} }`,
+      // tall buildings that Wikidata files under a plainer kind (a tower block, a hotel, a residential building)
+      tallbuildings: `SELECT ?s ?sLabel ?coord ?h ?fl ?inc ?open ?gone ?iso ?st ?t ?tLabel WHERE { ?s wdt:P1101 ?fl ; wdt:P625 ?coord ; p:P2048/psn:P2048/wikibase:quantityAmount ?h . FILTER(?h >= 150 && ?h <= 900) ?s wdt:P31 ?t . OPTIONAL { ?s wdt:P571 ?inc } OPTIONAL { ?s wdt:P1619 ?open } OPTIONAL { ?s wdt:P576 ?gone } OPTIONAL { ?s wdt:P5817 ?st } OPTIONAL { ?s wdt:P17/wdt:P297 ?iso } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,pt,es,de,fr,it,tr". } }`,
       lighthouses: `SELECT ?l ?lLabel ?coord ?inc ?h WHERE { ?l wdt:P31 wd:Q39715 ; wdt:P625 ?coord . OPTIONAL { ?l wdt:P571 ?inc } OPTIONAL { ?l p:P2048/psn:P2048/wikibase:quantityAmount ?h } ${label} }`,
     };
     for (const [name, query] of Object.entries(QUERIES)) {
@@ -649,9 +669,9 @@ const SOURCES = {
     }
   },
   async wikitables() {
-    // Wikipedia tables (CC BY-SA 4.0): minimum paid annual leave and driving ages, sockets and
+    // Wikipedia tables (CC BY-SA 4.0): paid public holidays, sockets and
     // voltages with the International Electrotechnical Commission's list
-    const pages = ['List_of_minimum_annual_leave_by_country', 'List_of_minimum_driving_ages', 'Mains_electricity_by_country', 'List_of_aircraft_carriers_in_service', 'Blood_type_distribution_by_country'];
+    const pages = ['List_of_minimum_annual_leave_by_country', 'Mains_electricity_by_country'];
     for (const p of pages) await get('wikitables', `${p}.json`, `https://en.wikipedia.org/w/api.php?action=parse&page=${p}&prop=wikitext|revid&format=json&formatversion=2`);
   },
   async roadsigns() {
@@ -718,6 +738,16 @@ const SOURCES = {
     // Cliopatria (Seshat project, CC BY 4.0): outlines of states and civilizations since 3400 BCE
     await get('cliopatria', 'cliopatria.geojson.zip', `https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/${VERSIONS.cliopatria}/cliopatria.geojson.zip`);
   },
+  async gbif() {
+    const dir = path.join(RAW, 'gbif');
+    if (!force && manifest['gbif/out/species.json']) return;
+    if (force) fs.rmSync(path.join(dir, 'cache'), { recursive: true, force: true });
+    const { fetchSpecies } = await import('./fetch-species.mjs');
+    await fetchSpecies(dir);
+    const buf = fs.readFileSync(path.join(dir, 'out', 'species.json'));
+    manifest['gbif/out/species.json'] = { url: 'https://api.gbif.org/v1/', retrieved: new Date().toISOString(), bytes: buf.length, sha256: sha256(buf) };
+    saveManifest();
+  },
   async histflags() {
     const { fetchHistoryFlags } = await import('./fetch-history-flags.mjs');
     const dir = path.join(RAW, 'histflags');
@@ -778,11 +808,12 @@ const SOURCES = {
     await get('hazards', 'plates.json', 'https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json');
     // NOAA IBTrACS v04r01 (public domain): the tracks of tropical cyclones since 1980
     await get('hazards', 'ibtracs.csv', 'https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.since1980.list.v04r01.csv');
+    run('build_stories.py', 'seasons');
   },
   async rivers() {
     // Natural Earth 1:10m (public domain): rivers and lakes, railways, roads, ports, time zones,
     // named regions (for deserts), glaciers, reefs and seas
-    for (const f of ['ne_10m_rivers_lake_centerlines', 'ne_10m_lakes', 'ne_10m_railroads', 'ne_10m_roads', 'ne_10m_ports', 'ne_10m_time_zones', 'ne_10m_geography_regions_polys', 'ne_10m_glaciated_areas', 'ne_10m_reefs', 'ne_10m_geography_marine_polys']) {
+    for (const f of ['ne_10m_rivers_lake_centerlines', 'ne_10m_lakes', 'ne_10m_railroads', 'ne_10m_roads', 'ne_10m_ports', 'ne_10m_geography_regions_polys', 'ne_10m_glaciated_areas', 'ne_10m_reefs', 'ne_10m_geography_marine_polys']) {
       await get('naturalearth', `${f}.geojson`, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/${f}.geojson`);
     }
   },
@@ -1052,13 +1083,24 @@ const SOURCES = {
     }
     run('build_forest.py', 'build');
   },
+  // GAMI 2.1 (GFZ, CC BY 4.0): the age of the forests of 2010 and 2020, as shares of each square of a tenth of a degree,
+  // and version 2.0 for the block of the north-east of Brazil that 2.1 was published without
+  async gami() {
+    const name = 'GAMIv2-1_2010-2020_class_fraction_0deg10.nc', older = 'GAMIv2-0_2010-2020_class_fraction_0deg10.nc', keys = [`gami/${name}`, `gami/${older}`];
+    const folder = 'https://datapub.gfz.de/download/10.5880.GFZ.1.4.2023.006-VEnuo';
+    if (keptBuilt('gami', keys, { pictures: ['forestage'] })) return;
+    await get('gami', name, `${folder}/${name}`);
+    await get('gami', older, `${folder}/previous-versions/verison-2.0/${older}`); // the folder is spelled so
+    run('build_world.py', 'forestage');
+  },
   // NOAA's ETOPO 2022 relief model, 30 arc-second surface (CC0): the ground of the sea level map
   async etopo() {
     const keys = ['etopo/surface30s.tif'];
-    if (keptBuilt('etopo', keys, { pictures: ['sealevel'] })) return;
+    if (keptBuilt('etopo', keys, { files: ['seadepth.json'], pictures: ['sealevel'] })) return;
     for (const f of ['ne_10m_land', 'ne_10m_minor_islands']) await get('naturalearth', `${f}.geojson`, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/${f}.geojson`);
     await get('etopo', 'surface30s.tif', 'https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif');
     run('build_sea.py');
+    run('build_stories.py', 'depth');
   },
   // COVID-19 from the first weeks to March 2023: confirmed cases and deaths of the Johns Hopkins
   // University repository and people vaccinated of Our World in Data (both CC BY 4.0); both are closed
@@ -1088,6 +1130,146 @@ const SOURCES = {
     const grid = '%5B0:1:1439%5D%5B0:1:631%5D';
     await get('currents', 'annual.csv', `https://erddap.aoml.noaa.gov/gdp/erddap/griddap/drifter_annualmeans.csv?U${grid},V${grid}`);
     run('build_world.py', 'currents');
+  },
+  // NCEP/NCAR Reanalysis 1 of NOAA (public domain): the mean wind of each month, 1991 to 2020; with the currents
+  // of the step above, the particles of both maps
+  async ncep() {
+    const keys = ['ncep/uwnd.nc', 'ncep/vwnd.nc'];
+    if (keptBuilt('ncep', keys, { files: ['flow-wind.json', 'flow-sea.json'] })) return;
+    for (const v of ['uwnd', 'vwnd']) await get('ncep', `${v}.nc`, `https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface_gauss/${v}.10m.mon.ltm.1991-2020.nc`);
+    run('build_stories.py', 'flow');
+  },
+  // GOT5.5, the tide model of NASA's Goddard Space Flight Center (public domain), from satellite altimetry
+  async got() {
+    const keys = ['got/GOT5.5.tar.gz'];
+    if (keptBuilt('got', keys, { files: ['tides.json'], pictures: ['tides'] })) return;
+    const tar = await get('got', 'GOT5.5.tar.gz', 'https://earth.gsfc.nasa.gov/sites/default/files/2024-07/GOT5.5.tar.gz');
+    ensureDir(path.join(RAW, 'got', 'x'));
+    // names without a folder in front: tar would read the C: of a Windows path as another computer
+    execFileSync('tar', ['-xzf', path.basename(tar), '-C', 'x', './GOT5.5/ocean_tides'], { cwd: path.dirname(tar), stdio: ['ignore', 'inherit', 'ignore'] });
+    run('build_world.py', 'tides');
+  },
+  // GEBCO's grid of how each depth was found (public domain)
+  async gebco() {
+    const keys = ['gebco/gebco_2026_tid_geotiff.zip'];
+    if (keptBuilt('gebco', keys, { pictures: ['seafloor'] })) return;
+    await get('gebco', 'gebco_2026_tid_geotiff.zip', 'https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2026/type_identifier_grid/geotiff/gebco_2026_tid_geotiff.zip?download=1');
+    run('build_world.py', 'seafloor');
+  },
+  // pictures of 14 lakes and coasts from 1985 to 2025 (Landsat, USGS), cut out by the program itself
+  landsat() {
+    if (!force && fs.existsSync(path.join(ROOT, 'data', 'processed', 'layers', 'water', 'aral-1985.webp'))) return;
+    run('build_landsat.py', path.join(RAW, 'landsat'), path.join(ROOT, 'data', 'processed', 'layers', 'water'));
+  },
+  // the JRC's Global Surface Water 1984-2024 (Copernicus, free of charge): what became of the water, as map tiles
+  async gsw() {
+    const folder = path.join(RAW, 'gsw', '8');
+    if (keptBuilt('gsw', ['gsw/8/77-110.png'], { pictures: ['waterchange'] })) return;
+    ensureDir(folder);
+    const jobs = [];
+    for (let y = 28; y < 190; y++) for (let x = 0; x < 256; x++) if (force || !fs.existsSync(path.join(folder, `${x}-${y}.png`))) jobs.push([x, y]);
+    const worker = async () => {
+      while (jobs.length) {
+        const [x, y] = jobs.pop();
+        for (let i = 0; ; i++) {
+          try {
+            const r = await fetch(`https://storage.googleapis.com/water-world/tiles2024/transitions/8/${x}/${y}.png`, { signal: AbortSignal.timeout(30000) });
+            if (!r.ok && r.status !== 404) throw new Error(`HTTP ${r.status}`);
+            const b = r.ok ? Buffer.from(await r.arrayBuffer()) : Buffer.alloc(0);
+            fs.writeFileSync(path.join(folder, `${x}-${y}.png`), b.length === 692 ? 'sea' : b); // 692 bytes: a tile all water
+            break;
+          } catch (err) { if (i === 4) throw err; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 24 }, worker));
+    run('build_world.py', 'waterchange');
+  },
+  // the distance to the coast, from the outlines of Natural Earth
+  async remote() {
+    if (keptBuilt('naturalearth', ['naturalearth/ne_10m_land.geojson', 'naturalearth/ne_10m_minor_islands.geojson'], { pictures: ['remoteness'] })) return;
+    run('build_world.py', 'remoteness');
+  },
+  // the borders of the time zones (ODbL, from OpenStreetMap), of the same edition as the tz database
+  async tzbb() {
+    const keys = ['tzbb/timezones-with-oceans-now.geojson.zip'];
+    if (keptBuilt('tzbb', keys, { files: ['timezones.json', 'offsets.json'], pictures: ['sunclock', 'sunclocksummer'] })) return;
+    await get('tzbb', 'timezones-with-oceans-now.geojson.zip', `https://github.com/evansiroky/timezone-boundary-builder/releases/download/${VERSIONS.tz}/timezones-with-oceans-now.geojson.zip`);
+    await get('tz', 'zone.tab', `https://raw.githubusercontent.com/eggert/tz/${VERSIONS.tz}/zone.tab`);
+    for (const f of ['ne_10m_land', 'ne_10m_minor_islands', 'ne_10m_populated_places']) await get('naturalearth', `${f}.geojson`, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/${f}.geojson`);
+    run('build_world.py', 'clocks');
+  },
+  // FAO's Gridded Livestock of the World 4 (CC BY 4.0): animals per km² in 2020
+  async glw() {
+    const codes = ['CTL', 'BFL', 'PGS', 'SHP', 'GTS', 'CHK'];
+    if (keptBuilt('glw', codes.map((c) => `glw/${c}.tif`), { pictures: ['cattle', 'buffaloes', 'pigs', 'sheep', 'goats', 'chickens'].map((a) => `herd${a}`) })) return;
+    for (const c of codes) await get('glw', `${c}.tif`, `https://storage.googleapis.com/fao-gismgr-glw4-2020-data/DATA/GLW4-2020/MAPSET/D-DA/GLW4-2020.D-DA.${c}.tif`);
+    run('build_world.py', 'livestock');
+  },
+  // the share of the ground that is frozen (Obu et al., CC BY 3.0 and CC BY 4.0)
+  async permafrost() {
+    const files = { NH: '2018/UiO_PEX_PERPROB_5.0_20181128_2000_2016_NH', ANT: '2019/UiO_PEX_PERPROB_5.0_20181205_2000_2017_ANT', AND: '2019b/UiO_PEX_PERPROB_5.0_20181128_2000_2016_AND', AFR: '2019b/UiO_PEX_PERPROB_5.0_20181128_2000_2016_AFR', NZ: '2019b/UiO_PEX_PERPROB_5.0_20181128_2000_2016_NZ' };
+    if (keptBuilt('permafrost', Object.keys(files).map((f) => `permafrost/${f}.zip`), { pictures: ['permafrost'] })) return;
+    for (const [f, at] of Object.entries(files)) await get('permafrost', `${f}.zip`, `https://store.pangaea.de/Publications/ObuJ-etal_${at}.zip`);
+    run('build_world.py', 'permafrost');
+  },
+  // water in the ground: a model of how deep it lies (CC BY 4.0) and the trends of wells (Jasechko et al. 2024, CC BY 4.0)
+  async groundwater() {
+    const keys = ['groundwater/water_table_depth.nc', 'groundwater/recharge.nc', 'groundwater/aq.zip', 'groundwater/tables.zip'];
+    if (keptBuilt('aquifers', keys, { pictures: ['waterdepth', 'recharge', 'aquifers'] })) { fs.renameSync(path.join(RAW, 'layers', 'out', 'aquifers.json'), path.join(RAW, 'layers', 'out', 'groundwater.json')); return; }
+    await get('groundwater', 'water_table_depth.nc', 'https://zenodo.org/api/records/25301102/files/water_table_depth.nc/content');
+    await get('groundwater', 'recharge.nc', 'https://zenodo.org/api/records/25301102/files/groundwater_recharge.nc/content');
+    await get('groundwater', 'aq.zip', 'https://zenodo.org/api/records/10003697/files/Jasechko_et_al_2024_AquiferSpatialData.zip/content');
+    await get('groundwater', 'tables.zip', 'https://zenodo.org/api/records/10003697/files/Jasechko_et_al_2024_SupplementaryTables.zip/content');
+    run('build_world.py', 'groundwater');
+  },
+  // the 500 largest multinationals (OECD and UN); the addresses come from GLEIF's register of companies (CC0, 450 MB), the places from geonames
+  async meip() {
+    const keys = ['mne/OECD_UNSD_MEIP_Global-Register_2024.xlsx', 'mne/OECD_UNSD_MEIP_MNE-Indicators_2024.xlsx'];
+    if (keptBuilt('meip', keys, { files: ['multinationals.json'] })) return;
+    for (const f of keys) await get('mne', path.basename(f), `https://unsdsna.azure-api.net/files/static/BusinessStat_docs/mne-platform/${path.basename(f)}`);
+    await get('gleif', 'lei2.zip', 'https://leidata-preview.gleif.org/api/v2/golden-copies/publishes/lei2/latest.csv');
+    run('build_companies.py', 'giants');
+  },
+  // the hours and holidays of the stock exchanges, worked out by the library exchange_calendars for this year and the next
+  bourses() {
+    run('build_companies.py', 'bourses');
+  },
+  // the Kp index of magnetic storms since 1932 (GFZ, CC BY 4.0) and the magnetic field of the Earth (IGRF-14):
+  // how far from the poles the aurora stood on each day
+  async kp() {
+    await get('kp', 'Kp_ap_since_1932.txt', 'https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt');
+    await get('kp', 'igrf14.txt', 'https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt');
+    run('build_stories.py', 'aurora');
+  },
+  // UN DESA International Migrant Stock 2024 (CC BY 3.0 IGO), as DataHub publishes it: the UN's own page refuses programs
+  async unmigration() {
+    await get('migration', 'destination-origin.csv', 'https://datahub.io/core/international-migrant-stock/_r/-/data/destination-origin.csv');
+    run('build_stories.py', 'migration');
+  },
+  // Wikidata (CC0): the names of the large cities in the languages of the site; it needs citygrowth.json, made by wup
+  async citynames() {
+    fs.rmSync(path.join(RAW, 'citynames'), { recursive: true, force: true });
+    run('build_citynames.py');
+  },
+  // Wikidata (CC0): every nuclear explosion, and the places they were made at
+  async nuclear() {
+    const label = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "en" }';
+    const queries = {
+      explosions: `SELECT ?i ?iLabel ?co ?d ?y ?u ?cLabel ?opLabel ?p31 WHERE { ?i wdt:P31/wdt:P279? wd:Q210112 . OPTIONAL { ?i wdt:P625 ?co } OPTIONAL { ?i wdt:P585 ?d } OPTIONAL { ?i p:P2145/psv:P2145 [ wikibase:quantityAmount ?y ; wikibase:quantityUnit ?u ] } OPTIONAL { ?i wdt:P17 ?c } OPTIONAL { ?i wdt:P137 ?op } OPTIONAL { ?i wdt:P31 ?p31 } ${label} }`,
+      places: `SELECT ?i ?loc ?locLabel ?co WHERE { ?i wdt:P31/wdt:P279? wd:Q210112 ; wdt:P276 ?loc . OPTIONAL { ?loc wdt:P625 ?co } ${label} }`,
+    };
+    for (const [name, query] of Object.entries(queries)) {
+      await get('nuclear', `${name}.json`, 'https://query.wikidata.org/sparql', { method: 'POST', headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query }).toString() });
+    }
+    run('build_stories.py', 'nuclear');
+  },
+  // the Movebank Data Repository (CC0 and CC BY 4.0, by study): animals followed for a year (scripts/data/journeys.json)
+  async movebank() {
+    const studies = readJSON(path.join(ROOT, 'scripts', 'data', 'journeys.json'));
+    if (keptBuilt('movebank', studies.map((s) => `movebank/${s.key}/data.csv`), { files: ['journeys.json'] })) return;
+    for (const s of studies) await get('movebank', `${s.key}/data.csv`, `https://datarepository.movebank.org/server/api/core/bitstreams/${s.file}/content`);
+    run('build_stories.py', 'journeys');
   },
   // GAIA, the Global Aviation emissions Inventory based on ADS-B (Teoh et al. 2024, CC BY-NC 4.0, Zenodo): the
   // distance flown by all flights, seen by satellite as well as from the ground, in each month of 2019 to 2021

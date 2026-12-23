@@ -17,8 +17,8 @@ import { DATA_TEXTS, DATA_NAMES, LANGUAGES, READY } from '../src/js/i18n.js';
 
 const SRC = path.join(ROOT, 'src', 'js');
 const LOCALES = path.join(ROOT, 'src', 'locales');
-// files whose strings are not interface text: the language list (names in their own languages) and the boot
-const SKIP = new Set(['i18n.js', 'boot.js']);
+// files whose strings are not interface text: the language list (names in their own languages), the articles of the names of countries and the boot
+const SKIP = new Set(['i18n.js', 'boot.js', 'grammar.js']);
 const rel = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []));
 
@@ -183,11 +183,12 @@ export function extract() {
   for (const g of extras.freeMoveAgreements || []) for (const f of ['name', 'rights', 'note']) dataText(g[f], `extras.json freeMove.${g.id}.${f}`);
   for (const a of Object.values(extras.advisories || {})) dataText(a.label, 'extras.json advisories.label');
   for (const [id, st] of Object.entries(readJSON(path.join(PROCESSED, 'standards.json')))) for (const f of st.governmentForms || []) dataText(f, `standards.json ${id}.governmentForms`);
+  for (const a of readJSON(path.join(PROCESSED, 'layers', 'journeys.json')).species) dataText(a.name, `layers/journeys.json ${a.latin}`);
   return { messages, dynamic, todo, problems };
 }
 
 // calls whose first argument is a key, a selector or a value to look for, never text to show
-const KEY_CALLS = new Set(['includes', 'startsWith', 'endsWith', 'indexOf', 'lastIndexOf', 'split', 'join', 'replace', 'replaceAll', 'match', 'test', 'get', 'set', 'has', 'add', 'delete', 'getAttribute', 'setAttribute', 'removeAttribute', 'hasAttribute', 'querySelector', 'querySelectorAll', 'matches', 'closest', 'createElement', 'createElementNS', 'addEventListener', 'removeEventListener', 'dispatchEvent', 'getItem', 'setItem', 'removeItem', 'pref', 'td', 'localeCompare', 'getElementById', 'toggle', 'contains', 'remove', 'getPropertyValue', 'setProperty', 'padStart', 'padEnd', 'from', 'resolve']);
+const KEY_CALLS = new Set(['includes', 'startsWith', 'endsWith', 'indexOf', 'lastIndexOf', 'split', 'join', 'replace', 'replaceAll', 'match', 'test', 'get', 'set', 'has', 'add', 'delete', 'getAttribute', 'setAttribute', 'removeAttribute', 'hasAttribute', 'querySelector', 'querySelectorAll', 'matches', 'closest', 'createElement', 'createElementNS', 'addEventListener', 'removeEventListener', 'dispatchEvent', 'getItem', 'setItem', 'removeItem', 'pref', 'td', 'localeCompare', 'getElementById', 'toggle', 'contains', 'remove', 'getPropertyValue', 'setProperty', 'padStart', 'padEnd', 'from', 'resolve', 'matchMedia']);
 const NOT_TEXT = new Set(['Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Backspace', 'Delete', 'Home', 'End', 'PageUp', 'PageDown', 'Tab', 'Space', 'Meta', 'Control', 'Alt', 'GET', 'POST', 'WorldShift', 'noopener noreferrer', 'xMidYMid meet']);
 /** A string an English reader would read: words, not a class name, an address, a key or code. */
 function looksEnglish(s) {

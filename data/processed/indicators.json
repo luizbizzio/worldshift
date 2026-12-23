@@ -624,6 +624,116 @@
   }
  },
  {
+  "id": "market_cap",
+  "src": "wdi",
+  "code": "CM.MKT.LCAP.GD.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "Stock market size",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.001,
+   3000
+  ],
+  "sparse": true,
+  "minYear": 2015,
+  "desc": "Value of all shares of the country’s own companies listed on its stock exchanges, relative to GDP.",
+  "note": "Hong Kong stands out because many companies from mainland China are listed there.",
+  "sourceName": "Market capitalization of listed domestic companies (% of GDP)",
+  "originalSource": "World Federation of Exchanges database, World Federation of Exchanges (WFE)",
+  "coverage": {
+   "countries": 88,
+   "sovereign": 85,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "market_cap_usd",
+  "src": "wdi",
+  "code": "CM.MKT.LCAP.CD",
+  "cat": "economy",
+  "label": "Stock market value",
+  "unit": "",
+  "fmt": "usd",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   100000,
+   100000000000000
+  ],
+  "sparse": true,
+  "minYear": 2015,
+  "desc": "Value of all shares of the country’s own companies listed on its stock exchanges, current US dollars.",
+  "sourceName": "Market capitalization of listed domestic companies (current US$)",
+  "originalSource": "World Federation of Exchanges database, World Federation of Exchanges (WFE)",
+  "coverage": {
+   "countries": 88,
+   "sovereign": 85,
+   "minYear": 2017,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "listed",
+  "src": "wdi",
+  "code": "CM.MKT.LDOM.NO",
+  "ts": true,
+  "cat": "economy",
+  "label": "Listed companies",
+  "unit": "",
+  "fmt": "int",
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   1,
+   20000
+  ],
+  "sparse": true,
+  "minYear": 2015,
+  "desc": "Companies of the country whose shares are traded on its stock exchanges.",
+  "sourceName": "Listed domestic companies, total",
+  "originalSource": "World Federation of Exchanges database, World Federation of Exchanges (WFE)",
+  "coverage": {
+   "countries": 87,
+   "sovereign": 84,
+   "minYear": 2015,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "new_business",
+  "src": "wdi",
+  "code": "IC.BUS.NDNS.ZS",
+  "ts": true,
+  "cat": "economy",
+  "label": "New businesses",
+  "unit": "per 1,000 people",
+  "fmt": "num",
+  "dec": 1,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.0001,
+   500
+  ],
+  "minYear": 2015,
+  "desc": "New limited liability companies registered in a year for every 1,000 people aged 15 to 64.",
+  "note": "Small tax havens register many companies that do business elsewhere.",
+  "sourceName": "New business density (new registrations per 1,000 people ages 15-64)",
+  "originalSource": "Entrepreneurship Database, World Bank (WB), uri: https://www.worldbank.org/en/programs/entrepreneurship",
+  "coverage": {
+   "countries": 181,
+   "sovereign": 173,
+   "minYear": 2016,
+   "maxYear": 2024
+  }
+ },
+ {
   "id": "exports",
   "src": "wdi",
   "code": "NE.EXP.GNFS.ZS",
@@ -2908,7 +3018,7 @@
  },
  {
   "id": "blood_o",
-  "src": "wikiblood",
+  "src": "bloodgroups",
   "code": "blood_o",
   "static": true,
   "cat": "health",
@@ -2921,18 +3031,19 @@
    0,
    100
   ],
+  "minYear": 1995,
   "desc": "Share of people with blood group O, Rh positive or negative.",
-  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "note": "From the national blood service or a published study of each country, of different years and sizes, often of blood donors.",
   "coverage": {
-   "countries": 114,
-   "sovereign": 113,
-   "minYear": 2026,
+   "countries": 61,
+   "sovereign": 59,
+   "minYear": 1999,
    "maxYear": 2026
   }
  },
  {
   "id": "blood_a",
-  "src": "wikiblood",
+  "src": "bloodgroups",
   "code": "blood_a",
   "static": true,
   "cat": "health",
@@ -2945,18 +3056,19 @@
    0,
    100
   ],
+  "minYear": 1995,
   "desc": "Share of people with blood group A, Rh positive or negative.",
-  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "note": "From the national blood service or a published study of each country, of different years and sizes, often of blood donors.",
   "coverage": {
-   "countries": 114,
-   "sovereign": 113,
-   "minYear": 2026,
+   "countries": 61,
+   "sovereign": 59,
+   "minYear": 1999,
    "maxYear": 2026
   }
  },
  {
   "id": "blood_b",
-  "src": "wikiblood",
+  "src": "bloodgroups",
   "code": "blood_b",
   "static": true,
   "cat": "health",
@@ -2969,18 +3081,19 @@
    0,
    100
   ],
+  "minYear": 1995,
   "desc": "Share of people with blood group B, Rh positive or negative.",
-  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "note": "From the national blood service or a published study of each country, of different years and sizes, often of blood donors.",
   "coverage": {
-   "countries": 114,
-   "sovereign": 113,
-   "minYear": 2026,
+   "countries": 61,
+   "sovereign": 59,
+   "minYear": 1999,
    "maxYear": 2026
   }
  },
  {
   "id": "blood_ab",
-  "src": "wikiblood",
+  "src": "bloodgroups",
   "code": "blood_ab",
   "static": true,
   "cat": "health",
@@ -2993,18 +3106,19 @@
    0,
    100
   ],
+  "minYear": 1995,
   "desc": "Share of people with blood group AB, Rh positive or negative.",
-  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "note": "From the national blood service or a published study of each country, of different years and sizes, often of blood donors.",
   "coverage": {
-   "countries": 114,
-   "sovereign": 113,
-   "minYear": 2026,
+   "countries": 61,
+   "sovereign": 59,
+   "minYear": 1999,
    "maxYear": 2026
   }
  },
  {
   "id": "blood_neg",
-  "src": "wikiblood",
+  "src": "bloodgroups",
   "code": "blood_neg",
   "static": true,
   "cat": "health",
@@ -3017,12 +3131,13 @@
    0,
    100
   ],
+  "minYear": 1995,
   "desc": "Share of people whose blood is Rh negative, of any group.",
-  "note": "Gathered by Wikipedia from studies of different years, sizes and quality, often of blood donors.",
+  "note": "From the national blood service or a published study of each country, of different years and sizes, often of blood donors.",
   "coverage": {
-   "countries": 114,
-   "sovereign": 113,
-   "minYear": 2026,
+   "countries": 51,
+   "sovereign": 49,
+   "minYear": 2008,
    "maxYear": 2026
   }
  },
@@ -3945,8 +4060,8 @@
  },
  {
   "id": "carriers",
-  "src": "wikicarriers",
-  "code": "Commissioned",
+  "src": "navies",
+  "code": "Ships in commission",
   "static": true,
   "cat": "society",
   "label": "Aircraft carriers",
@@ -3959,7 +4074,7 @@
   ],
   "none": "No aircraft carrier",
   "desc": "Aircraft carriers in service, counting helicopter carriers and amphibious assault ships with a flight deck.",
-  "note": "From the summary table of the Wikipedia list; ships in reserve, on trials or being built are left out.",
+  "note": "Counted from the ships each navy or government names; ships in reserve, on trials or being built are left out.",
   "coverage": {
    "countries": 16,
    "sovereign": 16,
@@ -3969,9 +4084,8 @@
  },
  {
   "id": "nuclear_warheads",
-  "src": "wikinukes",
-  "code": "Total warheads",
-  "bridge": 10,
+  "src": "fas",
+  "code": "number_of_warheads",
   "cat": "society",
   "label": "Nuclear warheads",
   "unit": "",
@@ -3984,8 +4098,8 @@
    70000
   ],
   "none": "No nuclear weapons",
-  "desc": "Nuclear warheads each state holds, from estimates listed by Wikipedia, every five years or so since 1960.",
-  "note": "Estimates: no country publishes a full count, and Israel has never confirmed that it has nuclear weapons. The newest figures follow the Federation of American Scientists.",
+  "desc": "Nuclear warheads in the military stockpile of each state, as the Federation of American Scientists estimates them every year.",
+  "note": "Estimates: no country publishes a full count, and Israel has never confirmed that it has nuclear weapons. Retired warheads waiting to be dismantled are left out.",
   "minYear": 2020,
   "coverage": {
    "countries": 9,

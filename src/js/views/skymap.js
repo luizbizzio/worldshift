@@ -1,7 +1,7 @@
 // /map/constellations: from where a constellation can be seen, at one moment or over the year.
 //   ?c=scorpius   ?d=03-21 (another day, at the present time of day)   ?year=1
 import { DB, mapData } from '../data.js';
-import { h, clear, segmented, esc, icon } from '../ui.js';
+import { h, clear, segmented, esc, icon, yearOut } from '../ui.js';
 import { createMap, project, unproject } from '../map.js';
 import { setQuery } from '../router.js';
 import { loadLayer } from '../maplayers.js';
@@ -12,7 +12,6 @@ import { layerTip, metaLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
 import { tr, trc, translated } from '../i18n.js';
 
-const QUICK = ['Orion', 'Crux', 'Ursa Major', 'Scorpius']; // i18n-ignore
 // the constellations are named in Latin in the data; each language has its own names for them
 const CONSTELLATIONS = {
   'Andromeda': tr('Andromeda'),
@@ -128,7 +127,7 @@ export function skyMap(page, route, m) {
   let day = asked ? dayOf(new Date(Date.UTC(YEAR, asked[1] - 1, +asked[2]))) : null; // null: today
   const moment = () => (day === null ? new Date() : onDay(day));
   let time = moment();
-  const label = h('output.mv-year.sky-when');
+  const label = yearOut('.sky-when');
   const range = h('input.mv-range', { type: 'range', min: '0', max: String(DAYS - 1), step: '1', 'aria-label': tr('Day of the year'), oninput: () => { stop(); setDay(Number(range.value)); }, onchange: () => save() });
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play through the year'), 'aria-pressed': 'false', html: icon('play'), onclick: () => (playing ? (stop(), save()) : play()) });
   const today = h('button.btn.btn-sm', { type: 'button', onclick: () => { stop(); setDay(null); save(); } }, tr('Now'));
@@ -142,12 +141,11 @@ export function skyMap(page, route, m) {
     playing = setInterval(() => setDay(((day ?? dayOf(new Date())) + 2) % DAYS), 120);
   }
   const select = h('select.select.sp-select', { 'aria-label': tr('Constellation'), disabled: true, onchange: () => pick(select.value) });
-  const quick = h('div.sp-quick', { role: 'group', 'aria-label': tr('Well-known constellations') });
   const box = h('div.map-wrap.map-layer.map-sky');
   const legend = h('div.ml-legend', tr('Loading the data…'));
   const after = h('div');
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', select, quick, segmented([['now', tr('Right now')], ['year', tr('Over the year')]], mode, (v) => { mode = v; stop(); setQuery({ year: v === 'year' ? 1 : '' }); time = moment(); draw(); }, tr('When'))),
+    h('div.ml-controls', select, segmented([['now', tr('Right now')], ['year', tr('Over the year')]], mode, (v) => { mode = v; stop(); setQuery({ year: v === 'year' ? 1 : '' }); time = moment(); draw(); }, tr('When'))),
     days, box, legend, metaLine(m), after);
 
   const rect = (cls) => `<rect class="${cls}" x="0" width="${W}" y="0" height="0"/>`;
@@ -277,7 +275,6 @@ export function skyMap(page, route, m) {
     dec = declinations(con.lines);
     mid = con.at;
     select.value = con.id;
-    for (const b of quick.children) b.setAttribute('aria-pressed', String(b.dataset.v === con.id));
     setQuery({ c: con.name === 'Orion' ? '' : slug(con.name) });
     draw();
     details();
@@ -288,7 +285,6 @@ export function skyMap(page, route, m) {
     data = d;
     select.append(...d.list.map((c) => h('option', { value: c.id }, conFull(c, c.en ? ` (${c.en})` : ''))));
     select.disabled = false;
-    quick.append(...QUICK.map((n) => d.list.find((c) => c.name === n)).filter(Boolean).map((c) => h('button.btn.btn-sm', { type: 'button', dataset: { v: c.id }, onclick: () => pick(c.id) }, c.name === 'Crux' ? tr('Southern Cross') : conName(c))));
     pick(d.list.find((c) => slug(c.name) === route.query.c)?.id);
   }).catch(() => { if (!gone) legend.textContent = tr('This map could not be loaded. Check the connection and open it again.'); });
   return () => { gone = true; clearInterval(timer); clearInterval(playing); };

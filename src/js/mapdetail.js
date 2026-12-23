@@ -5,7 +5,7 @@
 import { h, icon, esc } from './ui.js';
 import { store } from './store.js';
 import { loadLayer } from './maplayers.js';
-import { tr } from './i18n.js';
+import { tr, LOCALE } from './i18n.js';
 import { shapeName } from './data.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -137,7 +137,7 @@ export function mapDetail({ svg, el, controls, W, H, project, adopt }) {
   }
 
   // ── names of cities: the biggest that fit, none over another; set a moment after the map stops ──
-  let table = null, soon = 0;
+  let table = null, soon = 0, cities = null;
   function names() {
     clearTimeout(soon);
     const show = on.cities && k >= NAMED[0][0];
@@ -157,7 +157,9 @@ export function mapDetail({ svg, el, controls, W, H, project, adopt }) {
     if (!table) {
       const d = ready('places');
       if (!d) return;
-      table = d.rows.map(([lon, lat, name, people, capital]) => ({ name, people, capital, p: project(lon, lat, W, H) }));
+      // in the language of the page where the name is known
+      if (LOCALE !== 'en' && !cities) { cities = {}; loadLayer(`citynames/${LOCALE}`).then((n) => { cities = n; table = null; names(); }).catch(() => {}); }
+      table = d.rows.map(([lon, lat, name, people, capital]) => ({ name: cities?.[name] || name, people, capital, p: project(lon, lat, W, H) }));
     }
     const min = NAMED.reduce((m, [from, people]) => (k >= from ? people : m), NAMED[0][1]);
     const { u, w: width, h: height } = at;

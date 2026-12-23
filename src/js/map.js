@@ -6,10 +6,11 @@ import { inverseEqualEarth } from './geo.js';
 import { h, icon, showTip, hideTip, flagHTML, esc, segmented, copyLink, zoomPad } from './ui.js';
 import { embedButton } from './embed.js';
 import { globeView } from './globeview.js';
-import { setQuery } from './router.js';
+import { setQuery, EMBED } from './router.js';
 import { addExportButton } from './mapexport.js';
 import { mapDetail } from './mapdetail.js';
 import { mapScale } from './mapscale.js';
+import { whatsHere } from './herecard.js';
 import { tr } from './i18n.js';
 
 const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
@@ -45,7 +46,7 @@ export function unproject(x, y, width, height) {
 
 /**
  * createMap(container, { fill(id) → css colour | null, tip(id) → Node|string, onSelect(id), selected, dim(id),
- *   wrap: degrees of longitude repeated past the right edge (keeps the Pacific in one piece), marker: dot size, maxZoom (100),
+ *   wrap: degrees of longitude repeated past the right edge (keeps the Pacific in one piece), marker: dot size, maxZoom (100), deepGlobe (60), facing: [longitude, latitude] the globe opens on,
  *   height: map units shown from the top, where a map reaches further south than the others,
  *   under / overlay: (W, H) → SVG below / above the countries, probe(x, y, id, unitsPerPixel) → tooltip for a
  *   point of the map (instead of tip), onPoint(x, y, id, unitsPerPixel, pointerType): a click or tap anywhere, onLeave(), onView(zoom) })
@@ -95,30 +96,20 @@ export function createMap(container, opts) {
   svgEl.innerHTML = inner;
   if (opts.static) el.classList.add('map-static');
   el.appendChild(svgEl);
-  // flat map or globe (opts.globe): a switch in the title bar of the page; the choice stays in
+  // flat map or globe (opts.globe): a switch in the corner of the map; the choice stays in
   // the page address (?view=globe), so each map opens flat unless the link says otherwise
   let globe = null;
   const viewSwitch = opts.globe ? segmented([['map', tr('Map')], ['globe', tr('Globe')]], 'map', (v) => asGlobe(v === 'globe'), tr('Show as')) : null;
   viewSwitch?.classList.add('map-views');
   const controls = h('div.map-controls',
-    h('button.btn.btn-icon.btn-sm', { type: 'button', 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => reset() }),
+    h('button.btn.btn-icon.btn-sm', { type: 'button', title: tr('Reset view'), 'aria-label': tr('Reset view'), html: icon('reset'), onclick: () => reset() }),
     // a map that keeps its view in the address (opts.urlView) can hand that address over
     opts.urlView && !wrap ? h('button.btn.btn-icon.btn-sm.map-share', { type: 'button', title: tr('Copy link to this view'), 'aria-label': tr('Copy link to this view'), html: icon('link'), onclick: () => { writeUrl(); copyLink(); } }) : null,
     opts.urlView && !wrap ? embedButton(writeUrl) : null);
   el.appendChild(controls);
   el.appendChild(zoomPad(() => (globe ? globe.zoomBy(1.6) : zoomBy(1 / 1.6, undefined, undefined, true)), () => (globe ? globe.zoomBy(1 / 1.6) : zoomBy(1.6, undefined, undefined, true))));
   container.appendChild(el);
-  if (viewSwitch) {
-    // always the first thing of the row of controls under the title; a map without controls gets a
-    // row of its own. Placed once the page has built its controls.
-    queueMicrotask(() => {
-      const page = container.parentElement;
-      const row = page && [...page.children].find((c) => c.matches('.ml-controls, .mv-controls'));
-      if (row) row.prepend(viewSwitch);
-      // above the time line, if the map has one
-      else ([...(page?.children || [])].find((c) => c.matches('.ml-timeline')) || container).before(h('div.ml-controls.map-views-row', viewSwitch));
-    });
-  }
+  if (viewSwitch) placeViews(viewSwitch, container);
 
   const paths = new Map();
   for (const p of svgEl.querySelectorAll('[data-id]')) {
@@ -130,6 +121,10 @@ export function createMap(container, opts) {
   const detail = (opts.globe || opts.details === true) && opts.details !== false && !opts.static
     ? mapDetail({ svg: svgEl, el, controls, W, H, project, adopt: (els) => { for (const p of els) { if (!paths.has(p.dataset.id)) paths.set(p.dataset.id, []); paths.get(p.dataset.id).push(p); } paint(); } })
     : null;
+
+  // what the site knows about a place chosen on the map (not where the land drawn is of another time, or the click has another use)
+  const here = opts.globe && opts.details !== false && opts.scale !== false && !opts.static && !wrap
+    ? whatsHere({ host: container, el, svg: svgEl, controls, W, H, project, unproject, countryAt: (x, y) => countryAt(x, y) }) : null;
 
   // the scale in the lower left corner (opts.scale: false where the map is not of places on Earth)
   const scale = opts.globe && opts.scale !== false && !opts.static ? mapScale(el) : null;
@@ -189,11 +184,22 @@ export function createMap(container, opts) {
   function refit() {
     fitting = 0;
     if (globe || !el.isConnected) return;
+    const near = VIEW0[2] / view[2] > 1.05 ? [...view] : null; // a place being looked at (a shared link, a region) stays in the middle
     const r = el.getBoundingClientRect();
     const ratio = fillOn && r.width && r.height ? r.width / r.height : 0;
-    if (ratio > BASE[2] / BASE[3]) { VIEW0[3] = BASE[2] / ratio; VIEW0[1] = BASE[1] + (BASE[3] - VIEW0[3]) / 2; } else { VIEW0[1] = BASE[1]; VIEW0[3] = BASE[3]; }
+    if (ratio > BASE[2] / BASE[3]) {
+      VIEW0[3] = BASE[2] / ratio;
+      // the empty north (over 71°) goes first: cutting both ends alike took Patagonia and New Zealand off the map
+      const cut = BASE[3] - VIEW0[3], north = opts.poles ? 0 : Math.min(cut, BASE[3] * 0.173); // (opts.poles: both ends matter as much)
+      VIEW0[1] = BASE[1] + north + (cut - north) / 2;
+    } else { VIEW0[1] = BASE[1]; VIEW0[3] = BASE[3]; }
     outMax = VIEW0[3] < BASE[3] ? BASE[3] / VIEW0[3] : 1;
     view = [...VIEW0];
+    if (near) {
+      const tall = near[2] * (VIEW0[3] / VIEW0[2]);
+      view = [near[0], near[1] + (near[3] - tall) / 2, near[2], tall];
+      clamp();
+    }
     apply();
   }
   const refitSoon = () => { if (!fitting) fitting = requestAnimationFrame(refit); };
@@ -204,11 +210,15 @@ export function createMap(container, opts) {
     refitSoon();
   });
 
+  let sized = 0; // the enlargement the dots and lines were last sized for
   function apply() {
-    svgEl.setAttribute('viewBox', view.map((v) => v.toFixed(1)).join(' '));
+    svgEl.setAttribute('viewBox', view.map((v) => v.toFixed(view[2] < 100 ? 4 : 1)).join(' '));
     const k = VIEW0[2] / view[2];
-    svgEl.style.setProperty('--k', k.toFixed(3));
-    svgEl.querySelectorAll('.mk').forEach((c) => c.setAttribute('r', String(Math.max(2.2, dot / Math.sqrt(k)))));
+    if (sized !== k) {
+      sized = k;
+      svgEl.style.setProperty('--k', k.toFixed(3));
+      svgEl.querySelectorAll('.mk').forEach((c) => c.setAttribute('r', String(Math.max(2.2, dot / Math.sqrt(k)))));
+    }
     placeRing();
     placeScale();
     detail?.view(k, view);
@@ -224,7 +234,8 @@ export function createMap(container, opts) {
     const k = VIEW0[2] / view[2];
     if (k < 1.05) { setQuery({ v: '' }); return; }
     const [lon, lat] = unproject(((view[0] + view[2] / 2) % W + W) % W, view[1] + view[3] / 2, W, H);
-    setQuery({ v: `${lat.toFixed(2)},${lon.toFixed(2)},${k.toFixed(1)}` });
+    const fine = k > 100 ? 4 : 2;
+    setQuery({ v: `${lat.toFixed(fine)},${lon.toFixed(fine)},${k.toFixed(1)}` });
   }
   function syncUrl() {
     if (!opts.urlView || wrap) return;
@@ -307,7 +318,6 @@ export function createMap(container, opts) {
   const pointers = new Map();
   let dragged = false, start = null, pinch0 = null, downId = null;
   svgEl.addEventListener('pointerdown', (e) => {
-    if (o.probe) hideTip();
     downId = e.target?.dataset?.id || null; // read before the capture retargets later events
     svgEl.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -330,12 +340,13 @@ export function createMap(container, opts) {
         return;
       }
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
-      if (dragged) {
+      // a press that hardly moves is a click: what is said of the place stays as it is
+      if (!dragged && Math.abs(dx) + Math.abs(dy) <= 4) return;
+      if (!dragged) { dragged = true; clearHover(); }
+      {
         const [, , scale] = toSvg(e.clientX, e.clientY);
         view = [start.view[0] - dx * scale, start.view[1] - dy * scale, start.view[2], start.view[3]];
         clamp(); apply();
-        hideTip();
         return;
       }
     }
@@ -357,6 +368,7 @@ export function createMap(container, opts) {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch0 = null;
     if (dragged || e.type !== 'pointerup') return;
+    if (here?.on) { hideTip(); const [x, y] = toSvg(e.clientX, e.clientY); here.at(x, y); return; }
     if (o.onPoint) { const [x, y, scale] = toSvg(e.clientX, e.clientY); o.onPoint(x, y, downId, scale, e.pointerType); }
     if (downId && o.onSelect) o.onSelect(downId);
     // a tap has no hover: show the tooltip after the browser reports the finger leaving
@@ -396,8 +408,10 @@ export function createMap(container, opts) {
   function countryAt(x, y) {
     const pt = svgEl.createSVGPoint();
     pt.x = x * R; pt.y = y * R;
+    const bent = el.classList.contains('map-bent'); // countries resized by a figure: not where their boxes are
     for (const [id, els] of paths) {
       const s = md.shapes[id];
+      if (bent) { if (els[els.length - 1].isPointInFill?.(pt)) return id; continue; }
       if (!s || x < s.b[0] || x > s.b[2] || y < s.b[1] || y > s.b[3]) continue;
       const p = els.find((n) => n.tagName === 'path');
       if (p?.isPointInFill?.(pt)) return id;
@@ -414,6 +428,7 @@ export function createMap(container, opts) {
       if (content) showTip(content, cx, cy); else hideTip();
     },
     point(x, y, scale, pointerType, cx, cy) {
+      if (here?.on) { hideTip(); const r = el.getBoundingClientRect(); here.at(x, y, { side: (cx - r.left) / r.width }); return; }
       const id = countryAt(x, y);
       o.onPoint?.(x, y, id, scale, pointerType);
       if (id && o.onSelect) o.onSelect(id);
@@ -430,7 +445,7 @@ export function createMap(container, opts) {
       // the globe faces the part of the world the flat map showed
       const zoomed = view[2] < VIEW0[2] * 0.95;
       const [lon, lat] = unproject((view[0] + view[2] / 2) % W, view[1] + view[3] / 2, W, H);
-      globe = globeView(el, svgEl, { hit, start: [zoomed ? lon : 10, zoomed ? Math.max(-60, Math.min(60, lat)) : 15], onFocus: (f) => { o.onView?.(VIEW0[2] / view[2]); detail?.focus(f); }, onScale: (km) => scale?.set(km) });
+      globe = globeView(el, svgEl, { hit, deepest: opts.deepGlobe, start: here?.place ? [here.place[0], Math.max(-60, Math.min(60, here.place[1]))] : [zoomed ? lon : opts.facing?.[0] ?? 10, zoomed ? Math.max(-60, Math.min(60, lat)) : opts.facing?.[1] ?? 15], onFocus: (f) => { o.onView?.(VIEW0[2] / view[2]); detail?.focus(f); }, onScale: (km) => scale?.set(km) });
       if (zoomed) globe.zoomBy(Math.min(6, VIEW0[2] / view[2] / 2));
     } else {
       globe.destroy();
@@ -459,6 +474,9 @@ export function createMap(container, opts) {
     update(next) { o = { ...o, ...next }; paint(); },
     zoomTo,
     reset,
+    /** Other shapes of the countries (path[data-id]), coloured and answering like the first; and their end. */
+    adopt(els) { for (const p of els) { if (!paths.has(p.dataset.id)) paths.set(p.dataset.id, []); paths.get(p.dataset.id).push(p); } paint(); },
+    drop(els) { const gone = new Set(els); for (const [id, list] of paths) paths.set(id, list.filter((p) => !gone.has(p))); },
     centerOf,
     sees,
     countryAt,
@@ -469,12 +487,15 @@ export function createMap(container, opts) {
     turnTo: (lon, lat) => globe?.turnTo(lon, lat),
     /** The point the globe faces, or null on the flat map. */
     facing: () => globe?.center() || null,
+    sphere: () => globe?.sphere() || null,
+    /** The canvases of what moves over this map (src/js/moving/stage.js), drawn into its saved picture too. */
+    stages: [],
     locate(id) { located = id; placeRing(); },
     /** The part of the flat map in view ([x, y, width, height]), and the same part shown on this map: two maps side by side move together. */
     getView: () => [...view],
     setView(v) { if (globe) return; view = [...v]; clamp(); apply(); },
     bboxOf(ids) {
-      const bs = ids.map((id) => md.shapes[id]?.b).filter(Boolean);
+      const bs = ids.map((id) => md.shapes[id]).filter(Boolean).map((shape) => (shape.b[2] - shape.b[0] > md.width / 4 ? mainland(shape) : shape.b));
       if (!bs.length) return null;
       return [Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1])), Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))];
     },
@@ -482,6 +503,36 @@ export function createMap(container, opts) {
   // a map can hand its picture over as a PNG (opts.exportable)
   if (opts.exportable) addExportButton(api, null, opts.exportPath);
   return api;
+}
+
+/** The box of a country's largest land and what lies near it: without French Guiana, or the islands across the date line. */
+function mainland({ d }) {
+  const md = mapData();
+  const lands = d.split('M').filter(Boolean).map((ring) => {
+    const n = ring.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    let [x, y] = n;
+    const b = [x, y, x, y];
+    for (let i = 2; i + 1 < n.length; i += 2) { x += n[i]; y += n[i + 1]; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); }
+    return b.map((v) => v / md.res);
+  }).sort((p, q) => (q[2] - q[0]) * (q[3] - q[1]) - (p[2] - p[0]) * (p[3] - p[1]));
+  const [main] = lands, near = md.width / 20;
+  return lands.filter((b) => b[0] < main[2] + near && b[2] > main[0] - near && b[1] < main[3] + near && b[3] > main[1] - near)
+    .reduce((all, b) => [Math.min(all[0], b[0]), Math.min(all[1], b[1]), Math.max(all[2], b[2]), Math.max(all[3], b[3])]);
+}
+
+/**
+ * Puts the switch between flat map, globe and 3D where it belongs: in the corner of the map, across from the other
+ * buttons; on a phone, where it would cover too much of the map, beside the title of the page.
+ */
+export function placeViews(viewSwitch, box) {
+  const phone = matchMedia('(max-width: 640px)');
+  const place = () => {
+    if (!box.isConnected && viewSwitch.isConnected) { phone.removeEventListener('change', place); return; }
+    const bar = phone.matches && !EMBED ? box.closest('.mx')?.querySelector('.mx-bar') : null;
+    (bar || box).append(viewSwitch);
+  };
+  phone.addEventListener('change', place);
+  queueMicrotask(place); // once the page has built its title and its map
 }
 
 function graticulePath(W, H) {
@@ -516,57 +567,3 @@ export const GOOD = Object.fromEntries([
   ...['poverty', 'gini', 'top10_share', 'unemployment', 'youth_unemp', 'vuln_emp', 'infant_mort', 'under5_mort', 'maternal_mort', 'neonatal_mort', 'teen_births', 'stunting', 'wasting', 'child_overweight', 'undernourishment', 'alcohol', 'air_deaths', 'wash_deaths', 'anaemia', 'health_oop_share', 'smoking', 'ncd_mort', 'suicide', 'homicide', 'road_deaths',
     'co2_pc', 'ghg_pc', 'pm25', 'water_stress', 'pupil_teacher', 'ookla_fixed_latency', 'ookla_mobile_latency'].map((k) => [k, 'low']),
 ]);
-// red → amber → green (worse → better) and a calm blue ramp for neutral indicators
-const RYG = ['#b83a3a', '#d4553f', '#e27d48', '#e8a957', '#e3c96a', '#b9cf6c', '#82c179', '#4fae7e', '#2f8f72'];
-const BLUE = ['#17263b', '#1b3655', '#1f4870', '#245b8b', '#2d6fa8', '#4285c4', '#5f9ddb', '#88b9ec', '#b9d7f7'];
-// below zero red, above zero blue, nothing at the middle: for rates of change (people leaving or arriving, shrinking or growing)
-const DIVERGE = ['#c4443f', '#d8745f', '#e0a58f', '#cfc8c4', '#8fb4dc', '#5f9ddb', '#2d6fa8'];
-export const SIGNED = new Set(['pop_growth', 'net_migration']);
-const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-function ramp(stops, t) {
-  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
-  const i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
-  const a = hex(stops[i]), b = hex(stops[i + 1]);
-  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',')})`;
-}
-const quant = (s, q) => s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))];
-
-/**
- * Continuous colour scale that keeps real differences visible: values are placed on a linear
- * axis, or on a logarithmic one when they span several orders of magnitude (population,
- * tourists, GDP…), between the 2nd and 98th percentile. Good/bad indicators run red → green.
- */
-export function continuousScale(values, { log = null, good = null, signed = false } = {}) {
-  const s = values.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
-  const pos = s.filter((v) => v > 0);
-  const useLog = log ?? (pos.length === s.length && s.length > 4 && quant(s, 0.98) / Math.max(1e-12, quant(s, 0.02)) > 60);
-  const tf = useLog ? (v) => Math.log10(Math.max(v, pos[0] || 1e-9)) : (v) => v;
-  let lo = tf(quant(s, 0.02) ?? 0), hi = tf(quant(s, 0.98) ?? 1);
-  if (hi === lo) { hi = lo + 1; }
-  if (signed) {
-    // the middle of the bar is zero, with the same reach to each side
-    const m = Math.max(Math.abs(quant(s, 0.02) ?? 0), Math.abs(quant(s, 0.98) ?? 1)) || 1;
-    const t0 = (v) => (v + m) / (2 * m), inv0 = (x) => -m + 2 * m * x;
-    return {
-      log: false, stops: DIVERGE,
-      color: (v) => (v === null || v === undefined || !Number.isFinite(v) ? null : ramp(DIVERGE, t0(v))),
-      position: (v) => Math.max(0, Math.min(1, t0(v))),
-      ticks: [0, 0.25, 0.5, 0.75, 1].map((x) => [x, inv0(x)]),
-      gradient: `linear-gradient(90deg, ${DIVERGE.join(', ')})`,
-    };
-  }
-  const stops = good === 'high' ? RYG : good === 'low' ? [...RYG].reverse() : BLUE;
-  const t = (v) => (tf(v) - lo) / (hi - lo);
-  // five readable ticks along the bar
-  const inv = (x) => (useLog ? 10 ** (lo + (hi - lo) * x) : lo + (hi - lo) * x);
-  return {
-    log: useLog,
-    stops,
-    color: (v) => (v === null || v === undefined || !Number.isFinite(v) ? null : ramp(stops, t(v))),
-    position: (v) => Math.max(0, Math.min(1, t(v))),
-    ticks: [0, 0.25, 0.5, 0.75, 1].map((x) => [x, inv(x)]),
-    gradient: `linear-gradient(90deg, ${stops.join(', ')})`,
-  };
-}
-
-export const CAT_COLORS = ['#4d9bff', '#f2a65a', '#8fd18b', '#d593e0', '#e9d36a', '#67d4c4', '#f2808f', '#a4a9f2', '#c9b79c', '#7f8fa6'];

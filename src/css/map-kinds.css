@@ -13,16 +13,17 @@
 .mx .mapview > .iss-now, .mx .mapview > .pal-where { order: 3; margin: 8px 0 0; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
 /* the Earth in the past */
 .map-paleo .map { cursor: default; touch-action: pan-y; }
+.map-paleo canvas.dragging { cursor: grabbing; }
 .map-paleo .map { position: relative; overflow: hidden; }
 .pal-canvas { display: block; width: 100%; height: 100%; background: #090d13; transform-origin: 0 0; }
 .pal-canvas:focus-visible { outline: 2px solid var(--pa-text); outline-offset: -2px; }
-.pal-when { min-width: 62px; text-align: right; }
+
 .pal-legend { align-items: center; gap: 8px 10px; }
 .pal-legend .check { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; font-size: 13.5px; color: var(--text-2); }
 .pal-keys { display: inline-flex; flex-wrap: wrap; gap: 4px 0; }
 /* constellations */
 .sky-days[hidden] { display: none; }
-.sky-when { min-width: 104px; text-align: right; }
+
 .sky-some { fill: #4d6cff; fill-opacity: .26; }
 .sky-all { fill: #4d9bff; fill-opacity: .34; }
 .sky-ever { fill: #cfae3c; fill-opacity: .72; }
@@ -61,23 +62,21 @@
 /* a picture whose sharper tiles are in makes way for them on the flat map; the globe keeps it */
 .sharp-ready .coarse { opacity: 0; }
 .as-globe .sharp-ready .coarse { opacity: 1; }
-.globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: default; touch-action: none; }
 .globe-canvas:active { cursor: grabbing; }
 .globe-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .as-globe .map-controls { z-index: 2; }
 .globe-spin[aria-pressed="true"] { border-color: var(--pa-line); background: var(--pa-sel); color: var(--text); }
-/* Map | Globe, the first control under the title */
 .map-views { flex: none; }
-.map-views-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .ph-under { opacity: .38; }
 .one-day .ph-tiles { mix-blend-mode: lighten; }
 .ph-unseen { display: none; }
 .map-photo.one-day ~ .ml-legend .ph-unseen { display: inline; }
 .tile { opacity: 0; transition: opacity .25s; }
 .tile.on { opacity: 1; }
-.ph-line { flex-wrap: wrap; }
 .ph-line .mv-range.off { opacity: .45; }
-.ph-date { width: auto; min-width: 150px; color-scheme: dark; }
+.ph-line { padding-right: 3px; }
+.mx .ph-line .ph-date { flex: none; width: 138px; min-width: 0; height: 28px; min-height: 28px; padding: 0 8px; color-scheme: dark; }
 /* history */
 .map-hist .countries path { stroke: #2b3543; }
 .hist-areas { pointer-events: none; }
@@ -85,7 +84,7 @@
 .hist-areas path.on { fill-opacity: .95; stroke: #fff; stroke-width: 2px; }
 .hist-names { pointer-events: none; }
 .hist-names text { fill: #fff; stroke: #0b1119; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font-weight: 600; }
-.hist-year { min-width: 92px; text-align: right; }
+
 .hist-type { width: 96px; }
 .hist-flag { width: 22px; height: auto; margin-right: 8px; vertical-align: -2px; }
 .hist-flag-lg { display: block; max-width: 120px; max-height: 80px; margin-top: 10px; border: 1px solid var(--line); }
@@ -106,9 +105,14 @@
 .rt-ticks span { position: absolute; transform: translateX(-50%); }
 .rt-ticks span:first-child { transform: none; }
 /* species search */
-.sp-box { position: relative; flex: 1 1 320px; min-width: min(100%, 300px); max-width: 460px; }
+.sp-box { position: relative; flex: 1 1 420px; min-width: min(100%, 300px); max-width: 560px; }
 .sp-search, .ml-controls .sp-search { width: 100%; }
-.sp-found { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5; display: flex; flex-direction: column; background: var(--surface-2, #151b24); border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+/* as wide as its longest name asks, not as the field */
+.sp-found { position: absolute; top: calc(100% + 4px); left: 0; width: max-content; min-width: 100%; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; z-index: 5; display: flex; flex-direction: column; background: var(--surface-2, #151b24); border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+.sp-latin { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding-inline: 12px 34px; font-size: 14px; overflow: hidden; white-space: nowrap; pointer-events: none; color: var(--muted); }
+.sp-latin:empty { display: none; }
+.sp-gap { flex: none; visibility: hidden; }
+.sp-latin i { overflow: hidden; text-overflow: ellipsis; }
 .sp-found:empty { display: none; }
 .sp-found p { margin: 0; padding: 8px 12px; }
 .sp-kind { flex: none; display: inline-flex; width: 22px; justify-content: center; color: var(--muted); }
@@ -117,7 +121,7 @@
 .sp-leaf { color: #7fd18b; }
 .sp-mushroom { color: #b59cf2; }
 .sp-text { flex: 1; min-width: 0; }
-.sp-n { flex: none; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sp-n { flex: none; min-width: 84px; text-align: right; white-space: nowrap; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .sp-hit { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 12px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); cursor: pointer; font: inherit; }
 .sp-hit:last-child { border-bottom: 0; }
 .sp-hit:is(:hover, :focus-visible) { background: var(--pa-sel); }
@@ -127,8 +131,16 @@
 /* Inside the Earth and Atmosphere: a drawing and, beside it, what the chosen layer is */
 .pl-box { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 1fr); gap: 0; background: #0a0f17; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .mx .mapview > .pl-box { aspect-ratio: auto; }
-.pl-svg { min-width: 0; padding: 8px; }
-.pl-svg svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.pl-svg { position: relative; min-width: 0; padding: 8px; }
+/* the choices stand on the picture: a drawing begins under them, the ball lies between them */
+.has-hud > .pl-svg:not(.pl-3d) { padding-top: 54px; }
+.mx.mx-full .mapview > .pl-box { display: grid; grid-template-rows: minmax(0, 1fr); }
+.mx.mx-full .pl-svg { box-sizing: border-box; height: 100%; }
+.mx.mx-full .pl-svg > svg { height: 100%; max-height: none; }
+.mx.mx-full .pl-side { min-height: 0; overflow: auto; }
+.pl-svg.pl-3d { aspect-ratio: 800 / 692; width: 100%; max-height: max(380px, calc(100vh - var(--topbar-h) - 100px)); padding: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #121c2e 0%, #080c13 75%); }
+.mx.mx-full .pl-svg.pl-3d { aspect-ratio: auto; max-height: none; }
+.pl-svg > svg { display: block; width: 100%; height: auto; max-height: max(420px, calc(100vh - var(--topbar-h) - 130px)); touch-action: pan-y; }
 .pl-side { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 18px; border-left: 1px solid var(--line); background: var(--surface); }
 .pl-info h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 19px; }
 .pl-info dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 13.5px; }
@@ -160,7 +172,7 @@
 .mx-live.mx-3d { color: #8fb8ff; border-color: color-mix(in srgb, #8fb8ff 45%, transparent); background: color-mix(in srgb, #8fb8ff 12%, transparent); }
 .map-3d { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #121c2e 0%, #080c13 75%); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .mx .mapview > .map-3d { aspect-ratio: 4000 / 2305; }
-.td-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.td-canvas { display: block; width: 100%; height: 100%; cursor: default; touch-action: none; }
 .td-canvas:active { cursor: grabbing; }
 .td-canvas:focus-visible { outline: 2px solid var(--pa-text); outline-offset: -2px; }
 .td-none { margin: 0; padding: 40px 24px; text-align: center; color: var(--muted); }
@@ -185,7 +197,18 @@
 @media (min-width: 1181px) and (max-width: 1270px) {
   .nav a svg { display: none; }
 }
-@media (min-width: 761px) and (max-width: 1180px) {
+/* the languages whose names need the room of the icons a little longer */
+@media (min-width: 1271px) and (max-width: 1400px) {
+  :is(:lang(tr), :lang(bg), :lang(ro), :lang(ru), :lang(uk), :lang(th)) .nav a svg { display: none; }
+}
+/* on a low window a second row costs more than the name beside the logo: one row */
+@media (min-width: 1000px) and (max-width: 1180px) and (max-height: 700px) {
+  header.topbar { gap: 8px; }
+  header.topbar .search { flex-basis: 96px; min-width: 96px; max-width: 96px; }
+  .nav a svg, .brand-name { display: none; }
+  .nav a { padding: 0 4px; }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 1000px) and (max-width: 1180px) and (min-height: 701px) {
   :root { --topbar-h: 96px; }
   .topbar { flex-wrap: wrap; align-content: center; row-gap: 6px; }
   .topbar .search { margin-left: auto; max-width: 320px; flex: 0 1 320px; }
@@ -237,7 +260,7 @@
 .cv-figures dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .cv-figures dd b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .cv-figures dd span { font-size: .8rem; }
-.cv-week { min-width: 11ch; }
+
 .cv-charts { display: grid; gap: 12px; margin-top: 14px; }
 .cv-charts figure { margin: 0; }
 .cv-charts figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; font-size: .9rem; }

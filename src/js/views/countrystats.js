@@ -1,19 +1,22 @@
 // What each map says about one country. Counts and area shares are calculated here from the
 // data of the map, on the simplified outlines, and every card says how.
 import { hidingNC } from '../nc.js';
-import { dayText } from '../maplayers.js';
+import { dayText, ageSpan as span } from '../maplayers.js';
 import { convert, measure } from '../units-text.js';
 import { DB, mapData, val } from '../data.js';
-import { number } from '../format.js';
+import { number, compact, lasting } from '../format.js';
 import { unproject, project } from '../map.js';
 import { within, pixelsInside, areaStats } from '../engine/area.js';
 import { ringsOf, kmPerUnit } from './countrycard.js';
 import { tr, trn, td } from '../i18n.js';
+import { citing } from '../cited.js';
 
 export const percent = (x) => (x > 0 && x < 0.01 ? tr('under 1%') : `${number(x * 100)}%`);
 const yearText = (y) => (y < 0 ? `${-y} BC` : String(y));
 const top = (list, by, n) => [...list].sort((a, b) => by(b) - by(a)).slice(0, n);
 const sum = (list, of) => list.reduce((s, x) => s + of(x), 0);
+/** A measure to three figures, for what is only an estimate. */
+const rough = (v, unit) => { const c = convert(v, unit); return `${number(Number(c.v.toPrecision(3)))} ${c.unit}`; };
 const tally = (list, of) => {
   const n = new Map();
   for (const x of list) n.set(of(x), (n.get(of(x)) || 0) + 1);
@@ -203,6 +206,18 @@ const POINTS = {
       note: tr('Counted by WorldShift from OpenStreetMap: how complete it is differs from country to country.'),
     };
   },
+  conflicts(rows, id) {
+    const years = rows.countries?.[id];
+    if (!years) return { rows: [[tr('Deaths recorded since 1989'), tr('None')]] };
+    const all = Object.entries(years).map(([y, v]) => [Number(y), sum(v, (n) => n), v]);
+    const kinds = [0, 1, 2].map((i) => sum(all, ([, , v]) => v[i]));
+    const last = all.find(([y]) => y === 2025)?.[1] || 0, worst = top(all, ([, n]) => n, 1)[0];
+    return {
+      rows: [[tr('Deaths in {year}', { year: 2025 }), last ? number(last) : tr('None')], [tr('Deaths recorded since 1989'), number(sum(kinds, (n) => n))], worst[1] ? [tr('Deadliest year'), `${worst[0]} (${number(worst[1])})`] : null,
+        ...[tr('Wars and conflicts of states'), tr('Fighting between armed groups'), tr('Attacks on civilians')].map((k, i) => (kinds[i] ? [k, number(kinds[i])] : null))],
+      note: tr('Deaths of all sides inside the country.'),
+    };
+  },
   radio(rows, id) {
     const mine = rows.filter((r) => r.country === id);
     if (!mine.length) return { note: tr('No station of this country has a place on this map.') };
@@ -238,7 +253,7 @@ const POINTS = {
     return {
       rows: [[tr('Meteorites listed here'), list.length ? number(list.length) : tr('None')]],
       list: top(list.filter((r) => r.mass), (r) => r.mass, 4).map((r) => `${r.name}: ${r.mass >= 1000 ? tr('{mass} tonnes', { mass: number(r.mass / 1000, 1) }) : `${number(r.mass, r.mass < 10 ? 2 : 0)} kg`}`),
-      note: tr('Only the meteorites recorded in Wikidata with coordinates.'),
+      note: tr('Those seen to fall, and those found later that weigh 1 kg or more, up to 2013 (the Meteoritical Society).'),
     };
   },
   coalmines(rows, id) {
@@ -284,7 +299,7 @@ const POINTS = {
       rows: [[tr('Seaports on this map'), list.length ? number(list.length) : tr('None')],
         known.length ? [tr('Containers at the listed ports'), tr('{n} million a year', { n: number(sum(known, (r) => r.teu) / 1000, 1) })] : null],
       list: list.slice(0, 6).map((r) => (r.teu ? tr('{name}: {teu} million containers ({year})', { name: r.name, teu: number(r.teu / 1000, 1), year: r.year }) : r.name)).filter(Boolean),
-      note: tr('Busiest first, by containers handled (Wikipedia). Ports without a listed figure follow, in Natural Earth’s order.'),
+      note: `${tr('Busiest first, by containers handled (Wikipedia). Ports without a listed figure follow, in Natural Earth’s order.')} (${citing('wikiports')})`,
     };
   },
   languages(rows, id) {
@@ -401,7 +416,7 @@ function meanSummary(raster, id, label, unit, from) {
   if (v == null) return { note: tr('This atlas has no figure for this country.') };
   const all = Object.values(raster.countries);
   const rank = all.filter((x) => x > v).length + 1;
-  return { rows: [[label, `${number(v, 1)}${unit === '%' ? '' : ' '}${unit}`.trim()], [tr('Place among countries, highest first'), tr('{rank} of {total}', { rank: number(rank), total: number(all.length) })]], note: tr('Mean over the country’s land, worked out by WorldShift from {from}.', { from }) };
+  return { rows: [[label, unit === 'm' || unit === 'km' ? measure(v, unit, 1) : `${number(v, 1)}${unit === '%' ? '' : ' '}${unit}`.trim()], [tr('Place among countries, highest first'), tr('{rank} of {total}', { rank: number(rank), total: number(all.length) })]], note: tr('Mean over the country’s land, worked out by WorldShift from {from}.', { from }) };
 }
 
 /** The shares of a country's area were worked out from the atlas itself (scripts/python/build_nc.py). */
@@ -436,9 +451,25 @@ export function pictureSummary(m, raster, id, read, month) {
     const ha = (k) => (k >= 1000 ? tr('{a} million ha', { a: number(k / 1000, 1) }) : tr('{n} thousand ha', { n: number(k, k < 10 ? 1 : 0) }));
     const total = years.reduce((a, b) => a + b, 0);
     const worst = years.indexOf(Math.max(...years));
-    return { rows: [[tr('Tree cover lost, 2001 to 2025'), ha(total)], ['In 2025', ha(years[24])], [tr('Most in'), `${2001 + worst}: ${ha(years[worst])}`],
+    return { rows: [[tr('Tree cover lost, 2001 to 2025'), ha(total)], [tr('In {year}', { year: 2025 }), ha(years[24])], [tr('Most in'), `${2001 + worst}: ${ha(years[worst])}`],
       [tr('2021 to 2025 compared with 2001 to 2005'), years.slice(0, 5).reduce((a, b) => a + b, 0) > 0 ? tr('{n} times', { n: number(years.slice(20).reduce((a, b) => a + b, 0) / years.slice(0, 5).reduce((a, b) => a + b, 0), 1) }) : tr('n/a')]],
       note: tr('Added up by WorldShift from Global Forest Change (Hansen/UMD/Google/USGS/NASA): fires and harvests included, regrowth not subtracted, sparse tree cover counted too.') };
+  }
+  if (m.id === 'seafloor') return { note: tr('This map is about the sea, so it has no figure for a country.') };
+  if (m.id === 'remoteness') return meanSummary(raster, id, tr('Distance to the coast, average over land'), 'km', 'Natural Earth'); // i18n-ignore
+  if (m.id === 'waterchange') {
+    const found = raster.countries?.[id];
+    if (!found) return { note: tr('No lasting water') };
+    const [won, gone, same] = found, km2 = (v) => measure(v, 'km²');
+    return { rows: [[tr('New lasting water'), km2(won)], [tr('Lasting water lost'), km2(gone)], [tr('Water that stayed'), km2(same)]],
+      note: tr('Between 1984 and 2024, counted by WorldShift on one point every 600 m: rough for small countries.') };
+  }
+  if (m.id === 'forestage') {
+    const ages = raster.countries?.[id];
+    if (!ages) return { note: tr('Little or no forest') };
+    const [before, now] = ages, share = (list, from, to) => `${number(sum(list.slice(from, to), (v) => v))}%`;
+    return { rows: [[span(0, 20), share(now, 0, 1)], [span(20, 100), share(now, 1, 5)], [span(100, 300), share(now, 5, 8)], [span(300), share(now, 8, 9)], [`${span(0, 20)} (2010)`, share(before, 0, 1)]],
+      note: tr('Share of the country’s wooded land by the age of its trees in 2020, estimated by a model.') };
   }
   if (m.id === 'landcover') {
     const shares = raster.countries?.[id];
@@ -446,6 +477,7 @@ export function pictureSummary(m, raster, id, read, month) {
     return { rows: shares.map((p, i) => [m.names[i], p]).filter(([, p]) => p >= 1).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, p]) => [k, `${number(p, p < 10 ? 1 : 0)}%`]),
       note: tr('Share of the country’s land in each class in 2024, worked out by WorldShift from NASA’s MODIS land cover.') };
   }
+  if (m.id === 'groundwater') return m.figure ? meanSummary(raster, id, m.figure[0], m.figure[1], 'VIC-WUR') : { note: tr('This atlas has no figure for this country.') }; // i18n-ignore
   if (m.id === 'soils') return meanSummary(raster, id, m.figure[0], m.figure[1], 'SoilGrids');
   if (m.id === 'crops') {
     const found = raster.countries?.[id];
@@ -459,7 +491,27 @@ export function pictureSummary(m, raster, id, read, month) {
     if (v == null) return { note: tr('Little or none of this crop on this map.') };
     const all = Object.values(raster.countries);
     const ha = v >= 1000 ? tr('{a} million ha', { a: number(v / 1000, 1) }) : tr('{n} thousand ha', { n: number(v, v < 10 ? 1 : 0) });
-    return { rows: [[tr('Harvested in a year'), ha], [tr('Share of the world’s'), `${number((100 * v) / all.reduce((a, b) => a + b, 0), 1)}%`], [tr('Place among countries'), tr('{rank} of {total}', { rank: number(all.filter((x) => x > v).length + 1), total: number(all.length) })]], note: tr('Harvested areas added up by WorldShift from CROPGRIDS, around 2020.') };
+    return { rows: [[tr('Harvested in a year'), ha], [tr('Share of the world total'), `${number((100 * v) / all.reduce((a, b) => a + b, 0), 1)}%`], [tr('Place among countries'), tr('{rank} of {total}', { rank: number(all.filter((x) => x > v).length + 1), total: number(all.length) })]], note: tr('Harvested areas added up by WorldShift from CROPGRIDS, around 2020.') };
+  }
+  if (m.id === 'livestock') {
+    const v = raster.countries?.[id]; // in thousands
+    if (v == null) return { note: tr('Few or none kept here') };
+    const all = Object.values(raster.countries), share = (100 * v) / sum(all, (x) => x), people = val('pop', id)?.v;
+    return { rows: [[tr('Animals'), v >= 1000 ? compact(v * 1000) : number(Number((v * 1000).toPrecision(2)))], [tr('Share of the world total'), share < 0.1 ? `<${number(0.1, 1)}%` : `${number(share, 1)}%`], [tr('Place among countries'), tr('{rank} of {total}', { rank: number(all.filter((x) => x > v).length + 1), total: number(all.length) })],
+      people ? [tr('For every 100 people'), number((v * 1e5) / people, (v * 1e5) / people < 10 ? 1 : 0)] : null], note: tr('Added up by WorldShift from FAO’s Gridded Livestock of the World, for 2020.') };
+  }
+  if (m.id === 'permafrost') {
+    const found = raster.countries?.[id];
+    if (!found) return { note: tr('No permafrost on this map.') };
+    return { rows: [[tr('Frozen ground'), rough(found[4] * 1000, 'km²')], ...m.names.map((name, i) => [name, percent(found[i] / 100)])],
+      note: tr('Share of the country’s land in each class, worked out by WorldShift from the maps of Obu et al.') };
+  }
+  if (m.id === 'timezones') {
+    const found = raster.countries?.[id];
+    if (!found) return { note: tr('No figure for this country.') };
+    const signed = (v) => `${v < 0 ? '−' : v ? '+' : ''}${lasting(Math.abs(v))}`;
+    return { rows: [[tr('Average over the land'), signed(found[0])], [tr('Least'), signed(found[1])], [tr('Most'), signed(found[2])]],
+      note: tr('Plus: the clock is ahead of the Sun, so the Sun is at its highest after noon.') };
   }
   if (m.id === 'waterstress') {
     const shares = raster.countries?.[id];

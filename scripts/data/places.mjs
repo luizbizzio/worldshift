@@ -1,8 +1,11 @@
-// Places for the world map from Wikidata (CC0): World Heritage sites, large stadiums, high dams,
-// observatories and lighthouses; and the launch sites of GCAT (CC BY 4.0) with their launches.
+// Places for the world map: the World Heritage List (UNESCO), high dams (Global Dam Tracker), meteorites (the
+// Meteoritical Society, from NASA), launch sites (GCAT) with their launches, and from Wikidata (CC0) the large
+// stadiums, observatories, lighthouses and caves, and the photographs of the heritage sites and the dams.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON } from '../lib/util.mjs';
+import { RAW, readJSON, parseCSVObjects, log } from '../lib/util.mjs';
+import { openZip } from '../lib/zip.mjs';
+import { readDBF } from '../lib/dbf.mjs';
 import { buildMetros } from './metros.mjs';
 
 const deg = (v) => Math.round(Number(v) * 100) / 100;
@@ -32,33 +35,30 @@ const photoOf = (id) => { const c = credits[id]; return c && has(`place-photos/w
 const max = (rows, k) => rows.reduce((m, b) => (num(b[k]) != null && (m == null || num(b[k]) > m) ? num(b[k]) : m), null);
 const minYear = (rows, k) => rows.reduce((m, b) => (yearOf(b[k]) != null && (m == null || yearOf(b[k]) < m) ? yearOf(b[k]) : m), null);
 
-const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
-/** World Heritage sites: one point per site (the parts of a site share its number). */
-function heritage() {
-  const sites = new Map();
-  for (const it of items('heritage', 'site')) {
-    for (const b of it.rows) {
-      const n = b.whs.value;
-      if (!sites.has(n)) sites.set(n, { n, items: new Map(), year: null, crit: new Set() });
-      const s = sites.get(n);
-      s.items.set(it.id, { at: it.at, name: nameOf(b.siteLabel), q: Number(it.id.slice(1)), id: it.id });
-      const y = yearOf(b.start);
-      if (y && (!s.year || y < s.year)) s.year = y;
-      const c = /\(([ivx]+)\)/.exec(b.crit?.value || '');
-      if (c) s.crit.add(ROMAN[c[1]]);
-    }
+/** The items of Wikidata of each World Heritage site, by its number on the list, the site as a whole first
+ *  (its number is usually lower than those of its parts). */
+function heritageItems() {
+  const by = new Map();
+  for (const it of items('heritage', 'site')) for (const b of it.rows) {
+    const n = Number(b.whs.value.split('-')[0]);
+    if (n) (by.get(n) || by.set(n, new Map()).get(n)).set(it.id, it);
   }
+  return new Map([...by].map(([n, m]) => [n, [...m.values()].sort((a, b) => a.id.slice(1) - b.id.slice(1))]));
+}
+/** World Heritage sites: one point each, with the year it was listed and, if it is in danger, since when. */
+export function heritage() {
+  const known = heritageItems();
   const rows = [];
-  for (const s of sites.values()) {
-    // the item with the lowest number is usually the site as a whole, not one of its parts
-    const main = [...s.items.values()].sort((a, b) => a.q - b.q)[0];
-    const crit = [...s.crit];
-    const kind = !crit.length ? 'Not stated' : crit.every((c) => c <= 6) ? 'Cultural' : crit.every((c) => c >= 7) ? 'Natural' : 'Mixed';
-    // the photograph of the whole site, or else of one of its parts
-    const photo = [...s.items.values()].sort((a, b) => a.q - b.q).map((i) => photoOf(i.id)).find(Boolean) || null;
-    rows.push([main.at[0], main.at[1], kind, s.year, main.name, Number(s.n), photo]);
+  for (const s of readJSON(path.join(RAW, 'whc', 'whc001.json'))) {
+    const n = Number(s.id_no), mine = known.get(n) || [];
+    // two sites made of many places have no point of their own in the list
+    const at = s.geo_point_2d ? [deg(s.geo_point_2d.lon), deg(s.geo_point_2d.lat)] : mine[0]?.at;
+    if (!at) { log(`heritage: no place for ${s.name_en}`); continue; }
+    const danger = s.danger === 'true' ? Number(/Y (\d{4})/.exec(s.danger_list || '')?.[1]) || 1 : null;
+    rows.push([at[0], at[1], s.category, Number(s.date_inscribed), s.name_en.trim(), n, danger, mine.map((i) => photoOf(i.id)).find(Boolean) || null]);
   }
-  return { cols: ['lon', 'lat', 'kind', 'year', 'name', 'whs', 'photo'], rows: rows.sort((a, b) => (a[3] || 0) - (b[3] || 0)) };
+  if (rows.length < 1200) throw new Error(`heritage: only ${rows.length} sites`);
+  return { cols: ['lon', 'lat', 'kind', 'year', 'name', 'whs', 'danger', 'photo'], rows: rows.sort((a, b) => a[3] - b[3] || a[5] - b[5]) };
 }
 
 function stadiums() {
@@ -66,11 +66,57 @@ function stadiums() {
   const rows = items('stadiums', 's').map((it) => [it.at[0], it.at[1], max(it.rows, 'cap'), minYear(it.rows, 'inc'), nameOf(it.b.sLabel), photoOf(it.id)]).filter((r) => r[4] && r[2] <= 160000);
   return { cols: ['lon', 'lat', 'seats', 'year', 'name', 'photo'], rows: rows.sort((a, b) => a[2] - b[2]) };
 }
-function dams() {
-  // a dam with several heights recorded keeps the lowest of 100 m or more (the others are often feet)
-  const low = (rows) => rows.map((b) => num(b.h)).filter((v) => v >= 100).reduce((a, b) => Math.min(a, b), Infinity);
-  const rows = items('dams', 'd').map((it) => [it.at[0], it.at[1], Math.round(low(it.rows)), minYear(it.rows, 'inc'), nameOf(it.b.dLabel), nameOf(it.rows.find((b) => b.riverLabel)?.riverLabel), photoOf(it.id)]).filter((r) => r[4] && r[2] < 400);
-  return { cols: ['lon', 'lat', 'height', 'year', 'name', 'river', 'photo'], rows: rows.sort((a, b) => a[2] - b[2]) };
+// The Global Dam Tracker also lists dams that are only planned: those without a year, or of 2016 or later, are
+// kept when GRanD (existing dams) is among their sources or when they are among these, which are finished.
+const FINISHED = ['Miaowei', 'Dahuaqiao', 'Huangdeng', 'Wunonglong', 'Guan Yin Yan', 'Bai He Tan', 'Wu Dong De', 'Chang He Ba', 'Zang Mu', 'Nam Ngiep 1', 'Nam Theun 1', 'Nam Ou 7', 'Lai Chau', 'Buyuk Karacay', 'Ban Ve', 'Sardar Sarover Gujarat Dam', 'Kol Dam', 'Rudbar Lorestan', 'Shahriyar (Ostur)', 'Pedra do Cavalo (UHE)', 'Grand Ethiopian Renaissance Dam (GERD)'];
+// not finished, or with a height that is not of the dam (in feet, or of the fall of water to the power station)
+const LEFT_OUT = ['Rogun', 'Mphanda Nkuwa', 'Jamrani Dam', 'Jin Ping II', 'Pulangi IV', 'Nagi Dam', 'SHALOM DAM', 'Sre Pok 4', 'El Nispero', 'Wallings', 'Wanpon'];
+const km = (a, b) => { const r = Math.PI / 180; return 12742 * Math.asin(Math.sqrt(Math.sin(((b[1] - a[1]) * r) / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(((b[0] - a[0]) * r) / 2) ** 2)); };
+const plain = (name) => name.normalize('NFD').toLowerCase().replace(/\(.*?\)|\b(dam|dams|hydroelectric|hydropower|hydro|power|plant|station|project|barrage|barragem|presa|embalse|de|do|la|el|the)\b/g, ' ').replace(/[^a-z0-9]/g, '');
+const alike = (a, b) => a.length > 2 && b.length > 2 && (a.includes(b) || b.includes(a));
+
+/** The name of a dam without the marks of its register; some were saved in the encoding of old Macs. */
+const nameOfDam = (raw) => {
+  const name = raw.replace(/[ŠŸš\u008d]/g, (c) => ({ Š: 'ä', Ÿ: 'ü', š: 'ö' }[c] || 'ç')).replace(/^.*\(Eb\)\//, '').replace(/\s*\((Eb|Nhpc|N\.S\.R\.S\.P|main|UHE|GERD)\)/g, '').replace(/ Dam And Reservoir$/i, '');
+  return name === name.toUpperCase() ? name.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : name;
+};
+
+/** Dams of 100 m or more of the Global Dam Tracker, each once, with the photograph of the same dam in Wikidata. */
+export function dams() {
+  const zip = openZip(path.join(RAW, 'gdat', 'GDAT_v1.zip'));
+  const file = zip.entries.find((e) => e.name.endsWith('dams.dbf')).name;
+  const n = (v) => (Number(v) > 0 ? Number(v) : null);
+  const known = items('dams', 'd').map((it) => ({ ...it, name: plain(nameOf(it.b.dLabel)) }));
+  const list = [];
+  for (const d of readDBF(zip.read(file), ['Dam_Name', 'Alt_Name', 'River', 'Year_Fin', 'Alt_Yr_Fin', 'Height', 'Lat', 'Long', 'Source', 'Timeline'])) {
+    const height = n(d.Height);
+    if (!(height >= 100) || LEFT_OUT.includes(d.Dam_Name)) continue;
+    const year = n(d.Year_Fin) || n(d.Alt_Yr_Fin);
+    if ((!year || year > 2015) && !FINISHED.includes(d.Dam_Name) && !/grand/i.test(d.Source)) continue;
+    let name = nameOfDam(d.Dam_Name);
+    const keys = [plain(name), plain(d.Alt_Name)];
+    const has = d.Lat && d.Long && !/\*/.test(d.Lat + d.Long) && Number(d.Lat) > -90;
+    const same = (k) => keys.some((x) => alike(x, k.name));
+    // a dam without coordinates takes those of the dam of the same name in Wikidata
+    const at = has ? [deg(d.Long), deg(d.Lat)] : known.find(same)?.at;
+    if (!at) continue;
+    const twin = known.filter((k) => km(at, k.at) < (same(k) ? 30 : 1.5) && Math.abs(Math.min(...k.rows.map((b) => num(b.h)).filter((v) => v >= 100)) - height) < (same(k) ? 80 : 25)).sort((a, b) => same(b) - same(a) || km(at, a.at) - km(at, b.at))[0];
+    // a few of Japan are entered as "Unknown 1": Wikidata names them
+    if (/^Unknown/.test(name)) { if (!twin) continue; name = nameOf(twin.b.dLabel); }
+    list.push({ at, height: Math.round(height), year, name, keys, river: /^-?9999/.test(d.River) ? '' : d.River, photo: twin ? photoOf(twin.id) : null });
+  }
+  // the same dam entered twice: the taller entry is kept, with the earlier year
+  list.sort((a, b) => b.height - a.height || (b.name.normalize('NFD').length > b.name.length) - (a.name.normalize('NFD').length > a.name.length) || a.name.localeCompare(b.name));
+  const kept = [];
+  for (const d of list) {
+    const twin = kept.find((k) => km(k.at, d.at) < 5 && (d.keys.some((x) => k.keys.some((y) => alike(x, y))) || (km(k.at, d.at) < 3 && k.height - d.height <= 6)));
+    if (!twin) { kept.push(d); continue; }
+    if (d.year && (!twin.year || d.year < twin.year)) twin.year = d.year;
+    twin.photo ||= d.photo;
+    twin.river ||= d.river;
+  }
+  if (kept.length < 500) throw new Error(`dams: only ${kept.length}`);
+  return { cols: ['lon', 'lat', 'height', 'year', 'name', 'river', 'photo'], rows: kept.reverse().map((d) => [d.at[0], d.at[1], d.height, d.year, d.name, d.river, d.photo]) };
 }
 /** Skyscrapers 150 m or taller that Wikidata dates and measures: one point each, at its first coordinates. */
 function skyscrapers() {
@@ -165,15 +211,19 @@ function caves() {
   return { cols: ['lon', 'lat', 'kind', 'length', 'depth', 'name'], rows: rows.sort((a, b) => (a[3] || 0) - (b[3] || 0) || a[0] - b[0] || a[1] - b[1]) };
 }
 
-/** Meteorites of Wikidata with the place they were found on Earth, their mass (kg) and the year
- *  they fell or were found. */
-function meteorites() {
-  const rows = items('meteorites', 'm').map((it) => {
-    const mass = max(it.rows, 'mass'), fell = minYear(it.rows, 'fell'), found = minYear(it.rows, 'found');
-    return [it.at[0], it.at[1], mass > 0 && mass < 1e5 ? Math.round(mass * 1000) / 1000 : null, fell ?? found, nameOf(it.b.mLabel)];
-  }).filter((r) => r[4]);
-  if (rows.length < 300) throw new Error(`meteorites: only ${rows.length} read`);
-  return { cols: ['lon', 'lat', 'mass', 'year', 'name'], rows: rows.sort((a, b) => (a[2] || 0) - (b[2] || 0) || a[4].localeCompare(b[4])) };
+/** Meteorites of the Meteoritical Society's list, as NASA publishes it: every one seen to fall, and those found
+ *  later that weigh 1 kg or more, with their mass (kg). Most of the smaller finds are from Antarctica. */
+export function meteorites() {
+  const rows = [];
+  for (const m of parseCSVObjects(fs.readFileSync(path.join(RAW, 'meteorites', 'landings.csv'), 'utf8'))) {
+    const lat = Number(m.reclat), lon = Number(m.reclong), mass = Number(m['mass (g)']) / 1000, fell = m.fall === 'Fell';
+    // 0, 0 stands for a place not recorded; "relict" ones have turned into other minerals
+    if (!m.reclat || !m.reclong || (!lat && !lon) || Math.abs(lon) > 180 || m.nametype !== 'Valid' || !(fell || mass >= 1)) continue;
+    const year = Number(m.year);
+    rows.push([deg(lon), deg(lat), mass > 0 ? Math.round(mass * 1000) / 1000 : null, year >= 800 && year <= new Date().getUTCFullYear() ? year : null, m.name, fell ? 1 : 0]);
+  }
+  if (rows.length < 4000) throw new Error(`meteorites: only ${rows.length} read`);
+  return { cols: ['lon', 'lat', 'mass', 'year', 'name', 'fell'], rows: rows.sort((a, b) => (a[2] || 0) - (b[2] || 0) || a[4].localeCompare(b[4])) };
 }
 
 /** Hospitals Wikidata gives a founding year, each once, at its first coordinates. */

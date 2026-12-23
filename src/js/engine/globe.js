@@ -63,6 +63,7 @@ export function flatMap(w, h) {
     return Math.abs(lon) > 180 ? null : [lon, Math.asin(Math.max(-1, Math.min(1, Math.sin(t) / M))) / RAD];
   };
   return {
+    scale: s,
     project,
     fill: filler(w, h, lonLat),
     frame(c) {
@@ -73,6 +74,27 @@ export function flatMap(w, h) {
       c.strokeStyle = 'rgba(160, 185, 215, .35)';
       c.lineWidth = 1;
       c.stroke();
+    },
+  };
+}
+
+/** The flat map of most web maps (Mercator), as far as 80° north and south: nearer to the poles it stretches without end. */
+export function mercatorMap(w, h) {
+  const EDGE = 80, yOf = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * RAD) / 2)), Y = yOf(EDGE);
+  const s = Math.min((w * 0.98) / (2 * Math.PI), (h * 0.98) / (2 * Y));
+  const project = ([lon, lat]) => (Math.abs(lat) > EDGE ? null : [w / 2 + s * lon * RAD, h / 2 - s * yOf(lat)]);
+  const lonLat = (x, y) => {
+    const lon = (x - w / 2) / s / RAD, up = (h / 2 - y) / s;
+    return Math.abs(lon) > 180 || Math.abs(up) > Y ? null : [lon, (2 * Math.atan(Math.exp(up)) - Math.PI / 2) / RAD];
+  };
+  return {
+    scale: s,
+    project,
+    fill: filler(w, h, lonLat),
+    frame(c) {
+      c.strokeStyle = 'rgba(160, 185, 215, .35)';
+      c.lineWidth = 1;
+      c.strokeRect(w / 2 - s * Math.PI, h / 2 - s * Y, 2 * s * Math.PI, 2 * s * Y);
     },
   };
 }

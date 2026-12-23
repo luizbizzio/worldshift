@@ -1,0 +1,239 @@
+/* The map section on the windows that have little room: laptops with a scaled screen, phones upright and phones on their side.
+   The map, its choices and its legend should be in sight together, without scrolling. */
+
+/* the classes of a legend flow one after the other instead of standing in wide columns: twenty crops take three lines, not seven */
+.ml-zones { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.ml-zones > button { margin-left: 0; }
+.ml-zones > span { min-height: 26px; padding: 0 6px; }
+.mx.mx-full .mapview > .ml-zones { flex-wrap: wrap; }
+/* never taller than the window, whatever the map inside asks for */
+.mx.mx-full { grid-template-rows: minmax(0, 1fr); }
+
+/* the shape of the box of a map; on a low window it is wider than the world, and the far north gives way (src/js/map.js) */
+.mx-main { --ar: 4000 / 2305; --shape: 1.7354; }
+.mx .map-wrap .map, .mx .au-box, .mx .mapview > .map-3d { aspect-ratio: var(--ar); }
+.mx .mapview > .pl-box { aspect-ratio: auto; }
+
+/* ── a low window: a 1366 × 768 screen, or a larger one scaled to 125% or 150% ── */
+@media (min-width: 901px) and (max-height: 800px) {
+  .mx { grid-template-columns: 264px minmax(0, 1fr); }
+  /* what stands above and below the map: the title, the row of choices, the legend */
+  .mx-main { --ar: 2.1; --shape: 2.1; --around: 146px; --frame: max(720px, calc((100vh - var(--topbar-h) - var(--around)) * var(--shape))); padding: 8px 14px 32px; }
+  /* these two are drawn whole, in the shape they have */
+  .mx-main:has(.map-paleo, .ts-map, .map-aurora) { --ar: 4000 / 2305; --shape: 1.7354; }
+  .mx-main:has(.ml-zones > :nth-child(9)) { --around: 176px; }
+  .mx-bar { min-height: 28px; margin-bottom: 4px; }
+  .mx-title { font-size: 19px; }
+  .mx .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { min-height: 34px; margin-bottom: 6px; gap: 6px 8px; }
+  .mx:not(.mx-full) .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) :is(.select, .input, .picker-btn, .mv-years, .ml-year, .mv-vs) { height: 34px; }
+  .mx .mv-pick { width: clamp(230px, 20vw, 320px); }
+  .mx .mv-controls .select { width: 122px; }
+  .mv-vs { padding: 0 9px; }
+  .mx .mapview > .ml-timeline { flex-basis: 170px; }
+  .mx .ml-timeline .mv-years { flex-basis: 170px; min-width: 170px; }
+  .mx .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones) { margin-top: 8px; }
+  .mx .mapview > .ml-desc { margin-top: 10px; }
+  /* the choice of an indicator already says which map it is: the title above it stays for screen readers only */
+  .mx-main:has(.mv-pick) { --around: 114px; }
+  .mx-main:has(.mv-pick) .mx-bar:not(:has(.nc-badge, .mx-live)) { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  /* full screen: the time line beside the choices, not under them */
+  .mx.mx-full .mapview:not(.mv-two) { display: grid; grid-template: auto minmax(0, 1fr) / auto minmax(260px, 1fr); grid-auto-rows: auto; column-gap: 10px; }
+  .mx.mx-full .mapview:not(.mv-two) > * { grid-column: 1 / -1; min-width: 0; }
+  .mx.mx-full .mapview:not(.mv-two) > :is(.ml-controls, .mv-controls) { grid-area: 1 / 1; }
+  .mx.mx-full .mapview:not(.mv-two):not(:has(> .ml-timeline:not([hidden]))) > :is(.ml-controls, .mv-controls) { grid-column: 1 / -1; }
+  .mx.mx-full .mapview:not(.mv-two) > .ml-timeline { grid-area: 1 / 2; }
+  .mx.mx-full .mapview:not(.mv-two) > :is(.map-wrap, .au-box, .ts-map) { grid-row: 2; }
+  /* the choices are on the map itself: no row above it, and the legend stays below */
+  .mx.mx-full .mapview:not(.mv-two):has(> .has-hud) { grid-template-rows: minmax(0, 1fr); }
+  .mx.mx-full .mapview:not(.mv-two) > .has-hud { grid-row: 1; }
+  .mx.mx-full.mx-bare .mapview:not(.mv-two) > :is(.map-wrap, .au-box, .ts-map) { grid-row: 1 / -1; }
+}
+
+/* narrow besides low: the ends of the time line and every other figure under the colours go, so that nothing runs into its neighbour */
+@media (min-width: 901px) and (max-width: 1300px) and (max-height: 800px) {
+  .mx .mv-years :is(.mv-y0, .mv-y1) { display: none; }
+  .mx .mapview > .ml-timeline, .mx .ml-timeline .mv-years { flex-basis: 212px; }
+  .mx .ml-timeline .mv-years { min-width: 212px; }
+}
+@media (min-width: 901px) and (max-width: 1200px) and (max-height: 800px) {
+  .mx:not(.mx-full) .mv .mv-ticks span:nth-child(odd) { display: none; }
+  .mx .mv-pick, .mx .has-hud .map-hud .mv-pick { width: 150px; }
+  .mx .has-hud .map-hud:has(.mv-size) > .ml-timeline .mv-years { flex-basis: 172px; min-width: 172px; gap: 4px; }
+  .mx .has-hud .map-hud:has(.mv-size) .mv-range { width: 56px; min-width: 56px; }
+  .mx .has-hud .map-hud:has(.mv-size) > .ml-timeline { min-width: 0; flex-basis: 172px; }
+  .mx .mv-controls .select, .mx .has-hud .map-hud:has(.mv-pick) .select { width: 108px; }
+}
+/* two years side by side and the countries resized, by their icons, so that the choices keep to one row; the words stay for screen readers, and show on hover */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .mv-vs > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 1301px) and (max-width: 1500px) {
+  .mx .has-hud .map-hud .mv-pick { width: 216px; }
+}
+/* lower still (1366 × 768 at 125%): a little wider, so that the choices keep to one row */
+@media (min-width: 901px) and (max-height: 560px) {
+  .mx-main:not(:has(.map-paleo, .ts-map, .map-aurora)) { --ar: 2.3; --shape: 2.3; --frame: max(800px, calc((100vh - var(--topbar-h) - var(--around)) * var(--shape))); }
+}
+
+/* two years side by side: the pair takes all the width there is, and each map keeps the shape of the world; in full screen
+   they also stand side by side (one over the other, each was a strip without the north and the south) */
+@media (min-width: 901px) {
+  .mx-main:has(.mv-two) { --ar: 4000 / 2305 !important; --frame: min(100%, max(800px, calc((100vh - var(--topbar-h) - 170px) * 3.47))) !important; }
+  .mx.mx-full .mapview.mv-two { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 10px; }
+  .mx.mx-full .mapview.mv-two > * { grid-column: 1 / -1; min-width: 0; }
+  .mx.mx-full .mapview.mv-two > .mv-controls { grid-row: 1; }
+  .mx.mx-full .mapview.mv-two > .ml-timeline { grid-row: 2; }
+  .mx.mx-full .mapview.mv-two > .map-wrap { grid-area: 3 / 1; margin: 0; }
+  .mx.mx-full .mapview.mv-two > .mv-second { grid-area: 3 / 2; }
+}
+
+/* ── tablets and phones ── */
+@media (max-width: 900px) {
+  /* the region and the switch to two years in one line */
+  .mx .mapview > .mv-controls { gap: 8px; }
+  .mx .mv-controls .select { flex: 1 1 120px; min-width: 0; }
+  .mv-pick { order: 1; flex: 1 1 180px; min-width: 0; }
+  .mv-vs { order: 2; }
+  /* the list, opened by the name of the map, holds every indicator: the second way to choose one is for full screen, which has no list */
+  .mx:not(.mx-full) .mv-pick { display: none; }
+  .mx.mx-full .mx-bar:has(~ .mx-body .mv-pick) .mx-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 640px) {
+  .ml-zones { gap: 6px; }
+  .ml-zones > button { min-height: 34px; padding: 2px 9px; border-color: var(--line-2); }
+  /* full screen: a long legend is one line to slide with the finger, so that the map keeps the height */
+  .mx.mx-full .mapview > :is(.ml-zones, .ml-legend) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .mx.mx-full .mapview > :is(.ml-zones, .ml-legend)::-webkit-scrollbar { display: none; }
+  .mx.mx-full .mapview > :is(.ml-zones, .ml-legend) > * { flex: none; }
+  /* upright phone: the map reaches both edges of the screen */
+  .mx:not(.mx-full) .mapview > .map-wrap:not(.map-paleo) { margin-inline: -16px; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map { border-inline: 0; border-radius: 0; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map :is(.map-svg, .globe-canvas) { border-radius: 0; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map-controls { left: 16px; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map-zoom { right: 16px; }
+  /* eight buttons in one line, however narrow the phone */
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) :is(.map-controls, .map-zoom) .btn { width: min(40px, calc((100vw - 72px) / 8)); }
+}
+
+/* ── a phone on its side: little height, so the header goes with the page and the map takes the height of the screen ── */
+@media (max-height: 500px) and (max-width: 1000px) and (orientation: landscape) {
+  :root { --topbar-h: 0px; }
+  .nav a { padding: 0 5px; }
+  .topbar { position: static; height: auto; min-height: 52px; padding-block: 6px; }
+  .mx-main { --ar: 2.1; --shape: 2.1; }
+  .mx-main:has(.map-paleo, .ts-map, .map-aurora) { --ar: 4000 / 2305; --shape: 1.7354; }
+  .mx:not(.mx-full) .mapview > :is(.map-wrap, .au-box) { box-sizing: border-box; width: min(100%, calc((100vh - 20px) * var(--shape))); margin-inline: auto; }
+  .mx .map-zoom { right: 54px; }
+  /* full screen: the choices and the legend in a column, the map in all the height that is left */
+  .mx.mx-full .mx-main { display: grid; grid-template: auto auto auto minmax(0, 1fr) / clamp(180px, 27vw, 240px) minmax(0, 1fr); gap: 6px 10px; padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); }
+  .mx.mx-full .mx-body, .mx.mx-full .mapview, .mx.mx-full .mapview:not(.mv-two) { display: contents; }
+  .mx.mx-full .mx-bar { grid-area: 1 / 1; margin: 0; flex-wrap: wrap; gap: 4px 8px; }
+  .mx.mx-full .mx-title { font-size: 16px; }
+  .mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { margin: 0 !important; min-width: 0; flex-wrap: wrap; gap: 6px; align-self: start; }
+  .mx.mx-full .mapview > :is(.ml-controls, .mv-controls), .mx.mx-full .mapview:not(.mv-two) > :is(.ml-controls, .mv-controls) { grid-area: 2 / 1; }
+  .mx.mx-full .mapview > .ml-timeline, .mx.mx-full .mapview:not(.mv-two) > .ml-timeline { grid-area: 3 / 1; }
+  .mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) > * { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+  .mx.mx-full .mv-years { min-width: 0; padding-right: 6px; gap: 4px; }
+  .mx.mx-full :is(.mv-y0, .mv-y1) { display: none; }
+  .mx.mx-full .mv-year { font-size: 14px; }
+  .mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones), .mx.mx-full .mapview:not(.mv-two) > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones) { grid-area: 4 / 1; flex-wrap: wrap; align-content: flex-start; min-width: 0; margin: 0; overflow: hidden auto; }
+  .mx.mx-full :is(.mv-classes, .mv-bar-wrap) { min-width: 0; }
+  .mx.mx-full .ml-zones { gap: 4px; }
+  .mx.mx-full .ml-zones > button { min-height: 30px; padding: 2px 7px; }
+  .mx.mx-full .mv-meta { margin-left: 0; line-height: 1.4; }
+  .mx.mx-full .mapview:not(.mv-two) > :is(.map-wrap, .au-box, .ts-map) { grid-area: 1 / 2 / -1 / 3; }
+  .mx.mx-full .au-box { flex-direction: row; }
+  /* two years: the choices in one row, the two maps side by side under them, one set of buttons for both */
+  .mx.mx-full .mx-main:has(.mv-two) { grid-template: auto minmax(0, 1fr) auto / repeat(8, minmax(0, 1fr)); }
+  .mx.mx-full .mx-main:has(.mv-two) .mx-bar { display: none; }
+  .mx.mx-full .mapview.mv-two > .mv-controls { grid-area: 1 / 1 / 2 / 6; flex-wrap: nowrap; }
+  .mx.mx-full .mapview.mv-two > .mv-controls > .mv-vs { flex: none; }
+  .mx.mx-full .mapview.mv-two > .mv-controls > .select { flex: 1 1 60px; }
+  .mx.mx-full .mapview.mv-two > .mv-controls > .mv-pick { flex: 4 1 170px; }
+  .mx.mx-full .mapview.mv-two .mv-vs > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mx.mx-full .mapview.mv-two > .ml-timeline { grid-area: 1 / 6 / 2 / 9; }
+  .mx.mx-full .mapview.mv-two > .map-wrap { grid-area: 2 / 1 / 3 / 5; margin: 0; }
+  .mx.mx-full .mapview.mv-two > .mv-second { grid-area: 2 / 5 / 3 / 9; }
+  .mx.mx-full .mapview.mv-two > .map-legend { grid-area: 3 / 1 / 4 / 9; flex-wrap: nowrap; }
+  .mx.mx-full .mapview.mv-two > .map-legend .mv-meta { display: none; }
+  .mx.mx-full .mv-second :is(.map-controls, .map-zoom) { display: none; }
+  .mx.mx-full .mapview.mv-two .map-zoom { right: 92px; }
+  .mx.mx-full.mx-bare .mx-main:has(.mv-two) { grid-template: minmax(0, 1fr) / repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .mx.mx-full.mx-bare .mapview.mv-two > .map-wrap { grid-row: 1; }
+  /* the controls hidden: the map alone, over the whole screen */
+  .mx.mx-full.mx-bare .mx-main:not(:has(.mv-two)) { grid-template-columns: 0 minmax(0, 1fr); padding: 0; gap: 0; }
+  .mx.mx-full.mx-bare .map-wrap .map { border: 0; border-radius: 0; }
+}
+
+/* ── the other pages on the same windows ── */
+@media (min-width: 761px) and (max-height: 700px) {
+  .sec-head { margin-bottom: 14px; }
+  .page { padding-top: 16px; }
+}
+/* a phone on its side: the text of the home page beside the globe, not under it; the text of a title keeps a readable width */
+@media (max-height: 500px) and (min-width: 600px) and (max-width: 1000px) and (orientation: landscape) {
+  .hero .page.hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; padding-top: 18px; padding-bottom: 18px; }
+  .hero-globe { order: 0; }
+  .hero .hero-globe .globe { width: min(270px, 100%); }
+  .sec-head { flex-wrap: wrap; }
+  .sec-head > :has(> h1) { flex: 1 1 300px; min-width: 0; }
+}
+/* an upright phone: the short choices of a page two to a row */
+@media (max-width: 760px) {
+  .toolbar .field:not(.field-ind, .grow) { flex: 1 1 calc(50% - 8px); min-width: 0; }
+}
+
+/* ── flat map, globe or 3D: in the corner of the map; on a phone beside the title (src/js/map.js) ── */
+.map-wrap > .map-views { position: absolute; left: 10px; top: 10px; z-index: 2; background: rgba(23, 28, 37, .92); }
+.map-wrap:has(> .map-views) > .mx-card { top: 56px; max-height: calc(100% - 66px); }
+.mx.mx-bare .map-wrap > .map-views { display: none; }
+.mx-bar > .map-views { margin-left: auto; }
+@media (max-width: 900px) {
+  .map-wrap:has(> .map-views) > .mx-card { max-height: none; }
+}
+@media (max-width: 640px) {
+  .mx-bar { flex-wrap: nowrap; }
+  .mx-bar > .mx-title { flex: 0 1 auto; min-width: 0; font-size: 20px; }
+  /* three choices need a line of their own beside a long name; they already say that there is a 3D view */
+  .mx-bar:has(.map-views > :nth-child(3)), .mx-bar:has(> .mx-live, > .nc-badge) { flex-wrap: wrap; }
+  .mx-bar > .mx-3d { display: none; }
+  /* the box of a 3D map hides what leaves it: its buttons go inside, on the strip kept for them */
+  .mx:not(.mx-full) .map-wrap.map-3d > :is(.map-controls, .map-zoom) { top: auto !important; bottom: 5px !important; }
+  .mx:not(.mx-full) .map-wrap.map-3d .map-scale { bottom: 54px; }
+  /* the Earth cut open and the air: the buttons belong to the picture, not to the words under it */
+  .mx:not(.mx-full) .mapview > .map-wrap.pl-box { padding-bottom: 0 !important; }
+  .mx:not(.mx-full) .map-wrap .pl-svg > :is(.map-controls, .map-zoom) { top: auto !important; bottom: 5px !important; }
+  .mx:not(.mx-full) .pl-svg:not(.pl-3d) { padding-bottom: 54px; }
+  .mx:not(.mx-full) .pl-svg.pl-3d { aspect-ratio: 1 / 1.06; }
+  .ml-timeline > .ml-jumps { margin-left: 0; }
+  .mx .ml-controls > .select.ml-jump { flex: 1 1 100px; min-width: 100px; }
+  /* the card of a country or of a place, under the row of buttons */
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo):has(.map-controls) > .mx-card { margin: 60px 16px 0; }
+  .mx:not(.mx-full) .mapview > .map-wrap:not(.map-paleo):has(> .mx-card:not([hidden])) { padding-bottom: 0; }
+  .map > .map-here { position: absolute; left: 10px; top: 10px; z-index: 2; width: 40px; height: 40px; background-color: rgba(23, 28, 37, .92); }
+}
+/* the share of each class; on a phone, only that of the class looked at */
+.ml-share { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ml-share:empty { display: none; }
+@media (max-width: 640px) { .ml-zones > button:not([aria-pressed="true"]) .ml-share { display: none; } }
+
+/* ── what is here: the card of a place ── */
+@media (min-width: 901px) { .map-wrap > .here-card.here-right { left: auto; right: 58px; top: 10px; max-height: calc(100% - 64px); } }
+.map-asking .map-svg, .map-asking .globe-canvas { cursor: crosshair; }
+.map-here[aria-pressed="true"] { border-color: var(--pa-line); background: var(--pa-sel); color: var(--text); }
+.map-wrap:has(> .here-card:not([hidden])) > .mx-card:not(.here-card) { display: none; }
+.here-edge, .here-dot { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: calc(var(--s) * 1px); pointer-events: none; }
+.here-edge { stroke: #0b1017; }
+.here-dot { stroke: #ffd23f; }
+.here-pin { display: inline-flex; color: #ffd23f; }
+.here-pin svg { width: 20px; height: 20px; }
+.here-place { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.here-slot:empty { display: none; }
+.here-row { display: flex; align-items: flex-start; gap: 9px; padding: 6px 4px; border-top: 1px solid var(--line); border-radius: 0; color: var(--text-2); text-decoration: none !important; }
+.here-row:hover { background: var(--surface); color: var(--text); }
+.here-ic { display: inline-flex; flex: none; margin-top: 2px; color: var(--faint); }
+.here-ic svg { width: 16px; height: 16px; }
+.here-text { display: grid; min-width: 0; line-height: 1.35; }
+.here-text b { font-size: 13.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.here-label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; color: var(--muted); }
+@media (min-width: 641px) and (max-width: 900px) { .here-rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } }

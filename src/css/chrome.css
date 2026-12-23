@@ -115,8 +115,6 @@ h1, h2, .sec-txt h1, .hero h1, .home-tools .sub-h { font-family: var(--font-titl
 
 /* spoken languages map: the language picker and the common ones beside it */
 .sp-select { max-width: 340px; }
-.sp-quick { display: flex; flex-wrap: wrap; gap: 6px; }
-.sp-quick .btn[aria-pressed="true"] { border-color: var(--pa-line); background: var(--pa-sel); color: var(--text); }
 
 
 /* phones: the ranking keeps its visa-free figure (older rules hid every number column) */

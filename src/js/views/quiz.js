@@ -2,6 +2,7 @@
 // mode with a streak. Questions come from validated data and always show their source.
 //   /quiz            choose a mode        /quiz/daily      today's ten questions
 //   /quiz/unlimited  endless questions    ?seed=N          reproducible questions (tests)
+//   /quiz/country    the country of the day (quizcountry.js)
 //   /quiz/flags, /quiz/shapes: type the country's name (rounds of 20)
 //   /quiz/map: fill in the whole map or a continent (quizmap.js)
 // Every quiz runs a stopwatch.
@@ -16,7 +17,9 @@ import { setQuery } from '../router.js';
 import { setTitle, sectionHead } from './common.js';
 import { imageButton } from '../imageframe.js';
 import { resultCanvas } from '../cardexport.js';
-import { stopwatch, clockText, countryInput } from './quizkit.js';
+import { stopwatch, clockText, countryInput, loadPlaces, placePhoto, openCredit } from './quizkit.js';
+import { countryQuiz, playOf, countryStats } from './quizcountry.js';
+import { GUESSES } from '../engine/countrygame.js';
 import { mapQuiz } from './quizmap.js';
 import { tr, trc, td } from '../i18n.js';
 
@@ -24,15 +27,20 @@ const DAILY_N = 10;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const seedOf = (s) => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
 const hasShape = (id) => { const o = outlineOf(id); return !!o && o.d.length > 120; };
-const KIND_ICON = { driving: 'car', date: 'calendar', week: 'calendar', emergency: 'phone', calling: 'phone', decimal: 'coins', plug: 'plug' };
-const TYPE_ICON = { flag: 'image', higher: 'compare', standard: 'plug', clues: 'search', most: 'rankings', map: 'map' };
+const KIND_ICON = { driving: 'car', plug: 'plug' };
+const TYPE_ICON = { photo: 'image', capital: 'culture', border: 'swap', nearest: 'pin', flag: 'flagq', higher: 'compare', standard: 'plug', clues: 'search', most: 'rankings', map: 'map' };
 
 export function render(main, route) {
   const mode = route.args[0] === 'daily' ? 'daily' : route.args[0] === 'unlimited' || route.query.seed ? 'unlimited' : null;
+  if (route.args[0] === 'country') return countryQuiz(main, route, today());
   if (route.args[0] === 'map') return mapQuiz(main, route);
   if (TYPING[route.args[0]]) return typing(main, route.args[0], route);
-  if (mode === 'daily') return daily(main);
-  if (mode === 'unlimited') return unlimited(main, route);
+  if (mode) {
+    // some questions are made of files of their own, asked for before the first one
+    let end = null, left = false;
+    loadPlaces().then(() => { if (!left) end = mode === 'daily' ? daily(main) : unlimited(main, route); });
+    return () => { left = true; end?.(); };
+  }
   return landing(main);
 }
 
@@ -47,9 +55,10 @@ function landing(main) {
   const q = store.quiz;
   const hist = Object.values(store.dailyHistory);
   main.appendChild(h('div.page.qz-landing',
-    sectionHead('quiz', tr('Quiz'), tr('Flags, shapes, capitals, driving sides and real data.')),
+    sectionHead('quiz', tr('Quiz'), tr('A country to find every day, photos, flags, shapes, capitals and real data.')),
     h('div.qz-modes',
-      h('a.qz-mode.qz-mode-daily', { href: '#/quiz/daily' },
+      countryCard(d),
+      h('a.qz-mode', { href: '#/quiz/daily' },
         h('span.qz-mode-ic', { html: icon('calendar') }),
         h('h2', tr('Daily')),
         h('p', tr('{DAILY_N} questions, the same for everyone today.', { DAILY_N })),
@@ -73,11 +82,24 @@ function landing(main) {
     hist.length ? h('p.small.muted.qz-hist', tr('Daily rounds played: {n}. Results are kept only in this browser.', { n: hist.filter((r) => r.length >= DAILY_N).length })) : null));
 }
 
+/** The country of the day, first on the page. */
+function countryCard(d) {
+  const p = playOf(d), s = countryStats();
+  const over = p && s.last === d;
+  return h('a.qz-mode.qz-mode-daily', { href: '#/quiz/country' },
+    h('span.qz-mode-ic', { html: icon('shape') }),
+    h('h2', tr('Country of the day')),
+    h('p', tr('Find it by its shape in {n} guesses: each one says how far you are and in which direction. Then the questions about it.', { n: String(GUESSES) })),
+    h('div.qz-mini-stats', h('div', h('b', number(s.played)), h('span', trc('quiz', 'played'))), h('div', h('b', number(s.streak)), h('span', tr('days in a row')))),
+    h('span.btn.btn-primary', over ? tr('See today’s result') : p?.guesses.length ? tr('Continue') : tr('Play today')));
+}
+
 /** Renders one question into `stage`; calls onAnswer(ok) and offers `nextLabel`. */
 function questionCard(stage, q, { onAnswer, onNext, nextLabel, head }) {
   clear(stage);
   const visual = h('div.qz-visual');
-  if (q.flag) visual.appendChild(h('div.qz-flag', flag(q.flag, 'lg')));
+  if (q.photo) visual.append(h('figure.qz-photo-box', placePhoto(q.photo), h('figcaption', tr('Photo: '), openCredit(q.photo))));
+  else if (q.flag) visual.appendChild(h('div.qz-flag', flag(q.flag, 'lg')));
   else if (q.type === 'map') visual.appendChild(h('div.qz-shape', { html: shapeSVG(q.country, { cls: 'qz-shape-svg', pad: 30 }) }));
   else if (q.clues) visual.appendChild(h('ul.qz-clues', q.clues.map((c) => h('li', c))));
   else if (q.showSockets) visual.appendChild(h('div.qz-big-ic', { html: icon('plug') }));
@@ -119,7 +141,7 @@ function questionCard(stage, q, { onAnswer, onNext, nextLabel, head }) {
       if (oid === q.answer) b.classList.add('right');
       else if (b === btn) b.classList.add('wrong');
     }
-    explain.appendChild(h(`div.callout${ok ? '' : '.callout-warn'}`, { html: icon(ok ? 'check' : 'close') }, h('div', h('b', ok ? tr('Correct. ') : tr('Not quite. ')), q.explain, h('div.tiny.muted', { style: { marginTop: '4px' } }, 'Source: ', h('a', { href: `#/sources?s=${q.src}` }, DB.sources[q.src]?.name || q.src)))));
+    explain.appendChild(h(`div.callout${ok ? '' : '.callout-warn'}`, { html: icon(ok ? 'check' : 'close') }, h('div', h('b', ok ? tr('Correct. ') : tr('Not quite. ')), q.explain, h('div.tiny.muted', { style: { marginTop: '4px' } }, tr('Source: '), h('a', { href: `#/sources?s=${q.src}` }, td(DB.sources[q.src]?.name || q.src)), q.photo ? [' · ', tr('Photo: '), h('a', { href: q.photo[4], target: '_blank', rel: 'noopener noreferrer' }, `${q.photo[1]}, Wikimedia Commons`), ` (${td(q.photo[2])})`] : null)))); // i18n-ignore: proper name
     onAnswer(ok);
     const nextBtn = h('button.btn.btn-primary', { type: 'button', onclick: () => { stage._off?.(); onNext(); } }, nextLabel(), h('span', { html: icon('right') }));
     explain.appendChild(h('div.qz-next', nextBtn, h('span.tiny.muted', tr('or press Enter'))));

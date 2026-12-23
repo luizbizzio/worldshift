@@ -39,6 +39,10 @@
    "top10_share",
    "bottom20_share",
    "trade",
+   "market_cap",
+   "market_cap_usd",
+   "listed",
+   "new_business",
    "exports",
    "imports",
    "gov_debt",
@@ -475,7 +479,7 @@
    "radiobrowser/stations-*.json"
   ],
   "method": "The stations that Radio Browser checks every day and finds working, with coordinates set by the people who added them. A station is on the map once, by its stream address; its genre is the first of ten kinds that its tags name, and its language the first it lists. No sound is stored, and the title of the song is not read either. Playing a station connects the visitor’s browser to the station.",
-  "limits": "Only about a third of the stations of Radio Browser have coordinates, and the places are typed by volunteers (a city, or the station’s office, not always the transmitter). Coverage is far better in the United States, Europe and Latin America than in Africa and Asia. About one in ten streams is not encrypted and cannot be played on this page. Genres and languages come from free-text tags.",
+  "limits": "Only about a third of the stations of Radio Browser have coordinates, and the places are typed by volunteers (a city, or the station’s office, not always the transmitter). Coverage is far better in the United States, Europe and Latin America than in Africa and Asia. Stations whose stream is not encrypted, asks for a password or sends no sound are left out. Genres and languages come from free-text tags.",
   "version": "2026-12-06",
   "versionKind": "retrieved",
   "retrieved": "2026-12-06",
@@ -497,7 +501,7 @@
    "place-photos/meta.json"
   ],
   "method": "The image Wikidata records for each place, when Commons gives it a free licence and no restriction (personality, trademark); shrunk to at most 360 by 270 pixels and kept on this site.",
-  "limits": "Only places with a freely licensed image: about nine in ten World Heritage sites, high dams and large stadiums. The photo is the one Wikidata names, not always the best view.",
+  "limits": "Only places with a freely licensed image: most World Heritage sites and large stadiums, and about one in five high dams. The photo is the one Wikidata names, not always the best view.",
   "version": "2026-12-09",
   "versionKind": "retrieved",
   "retrieved": "2026-12-09",
@@ -554,47 +558,42 @@
    "civil_liberties"
   ]
  },
- "wikinukes": {
-  "name": "Wikipedia",
-  "dataset": "“Historical nuclear weapons stockpiles and nuclear tests by country” and “List of states with nuclear weapons”",
-  "url": "https://en.wikipedia.org/wiki/List_of_states_with_nuclear_weapons",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "Wikipedia contributors, “List of states with nuclear weapons” and “Historical nuclear weapons stockpiles and nuclear tests by country”, CC BY-SA 4.0.",
+ "fas": {
+  "name": "Federation of American Scientists",
+  "dataset": "Estimated Global Nuclear Warhead Inventories, as processed by Our World in Data",
+  "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Federation of American Scientists (2026) – with minor processing by Our World in Data.",
   "files": [
-   "nukes/*.json"
+   "owid/nuclear-warhead-stockpiles.csv"
   ],
-  "method": "Every five years or so from the history table (compiled from Norris and Kristensen) and the newest totals of the overview table (after the Federation of American Scientists), for the year the article gives. Ranges and “at least” figures are left out.",
-  "limits": "Estimates built from public records: no state publishes a full count. The Soviet Union’s warheads are listed under Russia.",
+  "method": "Warheads assigned to the armed forces of each state in every year since 1945. Retired warheads waiting to be dismantled are not counted.",
+  "limits": "Estimates built from public records, history and occasional leaks: no state publishes a full count, and warheads differ greatly in power. The Soviet Union’s warheads are listed under Russia.",
   "version": "2026-12-04",
   "versionKind": "retrieved",
   "retrieved": "2026-12-04",
   "checksums": {
-   "nukes/history.json": "e638e4007a2b87d59ec0269b03942acd20e29ed481e2e894765685587eb6fc55",
-   "nukes/list.json": "3dffe9b8673db9fe2aee7d36450cd98a65a35c97eaf216e3690be1f409f44687"
+   "owid/nuclear-warhead-stockpiles.csv": "2f38e76406e3de5e726cf7d5026af345776afeb6f46cf5ceef22fbc01ddc36ea"
   },
   "indicators": [
    "nuclear_warheads"
   ]
  },
- "wikicarriers": {
-  "name": "Wikipedia",
-  "dataset": "List of aircraft carriers in service (summary table)",
-  "url": "https://en.wikipedia.org/wiki/List_of_aircraft_carriers_in_service",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "Wikipedia contributors, “List of aircraft carriers in service”, CC BY-SA 4.0.",
-  "files": [
-   "wikitables/List_of_aircraft_carriers_in_service.json"
-  ],
-  "method": "The number of commissioned carriers of each country in the summary table, read by the flag of the row.",
-  "limits": "The list counts helicopter carriers and amphibious assault ships with a flight deck, so a country with one large carrier and one with several small ones look alike. Ships in reserve, on trials or being built are left out.",
-  "version": "2026-12-04",
+ "navies": {
+  "name": "Navies and governments",
+  "dataset": "Aircraft carriers, helicopter carriers and amphibious assault ships in commission",
+  "url": "https://github.com/luizbizzio/worldshift/blob/main/data/curated/carriers.json",
+  "license": "Facts compiled by WorldShift",
+  "licenseUrl": "https://github.com/luizbizzio/worldshift/blob/main/data/curated/carriers.json",
+  "attribution": "Compiled from the page of each navy or government, listed ship by ship in data/curated/carriers.json.",
+  "files": [],
+  "method": "Ships in commission with a full-length flight deck, named one by one and read by hand in the official page of each country, on 22 December 2026. China, Egypt, Indonesia and Russia are read in the press or in the page of the shipbuilder, as their navies publish no list.",
+  "limits": "A country with one large carrier and one with several small ones look alike. Ships in reserve, on trials or being built are left out. Russia’s only carrier has been under repair since 2017 but has not been formally withdrawn.",
+  "version": null,
   "versionKind": "retrieved",
-  "retrieved": "2026-12-04",
-  "checksums": {
-   "wikitables/List_of_aircraft_carriers_in_service.json": "6041f58353045d64b4a31944777086969ded215d3924112ff7d23359e5684d7c"
-  },
+  "retrieved": null,
+  "checksums": {},
   "indicators": [
    "carriers"
   ]
@@ -932,7 +931,7 @@
   "files": [
    "hazards/ibtracs.csv"
   ],
-  "method": "The main track of each storm at the six-hourly times, with the highest one-minute wind estimated by the U.S. agencies (NHC and JTWC). Storms whose wind reached 64 knots (119 km/h) are kept and placed in the Saffir–Simpson category of that wind.",
+  "method": "The main track of each storm at the six-hourly times, with the highest one-minute wind estimated by the U.S. agencies (NHC and JTWC). Storms whose wind reached 64 knots (119 km/h) are kept and placed in the Saffir–Simpson category of that wind; the season played day by day also has those of 34 knots (63 km/h) or more.",
   "limits": "Agencies of different oceans measure wind over different times (one or ten minutes); the U.S. estimates are used everywhere for one scale, and they can differ from those of the local agency. Storms before regular satellite watch (about 1980) are incomplete, so they are left out.",
   "version": "2026-12-04",
   "versionKind": "retrieved",
@@ -1302,19 +1301,23 @@
  },
  "gbif": {
   "name": "GBIF",
-  "dataset": "Global Biodiversity Information Facility: maps of occurrence records and the GBIF Backbone Taxonomy (loaded live by the visitor)",
+  "dataset": "Global Biodiversity Information Facility: maps of occurrence records and the GBIF Backbone Taxonomy (the maps are loaded live by the visitor)",
   "url": "https://www.gbif.org/",
   "license": "CC BY-NC 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
   "nc": true,
   "attribution": "GBIF.org, occurrence maps and the GBIF Backbone Taxonomy. Records are published by the institutions listed on gbif.org for each species.",
-  "files": [],
-  "method": "Nothing is stored in WorldShift: the species map asks GBIF for the names the visitor searches for and for its map of their records, binned in squares. The records are published under CC0, CC BY 4.0 or CC BY-NC 4.0; because the map mixes them, it is marked non-commercial as a whole. The names (GBIF Backbone Taxonomy) are CC BY 4.0.",
+  "files": [
+   "gbif/out/*"
+  ],
+  "method": "The names and the number of records of about 6,700 of the most recorded species are kept in WorldShift, so that the search answers at once. For other names, and for the map of the records, binned in squares, the species map asks GBIF. The records are published under CC0, CC BY 4.0 or CC BY-NC 4.0; because the map mixes them, it is marked non-commercial as a whole. The names (GBIF Backbone Taxonomy) are CC BY 4.0; names in other languages are completed from Wikidata (CC0).",
   "limits": "Records show where a species was found and reported, not its full range: well-studied places have many more records. Some records have wrong coordinates.",
   "version": null,
   "versionKind": "retrieved",
-  "retrieved": null,
-  "checksums": {},
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "gbif/out/species.json": "220df9f0ea2b4e7d9caed4d9524c166657083d7cf295bebcf009b35e28de1868"
+  },
   "indicators": []
  },
  "gpw": {
@@ -1738,10 +1741,12 @@
   "attribution": "Wikidata contributors (no attribution required under CC0; credited for transparency).",
   "files": [
    "wikidata/*.json",
-   "places/*.json"
+   "places/*.json",
+   "nuclear/*.json",
+   "citynames/*.json"
   ],
-  "method": "Properties P36 (capital), P1622 (driving side), P37 (official language, where the Factbook marks none; statements for part of a country, ended ones and sign languages are left out), P2852 (emergency number), P78 (TLD), P122 (form of government), P2853 and P2884 (sockets and voltage, only for places missing from Wikipedia’s table), P1435 = Q9259 (UNESCO World Heritage Site). Emergency numbers are kept only when they match libphonenumber's emergency pattern for the same country.",
-  "limits": "Community-edited; values were range-checked and cross-checked where a second source exists. The maps of caves and canyons, World Heritage sites, stadiums, dams, skyscrapers, observatories and lighthouses show the places Wikidata has coordinates for, so they are incomplete outside the best-documented countries.",
+  "method": "Properties P36 (capital), P1622 (driving side), P37 (official language, where the Factbook marks none; statements for part of a country, ended ones and sign languages are left out), P2852 (emergency number), P78 (TLD), P122 (form of government), P2853 and P2884 (sockets and voltage, only for places missing from Wikipedia’s table). Emergency numbers are kept only when they match libphonenumber's emergency pattern for the same country. The map of nuclear tests takes the explosions with their day (P585), place (P625, or that of P276), country and yield (P2145); series and plans are left out.",
+  "limits": "Community-edited; values were range-checked and cross-checked where a second source exists. The maps of caves and canyons, stadiums, skyscrapers, observatories and lighthouses show the places Wikidata has coordinates for, so they are incomplete outside the best-documented countries.",
   "version": "2026-12-06",
   "versionKind": "retrieved",
   "retrieved": "2026-12-06",
@@ -1759,7 +1764,6 @@
    "wikidata/fips.json": "ebdc055d494a0a2f6949f2d8e6c2abc2b651e5a24e18d8eef3fdfd176648a4fb",
    "wikidata/driving.json": "4d2bf206fe84d6751fd85abc3378ae616a91ca5c9a4ca5cf53f0b4c2aa022ef6",
    "wikidata/wikivoyage.json": "477d862d5823226eea2f84a9fc56c0d42a1fb5364b60ce368b4448f62df0843c",
-   "wikidata/unesco.json": "d25a5805a4118cde9fbe8e12b81593a6236bc814c8121ac417961d21fbf598be",
    "wikidata/languages.json": "07d5bc0e344139d08dec4ea02f99e753e94c1095872d52d041d33f971765a392",
    "wikidata/symbols.json": "aaa20f143904058c19f6baa5d3f4fa5a19e165f9b17d86193ef478e973809a35",
    "places/heritage.json": "57c25fc1abd125c5949a0329c6e16ab8e1f2619a823fea886566882af27c002b",
@@ -1770,9 +1774,11 @@
    "places/caves.json": "03e33e89b3a865b3c4b455ab99ad6df9dbc9a8f3eb7772f57e120dfa101ec15f",
    "places/sinkholes.json": "a23db8d53e7a7b336d7344191e069f92bff60cfad56d6d7510f0a2fc1baaee1a",
    "places/canyons.json": "310f5826fa144263657d1b191a78add1f082f5954ca513d8febcd56c85eba97b",
-   "places/meteorites.json": "004e8e0efe5363453ad33ffa4c8301fc83bd4372f0ec51e628eb0b81ec333256",
    "places/hospitals.json": "f91a1daf32c150de94e949d716169530f55b96fd4898c107cf6bc626ac62d6c9",
-   "places/skyscrapers.json": "6cffee7bcc07478a5ed283d595b63907b857ae798d8fc3f66d891162016dfd1c"
+   "places/skyscrapers.json": "6cffee7bcc07478a5ed283d595b63907b857ae798d8fc3f66d891162016dfd1c",
+   "nuclear/explosions.json": "42d28565a2ef62c9e74159760193c255fb5eafdd2f3e306615fa2abd9169ec34",
+   "nuclear/places.json": "4f12d516dfbae41d600690e35a6c82b27ae5ae500feaa9602c7abe7717e0f870",
+   "places/tallbuildings.json": "7f55f8451059f2c0bc02328cd3bcf9ca6285aa152fa877a6d7f40842e2870de4"
   },
   "indicators": []
  },
@@ -2328,7 +2334,7 @@
   "files": [
    "wup/*"
   ],
-  "method": "Population in 2025 of each urban centre (the contiguous built-up urban area defined by the Degree of Urbanisation method), shown in brackets next to the largest city inside it.",
+  "method": "Population in 2025 of each urban centre (the contiguous built-up urban area defined by the Degree of Urbanisation method), shown in brackets next to the largest city inside it. The map of the growth of cities shows every fifth year from 1975 to 2050 of those that reach half a million people.",
   "limits": "An urban centre is the continuous dense urban area, not an administrative metropolitan region, so it can be smaller than official metro figures (Paris: 9.4 million against about 13 million for the Île-de-France metro area). 2025 values are estimates.",
   "version": "2026-12-03",
   "versionKind": "retrieved",
@@ -2340,28 +2346,105 @@
  },
  "wikitables": {
   "name": "Wikipedia",
-  "dataset": "List of minimum annual leave by country; List of minimum driving ages; Mains electricity by country",
-  "url": "https://en.wikipedia.org/wiki/List_of_minimum_annual_leave_by_country",
+  "dataset": "Mains electricity by country; List of minimum annual leave by country (public holidays only)",
+  "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "Wikipedia contributors, “List of minimum annual leave by country”, “List of minimum driving ages” and “Mains electricity by country”, CC BY-SA 4.0.",
+  "attribution": "Wikipedia contributors, “Mains electricity by country” and “List of minimum annual leave by country”, CC BY-SA 4.0.",
   "files": [
-   "wikitables/*.json"
+   "wikitables/List_of_minimum_annual_leave_by_country.json",
+   "wikitables/Mains_electricity_by_country.json",
+   "wikitables/Miles_per_hour.json"
   ],
-  "method": "Rows identified by their country flag; the first number of each column is used (statutory paid leave days for a five-day week, paid public holidays, minimum age for a car licence). Sockets, voltage and frequency follow the list of the International Electrotechnical Commission (World Plugs) quoted in each row, and the table’s own cells where that list gives no figure.",
-  "limits": "Statutory minimums only: employment contracts and collective agreements often give more. Some countries have regional rules. Speed-limit and drinking-age tables were evaluated and not used because units and rules are not consistent enough to compare.",
-  "version": "2026-12-05",
+  "method": "Rows identified by their country flag; the first number of each column is used (paid public holidays, where a country has no holiday calendar here). Sockets, voltage and frequency follow the list of the International Electrotechnical Commission (World Plugs) quoted in each row, and the table’s own cells where that list gives no figure.",
+  "limits": "Some countries have regional rules. Speed-limit and drinking-age tables were evaluated and not used because units and rules are not consistent enough to compare.",
+  "version": "2026-12-04",
   "versionKind": "retrieved",
-  "retrieved": "2026-12-05",
+  "retrieved": "2026-12-04",
   "checksums": {
-   "wikitables/Speed_limits_by_country.json": "26e5b8958354ab74bc847ec5d535eabe99077a53572860840d966a1d3df7191d",
    "wikitables/List_of_minimum_annual_leave_by_country.json": "9cd7911797725fa53a757f9d6bd1b5beb4d83b23e69f43053e78dd989f901b17",
-   "wikitables/Legal_drinking_age.json": "e09f8ecdd4ef6a278ede978bd9511ec263e47534ed5965da45c1b8cefea97c97",
-   "wikitables/List_of_minimum_driving_ages.json": "587e3b4af90b87b5d94f344dae78e9f44ab725754f375600b0bc88631450c000",
    "wikitables/Mains_electricity_by_country.json": "787038dc44e85938a48abf3932f9ddb7b6ddaba839b1a1ffa5e30a4873517282",
-   "wikitables/Miles_per_hour.json": "d84755e2644bff3165fea098bb677476580bc1ae21283faa5e217bb74efdc77c",
-   "wikitables/List_of_aircraft_carriers_in_service.json": "6041f58353045d64b4a31944777086969ded215d3924112ff7d23359e5684d7c",
-   "wikitables/Blood_type_distribution_by_country.json": "12c098932023ae43d82605462d6550d5aefbd0ac39a8048ae373cf8adcf1d59b"
+   "wikitables/Miles_per_hour.json": "d84755e2644bff3165fea098bb677476580bc1ae21283faa5e217bb74efdc77c"
+  },
+  "indicators": []
+ },
+ "workers": {
+  "name": "World Bank",
+  "dataset": "Employing Workers, panel of the regulations of employment 2003–2019",
+  "url": "https://www.worldbank.org/en/research/employing-workers/data",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "World Bank, Employing Workers project.",
+  "files": [
+   "employing-workers/panel.xlsx"
+  ],
+  "method": "The paid annual leave the law gives, in working days, to a worker with one year and with ten years in the job. Mexico is updated with the law in force since 2023.",
+  "limits": "The rules are those of May 2019, for a cashier in a supermarket in the largest business city, and may have changed since. Some laws count Saturday as a working day, so 30 days in France are five weeks. Collective agreements often give more.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "employing-workers/panel.xlsx": "02e5f405d1c17b21273a4eb570dda1f12d0f7eb65349f657a919c9d05760ecdb"
+  },
+  "indicators": []
+ },
+ "unesco": {
+  "name": "UNESCO World Heritage Centre",
+  "dataset": "World Heritage List",
+  "url": "https://data.unesco.org/explore/dataset/whc001/",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "UNESCO World Heritage Centre, World Heritage List, UNESCO DataHub, CC BY-SA 4.0.",
+  "files": [
+   "whc/whc001.json"
+  ],
+  "method": "Every site of the list, with its official name, category, year of inscription, the countries it belongs to and whether it is on the List of World Heritage in Danger. Photographs come from Wikimedia Commons.",
+  "limits": "One point for each site: those made of many places are shown at one of them, and one site without a point is left out of the map. The old city of Jerusalem is on the list without a country.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "whc/whc001.json": "373bef9d841a91a59dec99d496470eafe3f35a540feaea6624335bfae61fd99f"
+  },
+  "indicators": []
+ },
+ "gdat": {
+  "name": "Global Dam Tracker",
+  "dataset": "Global Dam Tracker (GDAT) version 1",
+  "url": "https://doi.org/10.5281/zenodo.7616852",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Zhang, A. T. and Gu, V. X. (2023), Global Dam Tracker: A database of more than 35,000 dams with location, catchment, and attribute information, Scientific Data 10, 111, CC BY 4.0.",
+  "files": [
+   "gdat/GDAT_v1.zip"
+  ],
+  "method": "The dams with a height of 100 m or more, each once. Dams that are only planned or unfinished, and a few whose height is not of the dam itself, are left out by hand. Photographs come from Wikimedia Commons.",
+  "limits": "Gathered from national registers and research up to 2022: newer dams are mostly missing, and heights are measured from the riverbed in some countries and from the foundation in others.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "gdat/GDAT_v1.zip": "a066f88c3e6df6fd24da18205fe79e8e462f418ce7d8ba4686e7ca15b1989489"
+  },
+  "indicators": []
+ },
+ "meteoritical": {
+  "name": "The Meteoritical Society",
+  "dataset": "Meteorite Landings, published by NASA (state of 2013)",
+  "url": "https://data.nasa.gov/dataset/meteorite-landings",
+  "license": "Factual list",
+  "licenseUrl": "https://data.nasa.gov/dataset/meteorite-landings",
+  "attribution": "The Meteoritical Society, Meteorite Landings, through NASA’s Open Data Portal.",
+  "files": [
+   "meteorites/landings.csv"
+  ],
+  "method": "Every meteorite seen to fall, and those found later that weigh 1 kg or more, with coordinates. The file is a copy kept by the Internet Archive, as NASA’s own download is no longer working. NASA offers the list as open data without naming a licence.",
+  "limits": "The list ends in 2013. Meteorites are found where they are easy to see and where people look for them, as in deserts and on the ice of Antarctica, so the map does not show where more of them fall.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "meteorites/landings.csv": "5b4c6a3596f177b3fe8b722e8a7e5f98f05628fe2167ec3bd007acdeb77036b5"
   },
   "indicators": []
  },
@@ -2440,17 +2523,17 @@
  },
  "osm": {
   "name": "OpenStreetMap",
-  "dataset": "Data centers, and speed limits tagged on roads, through the Overpass API",
+  "dataset": "Data centers, and speed limits tagged on roads, through the Overpass API; tall buildings, from the vector tiles of OpenFreeMap and the API of OpenStreetMap",
   "url": "https://www.openstreetmap.org/",
   "license": "ODbL 1.0",
   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
-  "attribution": "© OpenStreetMap contributors, ODbL.",
+  "attribution": "© OpenStreetMap contributors, ODbL. Vector tiles by OpenFreeMap, © OpenMapTiles.",
   "files": [
    "osm/speed-units.json",
    "osm/datacenters.json"
   ],
-  "method": "Data centers: places tagged telecom=data_center or building=data_center, one point each; telecom towers are left out. Speed limits, for the places listed in data/curated/road-units.json: miles per hour is shown when most of at least ten tagged speed limits use it. CLDR gives the United States and the United Kingdom.",
-  "limits": "Mapped by volunteers, who do not always write the unit. Where the count settles nothing, no unit is shown for the place.",
+  "method": "Data centers: places tagged telecom=data_center or building=data_center, one point each; telecom towers are left out. Speed limits, for the places listed in data/curated/road-units.json: miles per hour is shown when most of at least ten tagged speed limits use it. CLDR gives the United States and the United Kingdom. Skyscrapers: buildings of 150 m or more that Wikidata lacks, with their names and heights; the outlines on the map of skyscrapers are the parts of each building with their heights, seen from its broadest side.",
+  "limits": "Mapped by volunteers, who do not always write the unit. Where the count settles nothing, no unit is shown for the place. Only about one tall building in four is mapped part by part: the others are drawn as a plain shape as wide as the building.",
   "version": "2026-12-04",
   "versionKind": "retrieved",
   "retrieved": "2026-12-04",
@@ -2520,7 +2603,7 @@
  },
  "tz": {
   "name": "IANA",
-  "dataset": "Time Zone Database 2026c",
+  "dataset": "Time Zone Database 2026f",
   "url": "https://www.iana.org/time-zones",
   "license": "Public domain",
   "licenseUrl": "https://github.com/eggert/tz/blob/main/LICENSE",
@@ -2528,19 +2611,97 @@
   "files": [
    "tz/zone.tab"
   ],
-  "method": "Zones per country from zone.tab; UTC offsets on 15 January and 15 July 2026 computed with Intl. The capital's zone is the zone whose principal location is nearest to the capital.",
-  "limits": "Offsets are for 2026 and can change when governments change their rules.",
-  "version": "2026c",
+  "method": "Zones per country from zone.tab; UTC offsets on 15 January and 15 July 2027 computed with zoneinfo. The capital's zone is the zone whose principal location is nearest to the capital.",
+  "limits": "Offsets are for 2027 and can change when governments change their rules.",
+  "version": "2026f",
   "versionKind": "release",
-  "retrieved": "2026-11-29",
+  "retrieved": "2026-12-23",
   "checksums": {
-   "tz/zone.tab": "7cc78ea166261b3dedf951cdd721051460851e6fcd96c12b8e3194cf25677f21"
+   "tz/zone.tab": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+  },
+  "indicators": []
+ },
+ "tzbb": {
+  "name": "Timezone Boundary Builder",
+  "dataset": "Boundaries of the time zones, with the oceans, version 2026f",
+  "url": "https://github.com/evansiroky/timezone-boundary-builder",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "Timezone Boundary Builder. Data © OpenStreetMap contributors.",
+  "files": [
+   "tzbb/timezones-with-oceans-now.geojson.zip"
+  ],
+  "method": "Offsets of the IANA Time Zone Database on 15 January and 15 July 2027. The clock compared with the Sun is the offset less four minutes for each degree of longitude, in squares of 0.02 degrees; the figure of a country is the mean over its land.",
+  "limits": "The position of the Sun is an average over the year. Borders are simplified to about 3 km.",
+  "version": "2026f",
+  "versionKind": "release",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "tzbb/timezones-with-oceans-now.geojson.zip": "5983306d5b8646ee834e9ab60a83fcf3330119260c9cd2a1f16c9690d008b4f0"
+  },
+  "indicators": []
+ },
+ "permafrost": {
+  "name": "Obu et al.",
+  "dataset": "Permafrost probability of the northern hemisphere, the Andes, Africa, New Zealand and Antarctica, 1 km, 2000 to 2016",
+  "url": "https://doi.org/10.1594/PANGAEA.888600",
+  "license": "CC BY 4.0, CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Obu, J. et al. (2018), Ground Temperature Map, 2000–2016, Northern Hemisphere Permafrost, https://doi.org/10.1594/PANGAEA.888600 (CC BY 3.0); Ground Temperature Map, 2000–2017, Antarctic, https://doi.org/10.1594/PANGAEA.902576, and Andes, New Zealand and East African Plateau Permafrost, https://doi.org/10.1594/PANGAEA.905512 (CC BY 4.0).",
+  "files": [
+   "permafrost/NH.zip",
+   "permafrost/ANT.zip",
+   "permafrost/AND.zip",
+   "permafrost/AFR.zip",
+   "permafrost/NZ.zip"
+  ],
+  "method": "The share of each square of 1 km that is frozen, in four classes: over 90%, 50 to 90%, 10 to 50% and under 10%. The frozen ground of a country is the sum of those shares over its land.",
+  "limits": "A model with an error of about 2 °C against boreholes in the north; the Andes, Africa and New Zealand were not checked. It says nothing about how deep the ground is frozen.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "permafrost/NH.zip": "d19338ada0c188eb99e1a06eeeccc8e4055f037aeff96590f61f2f427c3cac5d",
+   "permafrost/ANT.zip": "52545027707fea6b5393cce90604ba1f86e2a164023a4282bad1034ec3c07fc7",
+   "permafrost/AND.zip": "44f1422637060a39104c55689bf86f3a71d13ee7046402304c259a7b34501f35",
+   "permafrost/AFR.zip": "f3be9a572523cf45cbc0cfff6487056ccf712575018c1ee509061c2bb2ad1952",
+   "permafrost/NZ.zip": "7de8e5ff39eafb8fd379db46e374076995f6001330e10e14e5578cd01f7b68a6"
+  },
+  "indicators": []
+ },
+ "glw": {
+  "name": "FAO",
+  "dataset": "Gridded Livestock of the World, version 4, 2020: cattle, buffaloes, pigs, sheep, goats and chickens, on a grid of about 10 km",
+  "url": "https://www.fao.org/livestock-systems/global-distributions/en",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "FAO. Gridded Livestock of the World (GLW) 4, 2020. CC BY 4.0.",
+  "files": [
+   "glw/CTL.tif",
+   "glw/BFL.tif",
+   "glw/PGS.tif",
+   "glw/SHP.tif",
+   "glw/GTS.tif",
+   "glw/CHK.tif"
+  ],
+  "method": "Animals per square kilometre as published, in twelve classes; the figures of a country add up the squares of its land.",
+  "limits": "A model spreads the animals counted in each region by climate, vegetation, relief and people, so a single square can be far from the truth. Where a country has no recent count, the model fills the gap.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "glw/CTL.tif": "2bcbf3b57dec7d6f45f2dcfb9cf61d04f22fae1d636934fb8c41a6a7742be3b5",
+   "glw/BFL.tif": "e2c7377b33d14cb7ffdfe71906b2051406de1b8caf4ea9c2dffb1ddac1385ddc",
+   "glw/PGS.tif": "b00718aa34a811db54b1028d52a992cb88fa9269eddd689cf4404d7cf9cb0367",
+   "glw/SHP.tif": "42a6e641b7cc6f1beabd535f4afce1aca896f4e6a398d688072ccfe36174a47f",
+   "glw/GTS.tif": "f5c0372e0bf9631c284615e256e6dc81b7c2b8ebee6808cf1427c7edc8a9b169",
+   "glw/CHK.tif": "1753b3f9add3baeb87b10942bc469dd7e0423b7b295501f7a058b4e417f3ff69"
   },
   "indicators": []
  },
  "naturalearth": {
   "name": "Natural Earth",
-  "dataset": "Admin 0 – Countries, 1:50m and 1:10m, v5.1.2; Admin 1 – state and province boundaries, populated places, rivers, lakes, railways, roads, ports, time zones, deserts, mountain ranges, plateaus, glaciers, reefs, oceans and seas, 1:10m",
+  "dataset": "Admin 0 – Countries, 1:50m and 1:10m, v5.1.2; Admin 1 – state and province boundaries, populated places, rivers, lakes, railways, roads, ports, deserts, mountain ranges, plateaus, glaciers, reefs, oceans and seas, land and minor islands, 1:10m",
   "url": "https://www.naturalearthdata.com/",
   "license": "Public domain",
   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -2548,7 +2709,7 @@
   "files": [
    "naturalearth/*.geojson"
   ],
-  "method": "Projected to Web Mercator (cropped at 80°N and 56°S), simplified (Douglas–Peucker) and quantised; country outlines use an orthographic view centred on each country, with rivers, lakes (1:50m) and internal borders of states and provinces (1:10m admin-1 lines). Land neighbours are countries whose polygons share boundary vertices. The rivers map uses the 1:10m rivers of rank 9 and above and the lakes of rank 6 and above, simplified to about 1 km.",
+  "method": "Projected to Web Mercator (cropped at 80°N and 56°S), simplified (Douglas–Peucker) and quantised; country outlines use an orthographic view centred on each country, with rivers, lakes (1:50m) and internal borders of states and provinces (1:10m admin-1 lines). Land neighbours are countries whose polygons share boundary vertices. The rivers map uses the 1:10m rivers of rank 9 and above and the lakes of rank 6 and above, simplified to about 1 km. The distance to the coast is measured on the globe, from the middle of squares of a tenth of a degree to points every 5 km or closer along the 1:10m coasts of land and minor islands; the Caspian Sea counts as a lake.",
   "limits": "Natural Earth shows de facto boundaries; WorldShift takes no position on disputed borders. Tiny islands are dropped at this scale.",
   "version": "v5.1.2",
   "versionKind": "release",
@@ -2558,7 +2719,6 @@
    "naturalearth/ne_50m_rivers_lake_centerlines.geojson": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51",
    "naturalearth/ne_50m_lakes.geojson": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
    "naturalearth/ne_10m_admin_1_states_provinces_lines.geojson": "1a1f30ccaaf4cc9c4bde34266f0b8cbb955d3a4cf254b756912255f2ec7c75b6",
-   "naturalearth/ne_10m_time_zones.geojson": "aa52ab97e5f906693f31fe2e625c9d6be78a4e74fcd4142a7261235b355cacfe",
    "naturalearth/ne_10m_rivers_lake_centerlines.geojson": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
    "naturalearth/ne_10m_lakes.geojson": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
    "naturalearth/ne_10m_railroads.geojson": "a0962d7866060ae3e24df255f6d662389ac9ba7e0df40cf329c2281190b861e6",
@@ -2751,7 +2911,7 @@
   "licenseUrl": "https://open-meteo.com/en/terms",
   "nc": true,
   "attribution": "Weather data by Open-Meteo.com (CC BY 4.0).",
-  "method": "Nothing is stored in WorldShift: the browser asks Open-Meteo for the waves at a grid of points over the oceans, every 10° of latitude and 12° of longitude, in one request.",
+  "method": "Nothing is stored in WorldShift: the browser asks Open-Meteo for the waves at a grid of points over the oceans, about 800 km apart, in one request.",
   "limits": "A model, not a measurement, at points far apart. Not for navigation. The free service may be used without charge only for non-commercial purposes, so the map is marked so.",
   "files": [],
   "version": null,
@@ -2909,15 +3069,16 @@
  },
  "eclipses": {
   "name": "Fred Espenak, NASA GSFC",
-  "dataset": "Path tables of the central solar eclipses of 2001 to 2100",
+  "dataset": "Path tables and Besselian elements of the central solar eclipses of 2001 to 2100",
   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath.html",
   "license": "Free to use with acknowledgment",
   "licenseUrl": "https://eclipse.gsfc.nasa.gov/SEpubs/copyright.html",
   "attribution": "Eclipse Predictions by Fred Espenak, NASA’s GSFC.",
   "files": [
-   "eclipses/*.html"
+   "eclipses/*.html",
+   "eclipses/elements/*.html"
   ],
-  "method": "The northern limit, southern limit and central line of each path table, every two minutes; the band between the limits is where the eclipse is total or annular.",
+  "method": "The northern limit, southern limit and central line of each path table, every two minutes; the band between the limits is where the eclipse is total or annular. The shadow minute by minute, and the Sun as seen from a place, are worked out from the polynomial elements of each eclipse.",
   "limits": "Predictions: times and places far in the future are uncertain by the slowing of the Earth’s rotation. Partial eclipses, seen over much wider areas, are not shown.",
   "version": "2026-12-05",
   "versionKind": "retrieved",
@@ -3067,7 +3228,151 @@
    "eclipses/SE2099Mar21Apath.html": "1d12f711ad37520aa348ea42441cf663de03fe304d9829af028e13d95f40ba36",
    "eclipses/SE2099Sep14Tpath.html": "d55bb9d63c8adad001bc52108f21dce65c4e1389daecaeb7c8578e7c80827ca7",
    "eclipses/SE2100Mar10Apath.html": "ecfe401db386b40768cdcd6607bcb7afccaea831f2539f0c4258f16d1b22b6f9",
-   "eclipses/SE2100Sep04Tpath.html": "e4fb3fe2fcabc375da4732a80516912aeef82b0963ce17feeaffb48a626dca33"
+   "eclipses/SE2100Sep04Tpath.html": "e4fb3fe2fcabc375da4732a80516912aeef82b0963ce17feeaffb48a626dca33",
+   "eclipses/elements/SE2001Dec14A.html": "3832be7adc7d68bac011d93884598298dac03b30cf62845bae8f69935f87ed12",
+   "eclipses/elements/SE2001Jun21T.html": "15ad70785f1c8fe88d179773d84d2429bcb55bc96f573670dcfeba53c0581ba1",
+   "eclipses/elements/SE2002Dec04T.html": "dd5b03ec61928a343f4f15191c4d80b5a5d1b3d712bf1ee6760fe46195b22b7c",
+   "eclipses/elements/SE2002Jun10A.html": "0c1bdbc848a8f3737c070572f10e93955ad5dc1ea8e77dff5c65ff8af6b5222e",
+   "eclipses/elements/SE2003May31A.html": "ba15f4bb6034e484e2094ea3af70c0201eac17d9f48473901f506d7088eecfd7",
+   "eclipses/elements/SE2003Nov23T.html": "da186676da577521b9ed9b4305989f35f04bbf261de020f815b76e74c06a6f8e",
+   "eclipses/elements/SE2005Apr08H.html": "b91e271572782408ddac303b517b6fce4eecc493ba998150a885036a53b46b8c",
+   "eclipses/elements/SE2005Oct03A.html": "1dde02dc3eeb1b7d3faa1fbab119f0e6457cc41d1d07cf31f58b50076418ffef",
+   "eclipses/elements/SE2006Mar29T.html": "619cd79f12bd207dbed9b1d929beacd91ba9f48eaa6c104f2c85447bfe64e161",
+   "eclipses/elements/SE2006Sep22A.html": "47435bec726f958e2711a9841dda8d1dd2fef7d5a704cfcbfb4c7fdf76eb0493",
+   "eclipses/elements/SE2008Aug01T.html": "5b49efdb9262ef4b6dfcc704c7298dc3d3c8ee5f1f050c7486ecf651e12ebafd",
+   "eclipses/elements/SE2008Feb07A.html": "a1e2e087d9db79405b2b0c380afa5e9f66790d7b81f58b9d25b765323389c874",
+   "eclipses/elements/SE2009Jan26A.html": "484d5e04fc0219401ec3843e9bc054ccdc070a3fa186a36b3110f8f959ff3472",
+   "eclipses/elements/SE2009Jul22T.html": "237374885a09e47a3b983a0601db9877b623c64b17a2ae4c4020044484168d59",
+   "eclipses/elements/SE2010Jan15A.html": "8f16775b7d320cf9b95f82cd88c116b52ce3195960efa0e5af9151dd9052c420",
+   "eclipses/elements/SE2010Jul11T.html": "23cd43180ce1530cd68cc239adf7f5c9c28cc5b9369621861b36165ed8eef2fd",
+   "eclipses/elements/SE2012May20A.html": "71c294ab06133ae733f0da5941678569780cad513e3e997c35f15631dab3f715",
+   "eclipses/elements/SE2012Nov13T.html": "3ad4bde49b7bad02eabb83f98cefe7beb80627b82c186db4982670d8a758ccfb",
+   "eclipses/elements/SE2013May10A.html": "432d7c401bda7e17a4fc29a501456e819a81cd1128c321ed78c5ac99f0b8de5a",
+   "eclipses/elements/SE2013Nov03H.html": "afa516c41cb21c8a5f1938f85e6ec6fe7553762bc54c7dba78086f5cd93b94a5",
+   "eclipses/elements/SE2015Mar20T.html": "eff719382231f411e2167bf21f023328fb99efe9493d88daa856a4c730fa57f2",
+   "eclipses/elements/SE2016Mar09T.html": "457e80a963e9bdbb24bb80f852540da3278d48c4c449bcfd38d2ccf29b7c4aaf",
+   "eclipses/elements/SE2016Sep01A.html": "0b6b37c5a5aabf7727a0c7a811598ca8e6271b18699bcd1fb342809dd0583433",
+   "eclipses/elements/SE2017Aug21T.html": "aa18a3d3930e5d5f7c3e21fac97d5aab42f1007d92f2e3a3b15e6c1ba020c79b",
+   "eclipses/elements/SE2017Feb26A.html": "550ab2babf06367153f0ff946876b50fcd41c6bc2dfc4ea19b82beab0d7f86ee",
+   "eclipses/elements/SE2019Dec26A.html": "179eb9510f1b642ff51f7e8aba2fc3d58712589fe4bf9db241ad6d3ac5e95a36",
+   "eclipses/elements/SE2019Jul02T.html": "acd9867d937e7ef9889bd8e38b6e268dfcc478c84731a92e69353b5f2417b912",
+   "eclipses/elements/SE2020Dec14T.html": "c3a491408dded83c285a8889fcf1939c1ed3d936e3d2e783f1b38df0b2d4bd9e",
+   "eclipses/elements/SE2020Jun21A.html": "b502e350c89bf1f7e2e961039856772c711b1ae8916351cae384e0a0a118ac15",
+   "eclipses/elements/SE2021Dec04T.html": "11c07c06a423f9e646a7236900c9b032ca0d5b975a289e1155f034cd811d205e",
+   "eclipses/elements/SE2021Jun10A.html": "1319e6d823dba67984258abee625fd1f1460fd8bb5b21f158218c0b603aadd42",
+   "eclipses/elements/SE2023Apr20H.html": "1fe402c0e220600cf9994bd876c558a086d0194c7936d5437a35be8af9407f0b",
+   "eclipses/elements/SE2023Oct14A.html": "2ced4f2d1abe6e94f33fa5919f4157e790e9741a7afb52660dc6d3104ce2ecdc",
+   "eclipses/elements/SE2024Apr08T.html": "88a603097dbcd6e31f174670401ab0f082e0317fcca6b10841c25b6f62f55c58",
+   "eclipses/elements/SE2024Oct02A.html": "e908a2b4217b6ed9f7f69fbea2484d7c2280f67bc9e578932c7e34dbc2880d6b",
+   "eclipses/elements/SE2026Aug12T.html": "a703df8b958e8ac3af1544aca39ee08ee95073e9003dd5702024fcd64cb2d232",
+   "eclipses/elements/SE2026Feb17A.html": "5479bdb0ad99f88f0a062d5d2572757e3ab93d89e8dea367d6998c1f5331317d",
+   "eclipses/elements/SE2027Aug02T.html": "8ed11d335a6ebef71d58e17e8fb1f2526b3178bb252738815d7e1977fd73d65f",
+   "eclipses/elements/SE2027Feb06A.html": "6e398a710651092f1ce9835db52fddbcbcb73cae386f70c03f50233323ea91df",
+   "eclipses/elements/SE2028Jan26A.html": "73e05f8f1a1b9ee10919cfe777b8f08651bc0ccb9f7d6ad271f3aa25b1fd5ac0",
+   "eclipses/elements/SE2028Jul22T.html": "11501173f2b1164b51a7c3927280fd26fcd84c9f7e6ec32c81edc2c0fb8c0ce6",
+   "eclipses/elements/SE2030Jun01A.html": "367fb161e9842927ddeeeaf88d5f4234caa137f21757bcb9d24e0ce058647711",
+   "eclipses/elements/SE2030Nov25T.html": "7c353f1ca0b82336ec32a9188e42c4722876219b7c6bb85bb907d8da99802100",
+   "eclipses/elements/SE2031May21A.html": "c074887ae81345ffb52d3f549dc966f52379cd807928b583aab0754d064fe84c",
+   "eclipses/elements/SE2031Nov14H.html": "cca536f00ad6a08ab872f5ae2620a5bf04d910b0a65c4249e81a50e04185a1de",
+   "eclipses/elements/SE2032May09A.html": "21e650e8daef0a79267dff4ede66f47161bd1db43590768a6e264c9f6b961b45",
+   "eclipses/elements/SE2033Mar30T.html": "30206a0093c1e9639611749f251850422b835bea01d4096f2ca7b720c9754009",
+   "eclipses/elements/SE2034Mar20T.html": "47aa8185997ffaa1137dabbc4789a68fe82fd20b572a016d7ee6ddb309368ccd",
+   "eclipses/elements/SE2034Sep12A.html": "3f2ff89e745b12a5416fed69af22a3cb5c25eac7521179b9da627d5d3feed1bb",
+   "eclipses/elements/SE2035Mar09A.html": "1c41c7a052034748545f64e0f057a3feb6aedc5ce56f77087470f8da268df3fb",
+   "eclipses/elements/SE2035Sep02T.html": "7b1aef715a7e189df7bef9cb6d2739ee509d34d635bc2196c239a399672eba83",
+   "eclipses/elements/SE2037Jul13T.html": "ab4dd13038c47eb2f9c0857a4085ca6fd4e538e76297e54bb84ca120294a523a",
+   "eclipses/elements/SE2038Dec26T.html": "574c6a767c2df80ceecfc724e3e5c6d922b24953becb8726c5df84fb170b8686",
+   "eclipses/elements/SE2038Jan05A.html": "c7df102ee61dc02ef5478220be4def86a350f9f72dc076d63e8c302b7e09f5d3",
+   "eclipses/elements/SE2038Jul02A.html": "c35426815f222cacabf163ecbf29c15d501ba9af32f811a1ea16e55c662b7456",
+   "eclipses/elements/SE2039Dec15T.html": "e9886566d9a95517e0d4105b79feb7cdab8a11329e4a8625e04d87d4d9891800",
+   "eclipses/elements/SE2039Jun21A.html": "72fc0b3dccaba3a92d67d52f480c471f047bd68598c1066916a34a181bbdce1b",
+   "eclipses/elements/SE2041Apr30T.html": "b44c30f155baf3a678025b7db4540b55898fc7a3b600f7704b73db1c504d1ece",
+   "eclipses/elements/SE2041Oct25A.html": "5325f6814d055a336c63df1f543e4cf039cc9fb062326bf83ba92378348a52fc",
+   "eclipses/elements/SE2042Apr20T.html": "03d05ef8aa761cce426aa63ecc503ceb7cdef4c881f64a8043d79a51a4cb9d94",
+   "eclipses/elements/SE2042Oct14A.html": "b31fb54fc6eb8a4f2e9b3ce64a1ed15c329c42c6cf9eb7b3f12c404b1860944a",
+   "eclipses/elements/SE2044Aug23T.html": "11b2267f7a84f518dba1b0152290bd06d73340ec0ca551f5a1542f89474b535f",
+   "eclipses/elements/SE2044Feb28A.html": "11b59442e1f7a57235fead14acf20a708c8562e81104f44b323e78857fb35097",
+   "eclipses/elements/SE2045Aug12T.html": "a5849853602af9f7a35fb58f7b7124e390a769df861b9d9fc8c6cce21859881c",
+   "eclipses/elements/SE2045Feb16A.html": "18fd3dc006b224b6a25e76b8ed48a5ab879b381fdc79e1d303d7aa8d0e8d6c4d",
+   "eclipses/elements/SE2046Aug02T.html": "05170f373ace22ceb966e40eef72400e42408373fa5efe9590845b013816dbb2",
+   "eclipses/elements/SE2046Feb05A.html": "34c991507767f220ff4a988d0f5fbca7d71193675f59b5b4b640b4571464e0cd",
+   "eclipses/elements/SE2048Dec05T.html": "a47b8746acea6938afaa1bdba1f78793ba6765857b1a4cf4bdc6b192eb15a48f",
+   "eclipses/elements/SE2048Jun11A.html": "7216a7ce4c73998a0f4064285519d01699618f371b505c618230da5b46b7b066",
+   "eclipses/elements/SE2049May31A.html": "eee65c4fd963550c0e8c179c540d596450d9107031b7b75f3d4f16a622759f47",
+   "eclipses/elements/SE2049Nov25H.html": "c12525f8af6d3af4dfc72fedc573f12ba54cc8f50eb7ba00aa91dc9c1f767069",
+   "eclipses/elements/SE2050May20H.html": "c587c62611ba3667b2e8c9d519d679e3520ebb848f0d7df49ab706232af13f7b",
+   "eclipses/elements/SE2052Mar30T.html": "331c8efcf19b87dff61865b43e3fb520d7e05cb62a10106acc4f269ed6979f26",
+   "eclipses/elements/SE2052Sep22A.html": "3cc6c39b51b52bbe2f11be13d4c76782ef1ea513836ffab8cb039e552cb75fb3",
+   "eclipses/elements/SE2053Mar20A.html": "d5b5f0cc75b88cdc527a4c39410a07b9729fdbab7ff3f14dc5ad2928db2af3c0",
+   "eclipses/elements/SE2053Sep12T.html": "9eae33ff27522327592789d48bd858953ad2adb83d13e8c0cdb1c1e56c2c4bc5",
+   "eclipses/elements/SE2055Jul24T.html": "eccf29d59e13fe38768bd18ba74033b2bf173752e49ccf5d4a1fa4ba673d5e7f",
+   "eclipses/elements/SE2056Jan16A.html": "3c47e33bd2f75dad3c7d4e838530de2f638d27f06b74d8dd75e0f4864c9912dd",
+   "eclipses/elements/SE2056Jul12A.html": "a5680db6c25c701bb77682c9206a81521f462bc74b2d83872a73be01c3467383",
+   "eclipses/elements/SE2057Dec26T.html": "db29c41e8173b7b955da427c217a61b19826dc739238ff9c224032fbae310f99",
+   "eclipses/elements/SE2057Jan05T.html": "97f79563131b044bcd2a32bebec0a192bbd09b103f4458e38300acd18bbacff0",
+   "eclipses/elements/SE2057Jul01A.html": "cdeff06dc185e3904965f490271568378cadb44031c316ca720d1b314a99a6f2",
+   "eclipses/elements/SE2059May11T.html": "3fc3ad9f0a14d6d337a7d6a450161df3044902ad3b49d729d83baba30816c05a",
+   "eclipses/elements/SE2059Nov05A.html": "68cad830d870de8068ea79bcbdf5e3549bf9df6a28f4e0aa4d31a15e04c7cf27",
+   "eclipses/elements/SE2060Apr30T.html": "91649dc61e3afd7d9249becdf509f0590ee9149377cd4f62a41f6422a8fe58b3",
+   "eclipses/elements/SE2060Oct24A.html": "28681b6cf5d22cb7c06db57a258f72e9ab5eb4b4d334f206cf8108429c32af4d",
+   "eclipses/elements/SE2061Apr20T.html": "beb4212f3d01e7b695fe2c159d0680736e8268230780528abb483e189c48c483",
+   "eclipses/elements/SE2061Oct13A.html": "7cba3fecd32d1dccb6f40ba5087bfda746bb921f505aa133fd8ace8a937b26c5",
+   "eclipses/elements/SE2063Aug24T.html": "0d43650b5f9ab49127ded4c783e09ba8965938f9e33e765d30cb861c86395b42",
+   "eclipses/elements/SE2063Feb28A.html": "1dd231d1090337c4c79fa60a280c23076e932a51cec65f69c05b345d8b019a16",
+   "eclipses/elements/SE2064Aug12T.html": "5c4cf5696fd1829cb47501387bead4360c8d13ccb08a34e560fe1dd0705c14ab",
+   "eclipses/elements/SE2064Feb17A.html": "7243fb79bee12f300a382d4238e76ef488b816515c768e8b212e44d2b837eb01",
+   "eclipses/elements/SE2066Dec17T.html": "fbd6d37c45d1d73286f5c3330c292aa3862aca1e4196eb0af8c8bcef10d9aa02",
+   "eclipses/elements/SE2066Jun22A.html": "72dc631f72248741468f9c77f69af9b320cf435019b76b8551cb45e7350ec5fc",
+   "eclipses/elements/SE2067Dec06H.html": "d20fd5e680f15551f15f18abdff10bf13457fd2eb17a243fe8699c39221217d4",
+   "eclipses/elements/SE2067Jun11A.html": "b23430adef5fc9809e739dcaf3aa6b7e692a99b676e875a86fd2de30727e4b80",
+   "eclipses/elements/SE2068May31T.html": "1419a223e42256ad166db23c5352eec093dabb180e3849b83be495ea3604a188",
+   "eclipses/elements/SE2070Apr11T.html": "30c7880e373c1c88213290066d9c09728f6487f3a688ff020d613a93c256a863",
+   "eclipses/elements/SE2070Oct04A.html": "e87db4615d1661f050ae873e6758e3bc9c839135bbd215cf66bd93d8543b45a5",
+   "eclipses/elements/SE2071Mar31A.html": "ed77d71830f4622034cdd6ba45e040dcfd8d12c3e4cb9710b821234a64dfbb29",
+   "eclipses/elements/SE2071Sep23T.html": "1044aeba8dec9d4dcfc62ad982fa7edb12c4a89308d36140ced91339632e654b",
+   "eclipses/elements/SE2072Sep12T.html": "429aeefe5577d0956a7135c43ea4bd6b841c4c3f926707408d81293d11198961",
+   "eclipses/elements/SE2073Aug03T.html": "80ec2bd0a477474fae9774dd3b7923c193e85bd9fd44f2be43f1a5f3cd979580",
+   "eclipses/elements/SE2074Jan27A.html": "a4cc3cd2900ac88e48fabf53c3c5e2fd85fc9b47a09669665ecfe7e2a5821654",
+   "eclipses/elements/SE2074Jul24A.html": "dae3d75d104ed6db9b851df719efb14fc1a4e8f64f9fd0b3d9eb271c1a5d12ad",
+   "eclipses/elements/SE2075Jan16T.html": "6fbd9c991d85afdef9315aefb88d08ecdbc0c88d29842a87dcc121dc78a3583c",
+   "eclipses/elements/SE2075Jul13A.html": "4f758c5848847ddf9354b08ba1ba5cf9246e3a2cbbc55dc40b4a3f6ed06915e2",
+   "eclipses/elements/SE2076Jan06T.html": "4400100dcdabedf6f3a2967bc30ad66fb4179198c9313ce21a0b084b91f5a4e5",
+   "eclipses/elements/SE2077May22T.html": "6abcfe879477e47617ff912996f79ec2bf9a8d74d0585cac389de34f80634954",
+   "eclipses/elements/SE2077Nov15A.html": "923f5505079e1e174c7f45e2e7626567087fe42a723c536a2594e0195978c9f5",
+   "eclipses/elements/SE2078May11T.html": "ae252630879bf8e45f3514960951e406e473b7ea79c7436cbc3c94b3f087f128",
+   "eclipses/elements/SE2078Nov04A.html": "7a9aa719d751a85dac5070a460de9ab76f9d2cd788bd24cee3dd3528f9602475",
+   "eclipses/elements/SE2079May01T.html": "b5e79c2b037c197ace12a46e1a63244678a3662b459078cd32cfae3d0c2322c7",
+   "eclipses/elements/SE2079Oct24A.html": "4a0b8358270b8f2540c4021df3385cde52e5382d754bacb0717776504e3db7da",
+   "eclipses/elements/SE2081Mar10A.html": "6e552ee39d42a55d3eeb7b2edf79d1eb9638c075eedde798def97d6824daa67d",
+   "eclipses/elements/SE2081Sep03T.html": "89b826f633d89e0d58a79edbdbe9cd4ca4e5dd5c817336a0143ff35855224e8b",
+   "eclipses/elements/SE2082Aug24T.html": "a4534f4c6f727083be02c4dfb488e37070a3aa71526321382eca9d344e26b80f",
+   "eclipses/elements/SE2082Feb27A.html": "1e370fab851e5fe5fa095b124b2178a0ce2b9aa2f5970254fcf280c7c9459fb2",
+   "eclipses/elements/SE2084Dec27T.html": "6ae8758331999af283b39a0d9eecf73117b09e59664133778b214374f0a05aa6",
+   "eclipses/elements/SE2084Jul03A.html": "4469b9452b4e08df74a0491fd3e436ec4882879340d94d617bc499e7c0323faa",
+   "eclipses/elements/SE2085Dec16A.html": "09c9fb74f2d3b5bc04a4df0a667cf578b48bb4a4b96a46fe15a1a32d0698acf1",
+   "eclipses/elements/SE2085Jun22A.html": "2adc8d046c2fdbfd5b20570158e30124630ac17aabcb5b9a845137ddcb948654",
+   "eclipses/elements/SE2086Jun11T.html": "70a618bb8d49a0e613c8ed77dfba28000b200e32e2648ddc5d0f4603ce3ee8c9",
+   "eclipses/elements/SE2088Apr21T.html": "0171c59b97e9ce2c0e5c811c5aebf4b6c028e3efc312fd6c93ce60e01382e68c",
+   "eclipses/elements/SE2088Oct14A.html": "2f4f17cd97372a04ef99a0c457a8f4c9ffa2bcfeae70741946c89ddbffe9a602",
+   "eclipses/elements/SE2089Apr10A.html": "5a3fff12788d64aa9a1404661b7ec90ecab07ccfcecc6f513f95ee086d976f02",
+   "eclipses/elements/SE2089Oct04T.html": "acaf2df425c266a1ab68b34564f10cb48e70b418915ba4705fe9082614d87170",
+   "eclipses/elements/SE2090Sep23T.html": "201d6a03c9b4aeb903ca31910438507051597a7871c6f5acfb3dd4f20a62218a",
+   "eclipses/elements/SE2091Aug15T.html": "d9ede5c6f2f66050b58fecfe223544005bc7f7e2184c4fe98b0f9c4ceaf410c3",
+   "eclipses/elements/SE2092Aug03A.html": "70f53d8249917635311afe4eb5d53b171dc2accb0d8eb3d8fe2b4570cce9f0bf",
+   "eclipses/elements/SE2092Feb07A.html": "eb1b8b0f8160a1e771c239cfae09b553f8f92f3579b39751ea204c55c51c9836",
+   "eclipses/elements/SE2093Jan27T.html": "083f40fc8909d017d7170773db0496254d99581d69f5b27bdfeb54bbf9d6a8ac",
+   "eclipses/elements/SE2093Jul23A.html": "0ff5b9f43e40de7427eb1dbe4956b9d6f9c91733fba05108689e044974ea087b",
+   "eclipses/elements/SE2094Jan16T.html": "9a652b2c4cfa2e3543176b467622e95dd4387dd32a62aa807a6105bdd7d70c51",
+   "eclipses/elements/SE2095Jun02T.html": "788f53e78d338454ba5f7996309528c4e791f87a3789521753de36fb6db64d60",
+   "eclipses/elements/SE2095Nov27A.html": "c6fb497b5a662241a4644bf9cae388a28eacb00ab9319ca9280ac25db30cc15f",
+   "eclipses/elements/SE2096May22T.html": "f46ffe864d9400053e0d00e0edcaa5e9ff0c2672f25e478263d1e066d30c1e51",
+   "eclipses/elements/SE2096Nov15A.html": "2c18a0999411d70c735cfeb192499665139555fae16cfd7fa60e17b6b43f35c8",
+   "eclipses/elements/SE2097May11T.html": "a7127cc33e2a515591d8bc86d09b1f9eb2f6fed2f1349f2d247d6c6cfbecddc8",
+   "eclipses/elements/SE2097Nov04A.html": "e77252e22b56aafa22e733301f604ef7e580b4b2ad4c1cbb2ed667d0926039f0",
+   "eclipses/elements/SE2099Mar21A.html": "e4eab2985914b6d66af78ab3608611bc865b3add7d66accf9dde8a25ff553f89",
+   "eclipses/elements/SE2099Sep14T.html": "11faa5b3f53cfa25ef49809549d464d6ac1cd952cb4c7057d1c0603901c679c3",
+   "eclipses/elements/SE2100Mar10A.html": "188227c072cd41941d2b805397f11792c44dbfc71d0d0b25ed0e88d066cead79",
+   "eclipses/elements/SE2100Sep04T.html": "cfa9438a0635729d014d8bf0f37aafa0f93274eccde76d5f135b3912066f4546"
   },
   "indicators": []
  },
@@ -3378,6 +3683,188 @@
   },
   "indicators": []
  },
+ "gebco": {
+  "name": "GEBCO",
+  "dataset": "GEBCO_2026 Type Identifier (TID) grid, 15 arc-seconds",
+  "url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+  "license": "Public domain",
+  "licenseUrl": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
+  "attribution": "GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. NERC EDS British Oceanographic Data Centre NOC. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+  "files": [
+   "gebco/gebco_2026_tid_geotiff.zip"
+  ],
+  "method": "The codes of the grid are joined in four classes: 11, 15, 16 and 17 as mapped by sonar (or by laser and light in shallow water); 10, 12, 13 and 14 as single soundings; 42, 43 and 70 to 72 as charts and older grids; the others as not measured. A square of the world map is shown as measured when a third of the squares of the grid inside it are. The share of the whole sea floor weighs each square of the grid by its area.",
+  "limits": "The grid holds only the surveys that were given to GEBCO: navies and companies have measured more. Not for navigation. WorldShift is not endorsed by GEBCO, the IHO or the IOC.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "gebco/gebco_2026_tid_geotiff.zip": "90720c74c0702fd8763d8eb8a23b1c0c6c024c38fef93742bbccafddba2f307d"
+  },
+  "indicators": []
+ },
+ "landsat": {
+  "name": "U.S. Geological Survey (Landsat)",
+  "dataset": "Landsat Collection 2 Level-2 (Landsat 5, 8 and 9), pictures of 26 places from 1985 to 2025",
+  "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+  "license": "Public domain (U.S. Government work)",
+  "licenseUrl": "https://www.usgs.gov/emergency-operations-portal/data-policy",
+  "attribution": "Landsat images courtesy of the U.S. Geological Survey, put together by Microsoft’s Planetary Computer.",
+  "files": [
+   "landsat/*.png"
+  ],
+  "method": "For each place and year, the least cloudy scenes of the dry months, laid side by side in natural colours. A year without a clear scene takes one of the two years on either side. The contrast is spread in the same way for all the pictures of a place.",
+  "limits": "The pictures of one place may come from different months, so wet and dry seasons can add to the change. Edges between scenes of different days are visible. Landsat 7 is left out: too bright over deserts, and striped since 2003.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {},
+  "indicators": []
+ },
+ "gsw": {
+  "name": "European Commission, Joint Research Centre (Global Surface Water)",
+  "dataset": "Global Surface Water 1984–2024 (version 1.5): transitions of surface water, from the Landsat satellites",
+  "url": "https://global-surface-water.appspot.com/",
+  "license": "Copernicus free, full and open data",
+  "licenseUrl": "https://global-surface-water.appspot.com/download",
+  "attribution": "Source: EC JRC/Google. Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. S. (2016), High-resolution mapping of global surface water and its long-term changes, Nature 540, 418–422, doi:10.1038/nature20584.",
+  "files": [
+   "gsw/8/*.png"
+  ],
+  "method": "Read from the map tiles of level 8, one point about every 600 m at the equator. New water joins new permanent water and seasonal water that became permanent; lost water joins lost permanent water and permanent water that became seasonal. The sea is left out, by the coasts of Natural Earth. On the map of the world a change is shown when it takes 4% of a square, so that small ones can be seen. The areas of a country add up the ground each point stands for.",
+  "limits": "Water under trees, narrow rivers and ponds of less than 30 m are missed, and in the first years some regions were seldom photographed. Areas counted on points every 600 m are rough for small countries.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {},
+  "indicators": []
+ },
+ "aquifers": {
+  "name": "Jasechko et al. (2024)",
+  "dataset": "Rapid groundwater decline and some cases of recovery in aquifers globally: trends in 1,693 aquifer systems, 2000 to 2022",
+  "url": "https://doi.org/10.5281/zenodo.10003697",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Jasechko, S. et al. (2024), Rapid groundwater decline and some cases of recovery in aquifers globally, Nature 625, 715–721, doi:10.1038/s41586-023-06879-8. Data: Zenodo, doi:10.5281/zenodo.10003697.",
+  "files": [
+   "groundwater/aq.zip",
+   "groundwater/tables.zip"
+  ],
+  "method": "The outline of each aquifer system takes the colour of the median trend of the depth to water in its wells (Theil-Sen slope of the yearly values, wells watched for at least eight years between 2000 and 2022). The list of the fastest falling keeps systems of 1,000 km² or more with 20 wells or more.",
+  "limits": "Only aquifers with published records of wells, in about 40 countries: most of Africa, South America and South-east Asia has none. Wells of one aquifer can move in different ways, and some systems have few of them.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "groundwater/aq.zip": "780e52ee37c81396d582d6d2e516a839d512043215cea120928225ca889edcc4",
+   "groundwater/tables.zip": "925443016dca53999bf05acdaa0a7a2a4921b5fc2c157017016f1da8d18f394b"
+  },
+  "indicators": []
+ },
+ "vicwur": {
+  "name": "Wageningen University (VIC-WUR and MODFLOW 6)",
+  "dataset": "Global hydrological simulation results from VIC-WUR v3.0 coupled to MODFLOW 6 at 5 arcmin: water table depth and groundwater recharge, 1980 to 2009",
+  "url": "https://doi.org/10.5281/zenodo.25301102",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Global hydrological simulation results from VIC-WUR v3.0 coupled to MODFLOW 6 at 5 arcmin resolution (2026), Zenodo, doi:10.5281/zenodo.25301102.",
+  "files": [
+   "groundwater/water_table_depth.nc",
+   "groundwater/recharge.nc"
+  ],
+  "method": "Long-term means of the depth of the water table below the ground and of the water that reaches it in a year. The figure of a country is the mean of its land, each square weighted by its area.",
+  "limits": "A model without wells and pumping, in squares of about 9 km: a well may find water higher or deeper, above all in mountains and where much is pumped.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "groundwater/water_table_depth.nc": "d1b5fed4d47b458fa502b6ad9cdb9f0334a9da15cb907c2ed827e496078fc7fb",
+   "groundwater/recharge.nc": "3137bc4763173bdb6d55a31c65dc0b0d975c381e3bb578f813379a51e30ad26e"
+  },
+  "indicators": []
+ },
+ "meip": {
+  "name": "OECD and United Nations Statistics Division (MEIP)",
+  "dataset": "Multinational Enterprise Information Platform: Global Register and MNE Indicators of the 500 largest multinational enterprises, 31 December 2024",
+  "url": "https://unstats.un.org/unsd/business-stat/mne-platform/",
+  "license": "Free to use with acknowledgment",
+  "licenseUrl": "https://www.oecd.org/en/about/terms-conditions.html",
+  "attribution": "OECD-UNSD Multinational Enterprise Information Platform (database), https://unstats.un.org/unsd/business-stat/mne-platform/.",
+  "files": [
+   "mne/OECD_UNSD_MEIP_Global-Register_2024.xlsx",
+   "mne/OECD_UNSD_MEIP_MNE-Indicators_2024.xlsx",
+   "gleif/lei2.zip"
+  ],
+  "method": "The country, sector, revenue, profit and employees as published; subsidiaries counted by the country they are registered in. The city of the headquarters comes from the address in the Global LEI Index of GLEIF (CC0 1.0), put on the map with GeoNames; where that address is missing or belongs to an agent, WorldShift wrote the city down.",
+  "limits": "The register chose the 500 mostly by their value on the stock market, so large private and state companies are missing. Subsidiaries are those found in open registers, more complete in some countries than in others.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {
+   "mne/OECD_UNSD_MEIP_Global-Register_2024.xlsx": "5b37e47c2cf942e2c86f4eb0400bf25fa2c4952b59d92f8aa9be82e197d7dd29",
+   "mne/OECD_UNSD_MEIP_MNE-Indicators_2024.xlsx": "1d15adcb59daaf0a096c884d8887af8900e12e9680529732294d5260a0352246",
+   "gleif/lei2.zip": "e7346d9641f7c376514df22d20b8f60412afa2d46968e9ad12264afe8f0f91f8"
+  },
+  "indicators": []
+ },
+ "bourses": {
+  "name": "exchange_calendars (Gerry Manoim and contributors)",
+  "dataset": "Opening hours and holidays of stock exchanges, version 4.13.4",
+  "url": "https://github.com/gerrymanoim/exchange_calendars",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "attribution": "exchange_calendars, © Gerry Manoim and contributors, Apache License 2.0.",
+  "files": [],
+  "method": "The usual hours of the main session of each exchange, the working days it is closed and those it closes early, worked out for this year and the next.",
+  "limits": "Only exchanges the library covers. Holidays that a government announces late, midday pauses of a few exchanges and sudden closures can be missing.",
+  "version": "2026-12-23",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-23",
+  "checksums": {},
+  "indicators": []
+ },
+ "gami": {
+  "name": "GFZ (GAMI)",
+  "dataset": "Global Age Mapping Integration (GAMI) version 2.1 (2.0 for the north-east of Brazil): shares of forest age classes in 2010 and 2020, 0.1°",
+  "url": "https://doi.org/10.5880/GFZ.1.4.2023.006",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Besnard, S. et al. (2024). Global Age Mapping Integration (GAMI). V. 2.1 and 2.0. GFZ Data Services. https://doi.org/10.5880/GFZ.1.4.2023.006",
+  "files": [
+   "gami/GAMIv2-1_2010-2020_class_fraction_0deg10.nc",
+   "gami/GAMIv2-0_2010-2020_class_fraction_0deg10.nc"
+  ],
+  "method": "The mean of the 20 runs of the model. Each square shows the age half of its forest is older than, in nine classes joined from GAMI’s twelve; squares with little wood in NASA’s MODIS land cover are left blank. The figures of a country weigh each square by its wooded area.",
+  "limits": "An estimate from forest inventories, biomass and climate maps and satellite records of tree loss, uncertain where few forests were measured, above all in the tropics; ages of old forests are the least certain. Version 2.1 was published without data between 0 and 10° S and 40 and 50° W (the north-east of Brazil), so that block comes from version 2.0, which gives the same class as 2.1 to about nine squares in ten of the land around it.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "gami/GAMIv2-1_2010-2020_class_fraction_0deg10.nc": "f2d31bd32cd7a337653bd2cc69271865e97bcfa7de03f8d0644e26b16b37a74b",
+   "gami/GAMIv2-0_2010-2020_class_fraction_0deg10.nc": "1cd1d0f34260a64214486703467ff23b2757521a36b302a33dd8424ea1b83880"
+  },
+  "indicators": []
+ },
+ "ucdp": {
+  "name": "Uppsala Conflict Data Program (UCDP)",
+  "dataset": "UCDP Georeferenced Event Dataset (GED) Global version 26.1, 1989–2025",
+  "url": "https://ucdp.uu.se/downloads/",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Sundberg, R. and Melander, E. (2013). Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4). UCDP GED Global version 26.1, Uppsala University.",
+  "files": [
+   "ucdp/ged261-csv.zip"
+  ],
+  "method": "UCDP’s best estimate of the deaths of each event, added up by year in squares of a quarter of a degree for each kind of violence, each drawn where most of its deaths were. Events known only by country, or at sea, count in the figures of the country and have no dot. Under names UCDP keeps from the past (Yugoslavia, the Soviet Union) the place decides the country of today.",
+  "limits": "Only violence by states or organised groups that killed at least 25 people in some year; deaths from hunger, disease and crime are left out, and events without reliable reports are missing. Estimates are cautious and revised every year.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "ucdp/ged261-csv.zip": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667"
+  },
+  "indicators": []
+ },
  "etopo": {
   "name": "NOAA NCEI",
   "dataset": "ETOPO 2022 Global Relief Model, 30 arc-second surface elevation",
@@ -3390,7 +3877,7 @@
    "naturalearth/ne_10m_land.geojson",
    "naturalearth/ne_10m_minor_islands.geojson"
   ],
-  "method": "Land is Natural Earth’s finest coastline and every square above 0 m. For each level the squares joined to the ocean through ground no higher than it are found; country figures are shares of their land’s area.",
+  "method": "Land is Natural Earth’s finest coastline and every square above 0 m. For each level the squares joined to the ocean through ground no higher than it are found; country figures are shares of their land’s area. The depth of the sea on squares of half a degree sets the speed of a tsunami.",
   "limits": "A grid of about 900 m with heights uncertain by metres on many coasts; no sea defences, tides or land movement.",
   "version": "2026-12-05",
   "versionKind": "retrieved",
@@ -3399,6 +3886,146 @@
    "etopo/surface30s.tif": "8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2",
    "naturalearth/ne_10m_land.geojson": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
    "naturalearth/ne_10m_minor_islands.geojson": "8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f"
+  },
+  "indicators": []
+ },
+ "got": {
+  "name": "NASA Goddard Space Flight Center",
+  "dataset": "GOT5.5 global ocean tide model",
+  "url": "https://earth.gsfc.nasa.gov/geo/data/ocean-tide-models",
+  "license": "Public domain (U.S. Government work)",
+  "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "attribution": "R. D. Ray, NASA Goddard Space Flight Center: GOT5.5. See Schrama and Ray (1994), Ray (1999) and Ray (2013), Journal of Geophysical Research 118, 4570–4584.",
+  "files": [
+   "got/GOT5.5.tar.gz"
+  ],
+  "method": "The range is twice the sum of the two main waves that come twice a day (M2 and S2) or, where larger, of the two that come once a day (K1 and O1). The height at an hour adds up seven waves (M2, S2, N2, K2, K1, O1, P1), averaged over squares of 1 degree, with the angles of the Moon and the Sun at that hour. Compared with the predictions of NOAA for six stations: 4 to 5 cm off in the open ocean.",
+  "limits": "Made from satellite measurements for the open sea: less exact near the coast and in narrow bays, with no wind, air pressure or rivers. Not for navigation.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "got/GOT5.5.tar.gz": "4377544bcf0a8a56d93bc44f06ed71767012b29ef0ff96c5dc1cab373f2cc64a"
+  },
+  "indicators": []
+ },
+ "kp": {
+  "name": "GFZ Helmholtz Centre for Geosciences",
+  "dataset": "Geomagnetic Kp index since 1932",
+  "url": "https://kp.gfz.de/en/data",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. and Morschhauser, A. (2021). The geomagnetic Kp index and derived indices of geomagnetic activity. Space Weather 19, e2020SW002641. Data: https://doi.org/10.5880/Kp.0001",
+  "files": [
+   "kp/Kp_ap_since_1932.txt"
+  ],
+  "method": "The largest of the eight Kp values of each day in Universal Time. The magnetic latitude the aurora reaches for each Kp is that given by the Space Weather Prediction Center of NOAA.",
+  "limits": "Kp sums up the whole planet every three hours: it says how far the aurora could reach, not where it was seen. The newest values are provisional.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "kp/Kp_ap_since_1932.txt": "5e34d5650944fcd4692c1bbff29b2b77b181bccfe16c588caa0bed6c7db4ce67"
+  },
+  "indicators": []
+ },
+ "igrf": {
+  "name": "International Association of Geomagnetism and Aeronomy",
+  "dataset": "International Geomagnetic Reference Field, 14th generation",
+  "url": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+  "license": "Public domain (U.S. Government work)",
+  "licenseUrl": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+  "attribution": "IGRF-14, International Association of Geomagnetism and Aeronomy, distributed by NOAA NCEI.",
+  "files": [
+   "kp/igrf14.txt"
+  ],
+  "method": "The line of the magnetic field that passes over each place is followed to its highest point, which gives the magnetic latitude of the place (apex latitude).",
+  "limits": "The field of 2020 is used for every year, though the magnetic poles have moved since 1932.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "kp/igrf14.txt": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c"
+  },
+  "indicators": []
+ },
+ "ncep": {
+  "name": "NOAA Physical Sciences Laboratory",
+  "dataset": "NCEP/NCAR Reanalysis: long-term monthly means of the wind near the surface, 1991 to 2020",
+  "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+  "license": "Public domain (U.S. Government work)",
+  "licenseUrl": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+  "attribution": "NCEP/NCAR Reanalysis data provided by the NOAA Physical Sciences Laboratory, Boulder, Colorado, USA. Kalnay et al. (1996), Bulletin of the American Meteorological Society 77, 437–470.",
+  "files": [
+   "ncep/*.nc"
+  ],
+  "method": "The lines that run over the wind map follow the mean direction and speed of the wind in each month of the year, on squares of 3.75 degrees.",
+  "limits": "A mean of thirty years on a coarse grid: the wind of a given day can blow the other way.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "ncep/uwnd.nc": "45b9eadc8181b29cb9ebcbcc21503867bc69ec1272ac925d9dcf7f3b1cc18875",
+   "ncep/vwnd.nc": "78130fd7e5c6f5dcec0ce0009d93639afd9645d77ace60d14c13581ac763fd0b"
+  },
+  "indicators": []
+ },
+ "unmigration": {
+  "name": "UN DESA Population Division",
+  "dataset": "International Migrant Stock 2024, by destination and origin",
+  "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+  "license": "CC BY 3.0 IGO",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "attribution": "United Nations Department of Economic and Social Affairs, Population Division (2024). International Migrant Stock 2024, CC BY 3.0 IGO, in the copy kept by DataHub (https://datahub.io/core/international-migrant-stock).",
+  "files": [
+   "migration/destination-origin.csv"
+  ],
+  "method": "People living in each country by the country they were born in (or are citizens of, where birth is not recorded), both sexes, in eight years from 1990 to 2024. The sixty largest pairs of each country are kept.",
+  "limits": "Estimates from censuses and registers of different years; people without papers are often missed, and origins that are not known are left out of the pairs.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "migration/destination-origin.csv": "44e8298e7ba2ddc78dbcc5c18d14577e61e4172e1d9996d44cd66eeb0369bbea"
+  },
+  "indicators": []
+ },
+ "movebank": {
+  "name": "Movebank Data Repository, Max Planck Institute of Animal Behavior",
+  "dataset": "Published tracking studies of migrating animals",
+  "url": "https://www.movebank.org/cms/movebank-content/data-repository",
+  "license": "CC0 1.0 and CC BY 4.0, by study",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Tracking data published in the Movebank Data Repository by the researchers named beside each species, with the address of each study.",
+  "files": [
+   "movebank/*"
+  ],
+  "method": "For each species the animals followed for the longest and farthest are kept, for at most a year, with one position a day where the line needs it. Positions the researchers marked as wrong, or that would need an impossible speed, are left out.",
+  "limits": "A few animals of each species, from the places where researchers caught them: other populations of the same species take other ways, and most species of the world are not here.",
+  "version": "2026-12-22",
+  "versionKind": "retrieved",
+  "retrieved": "2026-12-22",
+  "checksums": {
+   "movebank/aae5d565/data.csv": "0276064b28cc544cdcc1024efb1fdd83f9463ddbd5f5cbb78ca6712495090738",
+   "movebank/a09b1cb2/data.csv": "a6c25b8f50cfe50bc43392b904ba38686b6fa239d7e3ad3d9806c9b095b349e9",
+   "movebank/ecb87f98/data.csv": "2618622adfc694168c1cf303b2b87096ba5c6564108c698345d43e6d563ca195",
+   "movebank/30ef281e/data.csv": "0955547cadbf05fae5a794e80a85be673bf7cd06335db6ae4d5eeae69f0c48e5",
+   "movebank/2a02b4e5/data.csv": "1024280573c3c893d17bbb7e81b848d639b9a75ff8c3f6498e8bdb353d96e589",
+   "movebank/4cf33db8/data.csv": "30c0a99f6dd3a563d6b01a4cb46c75174098bd4b30710f9e7b2a37ca7ccdc579",
+   "movebank/10bb3544/data.csv": "9447769cc1e619a9173328ab40f9f6d27593e7334b8dcd877611a3c3c4ecfee8",
+   "movebank/9524d3fd/data.csv": "56c5aac1f3d7814272eec2e5f05f4968be5719863fafbb263a28309405727764",
+   "movebank/8af14825/data.csv": "7f56421c3be0804fe7e2a5c96cc5f1b0358f01b38f4e970ccbbeb31581060e35",
+   "movebank/fd78ade4/data.csv": "c13d5f247a6cb8e9710c7c76900b0401cc50977cb2f45b054d2cd0415a00d123",
+   "movebank/f1c94b5d/data.csv": "d3c62a8433ed9507fb336cc3fd7de11c9c767f53b2c79670dedb1db6053454e4",
+   "movebank/1ade25a8/data.csv": "f66faffe8b23182b42f12dec5c6d77323568a0c3478c240d7f4524bcd64839c4",
+   "movebank/b95550e7/data.csv": "e04804076717c910cfdd184504772cb4ee78c6963b32f072600d41a68dd05b44",
+   "movebank/874dbf6c/data.csv": "5caaa0b1157ae82877ed9470d8099d0546455e5be23b012d58e08825868568d6",
+   "movebank/ddc6ed49/data.csv": "91f4a8a568da772e8259cfeb4fd3fca220d02aa7b3aedbbb1f6a5bd7f54ab634",
+   "movebank/babef7e6/data.csv": "e0590ed9aa07cb684b5c083de998b7e3e8cde725d53c83a113637d61e9669690",
+   "movebank/b7853a1e/data.csv": "43178b0d2313a44d90dbe519d3ef767e5fd65b7a233c8532d42156e7fb53e5a6",
+   "movebank/7fb8ee56/data.csv": "3c7236646e7911f6ae296a74e869296535afa2dce683ac302cc3f410d0ec497d",
+   "movebank/df53968d/data.csv": "b6362aa4bbfd6362ea47bb8da5898abb4994f1411ca8aa9e504d3191f0413526",
+   "movebank/9500806c/data.csv": "cae89ef8618157097c905527184dbc05fe443c4c898e6f5f9439fbbcca9a7d01"
   },
   "indicators": []
  },
@@ -3625,7 +4252,7 @@
   "files": [
    "currents/annual.csv"
   ],
-  "method": "Lines drawn by following the mean current from places spread over the ocean, kept about 100 km apart; each takes the colour of its mean speed.",
+  "method": "Lines drawn by following the mean current from places spread over the ocean, kept about 100 km apart; each takes the colour of its mean speed. The moving lines and the bottles follow the same currents averaged over squares of one degree.",
   "limits": "Averages over many years of buoys at 15 m depth: eddies and seasons are smoothed away, and few buoys cross some waters.",
   "version": "2026-12-05",
   "versionKind": "retrieved",
@@ -3794,24 +4421,20 @@
   },
   "indicators": []
  },
- "wikiblood": {
-  "name": "Wikipedia",
-  "dataset": "Blood type distribution by country",
-  "url": "https://en.wikipedia.org/wiki/Blood_type_distribution_by_country",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "Wikipedia contributors, “Blood type distribution by country”, which cites the study behind each row.",
-  "files": [
-   "wikitables/Blood_type_distribution_by_country.json"
-  ],
-  "method": "Rows whose eight shares add up to about 100%; the most common type and the shares of each group worked out from them.",
-  "limits": "Studies of very different years and sizes, often of donors rather than the whole population; some rows are marked as unverified in the article.",
-  "version": "2026-12-05",
+ "bloodgroups": {
+  "name": "Blood services and published studies",
+  "dataset": "Blood groups (ABO and Rh) by country",
+  "url": "https://github.com/luizbizzio/worldshift/blob/main/data/curated/blood-types.json",
+  "license": "Facts compiled by WorldShift",
+  "licenseUrl": "https://github.com/luizbizzio/worldshift/blob/main/data/curated/blood-types.json",
+  "attribution": "Compiled from the blood service or the published study of each country, linked on the page of the country and in data/curated/blood-types.json.",
+  "files": [],
+  "method": "Shares of the groups O, A, B and AB and of Rh-negative blood, each read in the source linked. The most common type is the largest group with the positive sign, as Rh-negative blood is a minority everywhere.",
+  "limits": "Countries without a source that could be read have no data. The figures are of different years, often of donors rather than of the whole population, and some come from one city, named on the page of the country.",
+  "version": null,
   "versionKind": "retrieved",
-  "retrieved": "2026-12-05",
-  "checksums": {
-   "wikitables/Blood_type_distribution_by_country.json": "12c098932023ae43d82605462d6550d5aefbd0ac39a8048ae373cf8adcf1d59b"
-  },
+  "retrieved": null,
+  "checksums": {},
   "indicators": [
    "blood_o",
    "blood_a",
@@ -5336,7 +5959,7 @@
    "planets/venus-radar-sharp/*"
   ],
   "method": "The tiles of the third and fourth levels, joined into pictures of 4096 by 2048 and 8192 by 4096.",
-  "limits": "A radar picture, not a photograph: bright places are rough ground, not light-coloured ones. Some strips were not seen.",
+  "limits": "A radar picture, not a photograph: bright places are rough ground, not light-coloured ones. Strips the radar did not see are painted a flat grey.",
   "version": "2026-12-21",
   "versionKind": "retrieved",
   "retrieved": "2026-12-21",

@@ -1,0 +1,120 @@
+/* What moves over a map (src/js/moving): the canvas that follows it, the picture of the Sun, the line of towers. */
+/* countries resized by a figure (src/js/views/resized.js) */
+.map-bent .map-svg > :is(.countries, .bg, .markers, .graticule, .dt, .locator), .map-bent :is(.map-scale, .detail-btn, .map-details, .map-here) { display: none !important; }
+.map-bent .map-svg .bend .countries path { transition: none; }
+.bend-words text { fill: #fff; stroke: rgba(8, 14, 22, .82); stroke-width: .16em; paint-order: stroke; stroke-linejoin: round; pointer-events: none; font-family: inherit; }
+.map-stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ml-still { cursor: default; }
+.ml-still:hover { border-color: var(--line-2); }
+.ml-run-ic { display: inline-flex; width: 14px; height: 14px; }
+.ml-run-ic svg { width: 14px; height: 14px; }
+.ml-run.off span { text-decoration: none; }
+.mv-run .mv-range { flex: 1 1 110px; }
+.map-day.map-bottles .map-svg, .map-aim :is(.map-svg, canvas) { cursor: crosshair; }
+.st-aim { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.st-aim span { display: inline-flex; }
+.st-aim svg { width: 15px; height: 15px; }
+.has-hud .map-hud .st-aim[aria-pressed="true"] { border-color: var(--pa); color: var(--text); }
+/* where the window is narrow the button that compares two years keeps its picture alone, so that the choices stay in one row */
+@media (min-width: 901px) and (max-width: 1300px) { .has-hud .map-hud .st-both span + span { display: none; } }
+.ml-city { width: 220px; }
+.has-hud .map-hud .ml-city { flex: none; width: 220px; }
+@media (max-width: 1300px) { .has-hud .map-hud .ml-city { width: 180px; } }
+
+/* a small picture over the map, at its lower left corner, over the scale: the Sun of an eclipse, the tide of a place */
+.st-side { position: absolute; left: 10px; bottom: 42px; z-index: 2; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; width: 306px; max-width: calc(100% - 20px); padding: 10px; border: 1px solid var(--line-3); border-radius: 8px; background: rgba(13, 17, 23, .94); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.st-side[hidden] { display: none; }
+.st-disc { flex: none; width: 96px; height: 96px; border-radius: 6px; }
+.st-said { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.4; }
+.st-said p { margin: 2px 0 0; }
+.st-said dl { margin: 6px 0; }
+.st-said dl > div { display: flex; justify-content: space-between; gap: 8px; }
+.st-said dt { color: var(--muted); }
+.st-said dd { margin: 0; font-variant-numeric: tabular-nums; }
+.st-place { font-size: 14.5px; }
+.st-now { color: var(--text-2); }
+.st-sum { font-weight: 600; }
+.st-side.st-tide { flex-direction: column; gap: 6px; align-items: stretch; }
+:is(.map-tide, .map-wavefront) .map-svg .bg path { fill: #243040; }
+.map-growth .map-svg .dt-places { display: none; } /* the cities of this map have names of their own */
+.st-close { position: absolute; top: 6px; inset-inline-end: 6px; z-index: 1; }
+.st-curve { display: block; width: 100%; height: 110px; }
+/* on a phone the map is short: the picture stands under it */
+@media (max-width: 640px) {
+  .mx:not(.mx-full) .st-side { position: relative; left: 0; bottom: auto; width: auto; max-width: none; margin: 56px 16px 0; box-shadow: none; }
+  .mx.mx-full .st-side { width: 300px; padding: 8px; }
+  .mx.mx-full .st-disc { width: 84px; height: 84px; }
+}
+.mx.mx-bare .st-side { display: none; }
+
+/* buildings side by side, in the frame of a map */
+.st-towers { background: linear-gradient(#0d1522, #16243a); touch-action: auto; }
+.st-strip { position: absolute; inset: 0; direction: ltr; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; scrollbar-width: thin; cursor: grab; border-radius: inherit; }
+.st-strip:active { cursor: grabbing; }
+.st-scale { position: absolute; left: 0; top: 0; pointer-events: none; }
+.st-scale text { fill: var(--muted); font-size: 11px; paint-order: stroke; stroke: #101a2a; stroke-width: 3px; }
+.st-find { width: 200px; }
+.has-hud .map-hud .st-find { flex: none; width: 200px; }
+.st-find .input { width: 100%; min-width: 0; }
+@media (max-width: 1300px) { .has-hud .map-hud .st-find { width: 160px; } }
+/* a phone is too narrow for the shape of the world */
+@media (max-width: 640px) { .mx:not(.mx-full) .map-wrap.st-frame .map { aspect-ratio: auto; height: clamp(340px, 60vh, 560px); } }
+.st-svg { display: block; max-width: none; }
+.st-copy { position: absolute; visibility: hidden; pointer-events: none; }
+.st-grid line { stroke: rgba(255, 255, 255, .09); }
+.st-grid .st-ground { stroke: #7d8aa0; stroke-width: 2; }
+.st-grid text { fill: var(--muted); font-size: 11px; }
+.st-tower text { text-anchor: middle; fill: var(--text); }
+.st-tower .st-h { font-size: 12px; font-weight: 700; }
+.st-tower .st-when { fill: var(--muted); }
+.st-tower .st-hole { fill: #121d30; }
+.st-tower .st-hole.soft { fill: #f4f1e4; stroke: #1b7a4b; stroke-width: 3px; }
+.st-tower .st-line { fill: none; stroke: rgba(8, 14, 22, .55); stroke-width: 1.2px; }
+.st-tower:hover .st-body, .st-tower:focus-visible .st-body { filter: brightness(1.18); }
+.st-tower.st-found .st-body { filter: brightness(1.25); }
+.st-tower.st-found .st-body, .st-tower.st-found .st-floors { stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.st-tower.st-found .st-name { font-weight: 700; }
+.st-tower:focus { outline: none; }
+.st-tower:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
+
+/* the ten largest cities, a bar each, sliding past one another */
+.st-side.st-firm { width: 236px; }
+.st-firm .st-place { padding-right: 34px; }
+.st-legal { display: block; font-size: 11px; overflow-wrap: anywhere; }
+.st-firm p { margin: 0; }
+.st-firm dl { margin: 0; }
+.st-firm dl div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.st-firm dd { margin: 0; font-weight: 600; text-align: right; }
+.st-side.st-race { display: block; width: 268px; height: 230px; padding: 10px; }
+.st-bar { position: absolute; left: 10px; right: 10px; top: 10px; height: 19px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px; font-size: 12px; line-height: 19px; transition: transform .35s; }
+.st-bar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--c); opacity: .42; }
+.st-bar-n { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-bar b { position: relative; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .mx:not(.mx-full) .st-side.st-race { width: auto; } .mx.mx-full .st-side.st-race { display: none; } }
+@media (prefers-reduced-motion: reduce) { .st-bar { transition: none; } }
+
+/* the wheel of migration */
+.st-wheel .st-svg { position: absolute; inset-inline: 0; bottom: 0; }
+.st-tie { transition: opacity .15s; stroke: rgba(8, 14, 22, .55); stroke-width: .7px; }
+.st-rim { cursor: pointer; transition: opacity .15s; }
+.st-rim:focus { outline: none; }
+.st-rim:focus-visible { stroke: #fff; stroke-width: 2px; }
+.st-lead { fill: none; stroke: rgba(255, 255, 255, .22); }
+.st-wheel text { font-weight: 600; cursor: pointer; }
+@media (max-width: 640px) { .mx:not(.mx-full) .map-wrap.st-frame .map.st-wheel { height: 102vw; } }
+
+/* places over the years, in satellite pictures laid on the map: the handle of the edge between two of them */
+.st-edge { position: absolute; z-index: 1; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: #fff; color: #10161e; display: grid; place-items: center; font-size: 19px; cursor: ew-resize; touch-action: none; box-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.st-edge[hidden] { display: none; }
+.st-edge::after { content: "↔"; }
+.st-edge:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
+.ml-zones .st-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; }
+.st-story { margin-top: 12px; }
+.st-story:not(:has(h2)) { margin: 0; }
+.st-story h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 4px 0 6px; font-size: 20px; }
+.st-story p { margin: 0 0 6px; max-width: 80ch; }
+.st-where { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; font: 500 13.5px var(--font, inherit); color: var(--muted); }
+.mx .mapview > .st-story { order: 3; }
+.st-tower .st-place { font-size: 12px; font-weight: 700; fill: var(--muted); font-variant-numeric: tabular-nums; }
+/* where every country is dark, so are the lands of the map that are no country of the data */
+.map-day:is(.map-bottles, .map-shadow, .map-tide, .map-wavefront) .map-svg .bg path { fill: #243040; }

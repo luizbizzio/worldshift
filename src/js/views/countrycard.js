@@ -78,7 +78,7 @@ export function countryFocus(host, map, summary, initial, { still = false } = {}
     draw();
     card.scrollTop = 0;
     // a still map keeps its view: what it shows about the country may lie far from it
-    const f = still ? null : frameOf(id);
+    const f = still || map.el.classList.contains('map-bent') ? null : frameOf(id);
     if (f) map.zoomTo(besideCard(f), instant, 0);
     if (!instant && matchMedia('(max-width: 900px)').matches) card.scrollIntoView({ block: 'nearest' });
   }

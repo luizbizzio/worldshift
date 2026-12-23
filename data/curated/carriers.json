@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "note": "Ships in commission with a full-length flight deck: aircraft carriers, helicopter carriers and amphibious assault ships. Ships on trials, being built or in reserve, and merchant ships turned into drone carriers, are not counted. Read by hand in the page of each navy or government, or in the press linked where there is none; review every year.",
+  "countries": [
+    { "id": "AU", "ships": ["Canberra", "Adelaide"], "url": "https://seapower.navy.gov.au/fleet/vessels/amphibious-vessels" },
+    { "id": "BR", "ships": ["Atlântico"], "url": "https://marinha.mil.br/porta-helicopteros-multiproposito" },
+    { "id": "CN", "ships": ["Liaoning", "Shandong", "Fujian", "Hainan", "Guangxi", "Anhui", "Hubei"], "url": "https://www.navalnews.com/naval-news/2026/01/reviewing-the-chinese-navy-in-2025-part-i-the-surface-fleet/" },
+    { "id": "EG", "ships": ["Gamal Abdel Nasser", "Anwar El Sadat"], "url": "https://www.naval-group.com/en/presse/naval-group-and-egyptian-navy-are-extending-their-collaboration-service-support-fleet" },
+    { "id": "ES", "ships": ["Juan Carlos I"], "url": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquessuperficie/prefLang-es/02lhd-juan-carlos-i--03lhd-juan-carlos-i-l-61" },
+    { "id": "FR", "ships": ["Charles de Gaulle", "Mistral", "Tonnerre", "Dixmude"], "url": "https://www.defense.gouv.fr/sites/default/files/marine/Liste%20navires%20Marine%20nationale.pdf" },
+    { "id": "GB", "ships": ["Queen Elizabeth", "Prince of Wales"], "url": "https://www.royalnavy.mod.uk/equipment/ships/queen-elizabeth-class" },
+    { "id": "ID", "ships": ["ex-Giuseppe Garibaldi"], "url": "https://maritime-executive.com/article/indonesia-takes-delivery-of-a-free-aircraft-carrier" },
+    { "id": "IN", "ships": ["Vikramaditya", "Vikrant"], "url": "https://www.pib.gov.in/FeaturesDeatils.aspx?NoteId=151135&ModuleId=2" },
+    { "id": "IT", "ships": ["Cavour", "Trieste"], "url": "https://www.marina.difesa.it/noi-siamo-la-marina/pilastro-operativo/mezzi/forze-navali/Pagine/Trieste.aspx" },
+    { "id": "JP", "ships": ["Hyūga", "Ise", "Izumo", "Kaga"], "url": "https://www.mod.go.jp/msdf/equipment/ships/ddh/izumo/" },
+    { "id": "KR", "ships": ["Dokdo", "Marado"], "url": "https://www.korea.kr/news/policyNewsView.do?newsId=135091002" },
+    { "id": "RU", "ships": ["Admiral Kuznetsov"], "url": "https://www.themoscowtimes.com/2025/07/11/russia-weighs-scrapping-its-only-aircraft-carrier-after-years-restoration-delays-a89776", "note": "Under repair since 2017 and not formally decommissioned." },
+    { "id": "TH", "ships": ["Chakri Naruebet"], "url": "https://www.navy.mi.th/index.php/d2" },
+    { "id": "TR", "ships": ["Anadolu"], "url": "https://www.ssb.gov.tr/Website/ContentList.aspx?PageID=373" },
+    { "id": "US", "ships": ["Nimitz", "Dwight D. Eisenhower", "Carl Vinson", "Theodore Roosevelt", "Abraham Lincoln", "George Washington", "John C. Stennis", "Harry S. Truman", "Ronald Reagan", "George H.W. Bush", "Gerald R. Ford", "Wasp", "Essex", "Kearsarge", "Boxer", "Bataan", "Iwo Jima", "Makin Island", "America", "Tripoli"], "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/", "also": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169814/amphibious-assault-ships-lhdlhar/" }
+  ]
+}

@@ -32,6 +32,52 @@ export function fromOverpass(elements) {
   return out;
 }
 
+// what is no building, or not one that stands
+const NOT_A_TOWER = /television|observation|transmitter|mast|communication|lattice|hyperboloid|proposed|unfinished|abandoned|project|construction|destroyed|housing estate|city block|mosque|clock tower/i;
+/**
+ * The tall buildings Wikidata files under a plainer kind than skyscraper (raw/places/tallbuildings.json), as rows like those of fromOverpass() with
+ * the country at the end: only those that are finished, by their year or because Wikidata has them in use.
+ */
+export function plainer(bindings, known = new Set()) {
+  const by = new Map(), now = new Date().getUTCFullYear(), val = (b, k) => b[k]?.value ?? null, year = (v) => (v ? Number(v.slice(0, 4)) : null);
+  for (const b of bindings) { const id = val(b, 's'); if (!by.has(id)) by.set(id, []); by.get(id).push(b); }
+  const out = [];
+  for (const [id, list] of by) {
+    const [b] = list, name = val(b, 'sLabel'), at = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(val(b, 'coord') || '');
+    if (known.has(id) || !at || !name || /^Q\d+$/.test(name) || list.some((x) => x.gone || NOT_A_TOWER.test(val(x, 'tLabel') || '')) || /cable tower/i.test(name)) continue;
+    const state = val(b, 'st')?.split('/').pop(), opened = list.map((x) => year(val(x, 'open'))).filter(Boolean), begun = list.map((x) => year(val(x, 'inc'))).filter(Boolean);
+    const when = opened.length ? Math.min(...opened) : begun.length ? Math.min(...begun) : null;
+    if ((state && state !== 'Q55654238') || (when ? when > now : !state)) continue; // Q55654238: in use
+    const height = Math.round(Math.max(...list.map((x) => Number(val(x, 'h'))))), floors = Math.round(Math.max(...list.map((x) => Number(val(x, 'fl')) || 0)));
+    if (floors < 20 || height / floors < 2.2 || height / floors > 9) continue;
+    out.push([Number(Number(at[1]).toFixed(4)), Number(Number(at[2]).toFixed(4)), height, floors, when, name, val(b, 'iso')]);
+  }
+  return out.sort((a, b) => b[2] - a[2]);
+}
+
+// Projects that were given up or are not standing yet, which Wikidata records with the height they were meant to have,
+// and three records that are not towers of that height.
+const NOT_BUILT = new Set(['Phuong Trach Tower', 'Burj Azizi', 'American Commerce Center', '80 South Street', 'Asia Plaza', 'Edgar Towers Skyvoid', 'Suzhou Zhongnan Center',
+  'Six Senses Residences', '15 Penn Plaza', '2 World Trade Center', 'Diamond Tower', 'Mercedes Benz Places by Binghatti', 'Kimpese', 'Мемориальные учреждения советского Востока']);
+// Finished buildings among the tallest of their country that neither has with a height, as the Council on Tall Buildings gives them.
+const MISSING = [[-48.6071, -27.0075, 294, 80, 2023, 'Yachthouse Residence Club', 'BR', null]];
+const YEARS = { 'Burj Khalifa': 2010, 'Infinity Coast': 2019 };
+/** The records without those not built, and with what is known to be wrong or missing put right. */
+export const standing = (rows) => rows.filter((r) => !NOT_BUILT.has(r[5])).map((r) => (YEARS[r[5]] ? [r[0], r[1], r[5] === 'Burj Khalifa' ? 828 : r[2], r[3], YEARS[r[5]], ...r.slice(5)] : r));
+
+/**
+ * The records gone through one by one (data/curated/tower-names.json, by "lon lat height"): null for what is no building, was never finished or is in the
+ * list twice; otherwise [name in Latin letters, year, height], each null when the record has it right. Names of towers called only "Tower 2" or not named at all come from the
+ * named ground they stand on in OpenStreetMap; names in other scripts were translated or written in Latin letters.
+ */
+export function review(rows, list = read(path.join(ROOT, 'data', 'curated', 'tower-names.json'))) {
+  return rows.flatMap((r) => {
+    const known = list[`${r[0]} ${r[1]} ${r[2]}`];
+    if (known === undefined) return [r];
+    return known ? [[r[0], r[1], known[2] ?? r[2], r[3], known[1] ?? r[4], known[0] ?? r[5], ...r.slice(6)]] : [];
+  }).sort((a, b) => a[2] - b[2] || String(a[5]).localeCompare(String(b[5])) || a[0] - b[0]);
+}
+
 /**
  * `base` is the layer of Wikidata ({cols, rows}); a building of the extract that is already there (close by and about
  * as tall) only fills in what Wikidata lacks, and the others are added. `countryOf(lon, lat)` names their country.
@@ -41,7 +87,7 @@ export function mergeTall(base, extract, countryOf) {
   const rows = base.rows.filter((r) => !(r[2] > 450 && r[3] && r[2] / r[3] > 10)).map((r) => [...r]);
   const taken = new Set();
   const added = [];
-  for (const [lon, lat, height, floors, year, name] of extract) {
+  for (const [lon, lat, height, floors, year, name, iso] of extract) {
     let best = -1, near = Infinity;
     rows.forEach((r, i) => {
       if (taken.has(i)) return;
@@ -54,9 +100,9 @@ export function mergeTall(base, extract, countryOf) {
       const r = rows[best];
       r[3] ||= floors; r[4] ||= year; r[5] ||= name;
     // the few buildings above 450 m are all in Wikidata: one only OpenStreetMap has is a mistake
-    } else if (height <= 450) added.push([lon, lat, height, floors, year, name, countryOf(lon, lat), null]);
+    } else if (height <= 450) added.push([lon, lat, height, floors, year, name, iso || countryOf(lon, lat), null]);
   }
-  return { cols: base.cols, rows: [...rows, ...added].sort((a, b) => a[2] - b[2] || String(a[5]).localeCompare(String(b[5])) || a[0] - b[0]) };
+  return { cols: base.cols, rows: standing([...rows, ...added, ...MISSING.filter((m) => !rows.some((r) => r[5] === m[5]))]).sort((a, b) => a[2] - b[2] || String(a[5]).localeCompare(String(b[5])) || a[0] - b[0]) };
 }
 
 /** A function from a point to the ISO code of the country it is in ('' at sea), from Natural Earth. */
@@ -88,6 +134,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const layer = path.join(ROOT, 'data', 'processed', 'layers', 'skyscrapers.json');
   const base = read(layer);
   const merged = mergeTall(base, extract, countryFinder());
+  merged.rows = review(merged.rows);
   fs.writeFileSync(layer, JSON.stringify(merged));
   const by = {};
   for (const r of merged.rows) by[r[6]] = (by[r[6]] || 0) + 1;

@@ -143,3 +143,33 @@ test('an address can start with its language, and the site serves it the same pa
   assert.ok(rules.every((r) => / 200$/.test(r)), 'rewrites only: the address keeps its language');
   assert.ok(rules.filter((r) => r.includes('*')).length <= 100, 'within the dynamic rules Cloudflare Pages allows');
 });
+
+test('a text of a language with its own script is written in that script', () => {
+  // A new language with its own script needs a line here.
+  const SCRIPTS = {
+    ar: 'Arabic', fa: 'Arabic', ur: 'Arabic', he: 'Hebrew', hi: 'Devanagari', bn: 'Bengali', th: 'Thai', el: 'Greek',
+    ru: 'Cyrillic', uk: 'Cyrillic', bg: 'Cyrillic', sr: 'Cyrillic', ko: 'Hangul', ja: 'Han Hiragana Katakana', 'zh-Hans': 'Han',
+  };
+  // What may stay in Latin letters: names of the site and of others, names of places on the Moon and Mars, units and codes.
+  const NAMES = ['WorldShift', 'Shift', 'Wikipedia', 'Wikivoyage', 'Wikimedia Commons', 'Global Solar Atlas', 'Global Wind Atlas', 'Starlink', 'Amazon', 'Microsoft', 'Google', 'Meta', 'Equinix', 'Digital Realty', 'NTT', 'Eircode', 'US Letter',
+    'Statio Tranquillitatis', 'Mare Imbrium', 'Tycho', 'Copernicus', 'Mare Crisium', 'Oceanus Procellarum', 'Olympus Mons', 'Valles Marineris', 'Hellas Planitia', 'Jezero', 'Gale', 'Elysium Mons', 'Arsia Mons', 'Argyre Planitia', 'Utopia Planitia', 'Syrtis Major Planum'];
+  const CODES = ['km', 'm', 'mm', 'cm', 'kg', 'g', 't', 'ms', 's', 'min', 'h', 'in', 'MW', 'GPa', 'Hz', 'Mbit', 'kWh', 'µg', 'CO', 'C', 'V', 'PPP', 'GDP', 'UTC', 'VEI', 'PM', 'US', 'USA', 'CC', 'BY', 'SA', 'BWh', 'BWk', 'BSh', 'BSk'];
+  const names = new RegExp(`(?<!\\p{L})(?:${NAMES.join('|')})(?!\\p{L})`, 'gu');
+  const codes = new RegExp(`(?<!\\p{L})(?:${CODES.join('|')}|A[fmsw]|[CD][fsw][abcd]|E[TF])(?!\\p{L})`, 'gu');
+  const foreign = (text, own) => {
+    const t = text.replace(/\{\w+\}/g, ' ');
+    return !own.test(t) && /\p{L}/u.test(t.replace(names, ' ').replace(codes, ' '));
+  };
+  // an animal with no name in a language goes by its scientific name
+  const latin = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'processed', 'layers', 'journeys.json'), 'utf8')).species.map((s) => s.latin));
+  const greek = /\p{Script=Greek}/u;
+  assert.ok(foreign('Close', greek) && foreign('Fermer', greek) && foreign('{n} дней', greek));
+  assert.ok(!foreign('Κλείσιμο', greek) && !foreign('{n} km', greek) && !foreign('{a} · WorldShift', greek) && !foreign('{n}', greek));
+  for (const [code, scripts] of Object.entries(SCRIPTS)) {
+    const own = new RegExp(`[${scripts.split(' ').map((s) => `\\p{Script=${s}}`).join('')}]`, 'u');
+    const file = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'locales', `${code}.json`), 'utf8'));
+    const wrong = Object.entries(file).filter(([key]) => key !== '_unused')
+      .flatMap(([key, value]) => (typeof value === 'string' ? [value] : Object.values(value)).filter((v) => !latin.has(v) && foreign(v, own)).map((v) => `${key} -> ${v}`));
+    assert.deepEqual(wrong, [], `${code}: texts in another language`);
+  }
+});

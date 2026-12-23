@@ -1,6 +1,7 @@
 // Dataset access. The data arrives as plain objects from /assets/data.*.js (window.__WS_DATA).
 import { hidingNC } from './nc.js';
-import { LOCALE, DATA_TEXTS, tr, regionName } from './i18n.js';
+import { LOCALE, DATA_TEXTS, tr, trc, regionName } from './i18n.js';
+import { setCountryNames } from './grammar.js';
 
 let core = null;
 const lazy = {};
@@ -68,6 +69,9 @@ function localize() {
     e.name = regionName(e.id, e.nameEn);
   }
   if (LOCALE === 'en') return;
+  setCountryNames(DB.entities.map((e) => [e.name, e.id]));
+  // the capitals (data/curated/names.<code>.json, "capital|Lisbon")
+  for (const st of Object.values(core.standards || {})) for (const c of st.capitals || []) { c.nameEn ??= c.name; c.name = trc('capital', c.nameEn); } // i18n-data
   // the facts of the Factbook, where this language has them (data/curated/factbook.<code>.json)
   for (const [id, facts] of Object.entries(globalThis.__WS_I18N?.guides?._factbook || {})) {
     const own = DB.standards[id]?.factbook;

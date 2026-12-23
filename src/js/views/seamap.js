@@ -3,7 +3,7 @@
 // (scripts/python/build_sea.py); they are coloured here, in the browser, for the level chosen. The
 // water is see-through unless asked blue (?water=blue): only the land that is left is drawn, borders and all.
 import { DB, mapData } from '../data.js';
-import { h, clear, icon, flag, segmented } from '../ui.js';
+import { h, clear, icon, flag, segmented, yearOut } from '../ui.js';
 import { createMap } from '../map.js';
 import { setQuery } from '../router.js';
 import { loadLayer, pictureURL, rasterOf, assetURL, loadTables } from '../maplayers.js';
@@ -100,7 +100,7 @@ export function seaMap(page, route, m) {
     look();
   }, tr('How water looks'));
   const quick = segmented(presets.map(([v, label]) => [v, label]), LEVELS[at], (v) => { halt(); set(LEVELS.indexOf(v), true); }, tr('Sea level'));
-  const label = h('output.mv-year');
+  const label = yearOut('');
   const range = h('input.mv-range', { type: 'range', min: '0', max: String(N), step: '1', value: String(at), 'aria-label': tr('Sea level above today'),
     oninput: () => { halt(); set(Number(range.value)); }, onchange: () => save() });
   const play = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Let the sea rise'), 'aria-pressed': 'false', html: icon('play'), onclick: () => {

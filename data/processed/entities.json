@@ -883,8 +883,9 @@
   "wbRegion": "Middle East & North Africa",
   "incomeGroup": "Lower middle income",
   "neighbors": [
-   "ER",
-   "ET"
+    "ER",
+    "ET",
+    "SO"
   ]
  },
  {
@@ -1038,9 +1039,11 @@
   "wbRegion": "Europe & Central Asia",
   "incomeGroup": "High income",
   "neighbors": [
-   "AD",
-   "FR",
-   "PT"
+    "AD",
+    "FR",
+    "GI",
+    "MA",
+    "PT"
   ]
  },
  {
@@ -1241,7 +1244,7 @@
   "subregion": "Southern Europe",
   "wbRegion": "Europe & Central Asia",
   "incomeGroup": "High income",
-  "neighbors": []
+  "neighbors": ["ES"]
  },
  {
   "id": "GL",
@@ -2085,7 +2088,8 @@
   "wbRegion": "Middle East & North Africa",
   "incomeGroup": "Lower middle income",
   "neighbors": [
-   "DZ"
+    "DZ",
+    "ES"
   ]
  },
  {
@@ -2439,11 +2443,10 @@
   "wbRegion": "Sub-Saharan Africa",
   "incomeGroup": "Lower middle income",
   "neighbors": [
-   "AO",
-   "BW",
-   "ZA",
-   "ZM",
-   "ZW"
+    "AO",
+    "BW",
+    "ZA",
+    "ZM"
   ]
  },
  {
@@ -3126,8 +3129,9 @@
   "wbRegion": "Sub-Saharan Africa",
   "incomeGroup": "Low income",
   "neighbors": [
-   "ET",
-   "KE"
+    "DJ",
+    "ET",
+    "KE"
   ]
  },
  {
@@ -3806,11 +3810,10 @@
   "wbRegion": "Sub-Saharan Africa",
   "incomeGroup": "Lower middle income",
   "neighbors": [
-   "BW",
-   "MZ",
-   "NA",
-   "ZA",
-   "ZM"
+    "BW",
+    "MZ",
+    "ZA",
+    "ZM"
   ]
  }
 ]

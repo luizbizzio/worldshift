@@ -308,7 +308,7 @@ export function saturn(page, route, m) {
     play.innerHTML = icon(moving ? 'pause' : 'play');
   }
   paint();
-  const zoomBy = (f) => { zoom = Math.max(0.7, Math.min(12, zoom * f)); draw(); };
+  const zoomBy = (f) => { zoom = Math.max(0.6, Math.min(12, zoom * f)); draw(); };
   const turn = (dx, dy) => { lon += dx; lat = Math.max(-89, Math.min(89, lat + dy)); draw(); };
   box.append(h('div.map-controls', button(tr('Reset view'), 'reset', () => { [lon, lat] = START; zoom = OPEN; draw(); }), play), zoomPad(() => zoomBy(1.4), () => zoomBy(1 / 1.4)));
 

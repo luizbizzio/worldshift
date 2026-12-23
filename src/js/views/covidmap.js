@@ -4,7 +4,7 @@
 // Vaccinated also shows the vaccines: where each was developed, when it was first authorised and
 // when it reached each country (?vax=began, or the name of a vaccine).
 import { DB, mapData } from '../data.js';
-import { h, clear, icon, flag, segmented, esc } from '../ui.js';
+import { h, clear, icon, flag, segmented, esc, yearOut } from '../ui.js';
 import { createMap, project } from '../map.js';
 import { setQuery } from '../router.js';
 import { loadLayer, loadPoints, dayText } from '../maplayers.js';
@@ -92,7 +92,7 @@ export function covidMap(page, route, m) {
   const period = segmented([['sum', tr('Since the start')], ['week', tr('In that week')]], weekly ? 'week' : 'sum', (v) => { weekly = v === 'week'; setQuery({ p: weekly ? 'week' : '' }); change(); }, tr('Which period'));
   const scale = segmented([['per', tr('Per 100,000 people')], ['total', tr('Total')]], total ? 'total' : 'per', (v) => { total = v === 'total'; setQuery({ s: total ? 'total' : '' }); change(); }, tr('Which scale'));
   const look = segmented([['dots', tr('Spreading dots')], ['colours', tr('Country colours')]], colours ? 'colours' : 'dots', (v) => { colours = v === 'colours'; setQuery({ look: colours ? 'colours' : '' }); change(); }, tr('How it is drawn'));
-  const label = h('output.mv-year.cv-week');
+  const label = yearOut('.cv-week');
   const chooser = h('select.select.cv-pick', { 'aria-label': tr('Which vaccine'), hidden: true, onchange: () => { pick = chooser.value; setQuery({ vax: pick === 'share' ? '' : pick }); change(); } });
   const ticks = h('div.cv-ticks', { hidden: true });
   const range = h('input.mv-range', { type: 'range', min: '0', max: '0', step: '1', 'aria-label': tr('Week'), oninput: () => { halt(); set(Number(range.value)); }, onchange: () => save() });
@@ -299,7 +299,7 @@ export function covidMap(page, route, m) {
       const v = byKey()[pick];
       legend.append(h('div.ml-zones.cv-when', h('span.ml-label', v ? tr('When {label} arrived', { label: v.label }) : tr('When the first doses were given')), WHEN.map(([, text, color]) => key(color, text)),
         key(WAITING, tr('Not yet by this week')), v ? key(UNDATED, tr('Used, start day not recorded')) : null, v ? key(NONE_USED, tr('Not used')) : null,
-        h('span.mv-nodata', { html: '<i class="hatch-sw"></i>No record' }), key('#ffd34d', tr('Where a vaccine was developed'))));
+        h('span.mv-nodata', { html: `<i class="hatch-sw"></i>${esc(tr('No data'))}` }), key('#ffd34d', tr('Where a vaccine was developed'))));
       return;
     }
     if (spreading()) {

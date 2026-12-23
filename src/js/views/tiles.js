@@ -14,7 +14,7 @@ export function onScreen(svg) {
 
 /**
  * Fills the SVG group `g` of the map whose <svg> is `svg`.
- * Returns { show(url, top) → Promise, preload(url, top), refresh(), clear() }, where `url(z, row, col)`
+ * Returns { show(url, top, first) → Promise, preload(url, top), refresh(), clear() }, where `url(z, row, col)`
  * gives the address of a tile and `top` is the sharpest level there is.
  * With `from`, the layer only sharpens a picture the map already shows: no tiles below that level,
  * and `onSharp(true | false)` says when the picture may be hidden. `size` is the side of a tile in
@@ -57,8 +57,8 @@ export function tileLayer(svg, g, { from = 0, size = 256, over = 0, onSharp } = 
   }
   const level0 = () => Math.min(BASE, top);
 
-  /** Shows a layer: its whole world first, then the sharper tiles. Resolves to whether the world loaded. */
-  function show(u, t) {
+  /** Shows a layer: its whole world first, then the sharper tiles. Resolves to whether the world loaded; `first` is called when one of its squares is in. */
+  function show(u, t, first) {
     url = u; top = t;
     if (from) { clear(); url = u; drawn = u; refresh(); return Promise.resolve(true); }
     // a layer still arriving is given up: only the one asked last is waited for
@@ -68,7 +68,7 @@ export function tileLayer(svg, g, { from = 0, size = 256, over = 0, onSharp } = 
     // place at once: the two are never mixed square by square
     if (base) next.setAttribute('opacity', '0');
     g.insertBefore(next, near);
-    return Promise.all(cells(level0(), [0, 0, W, H]).map((cell) => image(next, cell, u))).then((ok) => {
+    return Promise.all(cells(level0(), [0, 0, W, H]).map((cell) => image(next, cell, u).then((ok) => { if (ok && first && url === u) { first(); first = null; } return ok; }))).then((ok) => {
       if (url !== u) { next.remove(); return false; }
       base?.remove();
       for (const im of shown.values()) im.remove();

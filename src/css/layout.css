@@ -76,12 +76,17 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     color: var(--muted); font-size: 11px; background: none; border: 0; padding: 0;
   }
+  .tabbar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, auto); justify-content: stretch; }
+  .tabbar a, .tabbar button { min-width: 0; font-size: clamp(9.5px, 3vw, 11px); white-space: nowrap; }
   .tabbar a svg, .tabbar button svg { width: 20px; height: 20px; }
   .tabbar a[aria-current="page"] { color: var(--brass-2); }
   .tabbar a:hover { text-decoration: none; }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
   .foot-col li a { padding: 8px 0; }
+  /* long words (Datenschutzerklärung): the columns share the width by what they hold, and a word breaks rather than leave the screen */
+  .foot-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px 12px; }
+  .foot-col { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   .footer { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   .page { padding-top: 20px; padding-bottom: calc(var(--tabbar-h) + 40px); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }

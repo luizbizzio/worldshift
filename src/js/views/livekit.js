@@ -1,6 +1,7 @@
 // Parts shared by the live maps: the notice before contacting a source, the status line, the timer.
-import { h, icon } from '../ui.js';
+import { h } from '../ui.js';
 import { hasAgreed, agree, preconnect } from '../live.js';
+import { dateLang } from '../format.js';
 import { tr } from '../i18n.js';
 
 /** Shortcuts of a time line ("Jump to…") as one list: items [[value, text]]; calls `pick(value)`. */
@@ -10,34 +11,63 @@ export function jumpSelect(label, items, pick) {
   return el;
 }
 
-/** Covers `box` until the visitor agrees to contact the source; then calls `start` once. */
+/**
+ * Covers `box` until the visitor agrees to contact the source (m.host, and m.hosts where a map has several); then
+ * calls `start` once. "Just once" is for this visit, "Always" for every live map from now on.
+ */
 export function gate(box, m, start) {
-  if (hasAgreed(m.host)) {
-    // a visitor who asked to be remembered gets a way back to the choice
-    box.after(h('p.ml-manage', h('a', { href: '#/privacy?s=live' }, tr('Live data is on · Manage'))));
+  const hosts = [...new Set([m.host, ...(m.hosts || [])])];
+  if (hosts.every(hasAgreed)) {
     start();
     return;
   }
-  const keep = h('input', { type: 'checkbox', id: 'ml-remember' });
-  const ready = () => preconnect(m.host); // the connection opens while the visitor is about to press
-  const button = h('button.btn.btn-primary', { type: 'button', onmouseenter: ready, onfocus: ready, ontouchstart: ready,
-    onclick: () => { agree(m.host, keep.checked); el.remove(); start(); } }, tr('Load live data'));
+  const ready = () => hosts.forEach(preconnect); // the connection opens while the visitor is about to press
+  const choice = (cls, text, always) => h(`button.btn${cls}`, { type: 'button', onmouseenter: ready, onfocus: ready, ontouchstart: ready,
+    onclick: () => { for (const host of hosts) agree(host, always); el.remove(); start(); } }, text);
+  const names = new Intl.ListFormat(dateLang(), { type: 'conjunction' }).format(hosts); // i18n-ignore
   const el = h('div.ml-gate', h('div',
-    h('p', h('b', tr('This map is live. ')), tr('Your browser will ask {host} for the latest data, so that server sees your internet address. Nothing is sent until you choose to load it.', { host: m.host })),
-    button,
-    h('label.ml-remember', { for: 'ml-remember' }, keep, tr('Remember my choice')),
-    h('p.ml-remember-note', tr('You can undo it any time in the '), h('a', { href: '#/privacy?s=live' }, tr('privacy policy')), '.')));
+    h('p', h('b', tr('This map is live. ')), tr('Your browser will ask {host} for the latest data, so that server sees your internet address. Nothing is sent until you choose to load it.', { host: names })),
+    h('div.ml-gate-row', choice('', tr('Just once'), false), choice('.btn-primary', tr('Always'), true)),
+    h('p.ml-gate-note', tr('“Always” loads every live map without asking. You can change it at any time in the settings (the gear at the top).'))));
   box.appendChild(el);
 }
 
 /**
- * "Updated …" line, with a Refresh button only for data that changes while the page is open
- * (no `onRefresh`: a chosen day, a species, a picture that stays the same).
+ * What a live map says over itself: that it is asking, or that no answer came. Once the data is
+ * there nothing covers the map, and what is known of it (its hour, how many) opens the line of the
+ * source below. A map asks again by itself, a few times; after that the notice stays, with a button to try again.
+ *   over(box) puts it on the map · ask(text) · done(text) · fail(text, again)
  */
-export function statusBar(onRefresh) {
+export function statusBar() {
   const text = h('span', { role: 'status' });
-  const button = onRefresh ? h('button.btn.btn-sm', { type: 'button', disabled: true, onclick: onRefresh }, h('span', { html: icon('reset') }), tr('Refresh')) : null;
-  return { el: h('div.ml-status', button, text), set(t, ready = true) { text.textContent = t; if (ready && button) button.disabled = false; } };
+  let retry = null;
+  const again = h('button.btn.btn-sm', { type: 'button', hidden: true, onclick: () => { again.hidden = true; retry?.(); } }, tr('Try again'));
+  const el = h('div.ml-status', { hidden: true }, text, again);
+  const known = h('span.ml-known');
+  let have = false; // an answer is on the map
+  const say = (t, state, fn = null) => { text.textContent = t; el.hidden = !t; el.dataset.state = state; retry = fn; again.hidden = !fn; };
+  return {
+    over(box) { box.append(el); },
+    ask(t) { have = false; say(t, 'asking'); },
+    done(t = '') {
+      have = true;
+      say('', '');
+      known.textContent = t ? `${t}${/[.。।؟!?]$/.test(t) ? '' : '.'} ` : '';
+      if (!known.isConnected) el.closest('.mapview')?.querySelector(':scope > .ml-meta')?.prepend(known);
+    },
+    // the data already on the map is worth more than the news that a newer one did not come
+    fail(t, fn = null) { if (!have) { say(t, 'failed', fn); known.textContent = ''; } },
+  };
+}
+
+/** Tries `get()` (→ whether it worked) up to five times, waiting longer each time, while `wanted()`. */
+export async function persist(get, wanted = () => true, tries = 5) {
+  for (let i = 1; ; i++) {
+    const ok = await get();
+    if (ok || i >= tries || !wanted()) return ok;
+    await new Promise((go) => { setTimeout(go, 500 * 2 ** i); });
+    if (!wanted()) return false;
+  }
 }
 
 /** Runs `fn` every `minutes` while the tab is visible; returns the stopper. */

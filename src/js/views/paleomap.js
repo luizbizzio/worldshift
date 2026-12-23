@@ -1,16 +1,17 @@
 // /map/paleo: the Earth over the last 540 million years, flat or as a globe, with today's outlines
-// turned back to where they were.   ?t=250 (million years ago)  &v=globe  &fossils=1  &country=BR
+// turned back to where they were.   ?t=250 (million years ago)  &view=mercator or globe  &fossils=1  &country=BR
 import { DB } from '../data.js';
-import { h, icon, segmented, zoomPad } from '../ui.js';
+import { h, icon, segmented, zoomPad, yearOut } from '../ui.js';
 import { setQuery } from '../router.js';
 import { loadLayer, pictureURL } from '../maplayers.js';
 import { periodOf } from '../engine/time.js';
-import { flatMap, globeMap, turned } from '../engine/globe.js';
+import { flatMap, mercatorMap, globeMap, turned } from '../engine/globe.js';
 import { metaLine } from './layermap.js';
 import { jumpSelect } from './livekit.js';
 import { gpuSphere } from '../globeview.js';
 import { spinner } from '../spin.js';
-import { preload } from '../preload.js';
+import { placeViews } from '../map.js';
+import { whenIdle } from '../preload.js';
 import { number } from '../format.js';
 import { addCanvasExport } from '../sceneexport.js';
 import { tr, td } from '../i18n.js';
@@ -20,13 +21,14 @@ const JUMPS = [[500, '500'], [300, '300'], [250, tr('Pangaea, 250')], [150, '150
 const FOSSIL = { Dinosaurs: '#8fd18b', Pterosaurs: '#4fc2e0', 'Marine reptiles': '#4d9bff', Trilobites: '#b59cf2', Ammonites: '#f2a65a', 'Mammoths and elephants': '#e9d36a', 'Sabre-toothed cats': '#e46f86', 'Early humans': '#ffffff' };
 const SHAPE = 692 / 1200; // the canvas has the shape of the other maps
 const TW = 1800, TH = 900; // the pictures
-const KEPT = 14; // pictures held as pixels: each takes 6 MB
+const KEPT = 14; // pictures held at their full size: each takes 6 MB
+const SMALL = [450, 225]; // every picture is also held at this size (0.4 MB), to move through time without waiting
 const coord = ([lon, lat]) => `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? 'E' : 'W'}`;
 const when = (t) => (t ? tr('{a} million years ago', { a: number(t) }) : tr('Today'));
 
 export function paleoMap(page, route, m) {
   let t = Math.round(Math.min(OLDEST, Math.max(0, Number(route.query.t ?? 250) || 0)) / STEP) * STEP;
-  let globe = route.query.view === 'globe' || route.query.v === 'globe', borders = true, fossils = route.query.fossils === '1';
+  let mercator = route.query.view === 'mercator', globe = route.query.view === 'globe' || route.query.v === 'globe', borders = true, fossils = route.query.fossils === '1';
   let id = DB.byId[route.query.country] ? route.query.country : '';
   let model = null, finds = null, gone = false, timer = 0, turn = [0, 10], shown = null, dragging = null, waiting = 0;
 
@@ -36,8 +38,8 @@ export function paleoMap(page, route, m) {
   const canvas = h('canvas.pal-canvas', { width: CW, height: CH, role: 'img', tabindex: '0' });
   const box = h('div.map-wrap.map-layer.map-paleo', h('div.map', canvas));
   box.classList.toggle('pal-globe', globe); // a ball keeps its round shape in a full window
-  const label = h('output.mv-year.pal-when');
-  const range = h('input.mv-range', { type: 'range', min: '0', max: String(OLDEST), step: String(STEP), 'aria-label': tr('Million years ago'), oninput: () => { stop(); show(OLDEST - Number(range.value)); }, onchange: () => save() });
+  const label = yearOut('.pal-when');
+  const range = h('input.mv-range', { type: 'range', min: '0', max: String(OLDEST), step: String(STEP), 'aria-label': tr('Million years ago'), oninput: () => slide(OLDEST - Number(range.value)), onchange: () => save() });
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play to the present'), 'aria-pressed': 'false', html: icon('play'), onclick: () => { if (timer) { stop(); save(); } else play(); } });
   const status = h('p.ml-state', { role: 'status' });
   const where = h('p.pal-where', { 'aria-live': 'polite' });
@@ -46,16 +48,17 @@ export function paleoMap(page, route, m) {
     [...DB.entities].filter((e) => DB.standards[e.id]?.capitals?.[0]?.lat != null).sort((a, b) => a.name.localeCompare(b.name)).map((e) => h('option', { value: e.id, selected: e.id === id || undefined }, e.name)));
   const check = (text, on, fn) => h('label.check', h('input', { type: 'checkbox', checked: on || undefined, onchange: (e) => fn(e.target.checked) }), h('span', text));
   const keys = h('span.pal-keys');
+  const views = Object.assign(segmented([['flat', tr('Map')], ['mercator', tr('Mercator')], ['globe', tr('Globe')]], globe ? 'globe' : mercator ? 'mercator' : 'flat', (v) => { globe = v === 'globe'; mercator = v === 'mercator'; box.classList.toggle('pal-globe', globe); spin.button.hidden = !globe; setQuery({ view: v === 'flat' ? '' : v, v: '' }); if (!globe && zoom < 1) { zoom = 1; view(); } follow(); draw(); }, tr('Show as')), { className: 'seg map-views' }); // i18n-ignore
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', segmented([['flat', tr('Map')], ['globe', tr('Globe')]], globe ? 'globe' : 'flat', (v) => { globe = v === 'globe'; box.classList.toggle('pal-globe', globe); spin.button.hidden = !globe; setQuery({ view: globe ? 'globe' : '', v: '' }); follow(); draw(); }, tr('Show as')),
-      country),
-    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label),
-      h('div.ml-jumps', jumpSelect(tr('Jump to…'), JUMPS.map(([v, text]) => [v, v ? tr('{text} million years ago', { text }) : text]), (v) => { stop(); show(v); save(); }))),
+    h('div.ml-controls', country,
+      jumpSelect(tr('Jump to…'), JUMPS.map(([v, text]) => [v, v ? tr('{text} million years ago', { text }) : text]), (v) => { stop(); show(v); save(); })),
+    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label)),
     box, status, where,
     h('div.ml-legend.pal-legend',
       check(tr('Today’s coasts and borders'), true, (on) => { borders = on; draw(); }),
       check(tr('Fossils from this time'), fossils, (on) => { fossils = on; setQuery({ fossils: on ? 1 : '' }); loadFinds(); draw(); }), keys),
     metaLine(m));
+  placeViews(views, box);
 
   const ctx = canvas.getContext('2d');
   // the relief at full detail, and at half while it moves
@@ -63,37 +66,85 @@ export function paleoMap(page, route, m) {
     const c = document.createElement('canvas');
     c.width = Math.round(CW * k); c.height = Math.round(CH * k);
     const x = c.getContext('2d');
-    return { c, x, out: x.createImageData(c.width, c.height), flat: flatMap(c.width, c.height) };
+    return { c, x, out: x.createImageData(c.width, c.height), flat: flatMap(c.width, c.height), mercator: mercatorMap(c.width, c.height) };
   };
   const sharp = buffer(1), rough = buffer(0.5);
 
-  // pictures, kept as pixels
+  // pictures: { img: what the graphics card draws, px(): its pixels, for the processor }
+  const pictureOf = (img) => {
+    let px = null;
+    return { img, px() {
+      if (!px) {
+        const c = document.createElement('canvas');
+        c.width = TW; c.height = TH;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, 0, 0, TW, TH);
+        px = new Uint32Array(x.getImageData(0, 0, TW, TH).data.buffer);
+      }
+      return px;
+    } };
+  };
+  const address = (time) => pictureURL('paleo', String(time).padStart(3, '0'));
+  /** A picture, unpacked away from the page's own thread, so that nothing on it stops meanwhile. */
+  const fetched = (time, options) => fetch(address(time)).then((r) => { if (!r.ok) throw new Error('picture'); return r.blob(); }).then((b) => createImageBitmap(b, options));
+  const ready = new Map(), small = new Map(); // time → picture, at full size and small
   const cache = new Map();
   function picture(time) {
     const held = cache.get(time);
     if (held) { cache.delete(time); cache.set(time, held); } // the latest used last
     if (!held) {
       while (cache.size >= KEPT) cache.delete(cache.keys().next().value);
-      cache.set(time, new Promise((ok, fail) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = TW; c.height = TH;
-          const x = c.getContext('2d', { willReadFrequently: true });
-          x.drawImage(img, 0, 0, TW, TH);
-          ok(new Uint32Array(x.getImageData(0, 0, TW, TH).data.buffer));
-        };
-        img.onerror = () => { cache.delete(time); fail(new Error('picture')); };
-        img.src = pictureURL('paleo', String(time).padStart(3, '0'));
-      }));
+      for (const old of ready.keys()) if (!cache.has(old)) ready.delete(old);
+      cache.set(time, fetched(time).then((img) => { const p = pictureOf(img); if (cache.has(time)) ready.set(time, p); return p; }, (e) => { cache.delete(time); throw e; }));
     }
     return cache.get(time);
   }
   const save = () => setQuery({ t: String(t) });
+  // moving the slider: the time shown runs after the hand, one picture turning into the next, with
+  // the small pictures until the full one is there; nothing waits for a picture to be unpacked
+  let sliding = 0, pos = null, target = 0, before = 0;
+  const best = (time) => ready.get(time) || small.get(time);
+  function nearest(time) {
+    for (let d = 0; d <= OLDEST; d += STEP) for (const x of [time - d, time + d]) { const p = best(x); if (p) return [x, p]; }
+    return null;
+  }
+  function slide(time) {
+    if (timer) stop();
+    target = t = time;
+    mark(t);
+    if (sliding) return;
+    if (!shown || matchMedia('(prefers-reduced-motion: reduce)').matches) { show(time); return; }
+    pos = shown.t;
+    before = performance.now();
+    sliding = requestAnimationFrame(glide);
+  }
+  function glide(now) {
+    sliding = 0;
+    if (gone || timer) return;
+    pos += (target - pos) * (1 - Math.exp(-Math.min(100, now - before) / 70));
+    before = now;
+    if (Math.abs(target - pos) < 0.2) { const end = target; pos = null; show(end); return; } // the full picture, and what is written beside
+    const a = Math.ceil(pos / STEP) * STEP, b = a - STEP, f = (a - pos) / STEP;
+    const pa = best(a), pb = best(Math.max(0, b));
+    if (pa && pb) shown = f > 0 ? { px: pa, t: a, next: pb, nt: Math.max(0, b), f } : { px: pa, t: a };
+    else { const near = nearest(Math.round(pos / STEP) * STEP); if (near) shown = { px: near[1], t: near[0] }; }
+    follow();
+    paint();
+    sliding = requestAnimationFrame(glide);
+  }
+  /** Fills the small pictures quietly, the nearest first. */
+  async function fillSmall(times) {
+    for (const time of times) {
+      if (gone) return;
+      if (small.has(time)) continue;
+      await fetched(time, { resizeWidth: SMALL[0], resizeHeight: SMALL[1], resizeQuality: 'medium' }).then((img) => small.set(time, pictureOf(img)), () => {});
+    }
+  }
   function show(time) {
+    cancelAnimationFrame(sliding); sliding = 0;
     t = time;
     mark(t);
-    return picture(t).then((px) => { if (gone || t !== time) return; status.textContent = ''; shown = { px, t }; follow(); draw(); })
+    return picture(t).then((px) => { if (gone || t !== time || sliding) return; status.textContent = ''; shown = { px, t }; follow(); draw(); })
       .catch(() => { if (!gone && t === time) status.textContent = tr('This picture could not be loaded. Check the connection and try again.'); });
   }
   function mark(time) {
@@ -115,6 +166,7 @@ export function paleoMap(page, route, m) {
   const GLIDE = 480; // ms for 5 million years
   let blend = 0;
   function play() {
+    cancelAnimationFrame(sliding); sliding = 0;
     playBtn.setAttribute('aria-pressed', 'true');
     playBtn.innerHTML = icon('pause');
     timer = 1;
@@ -192,7 +244,7 @@ export function paleoMap(page, route, m) {
   }
 
   // ── drawing ──
-  const flatBig = flatMap(CW, CH);
+  const flatBig = flatMap(CW, CH), mercatorBig = mercatorMap(CW, CH);
   function draw() { waiting ||= requestAnimationFrame(() => { waiting = 0; if (!gone) paint(); }); }
   function dot(p, r, color, edge, width) {
     ctx.beginPath();
@@ -207,14 +259,14 @@ export function paleoMap(page, route, m) {
   let sphere;
   function paint() {
     if (!shown) return;
-    const big = globe ? globeMap(CW, CH, turn) : flatBig;
-    if (globe && sphere === undefined) sphere = gpuSphere(CW, CH, TW, TH);
-    if (globe && sphere) {
-      ctx.drawImage(sphere.draw(shown.px, shown.next || shown.px, shown.next ? shown.f : 0, turn), 0, 0);
+    const big = globe ? globeMap(CW, CH, turn) : mercator ? mercatorBig : flatBig;
+    if (sphere === undefined) sphere = gpuSphere(CW, CH, TW, TH);
+    if (sphere) {
+      ctx.drawImage(sphere.draw(shown.px.img, (shown.next || shown.px).img, shown.next ? shown.f : 0, turn, globe ? 0 : big.scale, mercator), 0, 0);
     } else {
-      const b = globe && (dragging || timer || spin.spinning()) ? rough : sharp;
-      const g = globe ? globeMap(b.c.width, b.c.height, turn) : b.flat;
-      g.fill(new Uint32Array(b.out.data.buffer), shown.px, TW, TH, 0xff130d09, shown.next, shown.f);
+      const b = sliding || pos !== null || (globe && (dragging || timer || spin.spinning())) ? rough : sharp;
+      const g = globe ? globeMap(b.c.width, b.c.height, turn) : mercator ? b.mercator : b.flat;
+      g.fill(new Uint32Array(b.out.data.buffer), shown.px.px(), TW, TH, 0xff130d09, shown.next?.px(), shown.f);
       b.x.putImageData(b.out, 0, 0);
       ctx.drawImage(b.c, 0, 0, CW, CH);
     }
@@ -258,13 +310,12 @@ export function paleoMap(page, route, m) {
   let zoom = 1, pan = [0, 0], moving = null;
   const view = () => {
     const r = canvas.getBoundingClientRect(), w = r.width / zoom, hgt = r.height / zoom;
-    pan = [Math.min(0, Math.max(w * (1 - zoom), pan[0])), Math.min(0, Math.max(hgt * (1 - zoom), pan[1]))];
+    pan = zoom < 1 ? [(w * (1 - zoom)) / 2, (hgt * (1 - zoom)) / 2] : [Math.min(0, Math.max(w * (1 - zoom), pan[0])), Math.min(0, Math.max(hgt * (1 - zoom), pan[1]))]; // a globe made small stays in the middle
     canvas.style.transform = zoom === 1 ? '' : `translate(${pan[0]}px, ${pan[1]}px) scale(${zoom})`;
-    canvas.style.cursor = zoom > 1 && !globe ? 'grab' : '';
   };
   const zoomBy = (f) => {
     const r = canvas.getBoundingClientRect(), w = r.width / zoom, hgt = r.height / zoom;
-    const z = Math.max(1, Math.min(4, zoom * f));
+    const z = Math.max(globe ? 0.5 : 1, Math.min(4, zoom * f));
     // keep the middle of the box where it is
     pan = [w / 2 - ((w / 2 - pan[0]) / zoom) * z, hgt / 2 - ((hgt / 2 - pan[1]) / zoom) * z];
     zoom = z;
@@ -279,8 +330,9 @@ export function paleoMap(page, route, m) {
 
   // the globe is turned by dragging, or with the arrow keys; an enlarged flat map is moved
   canvas.addEventListener('pointerdown', (e) => {
-    if (!globe) { if (zoom > 1) { moving = [e.clientX, e.clientY, ...pan]; canvas.setPointerCapture(e.pointerId); } return; }
+    if (!globe) { if (zoom > 1) { moving = [e.clientX, e.clientY, ...pan]; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); } return; }
     spin.grab();
+    canvas.classList.add('dragging');
     dragging = [e.clientX, e.clientY, ...turn]; canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -290,7 +342,7 @@ export function paleoMap(page, route, m) {
     turn = [dragging[2] - (e.clientX - dragging[0]) * k, Math.max(-85, Math.min(85, dragging[3] + (e.clientY - dragging[1]) * k))];
     draw();
   });
-  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { moving = null; if (dragging) { dragging = null; spin.release(); draw(); } });
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { moving = null; canvas.classList.remove('dragging'); if (dragging) { dragging = null; spin.release(); draw(); } });
   canvas.addEventListener('keydown', (e) => {
     const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!globe || !d) return;
@@ -303,7 +355,8 @@ export function paleoMap(page, route, m) {
   show(t);
   loadFinds();
   // the pictures of the other times, nearest first
-  const ahead = preload(Array.from({ length: OLDEST / STEP + 1 }, (_, i) => i * STEP).sort((a, b) => Math.abs(a - t) - Math.abs(b - t)).map((time) => pictureURL('paleo', String(time).padStart(3, '0'))), 1200);
+  const times = Array.from({ length: OLDEST / STEP + 1 }, (_, i) => i * STEP).sort((a, b) => Math.abs(a - t) - Math.abs(b - t));
+  const ahead = whenIdle(1200, () => { fillSmall(times.filter((_, i) => i % 2 === 0)); fillSmall(times.filter((_, i) => i % 2)); });
   loadLayer('paleo').then((d) => { if (gone) return; model = d; follow(); draw(); }).catch(() => { if (!gone) status.textContent = tr('The outlines could not be loaded.'); });
-  return () => { gone = true; ahead(); stop(); spin.stop(); sphere?.destroy(); cancelAnimationFrame(waiting); cancelAnimationFrame(blend); };
+  return () => { gone = true; ahead(); cancelAnimationFrame(sliding); stop(); spin.stop(); sphere?.destroy(); cancelAnimationFrame(waiting); cancelAnimationFrame(blend); };
 }

@@ -17,6 +17,7 @@ const RTL = new Set(['ar', 'he', 'fa', 'ur']);
  * Flags are a visual hint only (a language is not a country); the English name helps the menu's search.
  * Grouped roughly by region: Europe, Middle East and Central Asia, South Asia, East and Southeast Asia, Africa.
  */
+import { withArticles } from './grammar.js';
 export const LANGUAGES = [
   ['en', 'English', 'GB', 'English'], ['es', 'Español', 'ES', 'Spanish'], ['pt-BR', 'Português (Brasil)', 'BR', 'Portuguese (Brazil)'], ['fr', 'Français', 'FR', 'French'],
   ['de', 'Deutsch', 'DE', 'German'], ['it', 'Italiano', 'IT', 'Italian'], ['nl', 'Nederlands', 'NL', 'Dutch'], ['pl', 'Polski', 'PL', 'Polish'],
@@ -92,7 +93,8 @@ export const translated = (text) => found(text) !== null;
 
 /** The translation of an English text, its {placeholders} filled. */
 export function tr(text, vars) {
-  const out = fill(found(text) ?? text, vars);
+  const own = found(text);
+  const out = fill(own !== null && vars ? withArticles(LOCALE, own, vars) : own ?? text, vars);
   if (LOCALE !== 'en' && out !== text) origin.set(out, vars ? fill(text, vars) : text);
   return out;
 }

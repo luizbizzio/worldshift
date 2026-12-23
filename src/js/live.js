@@ -44,23 +44,41 @@ export const HOSTS = {
 
 /** One of the feeds above, as JSON. */
 export function loadFeed(name) {
-  // the answer of the last half minute is reused: going back to a map shows it at once
-  const held = answers.get(name);
-  if (held && Date.now() - held.at < 30000) return held.promise;
-  const promise = ask(FEEDS[name]);
-  answers.set(name, { at: Date.now(), promise });
-  promise.catch(() => answers.delete(name));
-  return promise;
+  return ask(FEEDS[name]);
 }
-const answers = new Map(); // feed name → { at, promise }
+/** Asks for some feeds one after the other, so that they are there when the visitor goes to them. */
+export async function warmFeeds(names) {
+  for (const name of names) await loadFeed(name).catch(() => {});
+}
 
 // Answers are data, never markup: the views write them as text (never as HTML) and check each
 // field they use. Here an answer must be JSON and of a sane size.
 const MAX_BYTES = 30e6;
+const TRIES = 5; // a source that does not answer is asked again by itself, after 1, 2, 4 and 8 seconds
+const pause = (i) => new Promise((ok) => { setTimeout(ok, 500 * 2 ** i); });
+const answers = new Map(); // address → { at, promise }
+const HELD = 4 * 60000; // an answer is reused for four minutes: going back to a map, or to a search, shows it at once
 function ask(url, headers) {
-  return fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache', headers })
+  const held = answers.get(url);
+  if (held && Date.now() - held.at < HELD) return held.promise;
+  const promise = askFor(url, headers, TRIES);
+  answers.delete(url);
+  answers.set(url, { at: Date.now(), promise });
+  if (answers.size > 120) answers.delete(answers.keys().next().value);
+  promise.catch(() => { if (answers.get(url)?.promise === promise) answers.delete(url); });
+  return promise;
+}
+function askFor(url, headers, tries) {
+  return askOnce(url, headers).catch((e) => {
+    if (e.refused || tries <= 1) throw e;
+    return pause(TRIES + 1 - tries).then(() => askFor(url, headers, tries - 1));
+  });
+}
+function askOnce(url, headers) {
+  return fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache', headers, signal: AbortSignal.timeout?.(45000) })
     .then((r) => {
-      if (!r.ok) throw new Error(`${url}: ${r.status}`);
+      // a plain no (wrong address, asked too often) stays a no; a server in trouble may answer later
+      if (!r.ok) throw Object.assign(new Error(`${url}: ${r.status}`), { refused: r.status >= 400 && r.status < 500 && r.status !== 408 });
       if (Number(r.headers.get('content-length')) > MAX_BYTES) throw new Error(`${url}: answer too large`);
       return r.text();
     })
@@ -138,11 +156,11 @@ export function speciesTiles(key) {
 const LICENCES = 'license=CC0_1_0&license=CC_BY_4_0&license=CC_BY_NC_4_0';
 
 const tiles = new Map(); // address → Promise of a local address of the picture ('' when empty)
-/** A map square asked for and checked: refused answers are tried once more and never drawn. */
+/** A map square asked for and checked: refused answers are tried again and never drawn. */
 function loadTile(url) {
   let held = tiles.get(url);
   if (held) return held;
-  const get = () => fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then((r) => {
+  const get = () => fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(20000) }).then((r) => {
     if (!r.ok) throw new Error(`tile: ${r.status}`);
     if (r.status === 204) return '';
     return r.blob().then((b) => {
@@ -150,7 +168,8 @@ function loadTile(url) {
       return URL.createObjectURL(b);
     });
   });
-  held = get().catch(() => new Promise((ok) => setTimeout(ok, 1500)).then(get));
+  const again = (i) => get().catch((e) => { if (i >= TRIES) throw e; return pause(i).then(() => again(i + 1)); });
+  held = again(1);
   held.catch(() => tiles.delete(url)); // asked again next time
   tiles.set(url, held);
   if (tiles.size > 600) {
@@ -182,11 +201,11 @@ export function findSpecies(q, byKey = false) {
     const k = Math.trunc(Number(q));
     if (!Number.isSafeInteger(k) || k <= 0) return Promise.resolve([]);
     const local = mine ? ask(`${GBIF}v1/species/${k}/vernacularNames?limit=200`).then((r) => inLang(r.results, mine)[0], () => null) : Promise.resolve(null);
-    return Promise.all([ask(`${GBIF}v1/species/${k}`), local]).then(([x, own]) => withRecords([clean(x, own || x.vernacularName)].filter(good)));
+    return Promise.all([ask(`${GBIF}v1/species/${k}`), local]).then(([x, own]) => Promise.all([clean(x, own || x.vernacularName)].filter(good).map((s) => countRecords(s).then((records) => ({ ...s, records })))));
   }
   const text = normalize(q.trim());
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-  const common = ask(`${GBIF}v1/species/search?q=${encodeURIComponent(q)}&qField=VERNACULAR&status=ACCEPTED&limit=100&datasetKey=${BACKBONE}`).then((r) => list(r.results)).catch(() => []);
+  const common = ask(`${GBIF}v1/species/search?q=${encodeURIComponent(q)}&qField=VERNACULAR&status=ACCEPTED&limit=40&datasetKey=${BACKBONE}`).then((r) => list(r.results)).catch(() => []);
   const latin = ask(`${GBIF}v1/species/suggest?q=${encodeURIComponent(q)}&limit=8&datasetKey=${BACKBONE}`).then(list).catch(() => []);
   return Promise.all([common, latin]).then(([c, l]) => {
     const rank = (x) => { const i = RANKS.indexOf(x.rank); return i < 0 ? 9 : i; };
@@ -199,15 +218,12 @@ export function findSpecies(q, byKey = false) {
     const sci = l.filter((x) => ok(x)).map((x) => clean(x, mine && inLang(c.find((y) => y.key === x.key)?.vernacularNames, mine)[0]));
     const out = [];
     for (const x of [...exact, ...sci, ...near]) if (good(x) && !out.some((o) => o.key === x.key)) out.push(x);
-    // names with nothing to map are left out of the list
-    return withRecords(out.slice(0, 12)).then((all) => all.filter((x) => x.records !== 0));
+    return out.slice(0, 12);
   });
 }
-/** Adds to each species `records`: how many records with a place GBIF has (null if unknown). */
-function withRecords(list) {
-  return Promise.all(list.map((x) => ask(`${GBIF}v1/occurrence/search?taxonKey=${x.key}&${LICENCES}&hasCoordinate=true&limit=0`)
-    .then((r) => finite(r.count), () => null)
-    .then((records) => ({ ...x, records }))));
+/** How many records with a place GBIF has of a species (null if unknown). Asked apart from the names: the list does not wait for it. */
+export function countRecords(x) {
+  return ask(`${GBIF}v1/occurrence/search?taxonKey=${x.key}&${LICENCES}&hasCoordinate=true&limit=0`).then((r) => finite(r.count), () => null);
 }
 
 /** Address of a picture of the day's fire detections for a box of Web Mercator metres. */

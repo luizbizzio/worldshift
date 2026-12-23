@@ -1,7 +1,7 @@
 // Radio stations of the world with a place on the map, from the Radio Browser community database
 // (public domain; scripts/fetch.mjs `radiobrowser`). Only stations its checks found working, with
-// coordinates, a name and a country the site knows. The stream address is kept without "https://":
-// stations whose stream is not secure stay on the map but cannot be played on an https page.
+// coordinates, a name and a country the site knows, and only those a browser can play: scripts/check-radio.mjs asks
+// each one. The stream address is kept without "https://".
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAW, readJSON } from '../lib/util.mjs';
@@ -39,6 +39,9 @@ export function buildRadio(ids) {
   const dir = path.join(RAW, 'radiobrowser');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^stations-\d+\.json$/.test(f)).sort() : [];
   if (!files.length) throw new Error('radio: no stations in data/raw/radiobrowser (run `npm run fetch radiobrowser`)');
+  const asked = path.join(dir, 'checked.json');
+  if (!fs.existsSync(asked)) throw new Error('radio: the streams were not checked (run `node scripts/check-radio.mjs`)');
+  const checked = readJSON(asked);
   const seen = new Set(), streams = new Set(), rows = [];
   for (const f of files) {
     for (const s of readJSON(path.join(dir, f))) {
@@ -48,13 +51,16 @@ export function buildRadio(ids) {
       const name = clean(s.name, 70);
       const country = String(s.countrycode || '').toUpperCase();
       if (!name || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0) || s.lastcheckok !== 1 || !ids.includes(country)) continue;
-      // a stream is kept only as a plain https address
+      // the address that played when it was asked (null: no answer that day, so the one listed); a stream is kept only as
+      // a plain https address, and a station without one, or that asks for a password, is left out
+      const address = checked[s.url_resolved] ?? s.url_resolved;
       let url = null;
       try {
-        const u = new URL(String(s.url_resolved || ''));
-        if (u.protocol === 'https:' && !u.username && !u.password && !s.ssl_error && String(s.url_resolved).length <= 300) url = String(s.url_resolved).slice('https://'.length);
+        const u = new URL(String(address || ''));
+        if (u.protocol === 'https:' && !u.username && !u.password && String(address).length <= 300) url = String(address).slice('https://'.length);
       } catch { /* not an address */ }
-      const key = (url || `${name}|${lat}|${lon}`).toLowerCase();
+      if (!url) continue;
+      const key = url.toLowerCase();
       if (streams.has(key)) continue;
       streams.add(key);
       // the station's own website, kept as a plain web address (https without its prefix)

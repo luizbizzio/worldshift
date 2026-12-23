@@ -69,8 +69,8 @@ async function main() {
   loadWBL(store, iso3to2);
   loadINFORM(store, iso3to2);
   loadSatellites(store, ids);
-  loadMilitary(store, entities, iso3to2, Number((manifest['wikitables/List_of_aircraft_carriers_in_service.json']?.retrieved || '').slice(0, 4)) || null);
-  loadBlood(store, entities, standards, Number((manifest['wikitables/Blood_type_distribution_by_country.json']?.retrieved || '').slice(0, 4)) || null);
+  loadMilitary(store, iso3to2);
+  loadBlood(store, standards);
   loadOokla(store, ids);
   loadEPI(store, iso3to2);
   loadGFW(store, iso3to2);
@@ -132,7 +132,7 @@ async function main() {
   const flags = buildFlags(ids);
   const guides = buildGuides(ids);
   const cities = buildCities(ids);
-  const lw = buildLaws(entities, cities);
+  const lw = buildLaws(entities, cities, iso3to2);
   const fm = readJSON(path.join(ROOT, 'data', 'curated', 'free-movement.json'));
   const freeMove = {};
   for (const ag of fm.agreements) {
@@ -152,7 +152,7 @@ async function main() {
   // Source registry with retrieval metadata
   // the release a source publishes, where it has one; otherwise its version is the retrieval date
   const allVersions = { ...versions, holidays: holidaysVersion };
-  const RELEASE = { cldr: 'cldr', tz: 'tz', naturalearth: 'naturalEarth', libphonenumber: 'libphonenumber', address: 'libaddressinput', holidays: 'holidays', flags: 'flagIcons', celestial: 'celestial', cliopatria: 'cliopatria' };
+  const RELEASE = { cldr: 'cldr', tz: 'tz', tzbb: 'tz', naturalearth: 'naturalEarth', libphonenumber: 'libphonenumber', address: 'libaddressinput', holidays: 'holidays', flags: 'flagIcons', celestial: 'celestial', cliopatria: 'cliopatria' };
   const sources = {};
   for (const [key, s] of Object.entries(SOURCES)) {
     const files = Object.entries(manifest).filter(([k]) => s.files.some((pat) => new RegExp('^' + pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(k)));

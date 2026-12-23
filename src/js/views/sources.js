@@ -5,12 +5,13 @@ import { MIN_SHARED, MIN_OVERLAP } from '../engine/similarity.js';
 import { setTitle, sectionHead } from './common.js';
 import { tocSpy } from '../toc.js';
 import { tr, trn, td } from '../i18n.js';
+import { citing } from '../cited.js';
 
 const GROUPS = [
-  [tr('Statistics'), ['wdi', 'icp2021', 'wgi', 'findex', 'wbl', 'ilo', 'owid_co2', 'owid_energy', 'owid_median_age', 'owid_hdi', 'owid_migrants', 'owid_temp', 'owid_fao', 'owid_vdem', 'owid_wpp', 'maddison', 'minerals', 'wikinukes', 'wikicarriers', 'mlab', 'ookla', 'epi', 'inform', 'gcat', 'openmeteo']],
-  [tr('Standards and reference data'), ['cldr', 'wikidata', 'constitutions', 'osm', 'roadnotices', 'libphonenumber', 'address', 'tz', 'holidays', 'geonames', 'wup', 'un']],
-  [tr('Guides, travel and entry'), ['wikivoyage', 'visas', 'freemove', 'advisories', 'wikitables', 'treaties', 'ourairports', 'factbook']],
-  [tr('Maps and graphics'), ['naturalearth', 'flags', 'passportphotos', 'usgs', 'swpc', 'ncei', 'ibtracs', 'plates', 'cliopatria', 'histflags', 'histtexts', 'celestrak', 'eonet', 'ssc', 'gbif', 'openmeteoair', 'openmeteomarine', 'eumetsat', 'wikiports', 'egm96', 'slab2', 'lola', 'mola', 'messenger', 'messengerphoto', 'magellan', 'magellanradar', 'planetfacts', 'saturnrings', 'saturnphoto', 'saturnfacts', 'gazetteer', 'moonphoto', 'viking', 'hyg', 'prem', 'atmosphere', 'paleomap', 'pbdb', 'celestial', 'gibs', 'gpw', 'koppen', 'map_access', 'footprint', 'wikiblood', 'placephotos', 'osmhospitals', 'malaria', 'healthaccess', 'gaia', 'radiobrowser', 'metros', 'drifters', 'jhucovid', 'owidvax', 'whovax', 'wikivaccines', 'etopo', 'hansen', 'landcover', 'soilgrids', 'cropgrids', 'aqueduct', 'solaratlas', 'windatlas', 'shipdensity', 'eclipses', 'resolve', 'gemfaults', 'mining', 'energymonitor', 'gemhazard', 'gfw', 'lightatlas', 'opencellid', 'glottolog']],
+  [tr('Statistics'), ['wdi', 'icp2021', 'wgi', 'findex', 'wbl', 'ilo', 'owid_co2', 'owid_energy', 'owid_median_age', 'owid_hdi', 'owid_migrants', 'owid_temp', 'owid_fao', 'owid_vdem', 'owid_wpp', 'maddison', 'minerals', 'fas', 'navies', 'mlab', 'ookla', 'epi', 'inform', 'gcat', 'openmeteo']],
+  [tr('Standards and reference data'), ['cldr', 'wikidata', 'constitutions', 'osm', 'roadnotices', 'libphonenumber', 'address', 'tz', 'holidays', 'geonames', 'wup', 'unmigration', 'un']],
+  [tr('Guides, travel and entry'), ['wikivoyage', 'visas', 'freemove', 'advisories', 'workers', 'wikitables', 'treaties', 'ourairports', 'factbook']],
+  [tr('Maps and graphics'), ['naturalearth', 'tzbb', 'permafrost', 'glw', 'ucdp', 'gami', 'got', 'gebco', 'gsw', 'landsat', 'aquifers', 'vicwur', 'meip', 'bourses', 'kp', 'igrf', 'ncep', 'movebank', 'flags', 'passportphotos', 'usgs', 'swpc', 'ncei', 'ibtracs', 'plates', 'cliopatria', 'histflags', 'histtexts', 'celestrak', 'eonet', 'ssc', 'gbif', 'openmeteoair', 'openmeteomarine', 'eumetsat', 'wikiports', 'egm96', 'slab2', 'lola', 'mola', 'messenger', 'messengerphoto', 'magellan', 'magellanradar', 'planetfacts', 'saturnrings', 'saturnphoto', 'saturnfacts', 'gazetteer', 'moonphoto', 'viking', 'hyg', 'prem', 'atmosphere', 'paleomap', 'pbdb', 'celestial', 'gibs', 'gpw', 'koppen', 'map_access', 'footprint', 'bloodgroups', 'unesco', 'gdat', 'meteoritical', 'placephotos', 'osmhospitals', 'malaria', 'healthaccess', 'gaia', 'radiobrowser', 'metros', 'drifters', 'jhucovid', 'owidvax', 'whovax', 'wikivaccines', 'etopo', 'hansen', 'landcover', 'soilgrids', 'cropgrids', 'aqueduct', 'solaratlas', 'windatlas', 'shipdensity', 'eclipses', 'resolve', 'gemfaults', 'mining', 'energymonitor', 'gemhazard', 'gfw', 'lightatlas', 'opencellid', 'glottolog']],
 ];
 
 const SECTIONS = [
@@ -63,7 +64,7 @@ export function render(main, route) {
           h('dt', tr('Publisher')), h('dd', td(s.name)),
           h('dt', tr('Website')), h('dd', h('a', { href: s.url, ...ext }, s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))),
           h('dt', tr('Licence')), h('dd', h('a', { href: s.licenseUrl, ...ext }, td(s.license))),
-          h('dt', tr('Attribution')), h('dd', td(s.attribution)),
+          h('dt', tr('Attribution')), h('dd', td(s.attribution), citing(k) ? ` (${citing(k)})` : ''),
           s.versionKind === 'release' ? [h('dt', tr('Version')), h('dd', s.version)] : null,
           h('dt', tr('Retrieved')), h('dd', s.retrieved || tr('Not applicable')),
           h('dt', tr('Processing')), h('dd', td(s.method)),
@@ -149,7 +150,7 @@ export function render(main, route) {
       h('div.cite', h('p', citation), h('button.btn.btn-sm', { type: 'button', onclick: () => navigator.clipboard?.writeText(citation).then(() => toast(tr('Citation copied'))), html: `${icon('link')}<span>${esc(tr('Copy citation'))}</span>` }))),
 
     sec('privacy', 8, tr('Privacy'),
-      h('p', tr('WorldShift has no accounts, no advertising and no cookies of its own. Live maps contact their source only after you press “Load live data”. Recent countries and quiz results stay in your browser. The details are in the '), h('a', { href: '#/privacy' }, tr('privacy policy')), '.')),
+      h('p', tr('WorldShift has no accounts, no advertising and no cookies of its own. Live maps contact their source only after you press “Just once” or “Always”. Recent countries and quiz results stay in your browser. The details are in the '), h('a', { href: '#/privacy' }, tr('privacy policy')), '.')),
 
     sec('licences', 9, tr('Licences'),
       h('p', tr('The WorldShift source code is © 2026 Luiz Bizzio, under the Apache License 2.0; the name and logo are not covered by it. Data and graphics keep the licence of their source, listed in section 2: Wikivoyage excerpts and Wikipedia tables remain under CC BY-SA 4.0.')),

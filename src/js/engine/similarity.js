@@ -16,7 +16,7 @@ export const TWIN_GROUPS = [
   { id: 'economy', label: tr('Economy') },
   { id: 'society', label: tr('Society') },
   { id: 'geography', label: tr('Geography') },
-  { id: 'infrastructure', label: 'Infrastructure & technology' },
+  { id: 'infrastructure', label: tr('Infrastructure & technology') },
   { id: 'education', label: tr('Education') },
   { id: 'health', label: tr('Health') },
   { id: 'environment', label: tr('Environment') },

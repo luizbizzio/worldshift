@@ -6,9 +6,11 @@
 import { DB, visaPassports, normalize } from '../data.js';
 import { h, clear, flag, icon, countryPicker, whenVisible, esc, flagHTML, segmented } from '../ui.js';
 import { go, setQuery } from '../router.js';
-import { createMap, continuousScale } from '../map.js';
+import { createMap } from '../map.js';
+import { classScale } from '../engine/scale.js';
 import { setTitle, sectionHead } from './common.js';
 import { tr, td } from '../i18n.js';
+import { citing } from '../cited.js';
 import { stayText, number } from '../format.js';
 import { imageButton } from '../imageframe.js';
 import { readPage } from '../mapexport.js';
@@ -76,7 +78,7 @@ function combine(ids) {
   return { best, fom, ...c };
 }
 
-const credit = () => h('p.pp-credit', tr('Visa rules: '), h('a', { href: 'https://en.wikipedia.org/wiki/Category:Visa_requirements_by_nationality', target: '_blank', rel: 'noopener noreferrer' }, tr('Wikipedia')), ', ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY-SA 4.0'), tr('. Confirm with official sources before travelling.'));
+const credit = () => h('p.pp-credit', tr('Visa rules: '), h('a', { href: 'https://en.wikipedia.org/wiki/Category:Visa_requirements_by_nationality', target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), ', ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY-SA 4.0'), tr('. Confirm with official sources before travelling.'));
 
 /** The button that saves the map of a passport page, with the legend written under it on the page. `about()` gives title, subtitle, path and file name. */
 function mapImageButton(mapBox, about) {
@@ -156,7 +158,7 @@ function indexPage(main, route) {
   let vals, sc;
   const measure = () => {
     vals = Object.fromEntries(rows.map((r) => [r.id, MODES[mode].keys(r)[0]]));
-    sc = continuousScale(Object.values(vals), { log: false, good: 'high' });
+    sc = classScale(Object.values(vals), { log: false, good: 'high' });
   };
   measure();
   const note = h('p.pp-how', MODES[mode].note);
@@ -177,7 +179,7 @@ function indexPage(main, route) {
         tip: (id) => h('div', h('div.tt-title', { html: `${flagHTML(id)}<span>${esc(DB.byId[id].name)}</span>` }), h('div.tt-row', vals[id] != null ? `${MAP_TEXT[mode][0]} ${vals[id]} ${MAP_TEXT[mode][1]} · ${tr('rank {rank}', { rank: rows.find((r) => r.id === id).rank })}`.trim() : tr('No passport of its own'))),
         onSelect: (id) => vals[id] != null && go('passports', [id]),
       });
-      body.appendChild(h('div.mv-legend', h('span.mv-end', tr('Fewer')), h('div.mv-bar-wrap', h('div.mv-bar', { style: { background: sc.gradient } }), h('div.mv-ticks', sc.ticks.map(([x, v]) => h('span', { style: { left: `${x * 100}%` } }, String(Math.round(v)))))), h('span.mv-end', MAP_TEXT[mode][2])));
+      body.appendChild(h('div.mv-legend', h('span.mv-end', tr('Fewer')), h('div.mv-bar-wrap.mv-classes', h('div.mv-bar', { style: { background: sc.gradient } }), h('div.mv-ticks', sc.ticks.map(([x, v]) => h('span', { style: { left: `${x * 100}%` } }, String(Math.round(v)))))), h('span.mv-end', MAP_TEXT[mode][2])));
       return;
     }
     map = null;

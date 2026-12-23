@@ -6,7 +6,7 @@
 .hero { overflow: visible; position: relative; z-index: 2; }
 .hero .combo-list { z-index: 40; }
 .hero-globe { overflow: visible; }
-.globe { width: min(540px, 100%); touch-action: none; cursor: grab; user-select: none; }
+.globe { width: min(540px, 100%); touch-action: none; cursor: default; user-select: none; }
 .globe.grab { cursor: grabbing; }
 .globe .gl-rim { fill: none; stroke: rgba(170, 205, 255, .28); stroke-width: 1; }
 .globe .gl-grat { fill: none; stroke: rgba(150, 190, 240, .09); stroke-width: .7; }

@@ -239,7 +239,7 @@ function standardsCompare(ids) {
     [tr('Voltage / frequency'), (s) => (s.voltage ? `${s.voltage.join('/')} V · ${s.frequency?.join('/') || '?'} Hz` : null)],
     [tr('Short date'), (s) => s.date && `${s.date.short} (${s.date.order})`],
     [tr('Clock'), (s) => s.time && clockText(s.time)],
-    [tr('Capital time zone'), (s) => s.capitalZone && `${minutesToOffset(s.capitalZone.jan)}${s.capitalZone.jul !== s.capitalZone.jan ? ' / ' + minutesToOffset(s.capitalZone.jul) + ' summer' : ''}`],
+    [tr('Capital time zone'), (s) => s.capitalZone && [minutesToOffset(Math.min(s.capitalZone.jan, s.capitalZone.jul)), s.capitalZone.jul !== s.capitalZone.jan ? tr('In summer: {time}', { time: minutesToOffset(Math.max(s.capitalZone.jan, s.capitalZone.jul)) }) : null].filter(Boolean).join(' · ')],
     [tr('Week starts'), (s) => s.firstDay != null && WEEKDAYS[s.firstDay]],
     [tr('Weekend'), (s) => weekendText(s.weekend)],
     [tr('Calendar'), (s) => s.calendars && CAL_NAMES[s.calendars[0]]],

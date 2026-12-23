@@ -16,7 +16,6 @@ const COLORS = ['#4d9bff', '#e9d36a', '#4fc2a2', '#f2a65a', '#d593e0', '#e46f86'
 /** A quieter colour of its own for a language outside the leading ones. */
 const quiet = (name) => { const n = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7); return `hsl(${n} 32% 52%)`; };
 const NAMED = '#8d6fb0'; // the chosen language is named, without a percentage
-const QUICK = ['English', 'Mandarin Chinese', 'Spanish', 'Hindi', 'Arabic', 'French', 'Portuguese', 'Russian']; // i18n-ignore (the names of the data, shown with lname)
 // names of the data the browser has no name for, the commonest ones
 const OWN = {
   'Chinese (variety not stated)': tr('Chinese (variety not stated)'), 'Mandarin Chinese': tr('Mandarin Chinese'), Cantonese: tr('Cantonese'), Creole: tr('Creole'), 'French patois': tr('French patois'),
@@ -37,11 +36,10 @@ export function speakerMap(page, route, m) {
   const bySlug = {};
 
   const select = h('select.select.sp-select', { 'aria-label': tr('Language'), disabled: true, onchange: (e) => pick(e.target.value) });
-  const quick = h('div.sp-quick', { role: 'group', 'aria-label': tr('Common languages') });
   const box = h('div.map-wrap.map-layer.map-speakers');
   const legend = h('div.ml-legend', tr('Loading the data…'));
   const after = h('div');
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', h('span.ml-label', tr('Show')), select, quick), box, legend, metaLine(m), after);
+  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select), box, legend, metaLine(m), after);
 
   const entry = (id) => data?.by[id] || null;
   const found = (id, name) => entry(id)?.l.find((x) => x[0] === name) || null;
@@ -91,7 +89,6 @@ export function speakerMap(page, route, m) {
 
   function draw() {
     select.value = lang;
-    for (const b of quick.children) b.setAttribute('aria-pressed', String(b.dataset.v === lang));
     map.update({ fill });
     focus.refresh();
     clear(legend);
@@ -143,7 +140,6 @@ export function speakerMap(page, route, m) {
       h('optgroup', { label: tr('Named in several places') }, options(Object.keys(places).filter((c) => places[c] > 1))),
       h('optgroup', { label: tr('Named in one place') }, options(Object.keys(places).filter((c) => places[c] === 1))));
     select.disabled = false;
-    quick.append(...QUICK.filter((c) => places[c]).map((c) => h('button.btn.btn-sm', { type: 'button', dataset: { v: c }, onclick: () => pick(lang === c ? '' : c) }, LOCALE === 'en' ? c.replace(' Chinese', '') : lname(c))));
     lang = bySlug[route.query.lang] || '';
     draw();
   }).catch(() => { if (!gone) legend.textContent = tr('This map could not be loaded. Check the connection and open it again.'); });

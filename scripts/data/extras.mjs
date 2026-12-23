@@ -1,4 +1,4 @@
-// Extra reference data: main cities (GeoNames), UNESCO World Heritage Sites (Wikidata),
+// Extra reference data: main cities (GeoNames), World Heritage sites (UNESCO),
 // U.S. travel advisories (U.S. Department of State) and visa requirements (Wikipedia).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -69,21 +69,11 @@ function loadUrbanCentres() {
   return out;
 }
 
-/** UNESCO World Heritage Sites per country (Wikidata CC0). */
+/** World Heritage sites per country, from UNESCO's own list; a site shared by several countries counts in each. */
 export function buildUnesco(ids) {
-  if (!exists('wikidata', 'unesco.json')) return {};
-  const items = readJSON(path.join(RAW, 'wikidata', 'selected-items.json'));
-  const byItem = Object.fromEntries(items.map((i) => [i.item, i.code]));
-  const per = {};
-  for (const b of readJSON(path.join(RAW, 'wikidata', 'unesco.json')).results.bindings) {
-    const code = byItem[b.country?.value.split('/').pop()];
-    const label = b.siteLabel?.value;
-    // keep inscribed properties only (UNESCO id without a component suffix such as 1000-002)
-    if (b.whs && !/^\d+(bis|ter|quater)?$/.test(b.whs.value)) continue;
-    if (!code || !ids.includes(code) || !label || /^Q\d+$/.test(label)) continue;
-    (per[code] ||= new Set()).add(label);
-  }
-  const out = Object.fromEntries(Object.entries(per).map(([k, s]) => [k, [...s].sort()]));
+  const out = {};
+  for (const s of readJSON(path.join(RAW, 'whc', 'whc001.json'))) for (const id of s.iso_codes || []) if (ids.includes(id)) (out[id] ||= []).push(s.name_en.trim());
+  for (const list of Object.values(out)) list.sort();
   log(`unesco: ${Object.values(out).reduce((a, l) => a + l.length, 0)} sites in ${Object.keys(out).length} countries`);
   return out;
 }

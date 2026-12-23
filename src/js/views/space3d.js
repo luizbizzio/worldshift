@@ -7,7 +7,7 @@ import { h, clear, segmented, showTip, hideTip } from '../ui.js';
 import { setQuery, go } from '../router.js';
 import { number } from '../format.js';
 import { loadLayer, loadPoints, pictureURL, assetURL, PGA } from '../maplayers.js';
-import { loadFeed } from '../live.js';
+import { loadFeed, warmFeeds } from '../live.js';
 import { PERIODS } from './quakeperiods.js';
 import { scene3d, direction } from '../gl3d.js';
 import { nice } from '../mapscale.js';
@@ -16,16 +16,9 @@ import { orbitOf, positionOf, minutes } from '../engine/satellite.js';
 import { geodetic } from '../engine/orbit.js';
 import { layerTip } from './layermap.js';
 import { gate, statusBar, every, jumpSelect } from './livekit.js';
-import { records, FRESH, GROUPS } from './satmap.js';
-import { hex, ramp, bar, slider, within, loadGrid, nodeAt, place, frame, failed, reader, nodesOfPicture, NODES, drape } from './threekit.js';
+import { records, warmOrbits, FRESH, GROUPS } from './satmap.js';
+import { hex, ramp, bar, slider, within, loadGrid, nodeAt, place, frame, failed, reader, nodesOfPicture, NODES, drape, plain, labels } from './threekit.js';
 import { tr, trn } from '../i18n.js';
-
-/** A ball of one colour, for maps whose subject lies inside or above it. */
-function plain(scene, colour) {
-  const w = 180, hh = 91, colours = new Uint8Array(w * hh * 3);
-  for (let i = 0; i < w * hh; i++) colours.set(colour, i * 3);
-  scene.surface({ w, h: hh }, new Float32Array(w * hh), colours);
-}
 
 /** The point of `list` [{ at, … }] drawn under the pointer, or null. */
 function under(scene, box, list, e, reach = 9) {
@@ -37,33 +30,6 @@ function under(scene, box, list, e, reach = 9) {
     if (d < bd) { bd = d; best = p; }
   }
   return best;
-}
-
-/** Names floating over the globe: list of { at, text }, the most important first (one that would
- *  cover an earlier one is left out); `seen(depth)` says whether a place shows at all.
- *  Returns { el, set(list), place() }. */
-function labels(sceneOf, seen = () => true) {
-  const el = h('div.td-labels', { 'aria-hidden': 'true' });
-  let list = [];
-  function place() {
-    const scene = sceneOf();
-    if (!scene) return;
-    const taken = [];
-    for (const l of list) {
-      const [x, y, front] = scene.screen(l.at);
-      const box = [x + 6, y - 9, x + 22 + l.text.length * 6.2, y + 9];
-      const show = seen(front) && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
-      l.node.hidden = !show;
-      if (!show) continue;
-      taken.push(box);
-      l.node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    }
-  }
-  return {
-    el,
-    place,
-    set(next) { clear(el); list = next.map((l) => ({ ...l, node: h('span.td-label', l.text) })); el.append(...list.map((l) => l.node)); place(); },
-  };
 }
 
 // ── Earthquakes at their depth, and the plates that sink ──────────────────
@@ -79,17 +45,17 @@ export function quakes(page, route, m) {
   const again = (patch) => go('map', ['earthquakes'], { ...Object.fromEntries(new URLSearchParams(location.search)), ...patch }, { replace: true });
   const legend = h('div.map-legend'), count = h('div.ml-legend');
   const picker = h('span.td-pick');
-  const status = period ? statusBar(() => load()) : null;
+  const status = period ? statusBar() : null;
   const controls = [
     segmented([...PERIODS.map((p) => [p[0], p[1]]), ['', tr('Since 1950')]], period ? period[0] : '', (v) => again({ p: v }), tr('Period')),
     period ? null : segmented([['6.5', tr('6.5 and up')], ['7', tr('7 and up')], ['8', tr('8 and up')]], String(least), (v) => { least = Number(v); setQuery({ mag: v === '6.5' ? '' : v }); plot(); }, tr('Magnitude')),
     segmented([['', tr('Earthquakes')], ['1', tr('With sinking plates')]], plates ? '1' : '', (v) => { plates = v === '1'; setQuery({ plates: v }); if (plates) loadPlates(); plot(); }, tr('Show')),
     picker,
     slider(tr('Depths exaggerated'), { min: 1, max: 4, step: 0.5, value: times }, (v) => (v === 1 ? tr('True to scale') : tr('{a} times', { a: v })), (v) => { times = v; plot(); }, (v) => setQuery({ x: v === 2 ? '' : v })),
-    status?.el,
   ].filter(Boolean);
   const { box, state } = frame(page, period ? { ...m, when: '' } : m, controls, legend);
   legend.after(count);
+  status?.over(box);
   const at = (lat, lon, depth) => { const k = Math.max(0.05, 1 - (depth * times) / 6371); return direction(lat, lon).map((v) => v * k); };
   const deep = ramp(DEEP);
   const when = (q) => (q.time ? `${new Date(q.time).toISOString().slice(0, 16).replace('T', ' ')} UTC` : String(q.year));
@@ -135,7 +101,7 @@ export function quakes(page, route, m) {
       loadPoints('earthquakes').then((r) => { if (gone) return; rows = r; plot(); state.textContent = ''; }).catch(failed(state));
       return;
     }
-    status.set(tr('Asking for the latest earthquakes…'), false);
+    status.ask(tr('Asking for the latest earthquakes…'));
     loadFeed(period[2]).then((feed) => {
       if (gone) return;
       rows = feed.features.filter((f) => f.properties.type === 'earthquake' && Number.isFinite(f.properties.mag)).map((f) => ({
@@ -143,8 +109,9 @@ export function quakes(page, route, m) {
         mag: f.properties.mag, time: f.properties.time, place: String(f.properties.place || tr('Unnamed place')),
       }));
       plot();
-      status.set(tr('{quakes} of {period}.', { quakes: trn(rows.length, '{n} earthquake', '{n} earthquakes'), period: period[3] }));
-    }).catch(() => { if (!gone) status.set(tr('{host} did not answer. Check the connection and try again.', { host: live.host })); });
+      status.done(tr('{quakes} of {period}.', { quakes: trn(rows.length, '{n} earthquake', '{n} earthquakes'), period: period[3] }));
+      warmFeeds(PERIODS.map((p) => p[2]));
+    }).catch(() => { if (!gone) status.fail(tr('No answer from the source after several tries. Check the connection.'), load); });
   }
   if (plates) loadPlates();
   if (period) { state.textContent = ''; gate(box, live, () => { load(); stopTimer = every(5, load); }); } else load();
@@ -195,13 +162,14 @@ export function satellites(page, route, m) {
   const group = GROUPS.some(([k]) => k === route.query.g) ? route.query.g : '';
   const list = group || 'stations'; // the space station alone is taken from the list of stations
   let sats = [], shown = [], path = [], picked = group ? Number(route.query.sat) || 0 : STATION, scene = null, gone = false, timer = 0, at = 0, started = false;
-  const status = statusBar(() => load());
+  const status = statusBar();
   const legend = h('div.ml-legend');
   const info = h('p.iss-now', { 'aria-live': 'polite' });
   const choose = segmented(GROUPS, group, (g) => go('map', ['orbits'], { g, view: '3d', country: new URLSearchParams(location.search).get('country') || '' }, { replace: true }), tr('Which satellites'));
-  const { box, state } = frame(page, m, [choose, status.el], legend);
+  const { box, state } = frame(page, m, [choose], legend);
   state.textContent = '';
   legend.after(info);
+  status.over(box);
   const position = (pos) => [pos[1] / EARTH, pos[2] / EARTH, pos[0] / EARTH];
   scene = scene3d(box, { start: [-30, 25], land: 'rgba(104, 138, 112, .95)', label: tr('Satellites around the Earth in 3D'),
     onPoint: (e) => {
@@ -238,7 +206,7 @@ export function satellites(page, route, m) {
   }
   function load() {
     started = true;
-    status.set(tr('Asking for the orbits…'), false);
+    status.ask(tr('Asking for the orbits…'));
     records(list).then((r) => {
       if (gone) return;
       at = r.at;
@@ -246,9 +214,10 @@ export function satellites(page, route, m) {
       // the view stands back far enough for the highest of the list (the few strays aside)
       const radii = sats.map((s) => s.o.a / EARTH).sort((a, b) => a - b);
       scene.frame(Math.min(7.4, (radii[Math.floor(radii.length * 0.97)] || 1) * 1.1));
-      status.set(`${trn(sats.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`); // the heights are said to be true on the page already
+      status.done(`${trn(sats.length, '{n} satellite', '{n} satellites')} · ${new Date(at).toISOString().slice(11, 16)} UTC`); // the heights are said to be true on the page already
       tick();
-    }).catch(() => { if (!gone) status.set(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host })); });
+      warmOrbits();
+    }).catch(() => { if (!gone) status.fail(tr('{host} did not answer. It limits how often lists are asked for: try again later.', { host: m.host }), load); });
   }
   gate(box, m, () => {
     load();
@@ -330,7 +299,17 @@ export function planet(page, route, m) {
     }
     overlay.set(chosen.map((n) => ({ at: spot(n), text: n.name })));
   }
-  Promise.all([loadGrid(body.grid, 'planets'), loadLayer(`${body.grid}-names`),
+  // the list of places is there from the start: it does not wait for the heights
+  const worthOf = (list) => [...new Set([...list.filter((n) => n.kind === 'Statio' || body.first.includes(n.name)), ...list.slice(0, 60)])].sort((a, b) => a.name.localeCompare(b.name));
+  const waiting = jumpSelect(tr('Turn to a place'), [], () => {});
+  waiting.disabled = true;
+  picker.append(waiting);
+  const naming = loadLayer(`${body.grid}-names`).then((found) => {
+    const list = found.rows.map(([name, lat, lon, km, kind]) => ({ name, lat, lon, km, kind, d: direction(lat, lon) }));
+    waiting.replaceWith(jumpSelect(tr('Turn to a place'), worthOf(list).map((n) => [n, n.name]), (n) => scene.turnTo(n.lon, n.lat)));
+    return list;
+  });
+  Promise.all([loadGrid(body.grid, 'planets'), naming,
     // the first picture too: the ball is not shown in the plain colours of its heights and then changed
     load(look).catch(() => {})]).then(([g, found]) => {
     if (gone) return;
@@ -342,15 +321,13 @@ export function planet(page, route, m) {
       for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) half[j * w + i] = g.heights[j * 2 * g.w + i * 2];
       grid = { w, h: hh, heights: half };
     } else grid = g;
-    names = found.rows.map(([name, lat, lon, km, kind]) => ({ name, lat, lon, km, kind, d: direction(lat, lon) }));
+    names = found;
     const colour = ramp(g.ramp), colours = new Uint8Array(grid.w * grid.h * 3);
     grid.heights.forEach((v, i) => colours.set(colour(v), i * 3));
     scene.surface(grid, grid.heights, colours);
     paint();
     scene.scale(times / (body.radius * 1000));
     mark();
-    const worth = [...new Set([...names.filter((n) => n.kind === 'Statio' || body.first.includes(n.name)), ...names.slice(0, 60)])].sort((a, b) => a.name.localeCompare(b.name));
-    picker.append(jumpSelect(tr('Turn to a place'), worth.map((n) => [n, n.name]), (n) => scene.turnTo(n.lon, n.lat)));
   }).catch(failed(state));
   legend.hidden = look !== 'height';
   return () => { gone = true; hideTip(); scene.destroy(); };

@@ -1,7 +1,7 @@
 // Map tools: day and night, and antipodes.
 //   /map/daynight?t=2026-06-21T12:00 (UTC)     /map/antipodes
 import { DB, mapData } from '../data.js';
-import { h, icon, flag } from '../ui.js';
+import { h, icon, flag, yearOut } from '../ui.js';
 import { createMap, project, unproject } from '../map.js';
 import { setQuery } from '../router.js';
 import { number } from '../format.js';
@@ -30,41 +30,55 @@ function dayNight(page, route, m) {
   const md = mapData(), W = md.width, H = md.height;
   const given = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(route.query.t || '') ? new Date(`${route.query.t}:00Z`) : null;
   let time = given && !Number.isNaN(+given) ? given : new Date();
+  let live = !given, clockTimer = 0; // live: the map goes with the clock, until a time is chosen
   let timer = 0;
   const box = h('div.map-wrap.map-layer.map-day');
   const dateIn = h('input.input', { type: 'date', min: '1950-01-01', max: '2049-12-31', 'aria-label': tr('Date (UTC)'), onchange: () => {
     if (!dateIn.value) return;
+    hold();
     const [y, mo, d] = dateIn.value.split('-').map(Number);
     time = new Date(Date.UTC(y, mo - 1, d, time.getUTCHours(), time.getUTCMinutes()));
     draw(true);
   } });
   const range = h('input.mv-range', { type: 'range', min: '0', max: '1439', step: '1', 'aria-label': tr('Time (UTC)'), oninput: () => {
     stop();
+    hold();
     time = new Date(time);
     time.setUTCHours(0, Number(range.value), 0, 0);
     draw();
   }, onchange: () => draw(true) });
-  const out = h('output.mv-year');
+  const out = yearOut('');
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play through the day'), 'aria-pressed': 'false', html: icon('play'), onclick: () => {
     if (timer) { stop(); draw(true); return; }
+    hold();
     playBtn.setAttribute('aria-pressed', 'true');
     playBtn.innerHTML = icon('pause');
     timer = setInterval(() => { time = new Date(+time + 10 * 60000); draw(); }, 70);
   } });
   const stop = () => { clearInterval(timer); timer = 0; playBtn.setAttribute('aria-pressed', 'false'); playBtn.innerHTML = icon('play'); };
   const overhead = h('span');
+  const nowBtn = h('button.btn.btn-sm.dn-now', { type: 'button', 'aria-pressed': String(live), title: tr('Moves with the clock'), onclick: () => goTo() }, tr('Now'));
+  const hold = (on = false) => { live = on; nowBtn.setAttribute('aria-pressed', String(on)); };
   const goTo = (month, day) => {
     stop();
+    hold(!month);
     time = month ? new Date(Date.UTC(time.getUTCFullYear(), month - 1, day, 12)) : new Date();
     draw(!!month);
     if (!month) setQuery({ t: '' });
   };
+  // with the clock: the hour every second, the shadow every ten (it moves a quarter of a degree in a minute)
+  let tick = 0;
+  const run = () => {
+    if (!live || document.hidden) return;
+    time = new Date();
+    if (tick % 10 === 0) draw(false, tick % 60 !== 0); else said();
+    tick++;
+  };
   const key = (cls, text) => h('span.ml-keytext', h(`i.ml-sw.${cls}`), text);
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', dateIn),
-    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, out),
-      h('div.ml-jumps', h('button.btn.btn-sm', { type: 'button', onclick: () => goTo() }, tr('Now')),
-        jumpSelect(tr('Jump to…'), [[[6, 21], tr('June solstice')], [[12, 21], tr('December solstice')]], ([mo, d]) => goTo(mo, d)))),
+    h('div.ml-controls', dateIn, nowBtn,
+      jumpSelect(tr('Jump to…'), [[[6, 21], tr('June solstice')], [[12, 21], tr('December solstice')]], ([mo, d]) => goTo(mo, d))),
+    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, out)),
     box,
     h('div.ml-legend', key('dn-day', tr('Day')), key('dn-civil', tr('Civil twilight')), key('dn-nautical', tr('Nautical twilight')), key('dn-astro', tr('Astronomical twilight')), key('dn-night', tr('Night')), key('dn-sun', overhead)),
     h('p.ml-meta', tr('Computed in your browser from the position of the sun. Day ends when the top edge of the sun sets; civil, nautical and astronomical twilight end when the sun is 6°, 12° and 18° below the horizon.')));
@@ -82,7 +96,8 @@ function dayNight(page, route, m) {
     },
   });
   const shades = [...box.querySelectorAll('.dn-shade')];
-  function draw(save = false) {
+  function said() { out.textContent = `${pad(time.getUTCHours())}:${pad(time.getUTCMinutes())}${live ? `:${pad(time.getUTCSeconds())}` : ''} UTC`; }
+  function draw(save = false, quiet = false) {
     const sun = subsolar(time);
     STAGES.forEach(([alt], i) => {
       const ring = darkRing(sun, alt).map(([lon, lat]) => project(lon, lat, W, H));
@@ -94,14 +109,15 @@ function dayNight(page, route, m) {
     range.value = String(time.getUTCHours() * 60 + time.getUTCMinutes());
     const iso = time.toISOString().slice(0, 10), clock = `${pad(time.getUTCHours())}:${pad(time.getUTCMinutes())}`;
     dateIn.value = iso;
-    out.textContent = `${clock} UTC`;
+    said();
     overhead.textContent = tr('Sun overhead at {lat}', { lat: coord(sun.lon, sun.lat) });
     if (save) setQuery({ t: `${iso}T${clock}` });
-    focus?.refresh();
+    if (!quiet) focus?.refresh();
   }
   draw();
   focus = countryFocus(box, map, sunAt, route.query.country);
-  return stop;
+  clockTimer = setInterval(run, 1000);
+  return () => { stop(); clearInterval(clockTimer); };
 
   /** Sun over the capital of a country on the chosen day. */
   function sunAt(id) {
@@ -142,8 +158,8 @@ function antipodes(page, route, m) {
   const key = (cls, text) => h('span.ml-keytext', h(`i.ml-sw.${cls}`), text);
   // how strongly the opposite side is drawn over the map (?o=0 to 100)
   const strength = Number.isFinite(Number(route.query.o)) && route.query.o !== '' ? Math.max(0, Math.min(100, Number(route.query.o))) : 42;
-  const shade = (v) => box.style.setProperty('--an-fill', (v / 100).toFixed(2));
-  shade(strength);
+  // set on the drawing, which the globe watches: the ball is painted again as the slider moves
+  const shade = (v) => box.querySelector('.overlay').style.setProperty('--an-fill', (v / 100).toFixed(2));
   const fade = h('input.mv-range.an-fade', { type: 'range', min: '0', max: '100', step: '1', value: String(strength), 'aria-label': tr('Opacity of the opposite side'),
     oninput: (e) => shade(Number(e.target.value)), onchange: (e) => setQuery({ o: Number(e.target.value) === 42 ? '' : e.target.value }) });
   // on the globe, turn it half a turn to face the point straight through the Earth
@@ -191,6 +207,7 @@ function antipodes(page, route, m) {
     return { rows: [[tr('Capital'), cap.name], [tr('Opposite side'), farName(there, lon, lat).replace(/^s/, 'S')], [tr('Coordinates'), coord(lon, lat)]] };
   }, route.query.country, { still: true });
 
+  shade(strength);
   let gone = false;
   loadLayer('polar').then((d) => {
     if (gone) return;

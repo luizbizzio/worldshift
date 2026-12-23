@@ -5,6 +5,7 @@ import { start, register, parse, setSlugs } from './router.js';
 import { startEmbed } from './embed.js';
 import { slug } from './slug.js';
 import { store } from './store.js';
+import { selectLists } from './selectlist.js';
 import { h, icon, esc, clear, combobox, flag, initTooltips, hideTip, closePopover } from './ui.js';
 import { tr, LANGUAGES, TRANSLATED, LOCALE, wantedLanguage, pathLanguage, stripLanguage, prefixOf } from './i18n.js';
 import * as home from './views/home.js';
@@ -207,6 +208,7 @@ async function boot() {
   renderFooter();
   startEmbed();
   initTooltips();
+  selectLists();
   register('home', home.render);
   register('explore', explore.render);
   register('compare', compare.render);
@@ -244,6 +246,11 @@ async function boot() {
     } catch (err) {
       console.error(err);
       main.appendChild(h('div.page', h('div.empty', tr('Something went wrong while rendering this page.'))));
+    }
+    // a page without a map in full screen: the whole screen a phone gave to the last map goes back
+    if (!main.querySelector('.mx-full')) {
+      document.documentElement.classList.remove('mx-fullscreen');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
     if (sameView) setTimeout(() => { main.style.minHeight = ''; }, 800);
     if (samePage) window.scrollTo(0, keepY);

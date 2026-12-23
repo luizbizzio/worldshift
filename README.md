@@ -29,11 +29,11 @@ It is a static website: no backend, no accounts, no advertising and no cookies. 
 <tr><td><b>Shift</b></td><td>Pick where you are from and where you are going. See the side of the road, plugs and voltage, how dates, times and money are written, emergency numbers, working time, prices with a purchasing-power converter, health and climate, and what stays the same.</td></tr>
 <tr><td><b>Countries</b></td><td>A page for each of 218 countries and territories: everyday essentials, maps of its earthquakes, climate and languages, differences computed from the data, yearly trends and, for many countries, <b>centuries of population and income</b> (Maddison Project).</td></tr>
 <tr><td><b>Passports</b></td><td>199 passports ranked three ways, a world map for each one coloured by entry rule, and passports compared or combined.</td></tr>
-<tr><td><b>Maps</b></td><td>More than 100 maps, flat or as a globe, some in 3D, with a year slider on the indicators that have history.</td></tr>
+<tr><td><b>Maps</b></td><td>More than 100 maps, flat or as a globe, some in 3D, with a year slider on the indicators that have history and an option that resizes the countries by the data.</td></tr>
 <tr><td><b>Compare</b> and <b>Rankings</b></td><td>Up to five countries side by side, or one indicator for every country. No overall country score.</td></tr>
 <tr><td><b>Timeline</b></td><td>Yearly history since 1960 for up to eight countries. Gaps are shown, never filled in.</td></tr>
 <tr><td><b>Country twins</b></td><td>The countries most and least like yours, with the reason shown.</td></tr>
-<tr><td><b>Quiz</b></td><td>Daily and unlimited rounds, flags, shapes and a fill-in map, with every answer sourced.</td></tr>
+<tr><td><b>Quiz</b></td><td>A country to find every day by its shape, daily and unlimited rounds with photos, flags, shapes and capitals, and a fill-in map.</td></tr>
 <tr><td><b>The world now</b></td><td>Live counters of the people alive, births and deaths this year, each linking to its map.</td></tr>
 <tr><td><b>Embed</b></td><td>Put any map, ranking or comparison on your own page with one line of code.</td></tr>
 </table>
@@ -51,19 +51,20 @@ It is a static website: no backend, no accounts, no advertising and no cookies. 
 
 | Group | Examples |
 |---|---|
-| Land and nature | biomes, elevation (also 3D), glaciers, the geoid, where a species has been recorded |
-| Oceans and water | sea level rise, ocean currents, water stress, rivers and lakes, reefs |
+| Land and nature | biomes, elevation (also 3D), glaciers, permafrost, livestock, the geoid, the most remote places, where a species has been recorded, journeys of animals, the age of forests |
+| Oceans and water | the mapped sea floor, water gained and lost since 1984, sea level rise, tides hour by hour, ocean currents with a bottle to throw in, waves, water stress, groundwater, rivers and lakes, reefs |
 | Health | the COVID-19 pandemic week by week and its vaccines, hospitals, malaria, blood types, time to reach a hospital |
-| Hazards | earthquakes and faults (also 3D), volcanic eruptions, tsunamis, lightning, fires, hurricanes |
+| Hazards | earthquakes and faults (also 3D), volcanic eruptions, tsunamis and the way of their waves, lightning, fires, hurricane seasons played day by day |
 | Climate | climate zones, air temperature, rain, wind, snow, sea temperature month by month |
-| People and places | population density (also 3D), time zones, spoken languages, World Heritage sites, internet speed |
-| Transport and infrastructure | shipping routes, airports, skyscrapers, metro systems, radio stations, data centers, railways |
+| People and places | population density (also 3D), time zones and how far the clock is from the Sun, spoken languages, migration between countries, the growth of cities to 2050, armed conflicts, nuclear tests, World Heritage sites |
+| Transport and infrastructure | shipping routes, airports, skyscrapers on the map and side by side, metro systems, radio stations, data centers, railways |
 | Energy and industry | power plants by fuel, coal mines, pipelines, steel and cement plants, critical minerals |
+| Companies and markets | stock exchanges open now, the size of stock markets, the largest multinationals |
 | Earth history | the continents over 540 million years, states and civilizations since 3400 BCE, fossils |
-| Sky and space | solar eclipses to 2100, satellites, the Moon, Mercury, Venus, Mars and Saturn in 3D, nearby stars, launch sites |
+| Sky and space | solar eclipses to 2100 with the shadow minute by minute, the aurora on every day since 1932, satellites, the Moon, Mercury, Venus, Mars and Saturn in 3D, nearby stars, launch sites |
 | Tools | the true size of countries, antipodes |
 
-Live maps contact their source only after the visitor presses “Load live data”.
+Live maps contact their source only after the visitor presses “Just once” or “Always”.
 
 ## Embed it
 
@@ -94,9 +95,9 @@ Data keep the licence of their source. **Non-commercial data is not in the API**
 
 <table>
 <tr><td>Countries and territories</td><td>218 (193 UN members, 2 observer states, Kosovo, Taiwan and 21 territories)</td></tr>
-<tr><td>Statistical indicators</td><td>234, plus about 40 everyday-standard fields per country</td></tr>
+<tr><td>Statistical indicators</td><td>238, plus about 40 everyday-standard fields per country</td></tr>
 <tr><td>Indicators with yearly history</td><td>64, from 1960 where available</td></tr>
-<tr><td>Sources</td><td>114, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA</td></tr>
+<tr><td>Sources</td><td>144, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA</td></tr>
 </table>
 
 The principles: every statistic has a source and a reference year; missing values stay missing (never zero, never estimated by WorldShift); only openly licensed data is used; AI is not used as a data source; cultural notes are quoted from Wikivoyage with a link to the exact revision.

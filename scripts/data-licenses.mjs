@@ -43,7 +43,10 @@ ${Object.entries(sources).filter(([, s]) => s.nc).map(([k, s]) => `- **${s.name}
 - **Unicode CLDR**: Unicode License v3; the copyright and permission notice below must accompany copies of the data.
 - **Wikidata**: CC0 1.0 (no attribution required; credited for transparency).
 - **Wikipedia (visa requirements)**: CC BY-SA 4.0; each result links to the article revision used. The compiled visa table (\`data/processed/visas.json\`) remains CC BY-SA 4.0.
-- **Wikipedia (minimum annual leave and minimum driving ages)**: CC BY-SA 4.0, linked revisions.
+- **Wikipedia (mains electricity, and paid public holidays where a country has no calendar here)**: CC BY-SA 4.0, linked revisions.
+- **UNESCO World Heritage List**: CC BY-SA 4.0. **Global Dam Tracker**, **World Bank Employing Workers** and the **Federation of American Scientists** (through Our World in Data): CC BY 4.0.
+- **Meteorite Landings** (the Meteoritical Society, through NASA): a list of facts that NASA offers as open data without naming a licence.
+- **Blood types** and **aircraft carriers**: facts read by hand in the source linked for each country (\`data/curated/blood-types.json\`, \`data/curated/carriers.json\`).
 - **GeoNames**: CC BY 4.0. **U.S. Department of State travel advisories**: U.S. Government work, public domain. **OurAirports**: public domain. **UN Treaty Collection** (road traffic conventions) and the **free-movement agreements** (compiled from each agreement's official source): factual lists.
 - **Wikivoyage**: text is CC BY-SA 4.0. WorldShift shows shortened excerpts with the article title, a link to the exact revision, the contributors credit and the license. The excerpts (\`data/processed/guides.json\`) are adapted material and remain under CC BY-SA 4.0; they are included in the built files as a separate data block and remain available under CC BY-SA 4.0, which does not change the license of the WorldShift code.
 - **Google libphonenumber**: Apache-2.0 (licence text below). **Google address metadata** (libaddressinput \`countryinfo\`): CC BY 4.0.

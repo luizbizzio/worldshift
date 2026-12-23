@@ -3,8 +3,8 @@
 // credit of the source and the address of the site.
 import { flag } from './ui.js';
 import { tr } from './i18n.js';
-import { COLORS, WIDTH, SERIF, font, loadImage, svgImage, frame } from './imageframe.js';
-import { drawLegend, legendHeight } from './mapexport.js';
+import { COLORS, SERIF, font, loadImage, svgImage, frame } from './imageframe.js';
+import { mapPicture, ratioOf } from './mapexport.js';
 
 /** The flag of a country as a picture, or null when it cannot be drawn. */
 export async function flagImage(id) {
@@ -83,20 +83,12 @@ export function tableCanvas({ title, subtitle, note, credit, path, corner = '', 
   });
 }
 
-/** A map of the page (`svg`) with the legend `info` (as mapexport.js reads it) under it. */
-export async function mapCanvas({ title, subtitle, note, credit, path, svg, info }) {
-  const picture = await svgImage(svg, WIDTH - 80, '.ring, .ml-ring, .hover-ring, title');
-  return frame({
-    title, subtitle, note, credit, path, bodyH: picture.h,
-    drawBody: (ctx, x, y) => {
-      ctx.drawImage(picture.image, x, y, picture.w, picture.h);
-      ctx.strokeStyle = COLORS.line;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x + 1, y + 1, picture.w - 2, picture.h - 2);
-    },
-    legendH: legendHeight(info),
-    drawLegend: (ctx, x, y, inner) => drawLegend(ctx, info, x, y, inner),
-  });
+/** A map of the page (`svg`) with the legend `info` (as mapexport.js reads it) beside it. */
+export function mapCanvas({ title, subtitle, note, credit, path, svg, info }) {
+  return mapPicture({ ...info, title, subtitle, note, credit }, ratioOf(svg), async (w) => {
+    const picture = await svgImage(svg, w, '.ring, .ml-ring, .hover-ring, title');
+    return { h: picture.h, draw: (ctx, x, y) => ctx.drawImage(picture.image, x, y, picture.w, picture.h) };
+  }, { path });
 }
 
 /** The result of a quiz round: the score, the time, a line about it and one dot for each question. */

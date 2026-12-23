@@ -58,6 +58,14 @@ def area(ring):
     return float(np.dot(x[:-1], y[1:]) - np.dot(x[1:], y[:-1])) / 2
 
 
+def inside(ring, x, y):
+    """Is a point inside a closed ring?"""
+    a, b = ring[:-1], ring[1:]
+    cross = (a[:, 1] > y) != (b[:, 1] > y)
+    a, b = a[cross], b[cross]
+    return bool((x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1]) + a[:, 0]).sum() % 2)
+
+
 def simplify(line, tol):
     """Douglas–Peucker: the line with the points that change it by less than `tol` left out."""
     if len(line) < 3:

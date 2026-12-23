@@ -11546,123 +11546,167 @@
   ]
  },
  "unesco": {
-  "PA": [
-   "Archaeological Site of Panamá Viejo and Historic District of Panamá",
-   "Coiba",
-   "Darién National Park",
-   "Talamanca Range-La Amistad Reserves",
-   "The Colonial Transisthmian Route of Panamá",
-   "fortifications on the Caribbean Side of Panama: Portobelo-San Lorenzo"
-  ],
-  "ES": [
-   "Alhambra, Generalife and Albayzín, Granada",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Antequera Dolmens Site",
-   "Aranjuez Cultural Landscape",
-   "Archaeological Ensemble of Mérida",
-   "Archaeological Ensemble of Tárraco",
-   "Atapuerca",
-   "Burgos Cathedral",
-   "Catalan Romanesque Churches of the Vall de Boí",
-   "Cathedral, Alcázar and Archivo de Indias in Seville",
-   "Cave of Altamira",
-   "Cave of Altamira and Paleolithic Cave Art of Northern Spain",
-   "Colonia Iulia Urbs Triumphalis Tarraco",
-   "Cultural Landscape of the Serra de Tramuntana",
-   "Doñana National Park",
-   "Garajonay National Park",
-   "Heritage of Mercury. Almadén and Idrija",
-   "Historic City of Toledo",
-   "Historic Walled Town of Cuenca",
-   "Las Médulas",
-   "Lonja de la Seda",
-   "Madinat Al-Zahra",
-   "Monasteries of San Millán de la Cogolla",
-   "Monastery and Site of the Escurial, Madrid",
-   "Monuments of Oviedo and the Kingdom of the Asturias",
-   "Mudejar Architecture of Aragon",
-   "Old City of Salamanca",
-   "Old Town of Segovia and its Aqueduct",
-   "Old Town of Ávila with its Extra-Muros Churches",
-   "Palau de la Música Catalana and Hospital de Sant Pau, Barcelona",
-   "Palmeral of Elche",
-   "Paseo del Prado and Buen Retiro, a landscape of Arts and Sciences",
-   "Poblet Monastery",
-   "Prehistoric Rock Art Sites in the Côa Valley",
-   "Prehistoric Rock-Art Site of the Côa Valley and Siega Verde",
-   "Pyrénées – Mont Perdu World Heritage Site",
-   "Renaissance Monumental Ensembles of Úbeda and Baeza",
-   "Risco Caido",
-   "Rock Art of the Mediterranean Basin on the Iberian Peninsula",
-   "Roman Walls of Lugo",
-   "Routes of Santiago de Compostela: Camino Francés and Routes of Northern Spain",
-   "Royal Monastery of Saint Mary of Guadalupe",
-   "San Cristóbal de La Laguna",
-   "Talayotic Culture of Minorca",
-   "Teide National Park",
-   "Tower of Hercules",
-   "University and Historic Precinct of Alcalá de Henares",
-   "Vizcaya Bridge",
-   "Works of Antoni Gaudí",
-   "historic centre of Córdoba",
-   "old town of Cáceres",
-   "old town of Santiago de Compostela"
-  ],
-  "DE": [
-   "Aachen Cathedral",
-   "Abbey and Altenmünster of Lorsch",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Archaeological Border complex of Hedeby and the Danevirke",
-   "Artists' Colony in Darmstadt",
-   "Augustusburg and Falkenlust Palaces",
-   "Bauhaus and its Sites in Weimar, Dessau and Bernau",
-   "Bergpark Wilhelmshöhe",
-   "Berlin Modernism Housing Estates",
-   "Caves and Ice Age Art in the Swabian Jura",
-   "Classical Weimar",
-   "Collegiate Church, Castle, and Old Town of Quedlinburg",
-   "Cologne Cathedral",
-   "Dessau-Wörlitz Garden Realm",
-   "Fagus Factory",
-   "Hanseatic City of Lübeck",
-   "Historic Centres of Stralsund and Wismar",
-   "Jewish-Medieval Heritage of Erfurt",
-   "Lower German Limes",
-   "Luther Memorials in Eisleben and Wittenberg",
-   "Margravial Opera House",
-   "Maulbronn Monastery",
-   "Messel pit",
-   "Mines of Rammelsberg, Historic Town of Goslar and Upper Harz Water Management System",
+  "DK": [
+   "Aasivissuit – Nipisat. Inuit Hunting Ground between Ice and Sea",
+   "Ilulissat Icefjord",
+   "Jelling Mounds, Runic Stones and Church",
+   "Kronborg Castle",
+   "Kujataa Greenland: Norse and Inuit Farming at the Edge of the Ice Cap",
    "Moravian Church Settlements",
-   "Museum Island",
-   "Muskau Park",
-   "Muskauer Park (Sachgesamtheit)",
-   "Old town of Regensburg with Stadtamhof",
-   "Ore Mountain Mining Region",
-   "Palaces and Parks of Potsdam and Berlin",
-   "Princely Abbey of Corvey",
-   "Reichenau Island",
-   "Residence Ensemble Schwerin",
-   "Rhine Gorge",
-   "Roman Monuments, Cathedral of St. Peter and Church of Our Lady in Trier UNESCO World Heritage Site",
-   "ShUM Sites of Speyer, Worms and Mainz",
-   "Speicherstadt and Kontorhaus District with Chilehaus",
-   "Speyer Cathedral",
-   "St Mary's Cathedral and St Michael's Church at Hildesheim",
+   "Møns Klint",
+   "Roskilde Cathedral",
+   "Stevns Klint",
+   "The Bony Fish Fossils of the Western Limfjord – Evolution and Climate Adaptation in the Earliest Eocene",
+   "The par force hunting landscape in North Zealand",
+   "Viking-Age Ring Fortresses",
+   "Wadden Sea"
+  ],
+  "FI": [
+   "Aalto Works",
+   "Bronze Age Burial Site of Sammallahdenmäki",
+   "Fortress of Suomenlinna",
+   "High Coast / Kvarken Archipelago",
+   "Old Rauma",
+   "Petäjävesi Old Church",
+   "Struve Geodetic Arc",
+   "Verla Groundwood and Board Mill"
+  ],
+  "FR": [
+   "Abbey Church of Saint-Savin sur Gartempe",
+   "Amiens Cathedral",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Arles, Roman and Romanesque Monuments",
+   "Beaches of the D-Day Landings, Normandy, 1944",
+   "Belfries of Belgium and France",
+   "Bordeaux, Port of the Moon",
+   "Bourges Cathedral",
+   "Canal du Midi",
+   "Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims",
+   "Champagne Hillsides, Houses and Cellars",
+   "Chartres Cathedral",
+   "Chaîne des Puys - Limagne fault tectonic arena",
+   "Cistercian Abbey of Fontenay",
+   "Cordouan Lighthouse",
+   "Decorated Cave of Pont d’Arc, known as Grotte Chauvet-Pont d’Arc, Ardèche",
+   "Episcopal City of Albi",
+   "Fortifications of Vauban",
+   "French Austral Lands and Seas",
+   "From the Great Saltworks of Salins-les-Bains to the Royal Saltworks of Arc-et-Senans, the Production of Open-pan Salt",
+   "Funerary and memory sites of the First World War (Western Front)",
+   "Gulf of Porto: Calanche of Piana, Gulf of Girolata, Scandola Reserve",
+   "Historic Centre of Avignon: Papal Palace, Episcopal Ensemble and Avignon Bridge",
+   "Historic Fortified City of Carcassonne",
+   "Historic Site of Lyon",
+   "Jurisdiction of Saint-Emilion",
+   "Lagoons of New Caledonia: Reef Diversity and Associated Ecosystems",
+   "Le Havre, the City Rebuilt by Auguste Perret",
+   "Megaliths of Carnac and of the shores of Morbihan",
+   "Mont-Saint-Michel and its Bay",
+   "Nice, Winter Resort Town of the Riviera",
+   "Nord-Pas de Calais Mining Basin",
+   "Palace and Park of Fontainebleau",
+   "Palace and Park of Versailles",
+   "Paris, Banks of the Seine",
+   "Pitons, cirques and remparts of Reunion Island",
+   "Place Stanislas, Place de la Carrière and Place d'Alliance in Nancy",
+   "Pont du Gard (Roman Aqueduct)",
+   "Prehistoric Pile Dwellings around the Alps",
+   "Prehistoric Sites and Decorated Caves of the Vézère Valley",
+   "Provins, Town of Medieval Fairs",
+   "Pyrénées - Mont Perdu",
+   "Roman Theatre and its Surroundings and the \"Triumphal Arch\" of Orange",
+   "Routes of Santiago de Compostela in France",
+   "Royal Capetian Fortresses of Languedoc",
+   "Strasbourg, Grande-Île and Neustadt",
+   "Taputapuātea",
+   "Te Henua Enata – The Marquesas Islands",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "The Causses and the Cévennes, Mediterranean agro-pastoral Cultural Landscape",
+   "The Climats, terroirs of Burgundy",
    "The Great Spa Towns of Europe",
-   "The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee",
-   "Town Hall and Roland on the Marketplace of Bremen",
-   "Town Hall of Bremen",
-   "Town of Bamberg",
-   "Völklingen Ironworks",
-   "Wadden Sea",
-   "Wartburg",
-   "Water Management System of Augsburg",
-   "Wieskirche",
-   "Würzburg Residence with the Court Gardens and Residence Square",
-   "Zollverein Coal Mine Industrial Complex",
-   "borders of the Roman Empire",
-   "prehistoric pile dwellings around the Alps"
+   "The Loire Valley between Sully-sur-Loire and Chalonnes",
+   "The Maison Carrée of Nîmes",
+   "Volcanoes and Forests of Mount Pelée and the Pitons of Northern Martinique",
+   "Vézelay, Church and Hill"
+  ],
+  "IN": [
+   "Agra Fort",
+   "Ajanta Caves",
+   "Ancient Buddhist Site of Sarnath",
+   "Archaeological Site of Nalanda Mahavihara at Nalanda, Bihar",
+   "Buddhist Monuments at Sanchi",
+   "Champaner-Pavagadh Archaeological Park",
+   "Chhatrapati Shivaji Terminus (formerly Victoria Terminus)",
+   "Churches and Convents of Goa",
+   "Dholavira: a Harappan City",
+   "Elephanta Caves",
+   "Ellora Caves",
+   "Fatehpur Sikri",
+   "Great Himalayan National Park Conservation Area",
+   "Great Living Chola Temples",
+   "Group of Monuments at Hampi",
+   "Group of Monuments at Mahabalipuram",
+   "Group of Monuments at Pattadakal",
+   "Hill Forts of Rajasthan",
+   "Historic City of Ahmadabad",
+   "Humayun's Tomb, Delhi",
+   "Jaipur City, Rajasthan",
+   "Kakatiya Rudreshwara (Ramappa) Temple, Telangana",
+   "Kaziranga National Park",
+   "Keoladeo National Park",
+   "Khajuraho Group of Monuments",
+   "Khangchendzonga National Park",
+   "Mahabodhi Temple Complex at Bodh Gaya",
+   "Manas Wildlife Sanctuary",
+   "Maratha Military Landscapes of India",
+   "Moidams – the Mound-Burial System of the Ahom Dynasty",
+   "Mountain Railways of India",
+   "Nanda Devi and Valley of Flowers National Parks",
+   "Qutb Minar and its Monuments, Delhi",
+   "Rani-ki-Vav (the Queen’s Stepwell) at Patan, Gujarat",
+   "Red Fort Complex",
+   "Rock Shelters of Bhimbetka",
+   "Sacred Ensembles of the Hoysalas",
+   "Santiniketan",
+   "Sun Temple, Konârak",
+   "Sundarbans National Park",
+   "Taj Mahal",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "The Jantar Mantar, Jaipur",
+   "Victorian Gothic and Art Deco Ensembles of Mumbai",
+   "Western Ghats"
+  ],
+  "IR": [
+   "Alamūt Castle and Related Fortifications",
+   "Armenian Monastic Ensembles of Iran",
+   "Bam and its Cultural Landscape",
+   "Bisotun",
+   "Cultural Landscape of Hawraman/Uramanat",
+   "Cultural Landscape of Maymand",
+   "Golestan Palace",
+   "Gonbad-e Qābus",
+   "Hegmataneh",
+   "Historic City of Yazd",
+   "Hyrcanian Forests",
+   "Lut Desert",
+   "Masjed-e Jāmé of Isfahan",
+   "Meidan Emam, Esfahan",
+   "Pasargadae",
+   "Persepolis",
+   "Prehistoric Sites of the Khorramabad Valley",
+   "Sassanid Archaeological Landscape of Fars Region",
+   "Shahr-i Sokhta",
+   "Sheikh Safi al-din Khānegāh and Shrine Ensemble in Ardabil",
+   "Shushtar Historical Hydraulic System",
+   "Soltaniyeh",
+   "Susa",
+   "Tabriz Historic Bazaar Complex",
+   "Takht-e Soleyman",
+   "Tchogha Zanbil",
+   "The Persian Caravanserai",
+   "The Persian Garden",
+   "The Persian Qanat",
+   "Trans-Iranian Railway"
   ],
   "LB": [
    "Anjar",
@@ -11670,459 +11714,257 @@
    "Byblos",
    "Mount Amel Castles",
    "Ouadi Qadisha (the Holy Valley) and the Forest of the Cedars of God (Horsh Arz el-Rab)",
-   "Rachid Karami International Fair",
+   "Rachid Karami International Fair-Tripoli",
    "Tyre"
   ],
-  "MY": [
-   "Archaeological Heritage of the Lenggong Valley",
-   "Forest Research Institute Malaysia Forest Park Selangor",
-   "Gunung Mulu National Park",
-   "Kinabalu Park",
-   "Melaka and George Town, Historic Cities of the Straits of Malacca",
-   "Niah National Park"
-  ],
-  "BO": [
-   "El Fuerte de Samaipata",
-   "Historic City of Sucre",
-   "Inca road system",
-   "Jesuit Missions of Chiquitos",
-   "Noel Kempff Mercado National Park",
-   "Pantanal",
-   "Potosí",
-   "Tiwanaku"
-  ],
-  "HU": [
-   "Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue",
-   "Caves of Aggtelek Karst and Slovak Karst",
-   "Early Christian Necropolis of Pécs",
-   "Hollókő",
-   "Hortobágy National Park",
-   "Pannonhalma Archabbey",
-   "Tokaj Wine Region Historic Cultural Landscape"
-  ],
-  "GB": [
-   "Bath",
-   "Blaenavon Industrial Landscape",
-   "Blenheim Palace",
-   "Buildings and architecture of Bath",
-   "Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church",
-   "Castles and Town Walls of King Edward in Gwynedd",
-   "Cornwall and West Devon Mining Landscape",
-   "Derwent Valley Mills",
-   "Durham Castle and Cathedral",
-   "Flow Country",
-   "Forth Bridge",
-   "Fountains Abbey",
-   "Giant's Causeway",
-   "Gorham's Cave complex",
-   "Gough and Inaccessible Islands",
-   "Heart of Neolithic Orkney",
-   "Henderson Island",
-   "Ironbridge Gorge",
-   "Jodrell Bank Observatory",
-   "Jurassic Coast",
-   "Kew Gardens",
-   "Maritime Greenwich",
-   "Moravian Church Settlements",
-   "New Lanark",
-   "Old and New Towns of Edinburgh",
-   "Palace of Westminster and Westminster Abbey including Saint Margaret's Church",
-   "Pontcysyllte Aqueduct",
-   "Pontcysyllte Aqueduct and Canal",
-   "Royal Botanic Gardens, Kew",
-   "Saltaire",
-   "St George and Related Fortifications",
-   "St Kilda",
-   "Stonehenge",
-   "Stonehenge, Avebury and Associated Sites",
-   "Studley Royal Park including the Ruins of Fountains Abbey",
-   "The Great Spa Towns of Europe",
-   "The Slate Landscape of Northwest Wales",
-   "Tower of London",
-   "borders of the Roman Empire"
-  ],
-  "IN": [
-   "Agra Fort",
-   "Ajanta Caves",
-   "Bhimbetka rock shelters",
-   "Champaner-Pavagadh Archaeological Park",
-   "Chhatrapati Shivaji Maharaj Terminus",
-   "Churches and Convents of Goa",
-   "Dholavira",
-   "Ellora Caves",
-   "Fatehpur Sikri",
-   "Great Himalayan National Park",
-   "Great Living Chola Temples",
-   "Group of monuments at Mahabalipuram",
-   "Hampi",
-   "Historic City of Ahmadabad",
-   "Humayun's Tomb",
-   "Jaipur",
-   "Jantar Mantar",
-   "Kaziranga National Park",
-   "Kevladev National Park",
-   "Khajuraho Group of Monuments",
-   "Khangchendzonga National Park",
-   "Konark Sun Temple",
-   "Mahabodhi Temple",
-   "Maidam",
-   "Manas National Park",
-   "Maratha Military Landscapes of India",
-   "Mountain Railways of India",
-   "Nalanda Mahavihara",
-   "Nanda Devi and Valley of Flowers National Parks",
-   "Qutb complex",
-   "Ramappa Temple",
-   "Rani ki vav",
-   "Sacred Ensembles of the Hoysalas",
-   "Sanchi",
-   "Santiniketan",
-   "Sarnath",
-   "Sundarbans National Park",
-   "Taj Mahal",
-   "Victorian Gothic and Art Deco Ensembles of Mumbai",
-   "Western Ghats"
+  "MN": [
+   "Deer Stone Monuments and Related Bronze Age Sites",
+   "Great Burkhan Khaldun Mountain and its surrounding sacred landscape",
+   "Landscapes of Dauria",
+   "Orkhon Valley Cultural Landscape",
+   "Petroglyphic Complexes of the Mongolian Altai",
+   "The Cemetery Complexes of the Xiongnu Nobility",
+   "Uvs Nuur Basin"
   ],
   "PL": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Auschwitz",
+   "Auschwitz Birkenau German Nazi Concentration and Extermination Camp (1940-1945)",
    "Białowieża Forest",
-   "Centennial Hall",
-   "Churches of Peace",
-   "Kalwaria Zebrzydowska park",
-   "Kraków Old Town",
+   "Castle of the Teutonic Order in Malbork",
+   "Centennial Hall in Wrocław",
+   "Churches of Peace in Jawor and Świdnica",
+   "Gdynia Modernist City Centre",
+   "Historic Centre of Kraków",
+   "Historic Centre of Warsaw",
+   "Kalwaria Zebrzydowska: the Mannerist Architectural and Park Landscape Complex and Pilgrimage Park",
    "Krzemionki Prehistoric Striped Flint Mining Region",
-   "Malbork Castle",
    "Medieval Town of Toruń",
-   "Muskau Park",
+   "Muskauer Park / Park Mużakowski",
    "Old City of Zamość",
    "Tarnowskie Góry Lead-Silver-Zinc Mine and its Underground Water Management System",
-   "Warsaw Old Town",
    "Wieliczka and Bochnia Royal Salt Mines",
-   "Wooden churches of Southern Lesser Poland",
-   "Wooden tserkvas of Carpathian region in Poland and Ukraine"
+   "Wooden Churches of Southern Małopolska",
+   "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine"
   ],
-  "CA": [
-   "Anticosti",
-   "Burgess Shale",
-   "Canadian Rocky Mountain Parks World Heritage Site",
-   "Dinosaur Provincial Park",
-   "Grand-Pré",
-   "Gros Morne National Park",
-   "Head-Smashed-In Buffalo Jump",
-   "Joggins Fossil Cliffs",
-   "Kluane / Wrangell – St. Elias / Glacier Bay / Tatshenshini-Alsek",
-   "L'Anse aux Meadows",
-   "Mistaken Point Ecological Reserve",
-   "Nahanni National Park Reserve",
-   "Ninstints",
-   "Old Quebec",
-   "Old Town Lunenburg",
-   "Red Bay National Historic Site",
-   "Rideau Canal World Heritage Site",
-   "Tr'ondëk-Klondike",
-   "Wood Buffalo National Park",
-   "Writing-on-Stone Provincial Park"
+  "PS": [
+   "Ancient Jericho/Tell es-Sultan",
+   "Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem",
+   "Hebron/Al-Khalil Old Town",
+   "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
+   "Saint Hilarion Monastery/ Tell Umm Amer",
+   "Sebastia"
   ],
-  "RO": [
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Dacian Fortresses of the Orăștie Mountains",
-   "Danube Delta",
-   "Historic Centre of Sighișoara",
-   "Horezu monastery",
-   "Limes Dacicus",
-   "Sculptural Ensemble of Constantin Brâncuși at Târgu Jiu",
-   "Villages with fortified churches in Transylvania",
-   "churches of Moldavia",
-   "wooden churches of Maramureș"
+  "TH": [
+   "Ban Chiang Archaeological Site",
+   "Dong Phayayen-Khao Yai Forest Complex",
+   "Historic City of Ayutthaya",
+   "Historic Town of Sukhothai and Associated Historic Towns",
+   "Kaeng Krachan Forest Complex",
+   "Phu Phrabat, a testimony to the Sīma stone tradition of the Dvaravati period",
+   "The Ancient Town of Si Thep and its Associated Dvaravati Monuments",
+   "Thungyai-Huai Kha Khaeng Wildlife Sanctuaries",
+   "Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat"
   ],
-  "JP": [
-   "Amami-Ōshima Island, Tokunoshima Island, northern part of Okinawa Island, and Iriomote Island",
-   "Ancient Capitals of Asuka and Fujiwara",
-   "Buddhist Monuments in the Hōryū-ji Area",
-   "Fujisan, sacred place and source of artistic inspiration",
-   "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
-   "Hidden Christian Sites in the Nagasaki Region",
-   "Himeji Castle",
-   "Hiroshima Peace Memorial",
-   "Historic Monuments of Ancient Kyoto",
-   "Historic Monuments of Ancient Nara",
-   "Historic Villages of Shirakawa-gō and Gokayama",
-   "Itsukushima Shrine",
-   "Iwami Ginzan Silver Mine",
-   "Jōmon Prehistoric Sites in Northern Japan",
-   "Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan",
-   "Ogasawara Archipelago",
-   "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
-   "Sacred Sites and Pilgrimage Routes in the Kii Mountain Range",
-   "Sado Island Gold Mines",
-   "Shirakami-Sanchi",
-   "Shiretoko",
-   "Shrines and Temples of Nikkō",
-   "Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
-   "The Tomioka Silk Mill and Related Industrial Heritage",
-   "Yakushima"
-  ],
-  "BE": [
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Belfries of Belgium and France",
-   "Béguinages in Flanders",
-   "Colonies of Benevolence",
-   "Grand-Place - Grote Markt",
-   "Historic Centre of Brugge",
-   "Major Mining Sites of Wallonia",
-   "Major Town Houses of the Architect Victor Horta",
-   "Museum Plantin-Moretus",
-   "Neolithic flint mines of Spiennes",
-   "Stoclet Palace",
-   "The Great Spa Towns of Europe",
-   "Tournai Cathedral",
-   "lifts on the old Canal du Centre"
-  ],
-  "IR": [
-   "Alamūt Castle and Related Fortifications",
-   "Armenian Monastic Ensembles of Iran",
-   "Bam",
-   "Bam Citadel",
-   "Behistun",
-   "Chogha Zanbil",
-   "Cultural Landscape of Hawraman/Uramanat",
-   "Dasht-e Lut",
-   "Ecbatana",
-   "Golestan Palace",
-   "Gonbad-e Qabus",
-   "Heritage district of Yazd",
-   "Hyrcanian Forests",
-   "Jameh Mosque of Isfahan",
-   "Naqsh-e Jahan Square",
-   "Pasargadae",
-   "Persepolis",
-   "Persian Caravanserai",
-   "Persian Qanat",
-   "Prehistoric Sites of the Khorramabad Valley",
-   "Sassanid Archaeological Landscape of Fars Region",
-   "Shahr-e Sukhteh",
-   "Sheikh Safi al-Din Khānegāh and Shrine Ensemble",
-   "Shushtar Historical Hydraulic System",
-   "Soltaniyeh",
-   "Susa",
-   "Tabriz Bazaar",
-   "Takht-e Soleyman",
-   "The Persian Garden",
-   "Trans-Iranian railway"
-  ],
-  "FR": [
-   "Abbey Church of Saint-Savin-sur-Gartempe",
-   "Abbey of Fontenay",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Arles, Roman and Romanesque Monuments",
-   "Beaches of the D-Day Landings, Normandy, 1944",
-   "Belfries of Belgium and France",
-   "Bourges Cathedral",
-   "Canal du Midi",
-   "Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims",
-   "Champagne hillsides, houses and cellars",
-   "Chauvet Cave",
-   "Château de Chambord",
-   "Cité de Carcassonne",
-   "Climats, terroirs of Burgundy",
-   "Cordouan Lighthouse",
-   "Episcopal City of Albi",
-   "Fortifications of Vauban",
-   "French Austral Lands and Seas",
-   "French Southern and Antarctic Lands nature reserve",
-   "From the Great Saltworks of Salins-les-Bains to the Royal Saltworks of Arc-et-Senans, the Production of Open-pan Salt",
-   "Gulf of Porto: Calanche of Piana, Gulf of Girolata, Scandola Reserve",
-   "Jurisdiction of Saint-Emilion",
-   "Maison Carrée",
-   "Marquesas Islands",
-   "Megaliths of Carnac and of the shores of Morbihan",
-   "Mont-Saint-Michel and its Bay",
-   "New Caledonia Barrier Reef",
-   "Nice, Winter Resort Town of the Riviera",
-   "Notre-Dame d'Amiens",
-   "Notre-Dame de Chartres",
-   "Palace and Park of Versailles",
-   "Palace of Fontainebleau",
-   "Palace of Versailles",
-   "Pitons, cirques and remparts of Reunion Island",
-   "Place Stanislas, Place de la Carrière and Place d'Alliance in Nancy",
-   "Pont du Gard",
-   "Prehistoric Sites and Decorated Caves of the Vézère Valley",
-   "Provins",
-   "Pyrénées – Mont Perdu World Heritage Site",
-   "Roman Theatre and its Surroundings and the \"Triumphal Arch\" of Orange",
-   "Royal Capetian Fortresses of Languedoc",
-   "Royal abbey of Saint-Remi",
-   "Strasbourg: from Grande-île to Neustadt, a European urban scene",
-   "Taputapuatea marae",
-   "The Causses and the Cévennes, Mediterranean agro-pastoral Cultural Landscape",
-   "The Great Spa Towns of Europe",
-   "The Loire Valley between Sully-sur-Loire and Chalonnes",
-   "Vieux Lyon",
-   "Volcanoes and Forests of Mount Pelée and the Pitons of Northern Martinique",
-   "Vézelay, Church and Hill",
-   "Way of Saint James UNESCO World Heritage Sites in France",
-   "banks of the Seine",
-   "northern French coal mining region",
-   "port of the Moon",
-   "prehistoric pile dwellings around the Alps",
-   "reconstructed center of Le Havre"
-  ],
-  "IS": [
-   "Surtsey",
-   "Thingvellir National Park",
-   "Vatnajökull National Park"
-  ],
-  "OM": [
-   "Aflaj Irrigation System of Oman",
-   "Arabian Oryx Sanctuary",
-   "Bahla Fort",
-   "Bat, Al-Khutm and Al-Ayn archaeological sites",
-   "Land of Frankincense",
-   "Qalhat"
+  "UZ": [
+   "Cold Winter Deserts of Turan",
+   "Historic Centre of Bukhara",
+   "Historic Centre of Shakhrisyabz",
+   "Itchan Kala",
+   "Samarkand – Crossroad of Cultures",
+   "Silk Roads: Zarafshan-Karakum Corridor",
+   "Tashkent Modernist Architecture. Modernity and Tradition in Central Asia",
+   "Western Tien-Shan"
   ],
   "CN": [
-   "A-Ma Temple",
    "Ancient Building Complex in the Wudang Mountains",
    "Ancient City of Ping Yao",
-   "Ancient Villages in Southern Anhui - Xidi and Hongcun",
-   "Badain Jaran Desert",
-   "Capela de Nossa Senhora da Guia",
+   "Ancient Villages in Southern Anhui – Xidi and Hongcun",
+   "Archaeological Ruins of Liangzhu City",
+   "Badain Jaran Desert - Towers of Sand and Lakes",
+   "Beijing Central Axis: A Building Ensemble Exhibiting the Ideal Order of the Chinese Capital",
    "Capital Cities and Tombs of the Ancient Koguryo Kingdom",
-   "Casa Garden",
-   "Central Axis of Beijing",
-   "Chengde Mountain Resort and its outlying temples",
    "Chengjiang Fossil Site",
    "China Danxia",
    "Classical Gardens of Suzhou",
+   "Cultural Landscape of Honghe Hani Rice Terraces",
    "Cultural Landscape of Old Tea Forests of the Jingmai Mountain in Pu’er",
    "Dazu Rock Carvings",
    "Fanjingshan",
-   "Fortaleza do Monte",
-   "Fujian Tulou sites",
-   "Grand Canal",
-   "Guia Lighthouse",
-   "Gulangyu",
-   "Historic Centre of Macau",
+   "Fujian Tulou",
+   "Historic Centre of Macao",
+   "Historic Ensemble of the Potala Palace, Lhasa",
    "Historic Monuments of Dengfeng in “The Centre of Heaven and Earth”",
-   "Hoh Xil",
-   "Honghe Hani Rice Terraces",
-   "Huanglong",
-   "Huangshan",
+   "Huanglong Scenic and Historic Interest Area",
    "Hubei Shennongjia",
-   "Igreja da Sé",
    "Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
    "Imperial Tombs of the Ming and Qing Dynasties",
    "Jingdezhen Handicraft Porcelain Industry Sites",
-   "Jiuzhaigou Valley",
+   "Jiuzhaigou Valley Scenic and Historic Interest Area",
    "Kaiping Diaolou and Villages",
-   "Leal Senado Building",
-   "Liangzhu site",
+   "Kulangsu, a Historic International Settlement",
    "Longmen Grottoes",
-   "Lushan Quaternary Glaciation National Geopark",
-   "Macau Protestant Chapel",
+   "Lushan National Park",
    "Mausoleum of the First Qin Emperor",
-   "Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China (Phase I)",
+   "Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China",
    "Mogao Caves",
    "Mount Emei Scenic Area, including Leshan Giant Buddha Scenic Area",
-   "Mount Sanqing",
-   "Mount Tai",
+   "Mount Huangshan",
+   "Mount Qingcheng and the Dujiangyan Irrigation System",
+   "Mount Sanqingshan National Park",
+   "Mount Taishan",
    "Mount Wutai",
-   "Old Protestant Cemetery",
-   "Old Protestant Chapel and Cemetery (Macau)",
+   "Mount Wuyi",
+   "Mountain Resort and its Outlying Temples, Chengde",
    "Old Town of Lijiang",
-   "Qingchengshan-Dujiangyan National Park",
-   "Rock Paintings of Hua Mountain",
-   "Ruins of St. Paul's",
-   "Sam Kai Vui Kun",
-   "Santa Casa da Misericórdia",
-   "Senado Square",
-   "Sichuan Giant Panda Sanctuaries",
+   "Peking Man Site at Zhoukoudian",
+   "Qinghai Hoh Xil",
+   "Quanzhou: Emporium of the World in Song-Yuan China",
+   "Sichuan Giant Panda Sanctuaries - Wolong, Mt Siguniang and Jiajin Mountains",
    "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
-   "Sir Robert Ho Tung Library",
+   "Site of Xanadu",
    "South China Karst",
-   "St Lawrence's Church",
-   "St. Anthony's Church",
-   "St. Augustine's Church",
-   "St. Dominic's Church",
-   "St. Joseph's Seminary and Church",
-   "Summer Palace",
+   "Summer Palace, an Imperial Garden in Beijing",
    "Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu",
-   "Temple of Heaven",
+   "Temple of Heaven: an Imperial Sacrificial Altar in Beijing",
+   "The Grand Canal",
    "The Great Wall",
-   "Three Parallel Rivers National Park",
+   "Three Parallel Rivers of Yunnan Protected Areas",
    "Tusi Sites",
    "West Lake Cultural Landscape of Hangzhou",
-   "Western Xia Mausoleums",
-   "World Heritage Sites in Tibet",
-   "Wulingyuan",
-   "Wuyi Mountains",
-   "Xanadu",
+   "Wulingyuan Scenic and Historic Interest Area",
    "Xinjiang Tianshan",
-   "Yinxu",
+   "Xixia Imperial Tombs",
+   "Yin Xu",
    "Yungang Grottoes",
-   "Zhoukoudian site"
+   "Zuojiang Huashan Rock Art Cultural Landscape"
   ],
-  "BG": [
-   "Ancient City of Nessebar",
+  "IT": [
+   "18th-Century Royal Palace at Caserta with the Park, the Aqueduct of Vanvitelli, and the San Leucio Complex",
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Boyana Church",
-   "Madara Rider",
-   "Pirin National Park",
-   "Rila Monastery",
-   "Rock-hewn Churches of Ivanovo",
-   "Srebarna Nature Reserve",
-   "Thracian Tomb of Kazanlak",
-   "Thracian Tomb of Sveshtari"
+   "Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale",
+   "Archaeological Area and the Patriarchal Basilica of Aquileia",
+   "Archaeological Area of Agrigento",
+   "Archaeological Areas of Pompei, Herculaneum and Torre Annunziata",
+   "Assisi, the Basilica of San Francesco and Other Franciscan Sites",
+   "Botanical Garden (Orto Botanico), Padua",
+   "Castel del Monte",
+   "Cathedral, Torre Civica and Piazza Grande, Modena",
+   "Church and Dominican Convent of Santa Maria delle Grazie with “The Last Supper” by Leonardo da Vinci",
+   "Cilento and Vallo di Diano National Park with the Archeological Sites of Paestum and Velia, and the Certosa di Padula",
+   "City of Verona",
+   "City of Vicenza and the Palladian Villas of the Veneto",
+   "Costiera Amalfitana",
+   "Crespi d'Adda",
+   "Early Christian Monuments of Ravenna",
+   "Etruscan Necropolises of Cerveteri and Tarquinia",
+   "Evaporitic Karst and Caves of Northern Apennines",
+   "Ferrara, City of the Renaissance, and its Po Delta",
+   "Funerary Tradition in the Prehistory of Sardinia – The domus de janas",
+   "Genoa: Le Strade Nuove and the system of the Palazzi dei Rolli",
+   "Historic Centre of Florence",
+   "Historic Centre of Naples",
+   "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura",
+   "Historic Centre of San Gimignano",
+   "Historic Centre of Siena",
+   "Historic Centre of Urbino",
+   "Historic Centre of the City of Pienza",
+   "Isole Eolie (Aeolian Islands)",
+   "Ivrea, industrial city of the 20th century",
+   "Late Baroque Towns of the Val di Noto (South-Eastern Sicily)",
+   "Le Colline del Prosecco di Conegliano e Valdobbiadene",
+   "Longobards in Italy. Places of the Power (568-774 A.D.)",
+   "Mantua and Sabbioneta",
+   "Medici Villas and Gardens in Tuscany",
+   "Monte San Giorgio",
+   "Mount Etna",
+   "Padua’s fourteenth-century fresco cycles",
+   "Piazza del Duomo, Pisa",
+   "Portovenere, Cinque Terre, and the Islands (Palmaria, Tino and Tinetto)",
+   "Prehistoric Pile Dwellings around the Alps",
+   "Residences of the Royal House of Savoy",
+   "Rhaetian Railway in the Albula / Bernina Landscapes",
+   "Rock Drawings in Valcamonica",
+   "Sacri Monti of Piedmont and Lombardy",
+   "Su Nuraxi di Barumini",
+   "Syracuse and the Rocky Necropolis of Pantalica",
+   "The Dolomites",
+   "The Great Spa Towns of Europe",
+   "The Porticoes of Bologna",
+   "The Sassi and the Park of the Rupestrian Churches of Matera",
+   "The Trulli of Alberobello",
+   "The system of Italian-style condominio theatres of the 18th and 19th centuries in Central Italy",
+   "Val d'Orcia",
+   "Venetian Works of Defence between the 16th and 17th Centuries: Stato da Terra – Western Stato da Mar",
+   "Venice and its Lagoon",
+   "Via Appia. Regina Viarum",
+   "Villa Adriana (Tivoli)",
+   "Villa Romana del Casale",
+   "Villa d'Este, Tivoli",
+   "Vineyard Landscape of Piedmont: Langhe-Roero and Monferrato"
   ],
-  "IL": [
-   "Acre",
-   "Beit Guvrin National Park",
-   "Beit She'arim National Park",
-   "Biblical Tels - Megiddo, Hazor, Beer Sheba",
-   "Masada",
-   "Nahal Me'arot Nature Reserve",
-   "White City"
+  "JO": [
+   "Aqaba Marine Reserve",
+   "As-Salt - The Place of Tolerance and Urban Hospitality",
+   "Baptism Site “Bethany Beyond the Jordan” (Al-Maghtas)",
+   "Petra",
+   "Quseir Amra",
+   "Um er-Rasas (Kastrom Mefa'a)",
+   "Umm Al-Jimāl",
+   "Wadi Rum Protected Area"
   ],
-  "MX": [
-   "Agave Landscape and Ancient Industrial Facilities of Tequila",
-   "Aqueduct of Padre Tembleque",
-   "Calakmul",
-   "Chichen Itza",
-   "Ciudad Universitaria",
-   "El Camino Real de Tierra Adentro",
-   "El Pinacate y Gran Desierto de Altar Biosphere Reserve",
-   "Franciscan Missions in the Sierra Gorda",
-   "Historic Centre of Mexico City and Xochimilco",
-   "Historic Centre of Morelia",
-   "Historic Centre of Oaxaca and Archaeological Site of Monte Albán",
-   "Historic Centre of Puebla",
-   "Historic Fortified Town of Campeche",
-   "Historic Monuments Zone of Querétaro",
-   "Historic centre of Zacatecas",
-   "Hospicio Cabañas",
-   "Huichol route to Huiricuta",
-   "Islands and Protected Areas of the Gulf of California",
-   "Luis Barragán House and Studio",
-   "Monarch Butterfly Biosphere Reserve",
-   "Monasteries on the slopes of Popocatépetl",
-   "Palenque",
-   "Pre-Hispanic Town of Uxmal",
-   "Prehistoric Caves of Yagul and Mitla in the Central Valley of Oaxaca",
-   "Protective town of San Miguel and the Sanctuary of Jesús Nazareno de Atotonilco",
-   "Revillagigedo Islands",
-   "Rock Paintings of Sierra de San Francisco",
-   "Sian Ka'an",
-   "Tajín Veracruz",
-   "Teotihuacan",
-   "Tlacotalpan",
-   "Whale Sanctuary of El Vizcaino",
-   "Xochicalco"
+  "SS": [
+   "Boma–Badingilo Migratory Landscape"
+  ],
+  "TN": [
+   "Amphitheatre of El Jem",
+   "Archaeological Site of Carthage",
+   "Djerba: Testimony to a settlement pattern in an island territory",
+   "Dougga / Thugga",
+   "Ichkeul National Park",
+   "Kairouan",
+   "Medina of Sousse",
+   "Medina of Tunis",
+   "Punic Town of Kerkuane and its Necropolis",
+   "Village of Sidi Bou Saïd"
+  ],
+  "BR": [
+   "Amazonia Theaters",
+   "Atlantic Forest South-East Reserves",
+   "Brasilia",
+   "Brazilian Atlantic Islands: Fernando de Noronha and Atol das Rocas Reserves",
+   "Central Amazon Conservation Complex",
+   "Cerrado Protected Areas: Chapada dos Veadeiros and Emas National Parks",
+   "Discovery Coast Atlantic Forest Reserves",
+   "Historic Centre of Salvador de Bahia",
+   "Historic Centre of São Luís",
+   "Historic Centre of the Town of Diamantina",
+   "Historic Centre of the Town of Goiás",
+   "Historic Centre of the Town of Olinda",
+   "Historic Town of Ouro Preto",
+   "Iguaçu National Park",
+   "Jesuit Missions of the Guaranis: San Ignacio Mini, Santa Ana, Nuestra Señora de Loreto and Santa Maria Mayor (Argentina), Ruins of Sao Miguel das Missoes (Brazil)",
+   "Lençóis Maranhenses National Park",
+   "Pampulha Modern Ensemble",
+   "Pantanal Conservation Area",
+   "Paraty and Ilha Grande – Culture and Biodiversity",
+   "Peruaçu River Canyon",
+   "Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea",
+   "Sanctuary of Bom Jesus do Congonhas",
+   "Serra da Capivara National Park",
+   "São Francisco Square in the Town of São Cristóvão",
+   "Sítio Roberto Burle Marx",
+   "Valongo Wharf Archaeological Site"
+  ],
+  "KM": [
+   "The Medinas of the Historic Sultanates of the Comoros"
   ],
   "GR": [
-   "Acropolis of Athens",
-   "Aigai",
+   "Acropolis, Athens",
+   "Archaeological Site of Aigai (modern name Vergina)",
+   "Archaeological Site of Delphi",
+   "Archaeological Site of Mystras",
+   "Archaeological Site of Olympia",
+   "Archaeological Site of Philippi",
    "Archaeological Sites of Mycenae and Tiryns",
    "Delos",
    "Medieval City of Rhodes",
@@ -12130,76 +11972,188 @@
    "Minoan Palatial Centres",
    "Monasteries of Daphni, Hosios Loukas and Nea Moni of Chios",
    "Mount Athos",
-   "Mystras",
-   "Old town of Corfu",
-   "Olympia",
-   "Paleochristian and Byzantine monuments of Thessaloniki",
-   "Philippi",
+   "Old Town of Corfu",
+   "Paleochristian and Byzantine Monuments of Thessalonika",
    "Pythagoreion and Heraion of Samos",
-   "Sanctuary of Asclepius, Epidaurus",
-   "Temple of Apollo Epicurius in Bassae",
+   "Sanctuary of Asklepios at Epidaurus",
+   "Temple of Apollo Epicurius at Bassae",
    "The Historic Centre (Chorá) with the Monastery of Saint-John the Theologian and the Cave of the Apocalypse on the Island of Pátmos",
    "The wider area of Mount Olympus",
-   "Zagori",
-   "archaeological Site of Delphi"
+   "Zagori Cultural Landscape"
+  ],
+  "JP": [
+   "Amami-Oshima Island, Tokunoshima Island, Northern part of Okinawa Island, and Iriomote Island",
+   "Ancient Capitals of Asuka and Fujiwara",
+   "Buddhist Monuments in the Horyu-ji Area",
+   "Fujisan, sacred place and source of artistic inspiration",
+   "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
+   "Hidden Christian Sites in the Nagasaki Region",
+   "Himeji-jo",
+   "Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land",
+   "Hiroshima Peace Memorial (Genbaku Dome)",
+   "Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)",
+   "Historic Monuments of Ancient Nara",
+   "Historic Villages of Shirakawa-go and Gokayama",
+   "Itsukushima Shinto Shrine",
+   "Iwami Ginzan Silver Mine and its Cultural Landscape",
+   "Jomon Prehistoric Sites in Northern Japan",
+   "Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan",
+   "Ogasawara Islands",
+   "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
+   "Sacred Sites and Pilgrimage Routes in the Kii Mountain Range",
+   "Sado Island Gold Mines",
+   "Shirakami-Sanchi",
+   "Shiretoko",
+   "Shrines and Temples of Nikko",
+   "Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "Tomioka Silk Mill and Related Sites",
+   "Yakushima"
+  ],
+  "KZ": [
+   "Cold Winter Deserts of Turan",
+   "Mausoleum of Khoja Ahmed Yasawi",
+   "Petroglyphs of the Archaeological Landscape of Tanbaly",
+   "Rock Mosques and Associated Sacred Sites of Mangystau",
+   "Saryarka – Steppe and Lakes of Northern Kazakhstan",
+   "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+   "Western Tien-Shan"
+  ],
+  "ST": [
+   "The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration"
+  ],
+  "AE": [
+   "Cultural Sites of Al Ain (Hafit, Hili, Bidaa Bint Saud and Oases Areas)",
+   "Faya Palaeolandscape",
+   "Wadi Wurayah"
+  ],
+  "US": [
+   "Cahokia Mounds State Historic Site",
+   "Carlsbad Caverns National Park",
+   "Chaco Culture",
+   "Everglades National Park",
+   "Grand Canyon National Park",
+   "Great Smoky Mountains National Park",
+   "Hawaii Volcanoes National Park",
+   "Hopewell Ceremonial Earthworks",
+   "Independence Hall",
+   "Kluane / Wrangell-St. Elias / Glacier Bay / Tatshenshini-Alsek",
+   "La Fortaleza and San Juan National Historic Site in Puerto Rico",
+   "Mammoth Cave National Park",
+   "Mesa Verde National Park",
+   "Monticello and the University of Virginia in Charlottesville",
+   "Monumental Earthworks of Poverty Point",
+   "Moravian Church Settlements",
+   "Okefenokee National Wildlife Refuge",
+   "Olympic National Park",
+   "Papahānaumokuākea",
+   "Redwood National and State Parks",
+   "San Antonio Missions",
+   "Statue of Liberty",
+   "Taos Pueblo",
+   "The 20th-Century Architecture of Frank Lloyd Wright",
+   "Waterton Glacier International Peace Park",
+   "Yellowstone National Park",
+   "Yosemite National Park"
   ],
   "AU": [
    "Australian Convict Sites",
    "Australian Fossil Mammal Sites (Riversleigh / Naracoorte)",
-   "Budj Bim",
+   "Budj Bim Cultural Landscape",
    "Gondwana Rainforests of Australia",
    "Great Barrier Reef",
    "Greater Blue Mountains Area",
-   "K'gari",
+   "Heard and McDonald Islands",
    "Kakadu National Park",
+   "K’gari",
    "Lord Howe Island Group",
-   "Murujuga National Park",
-   "Ningaloo Reef",
+   "Macquarie Island",
+   "Murujuga Cultural Landscape",
+   "Ningaloo Coast",
    "Purnululu National Park",
    "Royal Exhibition Building and Carlton Gardens",
-   "Shark Bay",
+   "Shark Bay, Western Australia",
+   "Sydney Opera House",
    "Tasmanian Wilderness",
-   "Uluṟu-Kata Tjuṯa National Park",
+   "Uluru-Kata Tjuta National Park",
    "Wet Tropics of Queensland",
    "Willandra Lakes Region"
   ],
-  "YE": [
-   "Landmarks of the Ancient Kingdom of Saba",
-   "Old Sana'a",
-   "Shibam",
-   "Socotra Archipelago",
-   "Zabid"
+  "MY": [
+   "Archaeological Heritage of the Lenggong Valley",
+   "Forest Research Institute Malaysia Forest Park Selangor",
+   "Gunung Mulu National Park",
+   "Kinabalu Park",
+   "Melaka and George Town, Historic Cities of the Straits of Malacca",
+   "The Archaeological Heritage of Niah National Park’s Caves Complex"
   ],
-  "RS": [
-   "Gamzigrad",
-   "Medieval Monuments in Kosovo",
-   "Stari Ras and Sopoćani",
-   "Stećci (UNESCO svjetska baština)",
-   "Studenica monastery"
+  "MX": [
+   "Agave Landscape and Ancient Industrial Facilities of Tequila",
+   "Ancient Maya City and Protected Tropical Forests of Calakmul, Campeche",
+   "Aqueduct of Padre Tembleque Hydraulic System",
+   "Archaeological Monuments Zone of Xochicalco",
+   "Archaeological Zone of Paquimé, Casas Grandes",
+   "Archipiélago de Revillagigedo",
+   "Camino Real de Tierra Adentro",
+   "Central University City Campus of the Universidad Nacional Autónoma de México (UNAM)",
+   "Earliest 16th-Century Monasteries on the Slopes of Popocatepetl",
+   "El Pinacate and Gran Desierto de Altar Biosphere Reserve",
+   "El Tajin, Pre-Hispanic City",
+   "Franciscan Missions in the Sierra Gorda of Querétaro",
+   "Historic Centre of Mexico City and Xochimilco",
+   "Historic Centre of Morelia",
+   "Historic Centre of Oaxaca and Archaeological Site of Monte Albán",
+   "Historic Centre of Puebla",
+   "Historic Centre of Zacatecas",
+   "Historic Fortified Town of Campeche",
+   "Historic Monuments Zone of Querétaro",
+   "Historic Monuments Zone of Tlacotalpan",
+   "Historic Town of Guanajuato and Adjacent Mines",
+   "Hospicio Cabañas, Guadalajara",
+   "Islands and Protected Areas of the Gulf of California",
+   "Luis Barragán House and Studio",
+   "Monarch Butterfly Biosphere Reserve",
+   "Pre-Hispanic City and National Park of Palenque",
+   "Pre-Hispanic City of Chichen-Itza",
+   "Pre-Hispanic City of Teotihuacan",
+   "Pre-Hispanic Town of Uxmal",
+   "Prehistoric Caves of Yagul and Mitla in the Central Valley of Oaxaca",
+   "Protective town of San Miguel and the Sanctuary of Jesús Nazareno de Atotonilco",
+   "Rock Paintings of the Sierra de San Francisco",
+   "Sian Ka'an",
+   "Tehuacán-Cuicatlán Valley: originary habitat of Mesoamerica",
+   "Whale Sanctuary of El Vizcaino",
+   "Wixárika Route through Sacred Sites to Wirikuta (Tatehuarí Huajuyé)"
   ],
-  "MH": [
-   "Bikini Atoll"
+  "PA": [
+   "Coiba National Park and its Special Zone of Marine Protection",
+   "Darien National Park",
+   "Fortifications on the Caribbean Side of Panama: Portobelo-San Lorenzo",
+   "Talamanca Range-La Amistad Reserves / La Amistad National Park",
+   "The Colonial Transisthmian Route of Panamá"
   ],
-  "NO": [
-   "Bryggen",
-   "Rjukan–Notodden Industrial Heritage Site",
-   "Rock carvings at Alta",
-   "Røros Mining Town and the Circumference",
-   "Struve Geodetic Arc",
-   "Urnes Stave Church",
-   "Vega Archipelago",
-   "West Norwegian Fjords – Geirangerfjord and Nærøyfjord"
-  ],
-  "PK": [
-   "Buddhist Ruins of Takht-i-Bahi and Neighbouring City Remains at Sahr-i-Bahlol",
-   "Fort and Shalamar Gardens in Lahore",
-   "Historical Monuments at Makli, Thatta",
-   "Mohenjo-daro",
-   "Rohtas Fort",
-   "Taxila"
+  "KR": [
+   "Baekje Historic Areas",
+   "Changdeokgung Palace Complex",
+   "Gaya Tumuli",
+   "Getbol, Korean Tidal Flats",
+   "Gochang, Hwasun and Ganghwa Dolmen Sites",
+   "Gyeongju Historic Areas",
+   "Haeinsa Temple Janggyeong Panjeon, the Depositories for the Tripitaka Koreana Woodblocks",
+   "Historic Villages of Korea: Hahoe and Yangdong",
+   "Hwaseong Fortress",
+   "Jeju Volcanic Island and Lava Tubes",
+   "Jongmyo Shrine",
+   "Namhansanseong",
+   "Petroglyphs along the Bangucheon Stream",
+   "Royal Tombs of the Joseon Dynasty",
+   "Sansa, Buddhist Mountain Monasteries in Korea",
+   "Seokguram Grotto and Bulguksa Temple",
+   "Seowon, Korean Neo-Confucian Academies"
   ],
   "RU": [
-   "Ancient City of Tauric Chersonese and its Chora",
+   "Architectural Ensemble of the Trinity Sergius Lavra in Sergiev Posad",
+   "Assumption Cathedral and Monastery of the town-island of Sviyazhsk",
    "Astronomical Observatories of Kazan Federal University",
    "Bolgar Historical and Archaeological Complex",
    "Central Sikhote-Alin",
@@ -12209,475 +12163,869 @@
    "Cultural Landscape of Kenozero Lake",
    "Cultural and Historic Ensemble of the Solovetsky Islands",
    "Curonian Spit",
-   "Derbent Lighthouse",
-   "Ferapontov Monastery",
+   "Ensemble of the Ferapontov Monastery",
+   "Ensemble of the Novodevichy Convent",
    "Golden Mountains of Altai",
    "Historic Centre of Saint Petersburg and Related Groups of Monuments",
    "Historic Monuments of Novgorod and Surroundings",
-   "Kapova Cave",
+   "Historic and Architectural Complex of the Kazan Kremlin",
+   "Historical Centre of the City of Yaroslavl",
    "Kizhi Pogost",
-   "Kremlin and Red Square",
+   "Kremlin and Red Square, Moscow",
    "Lake Baikal",
    "Landscapes of Dauria",
-   "Lena Pillars",
-   "Novodevichy Convent",
+   "Lena Pillars Nature Park",
+   "Natural System of Wrangel Island Reserve",
    "Petroglyphs of Lake Onega and the White Sea",
    "Putorana Plateau",
-   "Qazan Kremlin",
-   "Solovetsky Islands",
-   "Solovetsky state Museum-reserve",
+   "Rock Paintings of Shulgan-Tash Cave",
    "Struve Geodetic Arc",
-   "Sviyazhsk Assumption Monastery",
-   "Trinity Lavra of St. Sergius",
    "Uvs Nuur Basin",
    "Virgin Komi Forests",
    "Volcanoes of Kamchatka",
    "Western Caucasus",
-   "White Monuments of Vladimir and Suzdal",
-   "Zapovednik Wrangel Island",
-   "historical centre of Yaroslavl"
+   "White Monuments of Vladimir and Suzdal"
   ],
-  "CH": [
-   "Abbey of Saint Gall",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Glarus thrust",
-   "Jungfrau-Aletsch protected area",
-   "La Chaux-de-Fonds / Le Locle, Watchmaking Town Planning",
-   "Lavaux",
-   "Monte San Giorgio",
-   "Monte San Giorgio site fossils",
-   "Old City of Bern",
-   "Rhaetian Railway in the Albula / Bernina Landscapes",
-   "Saint John Abbey",
-   "Three Castles of Bellinzona",
-   "prehistoric pile dwellings around the Alps"
-  ],
-  "IT": [
-   "Aeolian Islands",
-   "Amalfi Coast",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Appian Way",
-   "Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale",
-   "Archaeological Area and the Patriarchal Basilica of Aquileia",
-   "Archaeological Areas of Pompei, Herculaneum and Torre Annunziata",
-   "Assisi, the Basilica of San Francesco and Other Franciscan Sites",
-   "Castel del Monte",
-   "Cathedral, Torre Civica and Piazza Grande, Modena",
-   "Cilento and Vallo di Diano National Park with the Archeological Sites of Paestum and Velia, and the Certosa di Padula",
-   "City of Vicenza and the Palladian Villas of the Veneto",
-   "Crespi d'Adda",
-   "Early Christian Monuments of Ravenna",
-   "Etna Park",
-   "Etruscan Necropolises of Cerveteri and Tarquinia",
-   "Evaporitic Karst and Caves of Northern Apennines",
-   "Ferrara, City of the Renaissance, and its Po Delta",
-   "Genoa: Le Strade Nuove and the system of the Palazzi dei Rolli",
-   "Hadrian's Villa",
-   "Historic Centre of Florence",
-   "Historic Centre of Naples",
-   "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura",
-   "Historic Centre of San Gimignano",
-   "Historic Centre of Siena",
-   "Historic Centre of Urbino",
-   "Historic Centre of the City of Pienza",
-   "Ivrea, industrial city of the 20th century",
-   "Longobards in Italy, Places of Power",
-   "Mantua and Sabbioneta",
-   "Medici Villas and Gardens in Tuscany",
-   "Monte San Giorgio site fossils",
-   "Padova botanical garden",
-   "Padua's fourteenth-century fresco cycles",
-   "Piazza del Duomo, Pisa",
-   "Portovenere, Cinque Terre, and the Islands (Palmaria, Tino and Tinetto)",
-   "Residences of the Royal House of Savoy",
-   "Rhaetian Railway in the Albula / Bernina Landscapes",
-   "Sacri Monti of Piedmont and Lombardy",
-   "Santa Maria delle Grazie",
-   "Su Nuraxi di Barumini",
-   "Syracuse and the Rocky Necropolis of Pantalica",
-   "The Great Spa Towns of Europe",
-   "The Sassi and the Park of the Rupestrian Churches of Matera",
-   "The Trulli of Alberobello",
-   "The Venetian Works of defence between 15th and 17th centuries",
-   "The Vineyard Landscape of Piedmont: Langhe-Roero and Monferrato",
-   "The system of Italian-style condominio theatres of the 18th and 19th centuries in Central Italy",
-   "Val d'Orcia",
-   "Valle dei Templi",
-   "Venice and its Lagoon",
-   "Verona",
-   "Verona historic center",
-   "Via Appia. Regina Viarum",
-   "Villa Romana del Casale",
-   "Villa d'Este",
-   "domus de janas",
-   "porticoes of Bologna",
-   "prehistoric pile dwellings around the Alps",
-   "rock drawings in Valcamonica"
-  ],
-  "AT": [
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "City of Graz – Historic Centre and Schloss Eggenberg",
-   "Hallstatt-Dachstein Salzkammergut cultural landscape",
-   "Historic Centre of Vienna",
-   "Historic Centre of the City of Salzburg",
-   "Palace and gardens of Schönbrunn",
-   "Semmering railway",
-   "The Great Spa Towns of Europe",
-   "Wachau",
-   "prehistoric pile dwellings around the Alps"
-  ],
-  "UA": [
-   "Ancient City of Tauric Chersonese and its Chora",
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Danube Delta",
-   "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra",
-   "Old Town of Lviv",
-   "Residence of Bukovinian and Dalmatian Metropolitans",
-   "Struve Geodetic Arc",
-   "Wooden tserkvas of Carpathian region in Poland and Ukraine",
-   "historical city centre of Odesa"
-  ],
-  "CZ": [
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Gardens and Castle at Kroměříž",
-   "Historic Centre of Prague",
-   "Historic Centre of Telč",
-   "Historic Centre of Český Krumlov",
-   "Holašovice",
-   "Jewish Quarter and St Procopius' Basilica in Třebíč",
-   "Kutná Hora: Historical Town Centre with the Church of St Barbara and the Cathedral of Our Lady at Sedlec",
-   "Landscape for Breeding and Training of Ceremonial Carriage Horses at Kladruby nad Labem",
-   "Lednice-Valtice Cultural Landscape",
-   "Litomyšl Chateau",
-   "Ore Mountain Mining Region",
-   "Pilgrimage Church of Saint John of Nepomuk",
-   "The Great Spa Towns of Europe",
-   "Villa Tugendhat",
-   "Žatec and the Landscape of Saaz Hops"
-  ],
-  "TN": [
-   "Archaeological site of Carthage",
-   "Djerba",
-   "Dougga",
-   "Ichkeul National Park",
-   "Kairouan",
-   "Medina of Sousse",
-   "Medina of Tunis",
-   "Punic Town of Kerkuane and its Necropolis",
-   "Roman amphitheatre of El Jem",
-   "Sidi Bou Said"
-  ],
-  "DK": [
-   "Aasivissuit–Nipisat",
-   "Christiansfeld",
-   "Ilulissat Icefjord",
-   "Jelling Heritage Site",
-   "Kronborg Castle",
-   "Kujataa",
-   "Moravian Church Settlements",
-   "Møns Klint",
-   "Par force hunting landscape in North Zealand",
-   "Roskilde Cathedral",
-   "Stevns Klint",
-   "The Bony Fish Fossils of the Western Limfjord – Evolution and Climate Adaptation in the Earliest Eocene",
-   "Viking Age Ring Fortresses",
-   "Wadden Sea"
-  ],
-  "HR": [
-   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Euphrasian Basilica",
-   "Historic City of Trogir",
-   "Historical Complex of Split with the Palace of Diocletian",
-   "Old city (Dubrovnik)",
-   "Plitvice Lakes National Park",
-   "Stari Grad Plain",
-   "Stećci (UNESCO svjetska baština)",
-   "The Venetian Works of defence between 15th and 17th centuries",
-   "Šibenik Cathedral"
-  ],
-  "SR": [
-   "Central Suriname Nature Reserve",
-   "Historic Inner City of Paramaribo",
-   "Jodensavanne"
-  ],
-  "DZ": [
-   "Casbah of Algiers",
-   "Djemila",
-   "M'zab",
-   "Qal'at Bani Hammad",
-   "Tassili n'Ajjer",
-   "Timgad",
-   "Tipasa"
-  ],
-  "VN": [
-   "Citadel of the Hồ Dynasty",
-   "Complex of Huế Monuments",
-   "Ha Long Bay",
-   "Hoi An Ancient Town",
-   "Imperial Citadel of Thang Long",
-   "My Son Sanctuary",
-   "Phong Nha – Ke Bang National Park",
-   "The Complex of Yen Tu Monuments and Landscape",
-   "Tràng An Landscape Complex"
-  ],
-  "LA": [
-   "Champasak cultural landscape",
-   "Hin Nam No National Protected Area",
-   "Luang Prabang",
-   "Phong Nha – Ke Bang National Park",
-   "Plain of Jars"
-  ],
-  "LY": [
-   "Archaeological Site of Sabratha",
-   "Cyrene",
-   "Leptis Magna",
-   "Old Town of Ghadamès",
-   "Tadrart Acacus"
-  ],
-  "FI": [
-   "Aalto Works",
-   "High Coast/Kvarken Archipelago",
-   "Old Rauma",
-   "Petäjävesi Old Church",
-   "Sammallahdenmäki",
-   "Struve Geodetic Arc",
-   "Suomenlinna",
-   "Verla"
-  ],
-  "SE": [
-   "Birka and Hovgården",
-   "Decorated Farmhouses of Hälsingland",
-   "Drottningholm Palace",
-   "Engelsberg Ironworks",
-   "Falun Mine",
-   "Gammelstad Church Town",
-   "Grimeton VLF transmitter",
-   "Hanseatic town of Visby",
-   "High Coast/Kvarken Archipelago",
-   "Laponian National Park",
-   "Naval City of Karlskrona",
-   "Rock Carvings in Tanum",
-   "Royal Domain of Drottningholm",
-   "Skogskyrkogården",
-   "Southern Öland cultural landscape",
-   "Struve Geodetic Arc"
-  ],
-  "LT": [
-   "Cultural Reserve of Kernavė",
-   "Curonian Spit",
-   "Modernist Kaunas: Architecture of Optimism, 1919-1939",
-   "Struve Geodetic Arc",
-   "Vilnius Old Town"
-  ],
-  "BY": [
-   "Architectural, Residential and Cultural Complex of the Radziwill Family at Nesvizh",
-   "Białowieża Forest",
-   "Mir Castle Complex",
-   "Nesvizh Castle",
-   "Struve Geodetic Arc"
-  ],
-  "EE": [
-   "Struve Geodetic Arc",
-   "Tallinn Old Town"
-  ],
-  "LV": [
-   "Old town of Kuldīga",
-   "Struve Geodetic Arc",
-   "Vecrīga"
-  ],
-  "MD": [
-   "Struve Geodetic Arc"
-  ],
-  "ZA": [
-   "Cape Floristic Kingdom",
-   "Cradle of Humankind",
-   "Human Rights, Liberation and Reconciliation: Nelson Mandela Legacy Sites",
-   "Khomani Cultural Landscape",
-   "Makhonjwa Mountains",
-   "Maloti-Drakensberg Park",
-   "Mapungubwe Cultural Landscape",
-   "Richtersveld",
-   "Robben Island",
-   "The Emergence of Modern Humans: The Pleistocene occupation sites of South Africa",
-   "Vredefort crater",
-   "iSimangaliso Wetland Park"
+  "SL": [
+   "Gola-Tiwai Complex"
   ],
   "TR": [
-   "Ani",
    "Aphrodisias",
-   "Arslantepe",
+   "Archaeological Site of Ani",
+   "Archaeological Site of Troy",
+   "Arslantepe Mound",
    "Bursa and Cumalıkızık: the Birth of the Ottoman Empire",
    "City of Safranbolu",
-   "Divriği Great Mosque and Hospital",
    "Diyarbakır Fortress and Hevsel Gardens Cultural Landscape",
+   "Ephesus",
    "Gordion",
+   "Great Mosque and Hospital of Divriği",
    "Göbekli Tepe",
    "Göreme National Park and the Rock Sites of Cappadocia",
    "Hattusha: the Hittite Capital",
    "Hierapolis-Pamukkale",
    "Historic Areas of Istanbul",
-   "Mount Nemrut",
+   "Nemrut Dağ",
+   "Neolithic Site of Çatalhöyük",
    "Pergamon and its Multi-Layered Cultural Landscape",
    "Sardis and the Lydian Tumuli of Bin Tepe",
-   "Selimiye Mosque",
-   "Troy",
+   "Selimiye Mosque and its Social Complex",
    "Wooden Hypostyle Mosques of Medieval Anatolia",
-   "Xanthos-Letoon",
-   "Çatalhöyük"
+   "Xanthos-Letoon"
   ],
-  "TM": [
-   "Cold Winter Deserts of Turan",
-   "Köneürgenç",
-   "Merv",
-   "Nisa",
-   "Silk Roads: Zarafshan-Karakum Corridor"
+  "CM": [
+   "Diy-Gid-Biy Cultural Landscape of the Mandara Mountains",
+   "Dja Faunal Reserve",
+   "Sangha Trinational"
   ],
-  "PS": [
-   "Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem",
-   "Church of the Nativity",
-   "Old City of Hebron",
-   "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir",
-   "Sebastia",
-   "Tell Umm el-'Amr",
-   "Tell es-Sultan"
-  ],
-  "IQ": [
-   "Ahwar of Southern Iraq",
-   "Assur",
-   "Citadel of Erbil",
-   "Samarra"
-  ],
-  "KN": [
-   "Brimstone Hill Fortress National Park"
-  ],
-  "NZ": [
-   "New Zealand Subantarctic Islands",
-   "Te Wahipounamu",
-   "Tongariro National Park"
-  ],
-  "LK": [
-   "Anuradhapura",
-   "Atamasthana",
-   "Central Highlands of Sri Lanka",
-   "Dambulla cave temple",
-   "Kandy",
-   "Old Town of Galle and its Fortifications",
-   "Polonnaruwa",
-   "Sigiriya",
-   "Sinharaja Forest Reserve"
-  ],
-  "US": [
-   "Cahokia",
-   "Carlsbad Caverns National Park",
-   "El Camino Real de Tierra Adentro",
-   "Everglades National Park",
-   "Grand Canyon National Park",
-   "Great Smoky Mountains National Park",
-   "Hawaiʻi Volcanoes National Park",
-   "Hopewell Ceremonial Earthworks",
-   "Independence Hall",
-   "Kluane / Wrangell – St. Elias / Glacier Bay / Tatshenshini-Alsek",
-   "La Fortaleza and San Juan National Historic Site",
-   "Liberty Island",
-   "Mammoth Cave National Park",
-   "Mesa Verde National Park",
-   "Monticello and the University of Virginia in Charlottesville",
+  "DE": [
+   "Aachen Cathedral",
+   "Abbey and Altenmünster of Lorsch",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Archaeological Border complex of Hedeby and the Danevirke",
+   "Bauhaus and its Sites in Weimar, Dessau and Bernau",
+   "Bergpark Wilhelmshöhe",
+   "Berlin Modernism Housing Estates",
+   "Carolingian Westwork and Civitas Corvey",
+   "Castles of Augustusburg and Falkenlust at Brühl",
+   "Caves and Ice Age Art in the Swabian Jura",
+   "Classical Weimar",
+   "Collegiate Church, Castle and Old Town of Quedlinburg",
+   "Cologne Cathedral",
+   "Erzgebirge/Krušnohoří Mining Region",
+   "Fagus Factory in Alfeld",
+   "Frontiers of the Roman Empire",
+   "Frontiers of the Roman Empire – The Danube Limes (Western Segment)",
+   "Frontiers of the Roman Empire – The Lower German Limes",
+   "Garden Kingdom of Dessau-Wörlitz",
+   "Hanseatic City of Lübeck",
+   "Historic Centres of Stralsund and Wismar",
+   "Jewish-Medieval Heritage of Erfurt",
+   "Luther Memorials in Eisleben and Wittenberg",
+   "Margravial Opera House Bayreuth",
+   "Mathildenhöhe Darmstadt",
+   "Maulbronn Monastery Complex",
+   "Messel Pit Fossil Site",
+   "Mines of Rammelsberg, Historic Town of Goslar and Upper Harz Water Management System",
+   "Monastic Island of Reichenau",
    "Moravian Church Settlements",
-   "Okefenokee National Wildlife Refuge",
-   "Olympic National Park",
-   "Papahānaumokuākea Marine National Monument",
-   "Poverty Point",
-   "Redwood National and State Parks",
-   "San Antonio Missions",
-   "Yellowstone National Park",
-   "Yosemite National Park"
+   "Museumsinsel (Museum Island), Berlin",
+   "Muskauer Park / Park Mużakowski",
+   "Naumburg Cathedral",
+   "Old town of Regensburg with Stadtamhof",
+   "Palaces and Parks of Potsdam and Berlin",
+   "Pilgrimage Church of Wies",
+   "Prehistoric Pile Dwellings around the Alps",
+   "Roman Monuments, Cathedral of St Peter and Church of Our Lady in Trier",
+   "Schwerin Residence Ensemble",
+   "ShUM Sites of Speyer, Worms and Mainz",
+   "Speicherstadt and Kontorhaus District with Chilehaus",
+   "Speyer Cathedral",
+   "St Mary's Cathedral and St Michael's Church at Hildesheim",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "The Great Spa Towns of Europe",
+   "The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee",
+   "Town Hall and Roland on the Marketplace of Bremen",
+   "Town of Bamberg",
+   "Upper Middle Rhine Valley",
+   "Völklingen Ironworks",
+   "Wadden Sea",
+   "Wartburg Castle",
+   "Water Management System of Augsburg",
+   "Würzburg Residence with the Court Gardens and Residence Square",
+   "Zollverein Coal Mine Industrial Complex in Essen"
   ],
-  "IE": [
-   "Brú na Bóinne",
-   "Skellig Michael"
+  "JM": [
+   "Blue and John Crow Mountains",
+   "The Archaeological Ensemble of 17th Century Port Royal"
   ],
-  "ZW": [
-   "Great Zimbabwe",
-   "Khami",
-   "Mana Pools National Park, Sapi and Chewore Safari Areas",
-   "Mosi-oa-Tunya / Victoria Falls"
+  "MW": [
+   "Chongoni Rock-Art Area",
+   "Lake Malawi National Park",
+   "Mount Mulanje Cultural Landscape"
+  ],
+  "TJ": [
+   "Cultural Heritage Sites of Ancient Khuttal",
+   "Proto-urban Site of Sarazm",
+   "Silk Roads: Zarafshan-Karakum Corridor",
+   "Tajik National Park (Mountains of the Pamirs)",
+   "Tugay forests of the Tigrovaya Balka Nature Reserve"
+  ],
+  "KH": [
+   "Angkor",
+   "Cambodian Memorial Sites: From centres of repression to places of peace and reflection",
+   "Koh Ker: Archaeological Site of Ancient Lingapura or Chok Gargyar",
+   "Temple Zone of Sambor Prei Kuk, Archaeological Site of Ancient Ishanapura",
+   "Temple of Preah Vihear"
+  ],
+  "KP": [
+   "Complex of Koguryo Tombs",
+   "Historic Monuments and Sites in Kaesong",
+   "Mount Kumgang – Diamond Mountain from the Sea"
+  ],
+  "GW": [
+   "Coastal and Marine Ecosystems of the Bijagós Archipelago – Omatí Minhô"
+  ],
+  "VN": [
+   "Central Sector of the Imperial Citadel of Thang Long - Hanoi",
+   "Citadel of the Ho Dynasty",
+   "Complex of Hué Monuments",
+   "Ha Long Bay - Cat Ba Archipelago",
+   "Hoi An Ancient Town",
+   "My Son Sanctuary",
+   "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+   "Trang An Landscape Complex",
+   "Yen Tu-Vinh Nghiem-Con Son, Kiep Bac Complex of Monuments and Landscapes"
+  ],
+  "ZA": [
+   "Barberton Makhonjwa Mountains",
+   "Cape Floral Region Protected Areas",
+   "Fossil Hominid Sites of South Africa",
+   "Human Rights, Liberation and Reconciliation: Nelson Mandela Legacy Sites",
+   "Maloti-Drakensberg Park",
+   "Mapungubwe Cultural Landscape",
+   "Richtersveld Cultural and Botanical Landscape",
+   "Robben Island",
+   "The Emergence of Modern Human Behaviour: The Pleistocene Occupation Sites of South Africa",
+   "Vredefort Dome",
+   "iSimangaliso Wetland Park – Maputo National Park",
+   "ǂKhomani Cultural Landscape"
   ],
   "BA": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
-   "Mehmed Paša Sokolović Bridge",
+   "Mehmed Paša Sokolović Bridge in Višegrad",
    "Old Bridge Area of the Old City of Mostar",
-   "Stećci (UNESCO svjetska baština)",
-   "Vjetrenica"
+   "Stećci Medieval Tombstone Graveyards",
+   "Vjetrenica Cave, Ravno"
+  ],
+  "ET": [
+   "Aksum",
+   "Bale Mountains National Park",
+   "Fasil Ghebbi, Gondar Region",
+   "Harar Jugol, the Fortified Historic Town",
+   "Konso Cultural Landscape",
+   "Lower Valley of the Awash",
+   "Lower Valley of the Omo",
+   "Melka Kunture and Balchit: Archaeological and Palaeontological Sites in the Highland Area of Ethiopia",
+   "Rock-Hewn Churches, Lalibela",
+   "Simien National Park",
+   "The Gedeo Cultural Landscape",
+   "Tiya"
+  ],
+  "KE": [
+   "Fort Jesus, Mombasa",
+   "Kenya Lake System in the Great Rift Valley",
+   "Lake Turkana National Parks",
+   "Lamu Old Town",
+   "Mount Kenya National Park/Natural Forest",
+   "Sacred Mijikenda Kaya Forests",
+   "The Historic Town and Archaeological Site of Gedi",
+   "Thimlich Ohinga Archaeological Site"
+  ],
+  "RO": [
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Brâncuși Monumental Ensemble of Târgu Jiu",
+   "Churches of Moldavia",
+   "Dacian Fortresses of the Orastie Mountains",
+   "Danube Delta",
+   "Frontiers of the Roman Empire – Dacia",
+   "Historic Centre of Sighişoara",
+   "Hurezi Monastery",
+   "Roșia Montană Mining Landscape",
+   "Villages with Fortified Churches in Transylvania",
+   "Wooden Churches of Maramureş"
+  ],
+  "GB": [
+   "Blaenavon Industrial Landscape",
+   "Blenheim Palace",
+   "Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church",
+   "Castles and Town Walls of King Edward in Gwynedd",
+   "City of Bath",
+   "Cornwall and West Devon Mining Landscape",
+   "Derwent Valley Mills",
+   "Dorset and East Devon Coast",
+   "Durham Castle and Cathedral",
+   "Frontiers of the Roman Empire",
+   "Giant's Causeway and Causeway Coast",
+   "Gorham's Cave Complex",
+   "Gough and Inaccessible Islands",
+   "Heart of Neolithic Orkney",
+   "Henderson Island",
+   "Historic Town of St George and Related Fortifications, Bermuda",
+   "Ironbridge Gorge",
+   "Jodrell Bank Observatory",
+   "Maritime Greenwich",
+   "Moravian Church Settlements",
+   "New Lanark",
+   "Old and New Towns of Edinburgh",
+   "Palace of Westminster and Westminster Abbey including Saint Margaret’s Church",
+   "Pontcysyllte Aqueduct and Canal",
+   "Royal Botanic Gardens, Kew",
+   "Saltaire",
+   "St Kilda",
+   "Stonehenge, Avebury and Associated Sites",
+   "Studley Royal Park including the Ruins of Fountains Abbey",
+   "The English Lake District",
+   "The Flow Country",
+   "The Forth Bridge",
+   "The Great Spa Towns of Europe",
+   "The Slate Landscape of Northwest Wales",
+   "Tower of London"
+  ],
+  "BF": [
+   "Ancient Ferrous Metallurgy Sites of Burkina Faso",
+   "Royal Court of Tiébélé",
+   "Ruins of Loropéni",
+   "W-Arly-Pendjari Complex"
+  ],
+  "SA": [
+   "Al-Ahsa Oasis, an Evolving Cultural Landscape",
+   "At-Turaif District in ad-Dir'iyah",
+   "Hegra Archaeological Site (al-Hijr / Madā ͐ in Ṣāliḥ)",
+   "Historic Jeddah, the Gate to Makkah",
+   "Rock Art in the Hail Region of Saudi Arabia",
+   "The Cultural Landscape of Al-Faw Archaeological Area",
+   "Ḥimā Cultural Area",
+   "‘Uruq Bani Ma’arid"
+  ],
+  "BE": [
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Belfries of Belgium and France",
+   "Colonies of Benevolence",
+   "Flemish Béguinages",
+   "Funerary and memory sites of the First World War (Western Front)",
+   "Historic Centre of Brugge",
+   "La Grand-Place, Brussels",
+   "Major Mining Sites of Wallonia",
+   "Major Town Houses of the Architect Victor Horta (Brussels)",
+   "Neolithic Flint Mines at Spiennes (Mons)",
+   "Notre-Dame Cathedral in Tournai",
+   "Plantin-Moretus House-Workshops-Museum Complex",
+   "Stoclet House",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "The Four Lifts on the Canal du Centre and their Environs, La Louvière and Le Roeulx (Hainaut)",
+   "The Great Spa Towns of Europe"
+  ],
+  "CA": [
+   "Anticosti",
+   "Canadian Rocky Mountain Parks",
+   "Dinosaur Provincial Park",
+   "Gros Morne National Park",
+   "Head-Smashed-In Buffalo Jump",
+   "Historic District of Old Québec",
+   "Joggins Fossil Cliffs",
+   "Kluane / Wrangell-St. Elias / Glacier Bay / Tatshenshini-Alsek",
+   "Landscape of Grand Pré",
+   "L’Anse aux Meadows National Historic Site",
+   "Miguasha National Park",
+   "Mistaken Point",
+   "Nahanni National Park",
+   "Old Town Lunenburg",
+   "Pimachiowin Aki",
+   "Red Bay Basque Whaling Station",
+   "Rideau Canal",
+   "SGang Gwaay",
+   "Tr’ondëk-Klondike",
+   "Waterton Glacier International Peace Park",
+   "Wood Buffalo National Park",
+   "Writing-on-Stone / Áísínai’pi"
+  ],
+  "CG": [
+   "Forest Massif of Odzala-Kokoua",
+   "Sangha Trinational"
+  ],
+  "GT": [
+   "Antigua Guatemala",
+   "Archaeological Park and Ruins of Quirigua",
+   "National Archaeological Park Tak’alik Ab’aj",
+   "Tikal National Park"
+  ],
+  "SR": [
+   "Central Suriname Nature Reserve",
+   "Historic Inner City of Paramaribo",
+   "Jodensavanne Archaeological Site: Jodensavanne Settlement and Cassipora Creek Cemetery"
+  ],
+  "TM": [
+   "Cold Winter Deserts of Turan",
+   "Kunya-Urgench",
+   "Parthian Fortresses of Nisa",
+   "Silk Roads: Zarafshan-Karakum Corridor",
+   "State Historical and Cultural Park “Ancient Merv”"
+  ],
+  "UA": [
+   "Ancient City of Tauric Chersonese and its Chora",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra",
+   "L'viv – the Ensemble of the Historic Centre",
+   "Residence of Bukovinian and Dalmatian Metropolitans",
+   "Struve Geodetic Arc",
+   "The Historic Centre of Odesa",
+   "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine"
   ],
   "AR": [
-   "Cueva de las Manos",
-   "ESMA Museum and Site of Memory – Former Clandestine Center of Detention, Torture and Extermination",
-   "Iguazú National Park World Heritage Site",
-   "Inca road system",
+   "Cueva de las Manos, Río Pinturas",
+   "ESMA Museum and Site of Memory – Former Clandestine Centre of Detention, Torture and Extermination",
+   "Iguazu National Park",
    "Ischigualasto / Talampaya Natural Parks",
    "Jesuit Block and Estancias of Córdoba",
-   "Jesuit missions among the Guaraní",
+   "Jesuit Missions of the Guaranis: San Ignacio Mini, Santa Ana, Nuestra Señora de Loreto and Santa Maria Mayor (Argentina), Ruins of Sao Miguel das Missoes (Brazil)",
    "Los Alerces National Park",
    "Los Glaciares National Park",
-   "Navy Petty-Officers School of Mechanics",
+   "Península Valdés",
+   "Qhapaq Ñan, Andean Road System",
    "Quebrada de Humahuaca",
-   "Valdés Peninsula"
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement"
   ],
-  "BW": [
-   "Okavango Delta",
-   "Tsodilo"
+  "AZ": [
+   "Cultural Landscape of Khinalig People and “Köç Yolu” Transhumance Route",
+   "Gobustan Rock Art Cultural Landscape",
+   "Historic Centre of Sheki with the Khan’s Palace",
+   "Hyrcanian Forests",
+   "Walled City of Baku with the Shirvanshah's Palace and Maiden Tower"
   ],
-  "HN": [
-   "Copán",
-   "Río Plátano Biosphere Reserve"
+  "CZ": [
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Erzgebirge/Krušnohoří Mining Region",
+   "Gardens and Castle at Kroměříž",
+   "Historic Centre of Prague",
+   "Historic Centre of Telč",
+   "Historic Centre of Český Krumlov",
+   "Holašovice Historic Village",
+   "Holy Trinity Column in Olomouc",
+   "Jewish Quarter and St Procopius' Basilica in Třebíč",
+   "Kutná Hora: Historical Town Centre with the Church of St Barbara and the Cathedral of Our Lady at Sedlec",
+   "Landscape for Breeding and Training of Ceremonial Carriage Horses at Kladruby nad Labem",
+   "Lednice-Valtice Cultural Landscape",
+   "Litomyšl Castle",
+   "Pilgrimage Church of St John of Nepomuk at Zelená Hora",
+   "The Great Spa Towns of Europe",
+   "Tugendhat Villa in Brno",
+   "Žatec and the Landscape of Saaz Hops"
   ],
-  "PE": [
-   "Caral",
-   "Chan Chan",
-   "Chankillo Archaeoastronomical Complex",
-   "Chavin de Huantar",
-   "Cusco",
-   "Historic Centre of Arequipa",
-   "Historic Centre of Lima",
-   "Historic Sanctuary of Machu Picchu",
-   "Historic centre of Cusco",
-   "Huascarán National Park",
-   "Inca road system",
-   "Manu National Park",
-   "Nazca Lines",
-   "Río Abiseo National Park"
+  "ID": [
+   "Borobudur Temple Compounds",
+   "Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy",
+   "Komodo National Park",
+   "Lorentz National Park",
+   "Ombilin Coal Mining Heritage of Sawahlunto",
+   "Prambanan Temple Compounds",
+   "Sangiran Early Man Site",
+   "The Cosmological Axis of Yogyakarta and its Historic Landmarks",
+   "Tropical Rainforest Heritage of Sumatra",
+   "Ujung Kulon National Park"
   ],
-  "CD": [
-   "Garamba National Park",
-   "Kahuzi-Biéga National Park",
-   "Okapi Wildlife Reserve",
-   "Salonga National Park",
-   "Virunga National Park"
+  "LV": [
+   "Historic Centre of Riga",
+   "Old town of Kuldīga",
+   "Struve Geodetic Arc"
   ],
-  "PH": [
-   "Baroque Churches of the Philippines",
-   "Mount Hamiguitan Range Wildlife Sanctuary",
-   "Puerto Princesa Subterranean River National Park",
-   "Rice Terraces of the Philippine Cordilleras",
-   "Tubbataha Reef",
-   "Vigan"
+  "NL": [
+   "Colonies of Benevolence",
+   "Droogmakerij de Beemster (Beemster Polder)",
+   "Dutch Water Defence Lines",
+   "Eisinga Planetarium in Franeker",
+   "Frontiers of the Roman Empire – The Lower German Limes",
+   "Historic Area of Willemstad, Inner City and Harbour, Curaçao",
+   "Ir.D.F. Woudagemaal (D.F. Wouda Steam Pumping Station)",
+   "Mill Network at Kinderdijk-Elshout",
+   "Rietveld Schröderhuis (Rietveld Schröder House)",
+   "Schokland and Surroundings",
+   "Seventeenth-Century Canal Ring Area of Amsterdam inside the Singelgracht",
+   "Van Nellefabriek",
+   "Wadden Sea"
+  ],
+  "ES": [
+   "Alhambra, Generalife and Albayzín, Granada",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Antequera Dolmens Site",
+   "Aranjuez Cultural Landscape",
+   "Archaeological Ensemble of Mérida",
+   "Archaeological Ensemble of Tarraco",
+   "Archaeological Site of Atapuerca",
+   "Burgos Cathedral",
+   "Caliphate City of Medina Azahara",
+   "Catalan Romanesque Churches of the Vall de Boí",
+   "Cathedral, Alcázar and Archivo de Indias in Seville",
+   "Cave of Altamira and Paleolithic Cave Art of Northern Spain",
+   "Cultural Landscape of the Serra de Tramuntana",
+   "Doñana National Park",
+   "Garajonay National Park",
+   "Heritage of Mercury. Almadén and Idrija",
+   "Historic Centre of Cordoba",
+   "Historic City of Toledo",
+   "Historic Walled Town of Cuenca",
+   "Ibiza, Biodiversity and Culture",
+   "La Lonja de la Seda de Valencia",
+   "Las Médulas",
+   "Monastery and Site of the Escurial, Madrid",
+   "Monuments of Oviedo and the Kingdom of the Asturias",
+   "Mudejar Architecture of Aragon",
+   "Old City of Salamanca",
+   "Old Town of Cáceres",
+   "Old Town of Segovia and its Aqueduct",
+   "Old Town of Ávila with its Extra-Muros Churches",
+   "Palau de la Música Catalana and Hospital de Sant Pau, Barcelona",
+   "Palmeral of Elche",
+   "Paseo del Prado and Buen Retiro, a landscape of Arts and Sciences",
+   "Poblet Monastery",
+   "Prehistoric Rock Art Sites in the Côa Valley and Siega Verde",
+   "Pyrénées - Mont Perdu",
+   "Renaissance Monumental Ensembles of Úbeda and Baeza",
+   "Risco Caido and the Sacred Mountains of Gran Canaria Cultural Landscape",
+   "Rock Art of the Mediterranean Basin on the Iberian Peninsula",
+   "Roman Walls of Lugo",
+   "Routes of Santiago de Compostela: Camino Francés and Routes of Northern Spain",
+   "Royal Monastery of Santa María de Guadalupe",
+   "San Cristóbal de La Laguna",
+   "San Millán Yuso and Suso Monasteries",
+   "Santiago de Compostela (Old Town)",
+   "Talayotic Menorca",
+   "Teide National Park",
+   "Tower of Hercules",
+   "University and Historic Precinct of Alcalá de Henares",
+   "Vizcaya Bridge",
+   "Works of Antoni Gaudí"
+  ],
+  "LT": [
+   "Curonian Spit",
+   "Kernavė Archaeological Site (Cultural Reserve of Kernavė)",
+   "Modernist Kaunas: Architecture of Optimism, 1919-1939",
+   "Struve Geodetic Arc",
+   "Vilnius Historic Centre"
+  ],
+  "RW": [
+   "Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero",
+   "Nyungwe National Park"
+  ],
+  "YE": [
+   "Historic Town of Zabid",
+   "Landmarks of the Ancient Kingdom of Saba, Marib",
+   "Old City of Sana'a",
+   "Old Walled City of Shibam",
+   "Socotra Archipelago"
+  ],
+  "AT": [
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "City of Graz – Historic Centre and Schloss Eggenberg",
+   "Fertö / Neusiedlersee Cultural Landscape",
+   "Frontiers of the Roman Empire – The Danube Limes (Western Segment)",
+   "Hallstatt-Dachstein / Salzkammergut Cultural Landscape",
+   "Historic Centre of Vienna",
+   "Historic Centre of the City of Salzburg",
+   "Palace and Gardens of Schönbrunn",
+   "Prehistoric Pile Dwellings around the Alps",
+   "Semmering Railway",
+   "The Great Spa Towns of Europe",
+   "Wachau Cultural Landscape"
   ],
   "SK": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
    "Bardejov Town Conservation Reserve",
    "Caves of Aggtelek Karst and Slovak Karst",
+   "Frontiers of the Roman Empire – The Danube Limes (Western Segment)",
    "Historic Town of Banská Štiavnica and the Technical Monuments in its Vicinity",
-   "Levoča, Spiš Castle and the associated cultural monuments",
+   "Levoča, Spišský Hrad and the Associated Cultural Monuments",
    "Vlkolínec",
-   "historical town of Banska Stiavnica and the technical monuments in its vicinity",
-   "wooden churches of the Slovak Carpathians"
+   "Wooden Churches of the Slovak part of the Carpathian Mountain Area"
+  ],
+  "GA": [
+   "Ecosystem and Relict Cultural Landscape of Lopé-Okanda",
+   "Ivindo National Park"
+  ],
+  "GE": [
+   "Colchic Rainforests and Wetlands",
+   "Gelati Monastery",
+   "Historical Monuments of Mtskheta",
+   "Upper Svaneti"
+  ],
+  "PE": [
+   "Chan Chan Archaeological Zone",
+   "Chankillo Archaeoastronomical Complex",
+   "Chavin (Archaeological Site)",
+   "City of Cuzco",
+   "Historic Centre of Lima",
+   "Historic Sanctuary of Machu Picchu",
+   "Historical Centre of the City of Arequipa",
+   "Huascarán National Park",
+   "Lines and Geoglyphs of Nasca and Palpa",
+   "Manú National Park",
+   "Qhapaq Ñan, Andean Road System",
+   "Río Abiseo National Park",
+   "Sacred City of Caral-Supe"
+  ],
+  "CI": [
+   "Comoé National Park",
+   "Historic Town of Grand-Bassam",
+   "Mount Nimba Strict Nature Reserve",
+   "Sudanese style mosques in northern Côte d’Ivoire",
+   "Taï National Park"
   ],
   "SI": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
    "Heritage of Mercury. Almadén and Idrija",
+   "Prehistoric Pile Dwellings around the Alps",
    "The works of Jože Plečnik in Ljubljana – Human Centred Urban Design",
-   "prehistoric pile dwellings around the Alps",
    "Škocjan Caves"
+  ],
+  "UY": [
+   "Fray Bentos Industrial Landscape",
+   "Historic Quarter of the City of Colonia del Sacramento",
+   "The work of engineer Eladio Dieste: Church of Atlántida"
+  ],
+  "CL": [
+   "Churches of Chiloé",
+   "Historic Quarter of the Seaport City of Valparaíso",
+   "Humberstone and Santa Laura Saltpeter Works",
+   "Qhapaq Ñan, Andean Road System",
+   "Rapa Nui National Park",
+   "Settlement and Artificial Mummification of the Chinchorro Culture in the Arica and Parinacota Region",
+   "Sewell Mining Town"
+  ],
+  "IQ": [
+   "Ashur (Qal'at Sherqat)",
+   "Babylon",
+   "Erbil Citadel",
+   "Hatra",
+   "Samarra Archaeological City",
+   "The Ahwar of Southern Iraq: Refuge of Biodiversity and the Relict Landscape of the Mesopotamian Cities"
+  ],
+  "LA": [
+   "Megalithic Jar Sites in Xiengkhuang – Plain of Jars",
+   "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+   "Town of Luang Prabang",
+   "Vat Phou and Associated Ancient Settlements within the Champasak Cultural Landscape"
+  ],
+  "PT": [
+   "Alto Douro Wine Region",
+   "Central Zone of the Town of Angra do Heroismo in the Azores",
+   "Convent of Christ in Tomar",
+   "Cultural Landscape of Sintra",
+   "Garrison Border Town of Elvas and its Fortifications",
+   "Historic Centre of Guimarães and Couros Zone",
+   "Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar",
+   "Historic Centre of Évora",
+   "Landscape of the Pico Island Vineyard Culture",
+   "Laurisilva of Madeira",
+   "Monastery of Alcobaça",
+   "Monastery of Batalha",
+   "Monastery of the Hieronymites and Tower of Belém in Lisbon",
+   "Prehistoric Rock Art Sites in the Côa Valley and Siega Verde",
+   "Royal Building of Mafra – Palace, Basilica, Convent, Cerco Garden and Hunting Park (Tapada)",
+   "Sanctuary of Bom Jesus do Monte in Braga",
+   "University of Coimbra – Alta and Sofia"
+  ],
+  "IS": [
+   "Surtsey",
+   "Vatnajökull National Park - Dynamic Nature of Fire and Ice",
+   "Þingvellir National Park"
+  ],
+  "BH": [
+   "Dilmun Burial Mounds",
+   "Pearling, Testimony of an Island Economy",
+   "Qal’at al-Bahrain – Ancient Harbour and Capital of Dilmun"
+  ],
+  "MM": [
+   "Bagan",
+   "Pyu Ancient Cities"
+  ],
+  "CO": [
+   "Chiribiquete National Park – “The Maloca of the Jaguar”",
+   "Coffee Cultural Landscape of Colombia",
+   "Historic Centre of Santa Cruz de Mompox",
+   "Los Katíos National Park",
+   "Malpelo Fauna and Flora Sanctuary",
+   "National Archeological Park of Tierradentro",
+   "Port, Fortresses and Group of Monuments, Cartagena",
+   "Qhapaq Ñan, Andean Road System",
+   "San Agustín Archaeological Park"
+  ],
+  "OM": [
+   "Aflaj Irrigation Systems of Oman",
+   "Ancient City of Qalhat",
+   "Archaeological Sites of Bat, Al-Khutm and Al-Ayn",
+   "Bahla Fort",
+   "Land of Frankincense"
+  ],
+  "HR": [
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Episcopal Complex of the Euphrasian Basilica in the Historic Centre of Poreč",
+   "Historic City of Trogir",
+   "Historical Complex of Split with the Palace of Diocletian",
+   "Old City of Dubrovnik",
+   "Plitvice Lakes National Park",
+   "Stari Grad Plain",
+   "Stećci Medieval Tombstone Graveyards",
+   "The Cathedral of St James in Šibenik",
+   "Venetian Works of Defence between the 16th and 17th Centuries: Stato da Terra – Western Stato da Mar"
+  ],
+  "ME": [
+   "Durmitor National Park",
+   "Natural and Culturo-Historical Region of Kotor",
+   "Stećci Medieval Tombstone Graveyards",
+   "Venetian Works of Defence between the 16th and 17th Centuries: Stato da Terra – Western Stato da Mar"
+  ],
+  "AO": [
+   "Mbanza Kongo, Vestiges of the Capital of the former Kingdom of Kongo"
+  ],
+  "ER": [
+   "Asmara: A Modernist African City"
+  ],
+  "KG": [
+   "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+   "Sulaiman-Too Sacred Mountain",
+   "Western Tien-Shan"
+  ],
+  "SD": [
+   "Archaeological Sites of the Island of Meroe",
+   "Gebel Barkal and the Sites of the Napatan Region",
+   "Sanganeb Marine National Park and Dungonab Bay – Mukkawar Island Marine National Park"
+  ],
+  "AG": [
+   "Antigua Naval Dockyard and Related Archaeological Sites"
+  ],
+  "CH": [
+   "Abbey of St Gall",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Benedictine Convent of St John at Müstair",
+   "La Chaux-de-Fonds / Le Locle, Watchmaking Town Planning",
+   "Lavaux, Vineyard Terraces",
+   "Monte San Giorgio",
+   "Old City of Berne",
+   "Prehistoric Pile Dwellings around the Alps",
+   "Rhaetian Railway in the Albula / Bernina Landscapes",
+   "Swiss Alps Jungfrau-Aletsch",
+   "Swiss Tectonic Arena Sardona",
+   "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+   "Three Castles, Defensive Wall and Ramparts of the Market-Town of Bellinzona"
+  ],
+  "RS": [
+   "Gamzigrad-Romuliana, Palace of Galerius",
+   "Medieval Monuments in Kosovo",
+   "Stari Ras and Sopoćani",
+   "Stećci Medieval Tombstone Graveyards",
+   "Studenica Monastery"
+  ],
+  "TD": [
+   "Ennedi Massif: Natural and Cultural Landscape",
+   "Lakes of Ounianga"
+  ],
+  "FM": [
+   "Nan Madol: Ceremonial Centre of Eastern Micronesia"
+  ],
+  "NO": [
+   "Bryggen",
+   "Rjukan-Notodden Industrial Heritage Site",
+   "Rock Art of Alta",
+   "Røros Mining Town and the Circumference",
+   "Struve Geodetic Arc",
+   "Urnes Stave Church",
+   "Vegaøyan – The Vega Archipelago",
+   "West Norwegian Fjords – Geirangerfjord and Nærøyfjord"
+  ],
+  "SG": [
+   "Singapore Botanic Gardens"
+  ],
+  "IL": [
+   "Bahá’i Holy Places in Haifa and the Western Galilee",
+   "Biblical Tels - Megiddo, Hazor, Beer Sheba",
+   "Caves of Maresha and Bet-Guvrin in the Judean Lowlands as a Microcosm of the Land of the Caves",
+   "Incense Route - Desert Cities in the Negev",
+   "Masada",
+   "Necropolis of Bet She’arim: A Landmark of Jewish Renewal",
+   "Old City of Acre",
+   "Sites of Human Evolution at Mount Carmel: The Nahal Me’arot / Wadi el-Mughara Caves",
+   "White City of Tel-Aviv – the Modern Movement"
+  ],
+  "BW": [
+   "Okavango Delta",
+   "Tsodilo"
+  ],
+  "CR": [
+   "Area de Conservación Guanacaste",
+   "Cocos Island National Park",
+   "Precolumbian Chiefdom Settlements with Stone Spheres of the Diquís",
+   "Talamanca Range-La Amistad Reserves / La Amistad National Park"
+  ],
+  "PH": [
+   "Baroque Churches of the Philippines",
+   "Historic City of Vigan",
+   "Mount Hamiguitan Range Wildlife Sanctuary",
+   "Puerto-Princesa Subterranean River National Park",
+   "Rice Terraces of the Philippine Cordilleras",
+   "Tubbataha Reefs Natural Park"
+  ],
+  "EC": [
+   "City of Quito",
+   "Galápagos Islands",
+   "Historic Centre of Santa Ana de los Ríos de Cuenca",
+   "Qhapaq Ñan, Andean Road System",
+   "Sangay National Park"
+  ],
+  "BO": [
+   "City of Potosí",
+   "Fuerte de Samaipata",
+   "Historic City of Sucre",
+   "Jesuit Missions of the Chiquitos",
+   "Noel Kempff Mercado National Park",
+   "Qhapaq Ñan, Andean Road System",
+   "Tiwanaku: Spiritual and Political Centre of the Tiwanaku Culture"
+  ],
+  "FJ": [
+   "Levuka Historical Port Town"
+  ],
+  "NA": [
+   "Namib Sand Sea",
+   "Twyfelfontein or /Ui-//aes"
+  ],
+  "QA": [
+   "Al Zubarah Archaeological Site"
+  ],
+  "NE": [
+   "Air and Ténéré Natural Reserves",
+   "Historic Centre of Agadez",
+   "W-Arly-Pendjari Complex"
+  ],
+  "SN": [
+   "Bassari Country: Bassari, Fula and Bedik Cultural Landscapes",
+   "Djoudj National Bird Sanctuary",
+   "Island of Gorée",
+   "Island of Saint-Louis",
+   "Niokolo-Koba National Park",
+   "Saloum Delta",
+   "Stone Circles of Senegambia"
+  ],
+  "SE": [
+   "Agricultural Landscape of Southern Öland",
+   "Birka and Hovgården",
+   "Church Town of Gammelstad, Luleå",
+   "Decorated Farmhouses of Hälsingland",
+   "Engelsberg Ironworks",
+   "Grimeton Radio Station, Varberg",
+   "Hanseatic Town of Visby",
+   "High Coast / Kvarken Archipelago",
+   "Laponian Area",
+   "Mining Area of the Great Copper Mountain in Falun",
+   "Naval Port of Karlskrona",
+   "Rock Carvings in Tanum",
+   "Royal Domain of Drottningholm",
+   "Skogskyrkogården",
+   "Struve Geodetic Arc"
+  ],
+  "CF": [
+   "Manovo-Gounda St Floris National Park",
+   "Sangha Trinational"
+  ],
+  "MA": [
+   "Archaeological Site of Volubilis",
+   "Historic City of Meknes",
+   "Ksar of Ait-Ben-Haddou",
+   "Medina of Essaouira (formerly Mogador)",
+   "Medina of Fez",
+   "Medina of Marrakesh",
+   "Medina of Tétouan (formerly known as Titawin)",
+   "Portuguese City of Mazagan (El Jadida)",
+   "Rabat, Modern Capital and Historic City: a Shared Heritage"
+  ],
+  "PW": [
+   "Rock Islands Southern Lagoon"
+  ],
+  "BB": [
+   "Historic Bridgetown and its Garrison"
+  ],
+  "NI": [
+   "León Cathedral",
+   "Ruins of León Viejo"
+  ],
+  "SY": [
+   "Ancient City of Aleppo",
+   "Ancient City of Bosra",
+   "Ancient City of Damascus",
+   "Ancient Villages of Northern Syria",
+   "Crac des Chevaliers and Qal’at Salah El-Din",
+   "Site of Palmyra"
+  ],
+  "KI": [
+   "Phoenix Islands Protected Area"
+  ],
+  "MH": [
+   "Bikini Atoll Nuclear Test Site"
+  ],
+  "LK": [
+   "Ancient City of Polonnaruwa",
+   "Ancient City of Sigiriya",
+   "Central Highlands of Sri Lanka",
+   "Old Town of Galle and its Fortifications",
+   "Rangiri Dambulla Cave Temple",
+   "Sacred City of Anuradhapura",
+   "Sacred City of Kandy",
+   "Sinharaja Forest Reserve"
+  ],
+  "CV": [
+   "Cidade Velha, Historic Centre of Ribeira Grande"
+  ],
+  "CU": [
+   "Alejandro de Humboldt National Park",
+   "Archaeological Landscape of the First Coffee Plantations in the South-East of Cuba",
+   "Desembarco del Granma National Park",
+   "Historic Centre of Camagüey",
+   "Old Havana and its Fortification System",
+   "San Pedro de la Roca Castle, Santiago de Cuba",
+   "Trinidad and the Valley de los Ingenios",
+   "Urban Historic Centre of Cienfuegos",
+   "Viñales Valley"
+  ],
+  "SM": [
+   "San Marino Historic Centre and Mount Titano"
+  ],
+  "VU": [
+   "Chief Roi Mata’s Domain"
+  ],
+  "MU": [
+   "Aapravasi Ghat",
+   "Le Morne Cultural Landscape"
+  ],
+  "PG": [
+   "Kuk Early Agricultural Site"
   ],
   "MK": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
@@ -12686,564 +13034,241 @@
   "AL": [
    "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
    "Butrint",
-   "Historic Centres of Berat and Gjirokastër",
+   "Historic Centres of Berat and Gjirokastra",
    "Natural and Cultural Heritage of the Ohrid region"
   ],
-  "BR": [
-   "Amazonia Theaters",
-   "Atlantic Forest South-East Reserves",
-   "Brasília",
-   "Cavernas do Peruaçu Environmental Protection Area",
-   "Cavernas do Peruaçu National Park",
-   "Central Amazon Conservation Complex",
-   "Cerrado Protected Areas: Chapada dos Veadeiros and Emas National Parks",
-   "Historic Centre of Salvador da Bahia",
-   "Historic Centre of São Luís",
-   "Historic Centre of the Town of Diamantina",
-   "Historic Centre of the Town of Goiás",
-   "Historic Centre of the Town of Olinda",
-   "Historic Town of Ouro Preto",
-   "Iguaçu National Park",
-   "Jesuit missions among the Guaraní",
-   "Lençóis Maranhenses National Park",
-   "Pampulha Modern Ensemble",
-   "Pantanal",
-   "Pantanal Conservation Area",
-   "Pilot Plan of Brasília",
-   "Sanctuary of Bom Jesus de Matosinhos",
-   "Serra da Capivara National Park",
-   "Sítio Roberto Burle Marx",
-   "Tijuca Forest",
-   "Valongo Wharf"
+  "BG": [
+   "Ancient City of Nessebar",
+   "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+   "Boyana Church",
+   "Madara Rider",
+   "Pirin National Park",
+   "Rila Monastery",
+   "Rock-Hewn Churches of Ivanovo",
+   "Srebarna Nature Reserve",
+   "Thracian Tomb of Kazanlak",
+   "Thracian Tomb of Sveshtari"
   ],
-  "PY": [
-   "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangüé",
-   "Pantanal"
+  "MG": [
+   "Andrefana Dry Forests",
+   "Rainforests of the Atsinanana",
+   "Royal Hill of Ambohimanga"
   ],
-  "PT": [
-   "Alcobaça Monastery",
-   "Alto Douro Wine Region",
-   "Batalha Monastery",
-   "Bom Jesus do Monte",
-   "Centro Histórico de Angra do Heroísmo",
-   "Centro Histórico de Évora",
-   "Convent of Christ",
-   "Couros Zone",
-   "Cultural Landscape of Sintra",
-   "Garrison Border Town of Elvas and its Fortifications",
-   "Historic Centre of Guimarães and Couros Zone",
-   "Historic Centre of Porto",
-   "Landscape of the Pico Island Vineyard Culture",
-   "Laurisilva of Madeira",
-   "Monastery of the Hieronymites and Tower of Belém in Lisbon",
-   "Prehistoric Rock Art Sites in the Côa Valley",
-   "Prehistoric Rock-Art Site of the Côa Valley and Siega Verde",
-   "Royal Building of Mafra",
-   "Universidade de Coimbra – Alta e Sofia"
+  "GM": [
+   "Kunta Kinteh Island and Related Sites",
+   "Stone Circles of Senegambia"
   ],
-  "CO": [
-   "Chiribiquete National Park",
-   "Coffee Cultural Landscape of Colombia",
-   "Historic Centre of Santa Cruz de Mompox",
-   "Inca road system",
-   "Los Katíos National Park",
-   "Malpelo Fauna and Flora Sanctuary",
-   "Port, Fortresses and Group of Monuments, Cartagena",
-   "San Agustin archeological park",
-   "Santa Cruz de Mompós",
-   "Tierradentro"
+  "TZ": [
+   "Kilimanjaro National Park",
+   "Kondoa Rock-Art Sites",
+   "Ngorongoro Conservation Area",
+   "Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+   "Selous Game Reserve",
+   "Serengeti National Park",
+   "Stone Town of Zanzibar"
   ],
-  "VA": [
-   "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura",
-   "Vatican City"
-  ],
-  "MA": [
-   "Aït Benhaddou",
-   "Medina of Fez",
-   "Medina of Marrakech",
-   "Medina of Meknes",
-   "Medina of Tétouan",
-   "Rabat",
-   "Rabat, Modern Capital and Historic City",
-   "Volubilis"
-  ],
-  "ID": [
-   "Borobudur Temple Compounds",
-   "Komodo National Park",
-   "Lorentz National Park",
-   "Mengening Temple",
-   "Ombilin coal mine",
-   "Pegulingan Temple",
-   "Prambanan Temple",
-   "Sangiran",
-   "The Cosmological Axis of Yogyakarta and its Historic Landmarks",
-   "Tropical Rainforest Heritage of Sumatra",
-   "Ujung Kulon National Park"
-  ],
-  "SY": [
-   "Ancient City of Aleppo",
-   "Ancient City of Bosra",
-   "Ancient City of Damascus",
-   "Crac des Chevaliers and Qal’at Salah El-Din",
-   "Dead Cities",
-   "Palmyra"
-  ],
-  "JO": [
-   "Al Maghtas",
-   "Aqaba Marine Reserve",
-   "Petra",
-   "Qasr Amra",
-   "Salt",
-   "Umm ar-Rasas",
-   "Umm el-Jimal",
-   "Wadi Rum"
-  ],
-  "ET": [
-   "Axum",
-   "Bale Mountains National Park",
-   "Fasil Ghebbi",
-   "Lower Valley of the Awash",
-   "Monolithic churches in Lalibela",
-   "Omo River",
-   "Ruins of Aksum",
-   "Simien Mountains National Park",
-   "The Gedeo Cultural Landscape",
-   "Tiya archaeological site"
-  ],
-  "NP": [
-   "Chitwan National Park",
-   "Kathmandu Valley",
-   "Lumbini",
-   "Sagarmatha National Park"
-  ],
-  "MU": [
-   "Aapravasi Ghat",
-   "Le Morne Brabant"
+  "BY": [
+   "Architectural, Residential and Cultural Complex of the Radziwill Family at Nesvizh",
+   "Białowieża Forest",
+   "Mir Castle Complex",
+   "Struve Geodetic Arc"
   ],
   "EG": [
    "Abu Mena",
    "Ancient Thebes with its Necropolis",
-   "Islamic Cairo",
+   "Historic Cairo",
    "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
    "Nubian Monuments from Abu Simbel to Philae",
    "Saint Catherine Area",
-   "Wadi Al-Hitan"
+   "Wadi Al-Hitan (Whale Valley)"
   ],
-  "MT": [
-   "Hypogeum of Ħal Saflieni",
-   "Megalithic Temples of Malta",
-   "Valletta"
+  "EE": [
+   "Historic Centre (Old Town) of Tallinn",
+   "Struve Geodetic Arc"
   ],
-  "SA": [
-   "'Uruq Bani Ma'arid",
-   "Al-Ahsa Oasis",
-   "Al-Balad, Jeddah",
-   "At-Turaif District",
-   "Bir Hima Rock Petroglyphs and Inscriptions",
-   "Hegra",
-   "Qaryat al-Faw",
-   "Rock Art in the Hail Region of Saudi Arabia"
+  "MD": [
+   "Struve Geodetic Arc"
   ],
-  "CL": [
-   "Chinchorro mummies",
-   "Churches of Chiloé",
-   "Humberstone and Santa Laura Saltpeter Works",
-   "Inca road system",
-   "Rapa Nui National Park",
-   "Settlement and Artificial Mummification of the Chinchorro Culture in the Arica and Parinacota Region",
-   "Sewell"
-  ],
-  "SV": [
-   "Joya de Cerén"
-  ],
-  "BZ": [
-   "Belize Barrier Reef"
-  ],
-  "MM": [
-   "Bagan",
-   "Pyu Ancient Cities"
-  ],
-  "EC": [
-   "Galapagos Islands",
-   "Galápagos Islands",
-   "Historic Center of Quito",
-   "Historic Centre of Santa Ana de los Ríos de Cuenca",
-   "Inca road system",
-   "Sangay National Park"
-  ],
-  "KH": [
-   "Angkor",
-   "Cambodian Memorial Sites: From centres of repression to places of peace and reflection",
-   "Koh Ker",
-   "Preah Vihear Temple",
-   "Sambor Prei Kuk"
-  ],
-  "KR": [
-   "Baekje Historic Areas",
-   "Changdeokgung",
-   "Gaya Tumuli",
-   "Getbol, Korean Tidal Flats",
-   "Gochang, Hwasun and Ganghwa Dolmen Sites",
-   "Gyeongju Historic Areas",
-   "Historic Villages of Korea: Hahoe and Yangdong",
-   "Hwaseong Fortress",
-   "Janggyeon Panjeon of Haeinsa",
-   "Jeju Volcanic Island and Lava Tubes",
-   "Jongmyo",
-   "Namhansanseong",
-   "Petroglyphs along the Bangucheon Stream",
-   "Royal Tombs of the Joseon Dynasty",
-   "Sansa, Buddhist Mountain Monasteries in Korea",
-   "Seokguram Grotto and Bulguksa Temple",
-   "Seowon, Korean Neo-Confucian Academies"
-  ],
-  "KP": [
-   "Goguryeo tombs",
-   "Mount Kumgang"
-  ],
-  "AO": [
-   "M'banza-Kongo"
-  ],
-  "UG": [
-   "Bwindi Impenetrable National Park",
-   "Kasubi Tombs",
-   "Rwenzori Mountains National Park"
-  ],
-  "CI": [
-   "Comoé National Park",
-   "Historic town of Grand-Bassam",
-   "Mount Nimba Strict Nature Reserve",
-   "Sudanese style mosques in northern Côte d'Ivoire",
-   "Taï National Park"
-  ],
-  "KE": [
-   "Lake Turkana National Parks",
-   "Lamu Old Town",
-   "Mount Kenya National Park",
-   "Ruins of Gedi",
-   "Thimlich Ohinga"
-  ],
-  "ML": [
-   "Bandiagara Escarpment",
-   "Tomb of Askia"
-  ],
-  "CF": [
-   "Manovo-Gounda St. Floris National Park"
-  ],
-  "TG": [
-   "Koutammakou"
-  ],
-  "BJ": [
-   "Koutammakou",
-   "Royal Palaces of Abomey",
-   "W-Arly-Pendjari Complex"
-  ],
-  "UZ": [
-   "Cold Winter Deserts of Turan",
-   "Historic Centre of Bukhara",
-   "Itchan Kala",
-   "Samarkand – Crossroad of Cultures",
-   "Shahrisabz",
-   "Silk Roads: Zarafshan-Karakum Corridor",
-   "Tashkent Modernist Architecture. Modernity and Tradition in Central Asia",
-   "Western Tian Shan"
-  ],
-  "MR": [
-   "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
-   "Banc d'Arguin National Park"
-  ],
-  "TD": [
-   "Ennedi Plateau",
-   "Lakes of Ounianga"
-  ],
-  "SN": [
-   "Bassari Country",
-   "Djoudj National Bird Sanctuary",
-   "Gorée",
-   "Island of Saint-Louis",
-   "Niokolo-Koba National Park",
-   "Saloum Delta",
-   "Stone Circles of Senegambia"
-  ],
-  "MG": [
-   "Ambohimanga",
-   "Rainforests of the Atsinanana",
-   "Tsingy de Bemaraha Strict Nature Reserve"
-  ],
-  "SC": [
-   "Aldabra",
-   "Vallée de Mai"
-  ],
-  "TH": [
-   "Ayutthaya Historical Park",
-   "Ban Chiang",
-   "Dong Phayayen-Khao Yai Forest Complex",
-   "Historic Town of Sukhothai and Associated Historic Towns",
-   "Phu Phrabat, a testimony to the Sīma stone tradition of the Dvaravati period",
-   "Si Thep historical park",
-   "Thungyai Naresuan Wildlife Sanctuary",
-   "Thungyai-Huai Kha Khaeng Wildlife Sanctuaries",
-   "Wat Phra Mahathat"
-  ],
-  "BD": [
-   "Mosque City of Bagerhat",
-   "Somapura Mahavihara",
-   "Sundarbans Reserved Forest"
-  ],
-  "MZ": [
-   "Island of Mozambique",
-   "Maputo National Park",
-   "iSimangaliso Wetland Park"
-  ],
-  "AZ": [
-   "Cultural Landscape of Khinalig People and “Köç Yolu” Transhumance Route",
-   "Gobustan State Historical and Cultural Reserve",
-   "Historic Centre of Sheki with the Khan’s Palace",
-   "Hyrcanian Forests",
-   "Walled City of Baku with the Shirvanshahs' Palace and Maiden Tower"
-  ],
-  "GT": [
-   "Antigua Guatemala",
-   "Quiriguá",
-   "Takalik Abaj",
-   "Tikal National Park"
+  "NG": [
+   "Osun-Osogbo Sacred Grove",
+   "Sukur Cultural Landscape"
   ],
   "AD": [
    "Madriu-Perafita-Claror Valley"
   ],
-  "CY": [
-   "Khirokitia",
-   "Painted Churches in the Troödos Region",
-   "Paphos"
+  "TG": [
+   "Koutammakou, the Land of the Batammariba"
   ],
-  "TJ": [
-   "Cultural Heritage Sites of Ancient Khuttal",
-   "Pamir National Park",
-   "Sarazm",
-   "Silk Roads: Zarafshan-Karakum Corridor",
-   "Tigrovaya Balka Nature Reserve"
+  "BJ": [
+   "Koutammakou, the Land of the Batammariba",
+   "Royal Palaces of Abomey",
+   "W-Arly-Pendjari Complex"
   ],
-  "CU": [
-   "Archaeological Landscape of the First Coffee Plantations in the South-East of Cuba",
-   "Castillo de San Pedro de la Roca",
-   "Desembarco del Granma National Park",
-   "Historic Centre of Camagüey",
-   "Historic Centre of Cienfuegos",
-   "Old Havana and its Fortification System",
-   "Trinidad and the Valley de los Ingenios"
+  "ML": [
+   "Cliff of Bandiagara (Land of the Dogons)",
+   "Old Towns of Djenné",
+   "Timbuktu",
+   "Tomb of Askia"
   ],
   "LC": [
-   "Pitons"
+   "Pitons Management Area"
   ],
-  "GE": [
-   "Colchic Rainforests and Wetlands",
-   "Gelati Monastery",
-   "Historical Monuments of Mtskheta",
-   "Upper Svaneti"
+  "AF": [
+   "Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+   "Minaret and Archaeological Remains of Jam"
   ],
-  "JM": [
-   "Port Royal"
-  ],
-  "BH": [
-   "Dilmun Burial Mounds",
-   "Qal’at al Bahrain"
-  ],
-  "KG": [
-   "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
-   "Sulaiman-Too",
-   "Western Tian Shan"
-  ],
-  "NA": [
-   "Namib Sand Sea",
-   "Twyfelfontein"
-  ],
-  "TZ": [
-   "Kilimanjaro National Park",
-   "Ngorongoro Conservation Area",
-   "Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
-   "Selous Game Reserve",
-   "Serengeti National Park"
-  ],
-  "CR": [
-   "Area de Conservación Guanacaste World Heritage Site",
-   "Cocos Island National Park",
-   "Precolumbian Chiefdom Settlements with Stone Spheres of the Diquís",
-   "Talamanca Range-La Amistad Reserves"
-  ],
-  "GH": [
-   "Asante Traditional Buildings",
-   "Forts and Castles, Volta, Greater Accra, Central and Western Regions"
-  ],
-  "NE": [
-   "Aïr and Ténéré National Nature Reserve",
-   "Historic Center of Agadez",
-   "W-Arly-Pendjari Complex"
-  ],
-  "ME": [
-   "Durmitor National Park",
-   "Natural and Culturo-Historical Region of Kotor",
-   "Stećci (UNESCO svjetska baština)",
-   "The Venetian Works of defence between 15th and 17th centuries"
-  ],
-  "UY": [
-   "Church of Cristo Obrero y Nuestra Señora de Lourdes",
-   "Fray Bentos Industrial Landscape",
-   "Historic Quarter of the City of Colonia del Sacramento"
-  ],
-  "GL": [
-   "Aasivissuit–Nipisat",
-   "Ilulissat Icefjord",
-   "Kujataa"
-  ],
-  "LU": [
-   "City of Luxembourg: its Old Quarters and Fortifications"
-  ],
-  "RW": [
-   "Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero",
-   "Nyungwe Forest"
-  ],
-  "SS": [
-   "Boma-Badingilo Migratory Landscape"
-  ],
-  "GW": [
-   "Bijagos Archipelago Biosphere Reserve"
-  ],
-  "CM": [
-   "Diy-Gid-Biy",
-   "Dja Faunal Reserve"
-  ],
-  "FM": [
-   "Nan Madol"
-  ],
-  "SB": [
-   "East Rennell"
-  ],
-  "KI": [
-   "Phoenix Islands Protected Area"
-  ],
-  "GN": [
-   "Mount Nimba Strict Nature Reserve"
-  ],
-  "KZ": [
-   "Cold Winter Deserts of Turan",
-   "Mausoleum of Khoja Ahmed Yasawi",
-   "Rock Mosques and Associated Sacred Sites of Mangystau",
-   "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
-   "Tamgaly",
-   "Western Tian Shan"
-  ],
-  "VE": [
-   "Canaima National Park",
-   "Coro and its Port",
-   "University City of Caracas"
-  ],
-  "VU": [
-   "Chief Roi Mata’s Domain"
-  ],
-  "MW": [
-   "Lake Malawi National Park",
-   "Mulanje Massif"
-  ],
-  "NG": [
-   "Osun-Osogbo Grove",
-   "Sukur"
-  ],
-  "PG": [
-   "Kuk Swamp"
-  ],
-  "NI": [
-   "Ruínas de León Viejo"
-  ],
-  "MN": [
-   "Burkhan Khaldun",
-   "Deer Stone Monuments, the Heart of Bronze Age Culture",
-   "Landscapes of Dauria",
-   "Orkhon Valley",
-   "Petroglyphic Complexes of the Mongolian Altai",
-   "The Cemetery Complexes of the Xiongnu Nobility",
-   "Uvs Nuur Basin"
-  ],
-  "BF": [
-   "Ancient ferrous metallurgy sites of Burkina Faso",
-   "Royal Court of Tiébélé",
-   "W-Arly-Pendjari Complex"
-  ],
-  "KM": [
-   "The Medinas of the Historic Sultanates of the Comoros"
-  ],
-  "GM": [
-   "Stone Circles of Senegambia"
-  ],
-  "DO": [
-   "Colonial City of Santo Domingo"
-  ],
-  "AE": [
-   "Cultural Sites of Al Ain (Hafit, Hili, Bidaa Bint Saud and Oases Areas)",
-   "Jabal Al Fayah",
-   "Wadi Wurayah"
-  ],
-  "QA": [
-   "Zubarah"
-  ],
-  "CG": [
-   "Odzala National Park"
-  ],
-  "CV": [
-   "Cidade Velha"
-  ],
-  "BB": [
-   "Garrison Historic Area"
-  ],
-  "DM": [
-   "Morne Trois Pitons National Park"
-  ],
-  "ZM": [
+  "ZW": [
+   "Great Zimbabwe National Monument",
+   "Khami Ruins National Monument",
+   "Mana Pools National Park, Sapi and Chewore Safari Areas",
+   "Matobo Hills",
    "Mosi-oa-Tunya / Victoria Falls"
   ],
-  "ST": [
-   "The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration"
+  "HU": [
+   "Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue",
+   "Caves of Aggtelek Karst and Slovak Karst",
+   "Early Christian Necropolis of Pécs (Sopianae)",
+   "Fertö / Neusiedlersee Cultural Landscape",
+   "Hortobágy National Park - the Puszta",
+   "Millenary Benedictine Abbey of Pannonhalma and its Natural Environment",
+   "Old Village of Hollókő and its Surroundings",
+   "Tokaj Wine Region Historic Cultural Landscape"
   ],
-  "SG": [
-   "Singapore Botanic Gardens"
-  ],
-  "SD": [
-   "Archaeological Sites of the Island of Meroe",
-   "Gebel Barkal and the Sites of the Napatan Region"
+  "UG": [
+   "Bwindi Impenetrable National Park",
+   "Rwenzori Mountains National Park",
+   "Tombs of Buganda Kings at Kasubi"
   ],
   "LS": [
    "Maloti-Drakensberg Park"
-  ],
-  "GA": [
-   "Ivindo National Park"
-  ],
-  "HT": [
-   "National History Park"
-  ],
-  "SM": [
-   "San Marino Historic Centre and Mount Titano"
   ],
   "AM": [
    "Cathedral and Churches of Echmiatsin and the Archaeological Site of Zvartnots",
    "Monasteries of Haghpat and Sanahin",
    "Monastery of Geghard and the Upper Azat Valley"
   ],
-  "PW": [
-   "Rock Islands Southern Lagoon"
+  "VE": [
+   "Canaima National Park",
+   "Ciudad Universitaria de Caracas",
+   "Coro and its Port"
   ],
-  "CW": [
-   "Historic Area of Willemstad, Inner City and Harbour, Curaçao"
+  "KN": [
+   "Brimstone Hill Fortress National Park"
   ],
-  "FJ": [
-   "Levuka Historical Port Town"
+  "MZ": [
+   "Island of Mozambique",
+   "iSimangaliso Wetland Park – Maputo National Park"
   ],
-  "ER": [
-   "Asmara: A Modernist African City"
+  "SB": [
+   "East Rennell"
   ],
-  "AG": [
-   "Antigua Naval Dockyard and Related Archaeological Sites"
+  "NZ": [
+   "New Zealand Sub-Antarctic Islands",
+   "Te Wahipounamu – South West New Zealand",
+   "Tongariro National Park"
   ],
-  "SL": [
-   "Gola-Tiwai complex"
+  "CY": [
+   "Choirokoitia",
+   "Painted Churches in the Troodos Region",
+   "Paphos"
+  ],
+  "DM": [
+   "Morne Trois Pitons National Park"
+  ],
+  "BD": [
+   "Historic Mosque City of Bagerhat",
+   "Ruins of the Buddhist Vihara at Paharpur",
+   "The Sundarbans"
+  ],
+  "PK": [
+   "Archaeological Ruins at Moenjodaro",
+   "Buddhist Ruins of Takht-i-Bahi and Neighbouring City Remains at Sahr-i-Bahlol",
+   "Fort and Shalamar Gardens in Lahore",
+   "Historical Monuments at Makli, Thatta",
+   "Rohtas Fort",
+   "Taxila"
+  ],
+  "NP": [
+   "Chitwan National Park",
+   "Kathmandu Valley",
+   "Lumbini, the Birthplace of the Lord Buddha",
+   "Sagarmatha National Park"
+  ],
+  "IE": [
+   "Brú na Bóinne - Archaeological Ensemble of the Bend of the Boyne",
+   "Sceilg Mhichíl"
+  ],
+  "BZ": [
+   "Belize Barrier Reef Reserve System"
+  ],
+  "CD": [
+   "Garamba National Park",
+   "Kahuzi-Biega National Park",
+   "Okapi Wildlife Reserve",
+   "Salonga National Park",
+   "Virunga National Park"
+  ],
+  "MR": [
+   "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
+   "Banc d'Arguin National Park"
+  ],
+  "LU": [
+   "City of Luxembourg: its Old Quarters and Fortifications"
+  ],
+  "PY": [
+   "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue"
+  ],
+  "SV": [
+   "Joya de Cerén Archaeological Site"
+  ],
+  "DZ": [
+   "Al Qal'a of Beni Hammad",
+   "Djémila",
+   "Kasbah of Algiers",
+   "M'Zab Valley",
+   "Tassili n'Ajjer",
+   "Timgad",
+   "Tipasa"
+  ],
+  "DO": [
+   "Colonial City of Santo Domingo"
+  ],
+  "ZM": [
+   "Mosi-oa-Tunya / Victoria Falls"
+  ],
+  "LY": [
+   "Archaeological Site of Cyrene",
+   "Archaeological Site of Leptis Magna",
+   "Archaeological Site of Sabratha",
+   "Old Town of Ghadamès",
+   "Rock-Art Sites of Tadrart Acacus"
+  ],
+  "VA": [
+   "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura",
+   "Vatican City"
+  ],
+  "SC": [
+   "Aldabra Atoll",
+   "Vallée de Mai Nature Reserve"
+  ],
+  "HT": [
+   "National History Park – Citadel, Sans Souci, Ramiers"
+  ],
+  "HN": [
+   "Maya Site of Copan",
+   "Río Plátano Biosphere Reserve"
+  ],
+  "GN": [
+   "Mount Nimba Strict Nature Reserve"
+  ],
+  "GH": [
+   "Asante Traditional Buildings",
+   "Forts and Castles, Volta, Greater Accra, Central and Western Regions"
+  ],
+  "MT": [
+   "City of Valletta",
+   "Megalithic Temples of Malta",
+   "Ħal Saflieni Hypogeum"
   ]
  },
  "advisories": {
@@ -14465,15 +14490,13 @@
    "leave": {
     "days": 20,
     "holidays": 15
-   },
-   "driveAge": 18
+   }
   },
   "AL": {
    "leave": {
-    "days": 28,
+    "days": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14481,22 +14504,11 @@
   },
   "DZ": {
    "leave": {
-    "days": 30,
+    "days": 22,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
-   ]
-  },
-  "AD": {
-   "leave": {
-    "days": 31,
-    "holidays": 14
-   },
-   "driveAge": 18,
-   "roadConventions": [
-    1968
    ]
   },
   "AO": {
@@ -14513,10 +14525,10 @@
   },
   "AR": {
    "leave": {
-    "days": 10,
+    "days": 12,
+    "later": 24,
     "holidays": 19
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
@@ -14526,7 +14538,6 @@
     "days": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14536,7 +14547,6 @@
     "days": 20,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -14546,7 +14556,6 @@
     "days": 25,
     "holidays": 13
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -14554,10 +14563,10 @@
   },
   "AZ": {
    "leave": {
-    "days": 21,
+    "days": 15,
+    "later": 19,
     "holidays": 19
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14565,16 +14574,15 @@
   "BS": {
    "leave": {
     "days": 10,
+    "later": 15,
     "holidays": 10
-   },
-   "driveAge": 17
+   }
   },
   "BH": {
    "leave": {
     "days": 30,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14582,17 +14590,17 @@
   },
   "BD": {
    "leave": {
-    "days": 10,
+    "days": 17,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "BB": {
    "leave": {
-    "days": 15,
+    "days": 17,
+    "later": 22,
     "holidays": null
    },
    "roadConventions": [
@@ -14601,10 +14609,9 @@
   },
   "BY": {
    "leave": {
-    "days": 24,
+    "days": 18,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14614,7 +14621,6 @@
     "days": 20,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14622,7 +14628,7 @@
   },
   "BZ": {
    "leave": {
-    "days": 14,
+    "days": 12,
     "holidays": 13
    }
   },
@@ -14639,22 +14645,22 @@
   "BT": {
    "leave": {
     "days": 9,
+    "later": 18,
     "holidays": null
    }
   },
   "BO": {
    "leave": {
     "days": 15,
+    "later": 30,
     "holidays": 11
-   },
-   "driveAge": 18
+   }
   },
   "BA": {
    "leave": {
     "days": 20,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14670,10 +14676,9 @@
   },
   "BR": {
    "leave": {
-    "days": 10,
+    "days": 26,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14681,9 +14686,9 @@
   "BN": {
    "leave": {
     "days": 7,
+    "later": 14,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -14693,7 +14698,6 @@
     "days": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14701,7 +14705,7 @@
   },
   "BF": {
    "leave": {
-    "days": 30,
+    "days": 22,
     "holidays": 15
    },
    "roadConventions": [
@@ -14710,14 +14714,15 @@
   },
   "BI": {
    "leave": {
-    "days": 17,
+    "days": 20,
+    "later": 22,
     "holidays": 13
    }
   },
   "CV": {
    "leave": {
     "days": 22,
-    "holidays": 0
+    "holidays": null
    },
    "roadConventions": [
     1968
@@ -14726,23 +14731,24 @@
   "KH": {
    "leave": {
     "days": 18,
+    "later": 21,
     "holidays": 27
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "CM": {
    "leave": {
-    "days": 18,
+    "days": 24,
+    "later": 30,
     "holidays": null
-   },
-   "driveAge": 16
+   }
   },
   "CA": {
    "leave": {
     "days": 10,
+    "later": 15,
     "holidays": 7
    },
    "roadConventions": [
@@ -14752,6 +14758,7 @@
   "CF": {
    "leave": {
     "days": 24,
+    "later": 27,
     "holidays": null
    },
    "roadConventions": [
@@ -14762,6 +14769,7 @@
   "TD": {
    "leave": {
     "days": 24,
+    "later": 26,
     "holidays": 3
    }
   },
@@ -14770,7 +14778,6 @@
     "days": 15,
     "holidays": 15
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
@@ -14778,26 +14785,26 @@
   "CN": {
    "leave": {
     "days": 5,
+    "later": 10,
     "holidays": 13
-   },
-   "driveAge": 18
+   }
   },
   "CO": {
    "leave": {
     "days": 15,
     "holidays": 18
-   },
-   "driveAge": 16
+   }
   },
   "KM": {
    "leave": {
-    "days": 25,
+    "days": 22,
     "holidays": null
    }
   },
   "CD": {
    "leave": {
     "days": 12,
+    "later": 14,
     "holidays": null
    },
    "roadConventions": [
@@ -14808,6 +14815,7 @@
   "CG": {
    "leave": {
     "days": 26,
+    "later": 32,
     "holidays": null
    },
    "roadConventions": [
@@ -14816,28 +14824,26 @@
   },
   "CR": {
    "leave": {
-    "days": 10,
+    "days": 12,
     "holidays": 9
+   }
+  },
+  "CI": {
+   "leave": {
+    "days": 26,
+    "later": 28,
+    "holidays": 14
    },
-   "driveAge": 18
+   "roadConventions": [
+    1949,
+    1968
+   ]
   },
   "HR": {
    "leave": {
     "days": 20,
     "holidays": 13
    },
-   "driveAge": 18,
-   "roadConventions": [
-    1949,
-    1968
-   ]
-  },
-  "CU": {
-   "leave": {
-    "days": 22,
-    "holidays": 9
-   },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14848,7 +14854,6 @@
     "days": 20,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -14858,7 +14863,6 @@
     "days": 20,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14869,7 +14873,6 @@
     "days": 25,
     "holidays": 10
    },
-   "driveAge": 21,
    "roadConventions": [
     1949,
     1968
@@ -14877,22 +14880,23 @@
   },
   "DJ": {
    "leave": {
-    "days": 25,
+    "days": 30,
     "holidays": 10
    }
   },
   "DM": {
    "leave": {
     "days": 10,
+    "later": 15,
     "holidays": 12
    }
   },
   "DO": {
    "leave": {
-    "days": 10,
+    "days": 14,
+    "later": 18,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -14900,9 +14904,9 @@
   "EC": {
    "leave": {
     "days": 11,
+    "later": 14,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -14910,9 +14914,9 @@
   "EG": {
    "leave": {
     "days": 21,
+    "later": 30,
     "holidays": 17
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14920,43 +14924,49 @@
   },
   "SV": {
    "leave": {
-    "days": 15,
+    "days": 11,
     "holidays": 11
    },
-   "driveAge": 15,
    "roadConventions": [
     1968
    ]
   },
   "GQ": {
    "leave": {
-    "days": 30,
+    "days": 22,
     "holidays": null
    }
   },
   "ER": {
    "leave": {
-    "days": 12,
+    "days": 14,
+    "later": 24,
     "holidays": null
    }
   },
   "EE": {
    "leave": {
-    "days": 28,
+    "days": 24,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
    ]
   },
-  "ET": {
+  "SZ": {
    "leave": {
     "days": 12,
+    "later": 18,
+    "holidays": null
+   }
+  },
+  "ET": {
+   "leave": {
+    "days": 14,
+    "later": 23,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -14966,17 +14976,15 @@
     "days": 10,
     "holidays": 12
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
   },
   "FI": {
    "leave": {
-    "days": 25,
+    "days": 30,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -14984,10 +14992,10 @@
   },
   "FR": {
    "leave": {
-    "days": 25,
+    "days": 30,
+    "later": 31,
     "holidays": 11
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -14995,13 +15003,13 @@
   },
   "GA": {
    "leave": {
-    "days": 20,
+    "days": 24,
     "holidays": 14
    }
   },
   "GM": {
    "leave": {
-    "days": 21,
+    "days": 0,
     "holidays": null
    }
   },
@@ -15010,7 +15018,6 @@
     "days": 24,
     "holidays": 15
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -15018,10 +15025,9 @@
   },
   "DE": {
    "leave": {
-    "days": 20,
+    "days": 24,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15031,7 +15037,6 @@
     "days": 15,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -15039,9 +15044,9 @@
   "GR": {
    "leave": {
     "days": 20,
+    "later": 25,
     "holidays": 9
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -15050,6 +15055,7 @@
   "GD": {
    "leave": {
     "days": 10,
+    "later": 15,
     "holidays": 13
    }
   },
@@ -15058,36 +15064,34 @@
     "days": 15,
     "holidays": 10
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
   },
   "GN": {
    "leave": {
-    "days": 22,
+    "days": 30,
     "holidays": 11
    }
   },
   "GW": {
    "leave": {
-    "days": 22,
+    "days": 21,
     "holidays": null
    }
   },
   "GY": {
    "leave": {
     "days": 12,
-    "holidays": 0
+    "holidays": null
    },
-   "driveAge": 17,
    "roadConventions": [
     1968
    ]
   },
   "HT": {
    "leave": {
-    "days": 11,
+    "days": 13,
     "holidays": 16
    },
    "roadConventions": [
@@ -15096,10 +15100,10 @@
   },
   "HN": {
    "leave": {
-    "days": 8,
+    "days": 10,
+    "later": 20,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15107,16 +15111,16 @@
   "HK": {
    "leave": {
     "days": 7,
+    "later": 14,
     "holidays": 17
-   },
-   "driveAge": 18
+   }
   },
   "HU": {
    "leave": {
     "days": 20,
+    "later": 23,
     "holidays": 13
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -15127,17 +15131,15 @@
     "days": 24,
     "holidays": 14
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
   },
   "IN": {
    "leave": {
-    "days": 25,
+    "days": 18,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -15146,25 +15148,23 @@
    "leave": {
     "days": 12,
     "holidays": 18
-   },
-   "driveAge": 17
+   }
   },
   "IR": {
    "leave": {
-    "days": 26,
+    "days": 24,
     "holidays": 27
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
   },
   "IQ": {
    "leave": {
-    "days": 20,
+    "days": 21,
+    "later": 25,
     "holidays": null
    },
-   "driveAge": 16,
    "roadConventions": [
     1968
    ]
@@ -15174,17 +15174,16 @@
     "days": 20,
     "holidays": 10
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
   },
   "IL": {
    "leave": {
-    "days": 12,
+    "days": 14,
+    "later": 24,
     "holidays": 9
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15192,19 +15191,8 @@
   },
   "IT": {
    "leave": {
-    "days": 20,
+    "days": 26,
     "holidays": 12
-   },
-   "driveAge": 17,
-   "roadConventions": [
-    1949,
-    1968
-   ]
-  },
-  "CI": {
-   "leave": {
-    "days": 20,
-    "holidays": 14
    },
    "roadConventions": [
     1949,
@@ -15214,9 +15202,9 @@
   "JM": {
    "leave": {
     "days": 10,
+    "later": 15,
     "holidays": null
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
@@ -15224,9 +15212,9 @@
   "JP": {
    "leave": {
     "days": 10,
-    "holidays": 0
+    "later": 20,
+    "holidays": null
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
@@ -15234,19 +15222,18 @@
   "JO": {
    "leave": {
     "days": 14,
+    "later": 21,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "KZ": {
    "leave": {
-    "days": 24,
+    "days": 18,
     "holidays": 16
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15256,7 +15243,6 @@
     "days": 21,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15267,19 +15253,28 @@
     "holidays": 16
    }
   },
+  "KR": {
+   "leave": {
+    "days": 15,
+    "later": 19,
+    "holidays": 17
+   },
+   "roadConventions": [
+    1949
+   ]
+  },
   "XK": {
    "leave": {
     "days": 20,
+    "later": 22,
     "holidays": 12
-   },
-   "driveAge": 18
+   }
   },
   "KW": {
    "leave": {
     "days": 30,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15299,7 +15294,6 @@
     "days": 15,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -15309,7 +15303,6 @@
     "days": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15319,7 +15312,6 @@
     "days": 15,
     "holidays": 22
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -15329,14 +15321,14 @@
     "days": 12,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "LR": {
    "leave": {
-    "days": 10,
+    "days": 6,
+    "later": 22,
     "holidays": 11
    },
    "roadConventions": [
@@ -15345,17 +15337,26 @@
   },
   "LY": {
    "leave": {
+    "days": 30,
+    "holidays": null
+   }
+  },
+  "LI": {
+   "leave": {
     "days": 22,
     "holidays": null
    },
-   "driveAge": 18
+   "roadConventions": [
+    1949,
+    1968
+   ]
   },
   "LT": {
    "leave": {
     "days": 20,
+    "later": 23,
     "holidays": 14
    },
-   "driveAge": 14,
    "roadConventions": [
     1949,
     1968
@@ -15366,7 +15367,6 @@
     "days": 26,
     "holidays": 11
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15374,7 +15374,7 @@
   },
   "MG": {
    "leave": {
-    "days": 22,
+    "days": 24,
     "holidays": 13
    },
    "roadConventions": [
@@ -15393,19 +15393,18 @@
   "MY": {
    "leave": {
     "days": 8,
+    "later": 16,
     "holidays": 11
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
   },
   "MV": {
    "leave": {
-    "days": 22,
+    "days": 30,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15415,48 +15414,43 @@
     "days": 22,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "MT": {
    "leave": {
-    "days": 27,
+    "days": 26,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "MH": {
    "leave": {
-    "days": 26,
+    "days": 0,
     "holidays": 11
-   },
-   "driveAge": 18
+   }
   },
   "MR": {
    "leave": {
-    "days": 15,
+    "days": 18,
     "holidays": 7
-   },
-   "driveAge": 18
+   }
   },
   "MU": {
    "leave": {
-    "days": 22,
+    "days": 17,
     "holidays": 16
-   },
-   "driveAge": 18
+   }
   },
   "MX": {
    "leave": {
     "days": 12,
+    "later": 22,
     "holidays": 7
-   },
-   "driveAge": 15
+   }
   },
   "FM": {
    "leave": {
@@ -15466,10 +15460,9 @@
   },
   "MD": {
    "leave": {
-    "days": 28,
+    "days": 20,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15477,7 +15470,8 @@
   "MN": {
    "leave": {
     "days": 15,
-    "holidays": 0
+    "later": 18,
+    "holidays": null
    },
    "roadConventions": [
     1968
@@ -15486,9 +15480,9 @@
   "ME": {
    "leave": {
     "days": 20,
+    "later": 21,
     "holidays": 16
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15496,10 +15490,10 @@
   },
   "MA": {
    "leave": {
-    "days": 15,
+    "days": 18,
+    "later": 21,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15507,17 +15501,16 @@
   },
   "MZ": {
    "leave": {
-    "days": 10,
+    "days": 12,
+    "later": 30,
     "holidays": 9
-   },
-   "driveAge": 17
+   }
   },
   "MM": {
    "leave": {
     "days": 10,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15527,30 +15520,21 @@
     "days": 20,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
-  "NR": {
-   "leave": {
-    "days": 0,
-    "holidays": null
-   }
-  },
   "NP": {
    "leave": {
-    "days": 15,
+    "days": 18,
     "holidays": 13
-   },
-   "driveAge": 16
+   }
   },
   "NL": {
    "leave": {
     "days": 20,
     "holidays": 11
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -15561,24 +15545,21 @@
     "days": 20,
     "holidays": 12
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
   },
   "NI": {
    "leave": {
-    "days": 11,
+    "days": 30,
     "holidays": 9
-   },
-   "driveAge": 18
+   }
   },
   "NE": {
    "leave": {
-    "days": 30,
+    "days": 22,
     "holidays": 12
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15586,10 +15567,9 @@
   },
   "NG": {
    "leave": {
-    "days": 5,
+    "days": 6,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15600,17 +15580,15 @@
     "days": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
   },
   "NO": {
    "leave": {
-    "days": 25,
+    "days": 21,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15621,17 +15599,15 @@
     "days": 22,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
   },
   "PK": {
    "leave": {
-    "days": 20,
+    "days": 14,
     "holidays": 15
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15644,37 +15620,34 @@
   },
   "PA": {
    "leave": {
-    "days": 30,
+    "days": 22,
     "holidays": 10
-   },
-   "driveAge": 16
+   }
   },
   "PG": {
    "leave": {
-    "days": 10,
+    "days": 11,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "PY": {
    "leave": {
-    "days": 10,
+    "days": 12,
+    "later": 30,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "PE": {
    "leave": {
-    "days": 11,
+    "days": 13,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15685,7 +15658,6 @@
     "days": 5,
     "holidays": 12
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15693,10 +15665,10 @@
   },
   "PL": {
    "leave": {
-    "days": 26,
+    "days": 20,
+    "later": 26,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15707,7 +15679,6 @@
     "days": 22,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15715,17 +15686,17 @@
   },
   "PR": {
    "leave": {
-    "days": 15,
-    "holidays": 0
-   },
-   "driveAge": 16
+    "days": 9,
+    "later": 12,
+    "holidays": null
+   }
   },
   "QA": {
    "leave": {
-    "days": 15,
+    "days": 18,
+    "later": 24,
     "holidays": 10
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -15735,7 +15706,6 @@
     "days": 20,
     "holidays": 17
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15743,10 +15713,9 @@
   },
   "RU": {
    "leave": {
-    "days": 28,
+    "days": 22,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15754,10 +15723,10 @@
   },
   "RW": {
    "leave": {
-    "days": 15,
+    "days": 18,
+    "later": 21,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -15768,31 +15737,11 @@
     "holidays": 11
    }
   },
-  "KN": {
-   "leave": {
-    "days": 12,
-    "holidays": null
-   },
-   "driveAge": 17
-  },
-  "LC": {
-   "leave": {
-    "days": 14,
-    "holidays": 13
-   }
-  },
-  "VC": {
-   "leave": {
-    "days": 16,
-    "holidays": null
-   }
-  },
   "SM": {
    "leave": {
-    "days": 10,
+    "days": 26,
     "holidays": null
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15800,26 +15749,26 @@
   },
   "ST": {
    "leave": {
-    "days": 25,
+    "days": 26,
     "holidays": 9
    }
   },
   "SA": {
    "leave": {
-    "days": 21,
+    "days": 18,
+    "later": 26,
     "holidays": 9
    },
-   "driveAge": 17,
    "roadConventions": [
     1968
    ]
   },
   "SN": {
    "leave": {
-    "days": 20,
+    "days": 24,
+    "later": 25,
     "holidays": 12
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15830,7 +15779,6 @@
     "days": 20,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15847,7 +15795,8 @@
   },
   "SL": {
    "leave": {
-    "days": 18,
+    "days": 19,
+    "later": 28,
     "holidays": null
    },
    "roadConventions": [
@@ -15857,19 +15806,18 @@
   "SG": {
    "leave": {
     "days": 7,
+    "later": 14,
     "holidays": 11
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "SK": {
    "leave": {
-    "days": 20,
+    "days": 25,
     "holidays": 14
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -15878,9 +15826,9 @@
   "SI": {
    "leave": {
     "days": 20,
+    "later": 24,
     "holidays": 13
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
@@ -15889,39 +15837,30 @@
   "SB": {
    "leave": {
     "days": 15,
-    "holidays": 0
+    "holidays": null
    }
   },
   "SO": {
    "leave": {
-    "days": 13,
+    "days": 15,
     "holidays": 9
    }
   },
   "ZA": {
    "leave": {
     "days": 15,
+    "later": 20,
     "holidays": 12
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
    ]
   },
-  "KR": {
-   "leave": {
-    "days": 15,
-    "holidays": 17
-   },
-   "driveAge": 18,
-   "roadConventions": [
-    1949
-   ]
-  },
   "SS": {
    "leave": {
-    "days": 20,
+    "days": 21,
+    "later": 25,
     "holidays": 12
    }
   },
@@ -15930,47 +15869,58 @@
     "days": 22,
     "holidays": 14
    },
-   "driveAge": 15,
    "roadConventions": [
     1949
    ]
   },
   "LK": {
    "leave": {
-    "days": 20,
+    "days": 14,
     "holidays": 20
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
   },
+  "KN": {
+   "leave": {
+    "days": 14,
+    "holidays": null
+   }
+  },
+  "LC": {
+   "leave": {
+    "days": 14,
+    "later": 21,
+    "holidays": 13
+   }
+  },
+  "VC": {
+   "leave": {
+    "days": 14,
+    "later": 21,
+    "holidays": null
+   }
+  },
   "SD": {
    "leave": {
     "days": 20,
+    "later": 25,
     "holidays": null
    }
   },
   "SR": {
    "leave": {
     "days": 12,
+    "later": 18,
     "holidays": 18
-   },
-   "driveAge": 18
-  },
-  "SZ": {
-   "leave": {
-    "days": 10,
-    "holidays": null
-   },
-   "driveAge": 18
+   }
   },
   "SE": {
    "leave": {
     "days": 25,
     "holidays": 9
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -15981,41 +15931,47 @@
     "days": 20,
     "holidays": 7
    },
-   "driveAge": 17,
    "roadConventions": [
     1968
    ]
   },
   "SY": {
    "leave": {
-    "days": 24,
+    "days": 14,
+    "later": 30,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
   },
   "TW": {
    "leave": {
-    "days": 3,
+    "days": 7,
+    "later": 16,
     "holidays": 12
+   }
+  },
+  "TJ": {
+   "leave": {
+    "days": 18,
+    "holidays": null
    },
-   "driveAge": 18
+   "roadConventions": [
+    1968
+   ]
   },
   "TZ": {
    "leave": {
     "days": 20,
     "holidays": 17
-   },
-   "driveAge": 18
+   }
   },
   "TH": {
    "leave": {
     "days": 6,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -16029,8 +15985,8 @@
   },
   "TG": {
    "leave": {
-    "days": 22,
-    "holidays": 0
+    "days": 30,
+    "holidays": null
    },
    "roadConventions": [
     1949
@@ -16038,27 +15994,25 @@
   },
   "TO": {
    "leave": {
-    "days": 20,
+    "days": 0,
     "holidays": null
-   },
-   "driveAge": 18
+   }
   },
   "TT": {
    "leave": {
     "days": 10,
     "holidays": 14
    },
-   "driveAge": 17,
    "roadConventions": [
     1949
    ]
   },
   "TN": {
    "leave": {
-    "days": 12,
+    "days": 18,
+    "later": 20,
     "holidays": 7
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -16066,7 +16020,8 @@
   },
   "TR": {
    "leave": {
-    "days": 12,
+    "days": 14,
+    "later": 20,
     "holidays": 14.5
    },
    "roadConventions": [
@@ -16076,10 +16031,9 @@
   },
   "UG": {
    "leave": {
-    "days": 15,
+    "days": 21,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1949,
     1968
@@ -16087,20 +16041,18 @@
   },
   "UA": {
    "leave": {
-    "days": 24,
+    "days": 18,
     "holidays": 13
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
   },
   "AE": {
    "leave": {
-    "days": 30,
+    "days": 26,
     "holidays": 14
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -16109,9 +16061,8 @@
   "GB": {
    "leave": {
     "days": 28,
-    "holidays": 0
+    "holidays": null
    },
-   "driveAge": 17,
    "roadConventions": [
     1949,
     1968
@@ -16120,9 +16071,8 @@
   "US": {
    "leave": {
     "days": 0,
-    "holidays": 0
+    "holidays": null
    },
-   "driveAge": 16,
    "roadConventions": [
     1949
    ]
@@ -16130,9 +16080,9 @@
   "UY": {
    "leave": {
     "days": 20,
+    "later": 22,
     "holidays": 5
    },
-   "driveAge": 18,
    "roadConventions": [
     1968
    ]
@@ -16149,15 +16099,16 @@
   "VU": {
    "leave": {
     "days": 15,
-    "holidays": 0
+    "later": 21,
+    "holidays": null
    }
   },
   "VE": {
    "leave": {
     "days": 15,
+    "later": 24,
     "holidays": 14
    },
-   "driveAge": 18,
    "roadConventions": [
     1949
    ]
@@ -16165,90 +16116,59 @@
   "VN": {
    "leave": {
     "days": 12,
+    "later": 14,
     "holidays": 11
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
    ]
   },
+  "PS": {
+   "leave": {
+    "days": 12,
+    "holidays": null
+   },
+   "roadConventions": [
+    1968
+   ]
+  },
   "YE": {
    "leave": {
-    "days": 22,
+    "days": 30,
     "holidays": 15
-   },
-   "driveAge": 18
+   }
   },
   "ZM": {
    "leave": {
-    "days": 20,
+    "days": 24,
     "holidays": 11
-   },
-   "driveAge": 16
+   }
   },
   "ZW": {
    "leave": {
     "days": 22,
     "holidays": 11
    },
-   "driveAge": 16,
    "roadConventions": [
     1949,
     1968
    ]
   },
-  "KY": {
-   "driveAge": 17
+  "AD": {
+   "roadConventions": [
+    1968
+   ]
   },
-  "CW": {
-   "driveAge": 18
-  },
-  "MF": {
-   "driveAge": 18
-  },
-  "VI": {
-   "driveAge": 16
-  },
-  "MO": {
-   "driveAge": 18
-  },
-  "LI": {
-   "driveAge": 18,
+  "CU": {
    "roadConventions": [
     1949,
     1968
    ]
-  },
-  "GI": {
-   "driveAge": 17
-  },
-  "IM": {
-   "driveAge": 16
   },
   "MC": {
-   "driveAge": 18,
    "roadConventions": [
     1949,
-    1968
-   ]
-  },
-  "AS": {
-   "driveAge": 16
-  },
-  "GU": {
-   "driveAge": 16
-  },
-  "MP": {
-   "driveAge": 15
-  },
-  "PS": {
-   "roadConventions": [
-    1968
-   ]
-  },
-  "TJ": {
-   "roadConventions": [
     1968
    ]
   },
@@ -19238,13 +19158,9 @@
   ]
  },
  "lawSources": {
-  "leave": {
+  "holidays": {
    "title": "List of minimum annual leave by country",
    "rev": 1386381648
-  },
-  "drive": {
-   "title": "List of minimum driving ages",
-   "rev": 1388747186
   }
  },
  "climate": {
@@ -31318,7 +31234,7 @@
   "BO": {
    "file": "Bolivia passport.png",
    "page": "https://commons.wikimedia.org/wiki/File:Bolivia_passport.png",
-   "author": "Unknown authorUnknown author",
+   "author": "Unknown author",
    "licence": "Public domain",
    "licenceUrl": "",
    "ext": "webp"
@@ -31518,7 +31434,7 @@
   "EG": {
    "file": "New Egyptian Passport.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:New_Egyptian_Passport.jpg",
-   "author": "Unknown authorUnknown author",
+   "author": "Unknown author",
    "licence": "Public domain",
    "licenceUrl": "",
    "ext": "webp"
@@ -41016,12 +40932,12 @@
      6
     ],
     "colors": [
-     "#2f8f9d",
-     "#8fbf7f",
-     "#e6cf5c",
-     "#ee8f45",
-     "#cf3f4f",
-     "#8d8173"
+     "#2a68d8",
+     "#45c4d0",
+     "#f9f0a0",
+     "#ef8f1f",
+     "#ad1428",
+     "#7c8188"
     ],
     "tables": true
    },
@@ -41053,26 +40969,26 @@
      20
     ],
     "colors": [
-     "#e8c35a",
-     "#f2f06b",
-     "#4fc2e0",
-     "#6fbf5f",
-     "#c99a6b",
-     "#d9703f",
-     "#b8863b",
-     "#c08bea",
-     "#a77b5f",
-     "#9be3b0",
-     "#f4f1ea",
-     "#1f8a6a",
-     "#c9d93a",
-     "#ff9f43",
-     "#e08f8f",
-     "#8e6fd0",
-     "#a0522d",
-     "#d4527a",
-     "#7d8c3c",
-     "#7f8ca0"
+     "#ffc83d",
+     "#e5432f",
+     "#2ca2f7",
+     "#60ca90",
+     "#c8b9ff",
+     "#802392",
+     "#8d4b00",
+     "#8a5cf1",
+     "#e680c5",
+     "#b5fcd4",
+     "#ffffff",
+     "#38a19d",
+     "#34faa6",
+     "#c38b71",
+     "#ffa8be",
+     "#3a4cd1",
+     "#96223b",
+     "#d2098e",
+     "#5d831a",
+     "#5b6676"
     ],
     "tables": true
    },
@@ -41415,22 +41331,51 @@
      16
     ],
     "colors": [
-     "#1f6b3a",
-     "#2f9e44",
-     "#7fae3a",
-     "#8fd16a",
-     "#4f8f62",
-     "#a9788a",
-     "#d9c7a0",
-     "#b9b04a",
-     "#e3a93f",
-     "#cfd97a",
-     "#47a3b5",
-     "#f2e36b",
-     "#ef4f5f",
-     "#a89a58",
-     "#eef4fa",
-     "#9a9186"
+     "#0a625d",
+     "#178032",
+     "#8c924c",
+     "#8dc886",
+     "#2fa89c",
+     "#a03889",
+     "#fbccae",
+     "#8a3f12",
+     "#ff9340",
+     "#d6ec5a",
+     "#2eb4f5",
+     "#b069f2",
+     "#d03934",
+     "#6a5bc2",
+     "#ffffff",
+     "#75716f"
+    ],
+    "tables": true
+   },
+   "forestage": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "median age of the forest",
+    "frames": [],
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "colors": [
+     "#fbe983",
+     "#c6d957",
+     "#7fc866",
+     "#36ae7c",
+     "#0f8f8f",
+     "#1f74b0",
+     "#4a57c4",
+     "#8245c9",
+     "#d23fae"
     ],
     "tables": true
    },
@@ -42072,6 +42017,717 @@
      "Dec 2021"
     ],
     "start": 0
+   },
+   "tides": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "m",
+    "frames": [],
+    "values": [
+     0.1,
+     0.3,
+     0.5,
+     0.7,
+     0.9,
+     1.25,
+     1.75,
+     2.25,
+     2.75,
+     3.5,
+     4.5,
+     5.5,
+     7,
+     9,
+     17.5
+    ],
+    "colors": [
+     "#162e57",
+     "#1b3f72",
+     "#1f4f8c",
+     "#21659c",
+     "#237cad",
+     "#2895b2",
+     "#31b1ac",
+     "#50c697",
+     "#84d574",
+     "#b7db5c",
+     "#e7d950",
+     "#ffc446",
+     "#ff8a3c",
+     "#ee4753",
+     "#f7b6dc"
+    ]
+   },
+   "seafloor": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "how the depth was found",
+    "frames": [],
+    "values": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "colors": [
+     "#2fd3c0",
+     "#f0b94a",
+     "#8c7bd8",
+     "#33425c"
+    ],
+    "share": [
+     29.1,
+     0.8,
+     4.8,
+     65.2
+    ]
+   },
+   "remoteness": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "km from the coast",
+    "frames": [],
+    "values": [
+     12.5,
+     37.5,
+     75,
+     150,
+     250,
+     375,
+     525,
+     700,
+     900,
+     1125,
+     1375,
+     1625,
+     1875,
+     2150,
+     2550
+    ],
+    "colors": [
+     "#173850",
+     "#19435c",
+     "#1d546e",
+     "#236e7f",
+     "#2b8b8a",
+     "#46a486",
+     "#75ba73",
+     "#a5c765",
+     "#d7cc5a",
+     "#f0be50",
+     "#ee9b47",
+     "#e7784c",
+     "#d85560",
+     "#bf407e",
+     "#9036b2"
+    ],
+    "spots": [
+     [
+      "sea",
+      -123.47,
+      -48.98,
+      2705
+     ],
+     [
+      "eurasia",
+      88.73,
+      45.82,
+      2476
+     ],
+     [
+      "africa",
+      26.14,
+      5.66,
+      1816
+     ],
+     [
+      "northamerica",
+      -102.07,
+      43.38,
+      1638
+     ],
+     [
+      "southamerica",
+      -56.96,
+      -14.36,
+      1493
+     ],
+     [
+      "australia",
+      132.32,
+      -23.19,
+      928
+     ],
+     [
+      "antarctica",
+      54.7,
+      -83.67,
+      1178
+     ]
+    ],
+    "tables": true
+   },
+   "waterchange": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "what became of the water",
+    "frames": [],
+    "values": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "colors": [
+     "#2f6fd0",
+     "#35e08c",
+     "#ff5a4a",
+     "#7fc4e8"
+    ],
+    "share": [
+     61.9,
+     11.1,
+     6.1,
+     20.9
+    ],
+    "tables": true
+   },
+   "waterdepth": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "m",
+    "frames": [],
+    "values": [
+     0.5,
+     1.75,
+     3.75,
+     7.5,
+     15,
+     30,
+     60,
+     120,
+     240,
+     480,
+     2820
+    ],
+    "colors": [
+     "#dff7ff",
+     "#8fdbf1",
+     "#60bce6",
+     "#399cda",
+     "#2c6fc2",
+     "#4a55a8",
+     "#7b4b8f",
+     "#a5566a",
+     "#b8743f",
+     "#8a6a35",
+     "#5b4a30"
+    ],
+    "tables": true
+   },
+   "recharge": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "mm a year",
+    "frames": [],
+    "values": [
+     1,
+     6,
+     17.5,
+     37.5,
+     75,
+     150,
+     250,
+     400,
+     650,
+     3900
+    ],
+    "colors": [
+     "#4b3b2c",
+     "#8a6a3c",
+     "#c7a351",
+     "#e4d887",
+     "#a9d58e",
+     "#58b99a",
+     "#2f93b0",
+     "#2d67b5",
+     "#3f459c",
+     "#62308a"
+    ],
+    "tables": true
+   },
+   "aquifers": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "class of the trend of the water level",
+    "frames": [],
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "colors": [
+     "#1f6fd6",
+     "#6fbdf0",
+     "#8d97a5",
+     "#f2c14e",
+     "#ea7a2f",
+     "#c81e3a"
+    ],
+    "share": [
+     0.8,
+     4.8,
+     57.1,
+     24.7,
+     8.6,
+     4
+    ],
+    "spots": [
+     [
+      "Western Qazvin Plain",
+      49.76,
+      36.05,
+      1.74
+     ],
+     [
+      "Orzooiyeh Basin",
+      56.38,
+      28.35,
+      1.72
+     ],
+     [
+      "Southern Qazvin Plain",
+      49.85,
+      35.81,
+      1.64
+     ],
+     [
+      "Abhar Plain",
+      49.13,
+      36.23,
+      1.42
+     ],
+     [
+      "Eastern Saq Aquifer",
+      43.83,
+      25.97,
+      1.3
+     ],
+     [
+      "Aliabad Plain",
+      50.58,
+      34.91,
+      1.21
+     ],
+     [
+      "Zarand Basin",
+      56.54,
+      30.71,
+      1.19
+     ],
+     [
+      "Kashmar-Bardaskan Plain",
+      58.01,
+      35.17,
+      1.06
+     ],
+     [
+      "Northern Kern Basin",
+      -119.29,
+      35.55,
+      0.99
+     ],
+     [
+      "Northern Qazvin Plain",
+      50.19,
+      36.11,
+      0.97
+     ],
+     [
+      "Ghorveh-Dehgelan Aquifer",
+      47.67,
+      35.26,
+      0.96
+     ],
+     [
+      "Zanjan Plain",
+      48.46,
+      36.69,
+      0.95
+     ],
+     [
+      "Dasht e- Nemdan Basin",
+      52.53,
+      30.76,
+      0.95
+     ],
+     [
+      "Qom Kahak Basin",
+      51,
+      34.53,
+      0.94
+     ],
+     [
+      "Jovin Plain",
+      57.34,
+      36.6,
+      0.9
+     ]
+    ]
+   },
+   "sunclock": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "minutes the clock is ahead of the Sun",
+    "frames": [],
+    "values": [
+     -60,
+     -50,
+     -40,
+     -30,
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180
+    ],
+    "colors": [
+     "#3f5fd8",
+     "#4877dd",
+     "#518ee3",
+     "#5aa6e8",
+     "#82bee7",
+     "#a9d6e6",
+     "#f2f0e4",
+     "#f5e6b7",
+     "#f8dc8a",
+     "#f7c870",
+     "#f6b357",
+     "#f39e48",
+     "#ee8a43",
+     "#e9743e",
+     "#e16141",
+     "#d44e4b",
+     "#c83c55",
+     "#b83260",
+     "#a42f6d",
+     "#912d79",
+     "#7d2a86",
+     "#6d277f",
+     "#5d2478",
+     "#4d2272",
+     "#3d1f6b"
+    ],
+    "tables": true
+   },
+   "sunclocksummer": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "minutes the clock is ahead of the Sun",
+    "frames": [],
+    "values": [
+     -60,
+     -50,
+     -40,
+     -30,
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180
+    ],
+    "colors": [
+     "#3f5fd8",
+     "#4877dd",
+     "#518ee3",
+     "#5aa6e8",
+     "#82bee7",
+     "#a9d6e6",
+     "#f2f0e4",
+     "#f5e6b7",
+     "#f8dc8a",
+     "#f7c870",
+     "#f6b357",
+     "#f39e48",
+     "#ee8a43",
+     "#e9743e",
+     "#e16141",
+     "#d44e4b",
+     "#c83c55",
+     "#b83260",
+     "#a42f6d",
+     "#912d79",
+     "#7d2a86",
+     "#6d277f",
+     "#5d2478",
+     "#4d2272",
+     "#3d1f6b"
+    ],
+    "tables": true
+   },
+   "herdcattle": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     0.75,
+     1.5,
+     3.5,
+     7.5,
+     15,
+     30,
+     55,
+     85,
+     125,
+     200,
+     350,
+     600
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "herdbuffaloes": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     0.75,
+     1.5,
+     3.5,
+     7.5,
+     15,
+     30,
+     55,
+     85,
+     125,
+     200,
+     350,
+     600
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "herdpigs": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     0.75,
+     1.5,
+     3.5,
+     7.5,
+     15,
+     30,
+     55,
+     85,
+     125,
+     200,
+     350,
+     600
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "herdsheep": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     0.75,
+     1.5,
+     3.5,
+     7.5,
+     15,
+     30,
+     55,
+     85,
+     125,
+     200,
+     350,
+     600
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "herdgoats": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     0.75,
+     1.5,
+     3.5,
+     7.5,
+     15,
+     30,
+     55,
+     85,
+     125,
+     200,
+     350,
+     600
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "herdchickens": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "animals per km2",
+    "frames": [],
+    "values": [
+     15,
+     30,
+     70,
+     150,
+     300,
+     600,
+     1100,
+     1700,
+     2500,
+     4000,
+     7000,
+     12000
+    ],
+    "colors": [
+     "#2c3041",
+     "#3b3a59",
+     "#504574",
+     "#704985",
+     "#934d87",
+     "#b9527f",
+     "#d6666b",
+     "#e9775e",
+     "#f0935b",
+     "#f8b460",
+     "#fbd48d",
+     "#fff3b8"
+    ],
+    "tables": true
+   },
+   "permafrost": {
+    "w": 3600,
+    "h": 2074,
+    "unit": "share of the ground that is frozen",
+    "frames": [],
+    "values": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "colors": [
+     "#6a4fd6",
+     "#3f8fe8",
+     "#5fd0dd",
+     "#d9f3e4"
+    ],
+    "tables": true
    }
   }
  }

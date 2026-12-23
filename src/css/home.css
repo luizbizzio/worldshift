@@ -120,6 +120,5 @@
 .mx-panel::-webkit-scrollbar-thumb:active { background: rgba(120, 175, 255, .6); border: 1px solid transparent; background-clip: padding-box; }
 @supports (-moz-appearance: none) { .mx-panel { scrollbar-width: thin; scrollbar-color: rgba(190, 210, 235, .24) rgba(190, 210, 235, .03); } }
 .ts-map { position: relative; }
-.ts-svg { cursor: grab; }
+.ts-svg { cursor: default; }
 .ts-svg.panning { cursor: grabbing; }
-.ts-item text { paint-order: stroke; stroke: rgba(8, 12, 18, .75); stroke-width: 4px; }

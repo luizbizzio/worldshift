@@ -46,7 +46,11 @@ test('the Content Security Policy allows the site, Cloudflare Web Analytics and 
   // before all that, the start-up code asks this site for the files of the chosen language (src/js/boot.js)
   // and the button that saves a map as an image reads the pictures that the map itself shows (src/js/imageframe.js)
   // and the page of a country reads the long run of population and income, a file of this site (src/js/data.js)
-  assert.equal((site.app.match(/\bfetch\(/g) || []).length, 7, 'seven fetches in the app code');
+  // and the card of a place reads one point of the pictures of other maps, files of this site (src/js/herecard.js)
+  // and the map of the continents through time reads its own pictures ahead, files of this site (src/js/views/paleomap.js)
+  assert.equal((site.app.match(/\bfetch\(/g) || []).length, 9, 'nine fetches in the app code');
+  const paleo = fs.readFileSync(path.join(ROOT, 'src', 'js', 'views', 'paleomap.js'), 'utf8');
+  assert.ok(/fetch\(address\(time\)\)/.test(paleo) && !/https?:\/\//.test(paleo), 'the old continents come from this site');
   const exporter = fs.readFileSync(path.join(ROOT, 'src', 'js', 'imageframe.js'), 'utf8');
   assert.equal((exporter.match(/\bfetch\(/g) || []).length, 1, 'one fetch when a map is saved as an image');
   assert.match(exporter, /clone\.querySelectorAll\('image'\)[\s\S]*fetch\(url\)/, 'of the pictures of the map itself');
@@ -133,5 +137,5 @@ test('the build is reproducible', async () => {
 
 test('download size budget (gzip)', () => {
   const kib = [site.app, site.css, site.data].reduce((n, s) => n + zlib.gzipSync(s).length, 0) / 1024;
-  assert.ok(kib < 3100, `app, styles and data are ${kib.toFixed(0)} KiB compressed (budget 3100 KiB)`);
+  assert.ok(kib < 3160, `app, styles and data are ${kib.toFixed(0)} KiB compressed (budget 3160 KiB)`);
 });

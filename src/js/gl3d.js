@@ -73,6 +73,101 @@ void main() {
   color = vec4(vTint * a, a);
 }`;
 
+// A see-through ball around the Earth, one of a stack, painted with a picture of the whole ball: together they stand up like a curtain
+const SHELL_VS = `#version 300 es
+in vec3 dir;
+uniform mat3 turn; uniform vec2 focal; uniform float distance_, depth, r;
+out vec3 vDir;
+void main() {
+  vec3 p = turn * (dir * r);
+  vDir = dir;
+  float w = distance_ - p.z;
+  gl_Position = vec4(p.x * focal.x, p.y * focal.y, -p.z * depth * w, w);
+}`;
+const SHELL_FS = `#version 300 es
+precision highp float;
+in vec3 vDir;
+uniform sampler2D paint; uniform float strength;
+out vec4 color;
+void main() {
+  vec3 d = normalize(vDir);
+  vec4 c = textureLod(paint, vec2(atan(d.x, d.z) / 6.283185307179586 + 0.5, 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.141592653589793), 0.0);
+  float a = c.a * strength;
+  color = vec4(c.rgb * a, a * 0.55); // more light than cover: it glows
+}`;
+// A ball of layers cut open, found ray by ray: a quarter of its turn (0° to 90° E) is taken out, and
+// the two sides of the cut show the layers. A ball in the middle may stay whole.
+const QUAD_VS = `#version 300 es
+in vec2 p; out vec2 at; void main() { at = p; gl_Position = vec4(p, 0.0, 1.0); }`;
+const CUT_FS = `#version 300 es
+precision highp float;
+in vec2 at;
+uniform mat3 turn; uniform vec2 focal, size;
+uniform sampler2D lines;
+uniform float distance_, whole, skin, mark, yN, Rm, yTop, span, sEdge;
+uniform int count, chosen, mapped;
+uniform float outer[8]; uniform vec3 tint[8];
+out vec4 color;
+const vec3 LIGHT = vec3(-0.45, 0.55, 0.7);
+vec2 ball(vec3 o, vec3 d, float r) {
+  float b = dot(o, d), q = b * b - dot(o, o) + r * r;
+  return q < 0.0 ? vec2(-1.0) : vec2(-b - sqrt(q), -b + sqrt(q));
+}
+vec3 layer(float r, float px) {
+  int k = 0;
+  for (int i = 0; i < count; i++) if (r <= outer[i]) k = i;
+  vec3 c = tint[k];
+  if (chosen >= 0) c *= k == chosen ? 1.12 : 0.72;
+  // a thin line where one layer ends and the next begins
+  for (int i = 1; i < count; i++) c = mix(c, c * 0.62, 1.0 - smoothstep(0.4 * px, 1.4 * px, abs(r - outer[i])));
+  if (mark >= 0.0) c = mix(c, vec3(1.0), 1.0 - smoothstep(0.7 * px, 1.7 * px, abs(r - mark)));
+  return c;
+}
+vec3 ground(vec3 d) {
+  float s = clamp(d.y, -sEdge, sEdge);
+  vec4 l = textureLod(lines, vec2(atan(d.x, d.z) / 6.283185307179586 + 0.5, (yN - Rm * 0.5 * log((1.0 + s) / (1.0 - s)) - yTop) / span), 0.0);
+  return vec3(0.18, 0.306, 0.478) * (1.0 - l.a) + l.rgb;
+}
+vec4 see(vec2 xy) {
+  vec3 o = transpose(turn) * vec3(0.0, 0.0, distance_), d = normalize(transpose(turn) * vec3(xy / focal, -1.0));
+  float px = distance_ * 2.0 / (focal.y * size.y);
+  vec2 hit = ball(o, d, outer[0]), core = ball(o, d, whole);
+  if (hit.x < 0.0) return vec4(0.0);
+  vec3 p = o + d * hit.x;
+  vec4 inner = vec4(0.0);
+  if (core.x > 0.0) {
+    vec3 n = (o + d * core.x) / whole;
+    vec3 c = mapped == 2 ? ground(n) : layer(whole * 0.5, 0.0);
+    inner = vec4(c * (0.42 + 0.7 * max(dot(turn * n, normalize(LIGHT)), 0.0)), 1.0);
+  }
+  if (!(p.x > 0.0 && p.z > 0.0)) {
+    // the outside: the map of the Earth, or the outermost layer seen through
+    vec3 n = p / outer[0];
+    vec3 c = mapped == 1 ? ground(n) : tint[0];
+    float l = 0.42 + 0.7 * max(dot(turn * n, normalize(LIGHT)), 0.0);
+    if (skin >= 1.0) return vec4(c * l, 1.0);
+    float rim = 1.0 - abs(dot(d, n));
+    float a = mix(skin, 0.75, rim * rim * rim);
+    return vec4(c * l * a + inner.rgb * (1.0 - a), a + inner.a * (1.0 - a));
+  }
+  // through the opening, to the side of the cut met first
+  float t = 1e9; int side = 0;
+  float tx = -o.x / d.x, tz = -o.z / d.z;
+  if (tx > hit.x && tx < t) { t = tx; side = 1; }
+  if (tz > hit.x && tz < t) { t = tz; side = 2; }
+  if (inner.a > 0.0 && core.x < t) return inner;
+  vec3 q = o + d * t;
+  float r = length(q);
+  if (t > 1e8 || r > outer[0]) return vec4(0.0);
+  float shade = (side == 1 ? 1.0 : 0.86) * (0.82 + 0.18 * smoothstep(0.0, 0.5, length(q.xz)));
+  return vec4(layer(r, px) * shade, 1.0);
+}
+void main() {
+  vec4 c = vec4(0.0);
+  for (int i = 0; i < 4; i++) c += see(at + (vec2(float(i % 2), float(i / 2)) - 0.5) / size);
+  color = c / 4.0;
+}`;
+
 function program(gl, vs, fs, attributes) {
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const p = gl.createProgram();
@@ -90,13 +185,13 @@ export const direction = (lat, lon) => [Math.cos(lat * RAD) * Math.sin(lon * RAD
 /**
  * scene3d(box, options) draws into `box` and returns { surface(grid, heights, colours), picture(img),
  * scale(k),
- * points(list), frame(radius), turnTo(lon, lat), pick(event), screen(position), render(),
+ * points(list), shells(picture, from, to, count), cut(layers, options), frame(radius), turnTo(lon, lat), pick(event), screen(position), render(),
  * destroy() }, or null where
  * WebGL 2 is missing. Options: translucent, start [lon, lat], onPoint(event), onLeave, onRender();
- * earth: false for a ball without the countries (or no ball at all); land: a colour the countries
- * are filled with; label: what the picture is, for screen readers.
+ * still: true for one that does not start turning by itself; earth: false for a ball without the countries (or no ball at all); land: a colour the countries
+ * are filled with; line: that of their outlines; label: what the picture is, for screen readers.
  */
-export function scene3d(box, { translucent = false, start = [-20, 20], onPoint = null, onLeave = null, onRender = null, onClose = null, span = null, maxZoom = 5, earth = true, radius: bodyKm = earth ? 6371 : 0, land = '', label = tr('The Earth in 3D') } = {}) {
+export function scene3d(box, { translucent = false, start = [-20, 20], onPoint = null, onLeave = null, onRender = null, onClose = null, span = null, maxZoom = 5, earth = true, still = false, radius: bodyKm = earth ? 6371 : 0, land = '', line = '', label = tr('The Earth in 3D') } = {}) {
   const canvas = h('canvas.td-canvas', { tabindex: '0', role: 'img', 'aria-label': tr('{label}. Drag to turn it, or use the arrow keys.', { label }) });
   let gl = null;
   try { gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); } catch { gl = null; }
@@ -112,7 +207,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
   let [lon0, lat0] = start, zoom = 1, k = 0, gone = false, frame = 0;
   let reach = REACH; // the radius that fills the view: the camera stands back in proportion
   const distance = () => (DISTANCE * reach) / REACH;
-  let mesh = null, dots = null, dotCount = 0;
+  let mesh = null, dots = null, dotCount = 0, curtain = null, layers = null;
 
   // ── the country outlines, painted once in the site's own Web Mercator ──
   const md = mapData(), W = md.width, K = 3072 / W, Rm = W / (2 * Math.PI);
@@ -134,10 +229,34 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
+  /** Antarctica, which the shapes of the site's map leave out: filled down to the lower edge. */
+  function ice(c, rings) {
+    c.save();
+    c.setTransform(K, 0, 0, K, 0, -yTop * K);
+    c.beginPath();
+    c.rect(0, yOf(-60), W, yBottom - yOf(-60));
+    c.clip();
+    c.fillStyle = land;
+    c.beginPath();
+    for (const ring of rings) {
+      let turned = 0, first = 0;
+      ring.forEach(([lon, lat], i) => {
+        if (i) { const step = lon - ring[i - 1][0]; if (Math.abs(step) > 180) turned -= Math.sign(step) * 360; } else first = lon;
+        const x = ((lon + turned + 180) / 360) * W, y = yOf(Math.max(-EDGE, Math.min(EDGE, lat)));
+        if (i) c.lineTo(x, y); else c.moveTo(x, y);
+      });
+      // a coast that runs round the pole is closed along the edge
+      const [last] = ring[ring.length - 1];
+      if (Math.abs(last + turned - first) > 180) { c.lineTo(((last + turned + 180) / 360) * W, yBottom); c.lineTo(((first + 180) / 360) * W, yBottom); }
+      c.closePath();
+    }
+    c.fill('evenodd');
+    c.restore();
+  }
   function outlines(polar) {
     const c = sheet.getContext('2d');
     c.clearRect(0, 0, sheet.width, sheet.height);
-    c.strokeStyle = translucent ? 'rgba(170, 196, 230, .85)' : 'rgba(8, 12, 20, .62)';
+    c.strokeStyle = line ? line : translucent ? 'rgba(170, 196, 230, .85)' : 'rgba(8, 12, 20, .62)';
     c.lineJoin = 'round';
     const res = md.res || 1;
     c.setTransform(K / res, 0, 0, K / res, 0, -yTop * K);
@@ -146,6 +265,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     if (land) { c.fillStyle = land; for (const s of shapes) c.fill(s); }
     for (const s of shapes) c.stroke(s);
     if (polar) {
+      if (land) ice(c, polar.south);
       c.setTransform(K, 0, 0, K, 0, -yTop * K);
       c.lineWidth = 1.9 / K;
       for (const ring of [...polar.north, ...polar.south]) {
@@ -218,8 +338,9 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     gl.viewport(0, 0, w, ht);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!mesh && !dots) return;
+    if (!mesh && !dots && !layers) return;
     const turn = columns(matrix()), focal = lens(), depth = (0.4 * REACH) / reach;
+    if (layers) drawCut(turn, focal, w, ht);
     const surface = (alpha, lineAlpha) => {
       if (!mesh) return;
       gl.useProgram(surfaceP);
@@ -268,6 +389,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
       gl.cullFace(gl.BACK);
       surface(1, 1);
       drawPoints();
+      if (curtain) drawCurtain(turn, focal, depth);
     }
     gl.bindVertexArray(null);
     // the scale where the ball faces the reader: kilometres of the body to a pixel of the screen
@@ -277,6 +399,53 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     // the first time the visitor comes close, whoever asked for the picture can bring a sharper one
     if (onClose && zoom > 1.6) { const tell = onClose; onClose = null; tell(gl.getParameter(gl.MAX_TEXTURE_SIZE)); }
     onRender?.();
+  }
+  function drawCurtain(turn, focal, depth) {
+    const { p, u, t, part, from, to, count } = curtain;
+    gl.useProgram(p);
+    gl.bindVertexArray(part.vao);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.uniform1i(u.paint, 0);
+    gl.uniformMatrix3fv(u.turn, false, turn);
+    gl.uniform2f(u.focal, focal[0], focal[1]);
+    gl.uniform1f(u.distance_, distance());
+    gl.uniform1f(u.depth, depth);
+    gl.disable(gl.CULL_FACE); // over the edge of the Earth its far side shows too
+    gl.depthMask(false);
+    for (let i = 0; i < count; i++) {
+      const f = i / (count - 1);
+      gl.uniform1f(u.r, from + (to - from) * f);
+      gl.uniform1f(u.strength, (3.2 / count) * (1 - f) ** 1.4 * Math.min(1, 0.35 + f * 6));
+      gl.drawElements(gl.TRIANGLES, part.count, gl.UNSIGNED_INT, 0);
+    }
+    gl.depthMask(true);
+    gl.enable(gl.CULL_FACE);
+  }
+  function drawCut(turn, focal, w, ht) {
+    const { p, u, vao, list, whole, skin, chosen, mark, mapped } = layers;
+    gl.useProgram(p);
+    gl.bindVertexArray(vao);
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.disable(gl.BLEND);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.uniform1i(u.lines, 0);
+    gl.uniformMatrix3fv(u.turn, false, turn);
+    gl.uniform2f(u.focal, focal[0], focal[1]);
+    gl.uniform2f(u.size, w, ht);
+    gl.uniform1f(u.distance_, distance());
+    gl.uniform1f(u.whole, whole);
+    gl.uniform1f(u.skin, skin);
+    gl.uniform1f(u.mark, mark ?? -1);
+    gl.uniform1i(u.count, list.length);
+    gl.uniform1i(u.chosen, chosen ?? -1);
+    gl.uniform1i(u.mapped, mapped);
+    gl.uniform1fv(u['outer[0]'], list.map((l) => l.r));
+    gl.uniform3fv(u['tint[0]'], list.flatMap((l) => l.colour.map((v) => v / 255)));
+    gl.uniform1f(u.yN, yN); gl.uniform1f(u.Rm, Rm); gl.uniform1f(u.yTop, yTop); gl.uniform1f(u.span, yBottom - yTop); gl.uniform1f(u.sEdge, Math.sin(EDGE * RAD));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   const later = () => { frame ||= requestAnimationFrame(() => { frame = 0; render(); }); };
 
@@ -331,6 +500,74 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     mesh = { vao, count: index.length, buffers: [...buffers, elements] };
     later();
   }
+  /**
+   * A curtain of light: a picture of the whole ball (plain longitude and latitude, see-through where
+   * there is none) painted on `count` balls from radius `from` to radius `to`, fading upwards.
+   */
+  function shells(img, from, to, count = 18) {
+    if (!curtain) {
+      const w = 180, hh = 90, dir = new Float32Array((w + 1) * (hh + 1) * 3), index = new Uint32Array(w * hh * 6);
+      for (let j = 0, v = 0; j <= hh; j++) for (let i = 0; i <= w; i++, v += 3) dir.set(direction(90 - (j * 180) / hh, -180 + (i * 360) / w), v);
+      for (let j = 0, v = 0; j < hh; j++) for (let i = 0; i < w; i++, v += 6) { const a = j * (w + 1) + i, c = a + w + 1; index.set([a, c, a + 1, a + 1, c, c + 1], v); }
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const buffers = [attribute(0, dir, 3), gl.createBuffer()];
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[1]);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      const p = program(gl, SHELL_VS, SHELL_FS, ['dir']);
+      curtain = { p, u: uniforms(gl, p, ['turn', 'focal', 'distance_', 'depth', 'r', 'paint', 'strength']), t: gl.createTexture(), part: { vao, buffers, count: index.length } };
+    }
+    Object.assign(curtain, { from, to, count });
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, curtain.t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    later();
+  }
+  /**
+   * A ball of layers with a quarter of its turn taken out. list: [{ r: outer radius, colour }] from
+   * the outside in. options: whole (radius of a ball in the middle that is not cut), skin (1: the
+   * outside hides what is within; less: it is seen through), mapped (1: the map of the Earth on the
+   * outside, 2: on the whole ball), chosen (a layer lit up), mark (a radius drawn as a line).
+   * Called again with only options, it changes them.
+   */
+  function cut(list, options = {}) {
+    if (!layers) {
+      const p = program(gl, QUAD_VS, CUT_FS, ['p']);
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      attribute(0, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 2);
+      gl.bindVertexArray(null);
+      layers = { p, vao, whole: 0, skin: 1, mapped: 1, u: uniforms(gl, p, ['turn', 'focal', 'size', 'lines', 'distance_', 'whole', 'skin', 'mark', 'count', 'chosen', 'mapped', 'outer[0]', 'tint[0]', 'yN', 'Rm', 'yTop', 'span', 'sEdge']) };
+    }
+    if (list) layers.list = list;
+    Object.assign(layers, options);
+    later();
+  }
+  /** What of the cut ball is under the pointer: { on: 'outside' | 'side' | 'whole', r (its radius), lat, lon }, or null. */
+  function touch(e) {
+    if (!layers) return null;
+    const b = canvas.getBoundingClientRect(), f = lens(), m = matrix(), D = distance();
+    const across = (v) => [0, 1, 2].map((c) => m[0][c] * v[0] + m[1][c] * v[1] + m[2][c] * v[2]);
+    const o = across([0, 0, D]);
+    let d = across([(((e.clientX - b.left) / b.width) * 2 - 1) / f[0], (1 - ((e.clientY - b.top) / b.height) * 2) / f[1], -1]);
+    const n = Math.hypot(...d); d = d.map((v) => v / n);
+    const meet = (r) => { const k = o[0] * d[0] + o[1] * d[1] + o[2] * d[2], q = k * k - D * D + r * r; return q < 0 ? -1 : -k - Math.sqrt(q); };
+    const at = (t) => o.map((v, i) => v + d[i] * t);
+    const told = (on, p) => { const r = Math.hypot(...p); return { on, r, lat: Math.asin(p[1] / r) / RAD, lon: Math.atan2(p[0], p[2]) / RAD }; };
+    const t0 = meet(layers.list[0].r), t1 = layers.whole ? meet(layers.whole) : -1;
+    if (t0 < 0) return null;
+    const p = at(t0);
+    if (!(p[0] > 0 && p[2] > 0)) return told('outside', p);
+    const t = Math.min(...[-o[0] / d[0], -o[2] / d[2]].map((v) => (v > t0 ? v : Infinity)));
+    if (t1 > 0 && t1 < t) return told('whole', at(t1));
+    if (!Number.isFinite(t)) return null;
+    const q = told('side', at(t));
+    return q.r <= layers.list[0].r ? q : null;
+  }
   /** Points: [{ at: [x, y, z], size (pixels), colour: [r, g, b] }]. */
   let dotPart = null;
   function points(list) {
@@ -362,10 +599,10 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
   }
 
   // ── turning and zooming ──
-  const spin = spinner((d) => { lon0 += d; render(); });
+  const spin = spinner((d) => { lon0 += d; render(); }, still);
   let flight = 0;
   const land_ = () => { cancelAnimationFrame(flight); flight = 0; };
-  const clamp = (z) => Math.max(0.7, Math.min(maxZoom, z));
+  const clamp = (z) => Math.max(0.5, Math.min(maxZoom, z));
   // a scene that goes very deep (from the stars down to the Earth) takes longer steps
   const deep = maxZoom > 100;
   const zoomBy = (f) => { land_(); zoom = clamp(zoom * f); spin.hold(); later(); };
@@ -398,7 +635,7 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!pointers.has(e.pointerId)) {
-      if (ruler && e.pointerType !== 'touch') { const at = pick(e); if (at) ruler.coords.set(at.lat, at.lon); else ruler.coords.clear(); }
+      if (ruler && e.pointerType !== 'touch') { const c = touch(e), at = layers ? c?.on === 'outside' && c : pick(e); if (at) ruler.coords.set(at.lat, at.lon); else ruler.coords.clear(); }
       onPoint?.(e);
       return;
     }
@@ -442,8 +679,11 @@ export function scene3d(box, { translucent = false, start = [-20, 20], onPoint =
     surface,
     picture,
     points,
+    shells,
+    cut,
+    touch,
     scale(v) { k = v; later(); },
-    frame(radius) { reach = Math.max(REACH, radius); later(); },
+    frame(radius) { reach = Math.max(1.06, radius); later(); },
     zoomTo,
     get zoom() { return zoom; },
     turnTo(lon, lat) { [lon0, lat0] = [lon, Math.max(-89, Math.min(89, lat))]; spin.hold(); later(); },

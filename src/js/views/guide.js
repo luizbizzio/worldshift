@@ -11,6 +11,7 @@ import { outlineOf, outlinePoint, kmPerUnit, niceKm } from '../geo.js';
 import { clear } from '../ui.js';
 import { setQuery, route } from '../router.js';
 import { CAL_NAMES, UNIT_NAMES, MEASURE_NAMES, mainEmergency, MOBILE_ONLY } from '../engine/shift.js';
+import { citing } from '../cited.js';
 import { tr, trn, td, source, languageLabel, currencyLabel } from '../i18n.js';
 
 const S = (id) => DB.standards[id] || {};
@@ -167,7 +168,7 @@ export function visaBlock(a, b) {
     h('div',
       h('b', title, v.stay ? ` · ${tr('up to {stay}', { stay: stayText(v.stay) })}` : ''),
       h('p', text),
-      h('p.visa-src', h('a', { href: `https://en.wikipedia.org/w/index.php?oldid=${v.rev}`, target: '_blank', rel: 'noopener noreferrer' }, tr('Wikipedia')), tr(', CC BY-SA 4.0. Check official sources before you travel.'))));
+      h('p.visa-src', h('a', { href: `https://en.wikipedia.org/w/index.php?oldid=${v.rev}`, target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), tr(', CC BY-SA 4.0. Check official sources before you travel.'))));
 }
 
 export function advisoryBlock(id) {
@@ -205,7 +206,7 @@ export function glance(id) {
     s.voltage && ['bolt', tr('Voltage'), `${s.voltage.join('/')} V`],
     c && ['coins', tr('Currency'), `${c.symbol || c.code} ${c.code}`],
     s.emergency && ['phone', tr('Emergency'), mainEmergency(s.emergency).slice(0, 2).join(' / ')],
-    s.capitalZone && ['clock', tr('Time zone'), minutesToOffset(s.capitalZone.jan)],
+    s.capitalZone && ['clock', tr('Time zone'), minutesToOffset(Math.min(s.capitalZone.jan, s.capitalZone.jul))],
     s.languages?.official.length && ['language', tr('Language'), s.languages.official.slice(0, 2).map((l) => languageLabel(l.name)).join(', ') + (s.languages.official.length > 2 ? ` +${number(s.languages.official.length - 2)}` : '')],
     DB.extras.climate?.[id] ? ['sun', tr('Climate'), DB.extras.koppen?.[DB.extras.climate[id].k] || DB.extras.climate[id].k] : val('temp_mean', id) && ['thermo', tr('Avg. temperature'), `${number(val('temp_mean', id).v, 0)} °C`],
   ].filter(Boolean);
@@ -227,7 +228,6 @@ export function countryGuide(id) {
 
   out.push(section(tr('Getting around'), [
     s.driving && `${tr('Traffic drives on the {side}.', { side: sideOf(s.driving) })} ${s.speed ? tr('Speed limits are in {speed}, distances in {distance} and fuel is sold in {fuel}.', { speed: UNIT_NAMES[s.speed] || s.speed, distance: UNIT_NAMES[s.distance] || s.distance, fuel: UNIT_NAMES[s.fuel] || s.fuel }) : tr('Distances are in {distance} and fuel is sold in {fuel}.', { distance: UNIT_NAMES[s.distance] || s.distance, fuel: UNIT_NAMES[s.fuel] || s.fuel })}`,
-    LAWS(id).driveAge && tr('The minimum age for a car licence is {driveAge}.', { driveAge: LAWS(id).driveAge }),
     LAWS(id).roadConventions ? tr('{country} is a party to the {conventions} Convention on Road Traffic, which covers International Driving Permits.', { country: name(id), conventions: list(LAWS(id).roadConventions.map((c) => (c === 1949 ? tr('1949 Geneva') : tr('1968 Vienna')))) }) : null,
     airportsText(id),
     g?.around && wv(g, 'around', null, { open: 1 }),
@@ -242,19 +242,21 @@ export function countryGuide(id) {
       ['coins', money('min_wage_lcu'), recent('min_wage_ppp') && tr('Minimum wage a month · {value} ({year})', { value: fmt(DB.ind.min_wage_ppp, recent('min_wage_ppp').v), year: recent('min_wage_ppp').y })],
       ['employment', money('median_earn_lcu'), recent('median_earn_ppp') && tr('Median earnings a month · {value} ({year})', { value: fmt(DB.ind.median_earn_ppp, recent('median_earn_ppp').v), year: recent('median_earn_ppp').y })],
       ['clock', hw && `${number(hw.v, 0)} h`, hw && tr('Worked a week on average ({hw})', { hw: hw.y })],
-      ['calendar', lv && (lv.days ? tr('{days} days', { days: lv.days }) : tr('None')), lv && tr('Minimum paid leave a year')],
+      ['calendar', lv && (lv.later ? tr('{from} to {to} days', { from: lv.days, to: lv.later }) : lv.days ? tr('{days} days', { days: lv.days }) : tr('None')), lv && tr('Minimum paid leave a year')],
     ].filter((t) => t[1] && t[2]);
     out.push(section(tr('Work and holidays'), [
       pay.length ? h('div.cf-tiles', pay.map(([ic, v, l]) => h('div.cf-tile', h('span.cf-ic', { html: icon(ic) }), h('b', v), h('span', l)))) : null,
       !pay.length && lv && (lv.days ? tr('By law, employees get at least {days} days of paid leave a year{extra}.', { days: lv.days, extra: lv.holidays ? tr(' plus {holidays} paid public holidays', { holidays: lv.holidays }) : '' }) : tr('There is no statutory minimum of paid annual leave{extra}.', { extra: lv.holidays ? tr(', but {holidays} public holidays are paid', { holidays: lv.holidays }) : '' })),
       !pay.length && hw && tr('People in work put in about {hw} hours a week on average ({hw2}).', { hw: number(hw.v, 0), hw2: hw.y }),
       workYear(id),
+      lv?.days ? h('p.cn-note', tr('Paid leave is in working days, for one year and for ten years in the job (World Bank, law of 2019). In some countries Saturday counts as a working day.')) : null,
     ]));
   }
 
   out.push(section(tr('Plugs and power'), [
     s.plugs && tr('Sockets are type {types}{electricity}.', { types: typeList(s.plugs), electricity: s.voltage ? tr(', with {volts}{frequency}', { volts: volts(s), frequency: s.frequency ? tr(' at {hz}', { hz: hz(s) }) : '' }) : '' }),
     s.voltage?.length > 1 && tr('More than one voltage is in use, so check before plugging in single-voltage appliances.'),
+    s.powerSrc === 'wikitables' && h('p.cn-note', h('a', { href: '#/sources?s=wikitables' }, citing('wikitables')), ' (CC BY-SA 4.0)'),
   ], s.plugs ? h('div.sockets', s.plugs.map((p) => h('div.sock', { html: socket(p) + `<span>${esc(tr('Type {type}', { type: p }))}</span>` }))) : null, '', [powerMap(id), sunAndWind(id)]));
 
   out.push(section(tr('Money'), [
@@ -338,7 +340,6 @@ export function shiftGuide(a, b, afterEntry = []) {
       !A.speed || !B.speed ? null : A.speed !== B.speed ? tr('Speed limits are in {speed} instead of {speed2}.', { speed: UNIT_NAMES[B.speed], speed2: UNIT_NAMES[A.speed] }) : tr('Speeds are in {speed}, the same as at home.', { speed: UNIT_NAMES[B.speed] }),
       A.fuel !== B.fuel && tr('Fuel is sold in {fuel}.', { fuel: UNIT_NAMES[B.fuel] }),
       licenceText(a, b),
-      LAWS(b).driveAge && LAWS(a).driveAge && LAWS(b).driveAge !== LAWS(a).driveAge && tr('The minimum driving age is {driveAge} ({driveAge2} at home).', { driveAge: LAWS(b).driveAge, driveAge2: LAWS(a).driveAge }),
     ], same ? null : both(null, html(road(A.driving, O)), html(road(B.driving, D)))));
   }
 
@@ -563,12 +564,13 @@ export function workYear(id, label) {
   const off = (d) => (s.weekend || [6, 0]).includes(d);
   const hol = s.holidays?.length ? new Set(s.holidays.map(([date]) => date).filter((date) => !off(new Date(`${date}T00:00:00Z`).getUTCDay()))).size : lv.holidays ?? 0;
   const leave = lv.days;
+  // a width only: some laws count Saturday in the leave, so the number of days left would be a few days off
   const work = 365 - weekendDays - hol - leave;
   const parts = [['work', tr('Working days'), work], ['weekend', tr('Weekend days'), weekendDays], ['hol', tr('Public holidays on working days'), hol], ['leave', tr('Minimum paid leave'), leave]];
   return h('figure.work-year',
     label ? h('div.wy-l', label) : null,
-    h('div.wy-bar', parts.filter((p) => p[2] > 0).map(([k, l, n]) => h(`span.wy-${k}`, { style: { flex: String(n) }, 'data-tip': tr('{a}: {n} days', { a: l, n }) }))),
-    h('figcaption.legend', parts.map(([k, l, n]) => h('span', h(`i.wy-${k}`), `${l} ${n}`))));
+    h('div.wy-bar', parts.filter((p) => p[2] > 0).map(([k, l, n]) => h(`span.wy-${k}`, { style: { flex: String(n) }, 'data-tip': k === 'work' ? l : tr('{a}: {n} days', { a: l, n }) }))),
+    h('figcaption.legend', parts.map(([k, l, n]) => h('span', h(`i.wy-${k}`), k === 'work' ? l : `${l} ${n}`))));
 }
 
 function licenceText(a, b) {

@@ -6,7 +6,7 @@ import { tr, stripLanguage } from './i18n.js';
 export const WIDTH = 1600; // the width every saved picture is drawn at (all the sizes in the code are in these units)
 export const DENSITY = 2; // the pixels of the file for each unit: the saved picture is 3200 pixels across
 export const SITE = 'worldshift.org'; // the address printed on the picture, whatever address the page was opened from
-export const COLORS = { bg: '#0f141b', panel: '#171e28', text: '#e6e9ef', muted: '#8a94a6', line: '#2a3240' };
+export const COLORS = { bg: '#0f141b', panel: '#171e28', text: '#e6e9ef', soft: '#c3cad6', muted: '#98a3b6', line: '#2a3240' };
 const SANS = 'system-ui, sans-serif'; // i18n-ignore
 const SERIF = 'Georgia, "Times New Roman", serif'; // i18n-ignore
 export const font = (weight, size, family = SANS) => `${weight} ${size}px ${family}`;
@@ -31,16 +31,28 @@ const remoteDataUrl = (url) => new Promise((ok, fail) => {
   img.src = url;
 });
 
-/** An SVG of the page as a picture: styles written in, its own pictures inlined, the parts that `drop` matches left out. */
-export async function svgImage(svg, size, drop = 'title') {
+/**
+ * An SVG of the page as a picture: styles written in, its own pictures inlined, the parts that `drop` matches left out.
+ * Lines and dots with a width in pixels of the screen (vector-effect) grow with the picture, as if it were `across` pixels
+ * wide on the screen (by default as wide as it is there), so that they do not shrink to specks.
+ */
+export async function svgImage(svg, size, drop = 'title', across = 0) {
   const box = svg.getBoundingClientRect();
   const w = size, hh = Math.max(200, Math.round((size * box.height) / box.width));
   const clone = svg.cloneNode(true);
+  const grow = Math.max(1, size / (across || box.width));
+  const wide = [];
   const from = svg.querySelectorAll('*'), to = clone.querySelectorAll('*');
   from.forEach((node, i) => {
     const cs = getComputedStyle(node);
+    if (grow > 1 && cs.vectorEffect === 'non-scaling-stroke') {
+      // a large dot grows less: enlarged as much as a speck, those of a crowded map would cover it
+      const w = parseFloat(cs.strokeWidth);
+      wide.push([to[i], w + (grow - 1) * Math.min(w, 4)]);
+    }
     to[i].setAttribute('style', STYLE_PROPS.map((p) => `${p}:${cs.getPropertyValue(p)}`).filter((s) => !s.endsWith(':')).join(';'));
   });
+  for (const [node, w2] of wide) node.style.strokeWidth = `${w2.toFixed(2)}px`;
   clone.querySelectorAll(drop).forEach((n) => n.remove());
   // the pictures inside the SVG go in as data: an SVG drawn as an image loads nothing else
   const hrefOf = (img) => img.getAttribute('href') || img.getAttributeNS(XLINK, 'href');
@@ -94,14 +106,15 @@ export function siteAddress(path = stripLanguage(location.pathname)) {
   return `${SITE}${path}${query.toString() ? `?${query}` : ''}`.slice(0, 110);
 }
 
-/** The logo and the name, ending at `right` on the baseline `y` (the shapes are those of scripts/lib/site-meta.mjs). */
-function drawBrand(ctx, right, y) {
-  const parts = [['World', font(500, 28), COLORS.text], ['Shift', font(750, 28), '#4d9bff']]; // i18n-ignore
+/** The logo and the name, ending at `right` on the baseline `y` (the shapes are those of scripts/lib/site-meta.mjs); returns their width. */
+function drawBrand(ctx, right, y, draw = true) {
+  const parts = [['World', font(500, 36), COLORS.text], ['Shift', font(750, 36), '#4d9bff']]; // i18n-ignore
   const widths = parts.map(([text, f]) => { ctx.font = f; return ctx.measureText(text).width; });
-  const mark = 36, gap = 10;
-  let x = right - widths[0] - widths[1] - gap - mark;
+  const mark = 46, gap = 12, width = widths[0] + widths[1] + gap + mark;
+  if (!draw) return width;
+  let x = right - width;
   ctx.save();
-  ctx.translate(x, y - 28);
+  ctx.translate(x, y - 36);
   ctx.scale(mark / 32, mark / 32);
   ctx.fillStyle = '#e9ecf0';
   ctx.fill(new Path2D('M8.5 14.5a11 11 0 0 1 22 0z'));
@@ -110,54 +123,83 @@ function drawBrand(ctx, right, y) {
   ctx.restore();
   x += mark + gap;
   parts.forEach(([text, f, color], i) => { ctx.font = f; ctx.fillStyle = color; ctx.fillText(text, x, y); x += widths[i]; });
+  return width;
+}
+
+/** The sentences of a text ("magnitude 6.5" is not the end of one). */
+export const sentencesOf = (text) => text.split(/(?<=[.!?।])\s+|(?<=[。！？])\s*/u).filter(Boolean);
+
+/** As many whole sentences of a text as fit in `max` lines (the first one always): the rest is on the page. */
+export function sentences(ctx, text, width, max) {
+  let kept = [], said = '';
+  for (const part of sentencesOf(text)) {
+    const next = said ? `${said}${/[。！？]$/.test(said) ? '' : ' '}${part}` : part;
+    const lines = wrap(ctx, next, width);
+    if (kept.length && lines.length > max) break;
+    said = next;
+    kept = lines;
+  }
+  return kept;
 }
 
 /**
  * The frame around a picture: title and subtitle above; below it a legend, a note, the credit of the source and the
  * address of the site. `drawBody(ctx, x, y, width)` draws the content, `bodyH` is its height; `drawLegend(ctx, x, y, width)`
- * is the same for a legend of `legendH`. Returns the canvas.
+ * is the same for a legend of `legendH`. Returns the canvas. The pictures are mostly seen on a phone, about 400 pixels
+ * across: letters of 40 units are 10 pixels there, and nothing a reader needs is written smaller than 34.
+ * `low` keeps what is around the content small, for the maps: there the map is what counts (mapexport.js).
  */
-export function frame({ title, subtitle, note = '', credit, path, bodyH, drawBody, legendH = 0, drawLegend }) {
-  const pad = 40, inner = WIDTH - pad * 2;
+export function frame({ title, subtitle, note = '', credit, path, bodyH, drawBody, legendH = 0, drawLegend, noteMax = 4, low = false }) {
+  const width = WIDTH, sub = low ? 32 : 36, line = low ? 34 : 38, small = low ? 25 : 28;
+  const pad = 40, inner = width - pad * 2;
   const probe = document.createElement('canvas').getContext('2d');
-  probe.font = font(400, 20);
-  const noteLines = note ? wrap(probe, note, inner) : [];
-  probe.font = font(600, 22);
+  const brand = drawBrand(probe, 0, 0, false);
+  // a long title takes a smaller letter, then a second line
+  let size = low ? 58 : 72;
+  const titleLines = () => { probe.font = font(700, size, SERIF); return wrap(probe, title, inner - brand - 40); };
+  while (size > (low ? 46 : 54) && titleLines().length > 1) size -= 6;
+  const heads = titleLines();
+  probe.font = font(500, sub);
+  const subLines = subtitle ? wrap(probe, subtitle, inner) : [];
+  probe.font = font(400, small);
+  let noteLines = note ? sentences(probe, note, inner, noteMax) : [];
+  if (low && noteLines.length > noteMax) noteLines = []; // a long sentence stays on the page
+  probe.font = font(600, small);
   const creditLines = wrap(probe, credit, inner);
   // the address goes at the right end of the last line of the credit where both fit; under it where they do not
   const address = siteAddress(path), lastWidth = probe.measureText(creditLines.at(-1) || '').width;
-  probe.font = font(600, 20);
   const beside = creditLines.length > 0 && lastWidth + 40 + probe.measureText(address).width <= inner;
-  const head = 118;
-  const foot = (legendH ? legendH + 24 : 0) + noteLines.length * 28 + (noteLines.length ? 14 : 0) + creditLines.length * 30 + 24 + (beside ? 34 : 66);
+  const head = 28 + heads.length * (size + 8) + subLines.length * (sub + 10) + (low ? 14 : 22);
+  const above = low ? 20 : 28; // under the content
+  const foot = above + (legendH ? legendH + (low ? 12 : 20) : 0) + (noteLines.length ? noteLines.length * line + (low ? 8 : 16) : 0) + (creditLines.length + (beside ? 0 : 1)) * line + (low ? 16 : 22);
   const canvas = document.createElement('canvas');
-  canvas.width = WIDTH * DENSITY;
+  canvas.width = width * DENSITY;
   canvas.height = (head + bodyH + foot) * DENSITY;
   const ctx = canvas.getContext('2d');
   ctx.scale(DENSITY, DENSITY);
   ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, WIDTH, head + bodyH + foot);
+  ctx.fillRect(0, 0, width, head + bodyH + foot);
   ctx.textBaseline = 'alphabetic';
+  let y = 28;
   ctx.fillStyle = COLORS.text;
-  ctx.font = font(700, 46, SERIF);
-  ctx.fillText(title, pad, 62);
-  if (subtitle) { ctx.fillStyle = COLORS.muted; ctx.font = font(500, 26); ctx.fillText(subtitle, pad, 100); }
-  drawBrand(ctx, WIDTH - pad, 62);
+  ctx.font = font(700, size, SERIF);
+  for (const line of heads) { ctx.fillText(line, pad, y + size * 0.82); y += size + 8; }
+  drawBrand(ctx, width - pad, 28 + size * 0.82);
+  ctx.fillStyle = COLORS.soft;
+  ctx.font = font(500, sub);
+  for (const text of subLines) { ctx.fillText(text, pad, y + sub - 2); y += sub + 10; }
   drawBody(ctx, pad, head, inner);
-  let y = head + bodyH + 24;
-  if (legendH) { drawLegend(ctx, pad, y, inner); y += legendH + 8; }
+  y = head + bodyH + above;
+  if (legendH) { drawLegend(ctx, pad, y, inner); y += legendH + (low ? 12 : 20); }
   ctx.fillStyle = COLORS.muted;
-  ctx.font = font(400, 20);
-  for (const line of noteLines) { ctx.fillText(line, pad, y + 20); y += 28; }
-  if (noteLines.length) y += 14;
-  ctx.fillStyle = COLORS.text;
-  ctx.font = font(600, 22);
-  for (const line of creditLines) { ctx.fillText(line, pad, y + 22); y += 30; }
-  y += 8;
-  ctx.fillStyle = COLORS.muted;
-  ctx.font = font(600, 20);
-  if (beside) { ctx.textAlign = 'right'; ctx.fillText(address, WIDTH - pad, y - 16); ctx.textAlign = 'left'; }
-  else ctx.fillText(address, pad, y + 32);
+  ctx.font = font(400, small);
+  for (const text of noteLines) { ctx.fillText(text, pad, y + small); y += line; }
+  if (noteLines.length) y += low ? 8 : 16;
+  ctx.fillStyle = COLORS.soft;
+  ctx.font = font(600, small);
+  for (const text of creditLines) { ctx.fillText(text, pad, y + small); y += line; }
+  ctx.fillStyle = '#7db4ff';
+  if (beside) { ctx.textAlign = 'right'; ctx.fillText(address, width - pad, y - line + small); ctx.textAlign = 'left'; } else ctx.fillText(address, pad, y + small);
   return canvas;
 }
 

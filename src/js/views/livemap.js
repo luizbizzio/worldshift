@@ -1,24 +1,27 @@
 // The live maps: the latest earthquakes, natural events, the aurora forecast and the fires seen by
 // satellite (satellites and the space station are in satmap.js and issmap.js).
 // Each one waits for the visitor before contacting its source (src/js/live.js).
-//   /map/earthquakes?p=week (and its history)     /map/aurora     /map/fires?d=2026-12-02
-import { DB, mapData } from '../data.js';
+//   /map/earthquakes?p=week (and its history)     /map/aurora?view=3d or above     /map/fires?d=2026-12-02
+import { DB, mapData, normalize } from '../data.js';
 import { h, clear, flag, icon, segmented, showTip, hideTip } from '../ui.js';
-import { createMap } from '../map.js';
+import { createMap, placeViews, project, unproject } from '../map.js';
 import { go, setQuery, globeQuery } from '../router.js';
 import { number, dateLang } from '../format.js';
-import { loadFeed, firePicture, earthTiles, cloudTiles, speciesTiles, findSpecies } from '../live.js';
+import { loadFeed, warmFeeds, firePicture, earthTiles, cloudTiles, speciesTiles, findSpecies, countRecords } from '../live.js';
 import { tileLayer, onScreen } from './tiles.js';
 import { loadLayer, loadPoints } from '../maplayers.js';
-import { subsolar, sunAltitude } from '../engine/sun.js';
+import { subsolar, sunAltitude, darkRing, HORIZON } from '../engine/sun.js';
 import { pointMap, layerTip, metaLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
-import { gate, statusBar, every } from './livekit.js';
+import { gate, statusBar, persist, every } from './livekit.js';
+import { scene3d } from '../gl3d.js';
+import { frame, reader, plain } from './threekit.js';
 import { satMap } from './satmap.js';
 import { PERIODS } from './quakeperiods.js';
-import { air, waves } from './livefeeds.js';
+import { air } from './livefeeds.js';
+import { waves } from './wavemap.js';
 import { addCanvasExport } from '../sceneexport.js';
-import { tr, trn } from '../i18n.js';
+import { tr, trn, LOCALE } from '../i18n.js';
 
 // the ranks of GBIF the search can answer with (src/js/live.js)
 const RANK_NAMES = { species: tr('species'), genus: tr('genus'), family: tr('family'), order: tr('order'), class: tr('class'), subspecies: tr('subspecies') };
@@ -55,7 +58,7 @@ function earthquakes(page, route, m) {
   }
   const live = { ...m, when: '', ...m.live };
   let generated = null, count = 0;
-  const status = statusBar(() => refresh());
+  const status = statusBar();
   const load = () => loadFeed(period[2]).then((feed) => {
     generated = new Date(feed.metadata.generated);
     const rows = feed.features.filter((f) => f.properties.type === 'earthquake' && Number.isFinite(f.properties.mag)).map((f) => ({
@@ -68,11 +71,12 @@ function earthquakes(page, route, m) {
   const points = pointMap(page, route, live, {
     load,
     wait: true,
-    onRows: () => status.set(tr('{quakes} of {period}. Feed of {time}.', { quakes: trn(count, '{n} earthquake', '{n} earthquakes'), period: period[3], time: utc(generated) })),
-    onFail: () => status.set(tr('{host} did not answer. Check the connection and try again.', { host: live.host })),
+    onRows: () => { status.done(tr('{quakes} of {period}. Feed of {time}.', { quakes: trn(count, '{n} earthquake', '{n} earthquakes'), period: period[3], time: utc(generated) })); warmFeeds(PERIODS.map((p) => p[2])); }, // the other periods are there when they are chosen
+    onFail: () => status.fail(tr('No answer from the source after several tries. Check the connection.'), refresh),
   });
-  controlsBefore(points.box, h('div.ml-controls', choose, status.el));
-  function refresh() { status.set(tr('Asking for the latest earthquakes…'), false); points.reload(); }
+  controlsBefore(points.box, h('div.ml-controls', choose));
+  status.over(points.box);
+  function refresh() { status.ask(tr('Asking for the latest earthquakes…')); points.reload(); }
   let stopTimer = () => {};
   gate(points.box, live, () => { refresh(); stopTimer = every(5, () => points.reload()); });
   return () => { stopTimer(); points.stop(); };
@@ -89,7 +93,7 @@ function events(page, route, m) {
   const name = route.query.p === 'week' ? 'eventsWeek' : 'eventsMonth';
   const choose = segmented([['', tr('Past month')], ['week', tr('Past week')]], name === 'eventsWeek' ? 'week' : '',
     (v) => go('map', ['events'], { p: v, country: new URLSearchParams(location.search).get('country') || '', ...globeQuery() }, { replace: true }), tr('Period'));
-  const status = statusBar(() => refresh());
+  const status = statusBar();
   let count = 0;
   const load = () => loadFeed(name).then((feed) => {
     const by = new Map();
@@ -113,11 +117,12 @@ function events(page, route, m) {
   });
   const points = pointMap(page, route, m, {
     load, wait: true,
-    onRows: () => status.set(tr('{events} listed by NASA.', { events: trn(count, '{n} event', '{n} events') })),
-    onFail: () => status.set(tr('{host} did not answer. Check the connection and try again.', { host: m.host })),
+    onRows: () => { status.done(tr('{events} listed by NASA.', { events: trn(count, '{n} event', '{n} events') })); warmFeeds(['eventsMonth', 'eventsWeek']); },
+    onFail: () => status.fail(tr('No answer from the source after several tries. Check the connection.'), refresh),
   });
-  controlsBefore(points.box, h('div.ml-controls', choose, status.el));
-  function refresh() { status.set(tr('Asking for the latest events…'), false); points.reload(); }
+  controlsBefore(points.box, h('div.ml-controls', choose));
+  status.over(points.box);
+  function refresh() { status.ask(tr('Asking for the latest events…')); points.reload(); }
   let stopTimer = () => {};
   gate(points.box, m, () => { refresh(); stopTimer = every(30, () => points.reload()); });
   return () => { stopTimer(); points.stop(); };
@@ -128,7 +133,7 @@ function events(page, route, m) {
 const SIZE = 640, EDGE = 40; // pixels of a polar disc, and the latitude at its rim
 const RAD = Math.PI / 180;
 // chance of aurora overhead (%) → colour and opacity
-const GLOW = [[2, [40, 130, 110], 0.25], [10, [60, 200, 120], 0.6], [30, [150, 235, 90], 0.82], [50, [240, 220, 80], 0.9], [75, [240, 130, 60], 0.94], [100, [225, 60, 80], 0.96]];
+const GLOW = [[1, [40, 130, 110], 0], [4, [44, 150, 112], 0.3], [10, [60, 200, 120], 0.6], [30, [150, 235, 90], 0.82], [50, [240, 220, 80], 0.9], [75, [240, 130, 60], 0.94], [100, [225, 60, 80], 0.96]];
 function glow(v) {
   if (v < GLOW[0][0]) return null;
   let i = 1;
@@ -232,35 +237,136 @@ function kpChart(steps) {
     h('p.small.muted', tr('The planetary K index in steps of three hours, from 0 to 9: from 5 it is a geomagnetic storm, and aurora reaches farther from the poles. Faded bars are NOAA’s forecast.')));
 }
 
-function aurora(page, route, m) {
-  let land = null, chance = null, sun = null, gone = false, forecast = '', busy = false;
-  const status = statusBar(() => refresh());
-  const after = h('div'), activity = h('div');
+/** The flat map, reaching as far south as it does north: the southern lights stand over Antarctica, beyond the edge of the other maps. */
+function auroraFlat(page, m, views, scale, tip) {
+  const md = mapData(), W = md.width, H = md.height;
+  const yEq = project(0, 0, W, H)[1], tall = 2 * yEq;
+  // the frame of the other maps: a piece of the world is repeated on the right to fill it
+  const wide = tall * (W / H), wrap = ((wide - W) / W) * 360;
+  // the projection of the map, which project() ends a little beyond its southern edge
+  const spot = (lon, lat) => [((lon + 180) / 360) * W, yEq - (W / (2 * Math.PI)) * Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360))];
+  const box = h('div.map-wrap.map-layer.map-day.map-aurora');
+  page.append(h('p.ml-desc', m.desc), box, scale, metaLine(m));
+  const both = (make) => [0, W].map((dx) => `<g transform="translate(${dx} 0)">${make()}</g>`).join('');
+  const map = createMap(box, { exportable: true, height: tall, wrap, poles: true,
+    fill: () => '#33453f',
+    under: () => `<rect class="au-sea" y="${(H - 2).toFixed(1)}" width="${W}" height="${(tall - H + 2).toFixed(1)}"/><path class="au-south"/>`,
+    overlay: () => `<clipPath id="au-clip"><rect width="${wide.toFixed(0)}" height="${tall.toFixed(0)}"/></clipPath><g clip-path="url(#au-clip)"><path class="dn-shade"/><path class="dn-shade"/>${both(() => `<image class="au-light" x="0" y="0" width="${W}" height="${tall.toFixed(1)}" preserveAspectRatio="none"/>`)}</g>`,
+    probe: (x, y) => (x < 0 || x >= wide || y < 0 || y > tall ? null : layerTip(tip(...unproject(x % W, y, W, H)))),
+  });
+  box.append(views);
+  loadLayer('polar').then((d) => {
+    const lands = d.south.filter((ring) => ring.every(([, lat]) => lat < -56));
+    const path = lands.map((ring) => `M${ring.map(([lon, lat]) => spot(lon, lat).map((v) => v.toFixed(0)).join(' ')).join('L')}Z`).join('');
+    for (const p of box.querySelectorAll('.au-south')) p.setAttribute('d', path);
+  }).catch(() => {});
+  return {
+    box,
+    paint(chance, sun) {
+      [HORIZON, -12].forEach((alt, i) => {
+        const ring = darkRing(sun, alt).map(([lon, lat]) => spot(lon, lat));
+        box.querySelectorAll('.dn-shade')[i].setAttribute('d', [-W, 0, W, 2 * W].map((dx) => `M${ring.map(([x, y]) => `${(x + dx).toFixed(0)} ${y.toFixed(0)}`).join('L')}Z`).join(''));
+      });
+      if (!chance) return;
+      const c = document.createElement('canvas');
+      c.width = 1440; c.height = Math.round((1440 * tall) / W);
+      const x = c.getContext('2d'), img = x.createImageData(c.width, c.height);
+      for (let j = 0, k = 0; j < c.height; j++) {
+        const lat = unproject(0, ((j + 0.5) / c.height) * tall, W, H)[1];
+        for (let i = 0; i < c.width; i++, k += 4) { const v = Math.abs(lat) > 35 && glow(chance(((i + 0.5) / c.width) * 360 - 180, lat)); if (v) img.data.set(v, k); }
+      }
+      x.putImageData(img, 0, 0);
+      const url = c.toDataURL();
+      for (const el of box.querySelectorAll('.au-light')) el.setAttribute('href', url);
+    },
+    stop() { map.el.remove(); },
+  };
+}
+
+/** The two discs, each seen from above its pole. */
+function auroraDiscs(page, m, views, scale, tip) {
+  let land = null, last = [null, null];
   const discs = [[1, tr('Northern hemisphere')], [-1, tr('Southern hemisphere')]].map(([north, label]) => {
     const canvas = h('canvas.au-canvas', { width: SIZE, height: SIZE, role: 'img', 'aria-label': tr('Aurora forecast, {label}', { label: label.toLowerCase() }) });
     const probe = (e) => {
       const r = canvas.getBoundingClientRect();
       const p = unpolar(((e.clientX - r.left) / r.width) * SIZE, ((e.clientY - r.top) / r.height) * SIZE, north);
-      if (!p) { hideTip(); return; }
-      const alt = sun && sunAltitude(sun, p[0], p[1]);
-      showTip(layerTip({ title: coord(...p), lines: chance ? [tr('Chance of aurora overhead: {a}%', { a: number(chance(...p)) }), alt < -12 ? tr('Dark sky') : alt < 0 ? tr('Twilight') : 'Daylight: not visible'] : [tr('No forecast loaded yet')] }), e.clientX, e.clientY);
+      if (p) showTip(layerTip(tip(...p)), e.clientX, e.clientY); else hideTip();
     };
     canvas.addEventListener('pointermove', probe);
     canvas.addEventListener('pointerdown', (e) => setTimeout(() => probe(e), 30));
     canvas.addEventListener('pointerleave', hideTip);
     return { north, canvas, el: h('figure.au-disc', canvas, h('figcaption', label)) };
   });
-  const box = h('div.au-box', discs.map((d) => d.el));
+  const controls = h('div.map-controls');
+  const box = h('div.au-box', discs.map((d) => d.el), controls, views);
+  page.append(h('p.ml-desc', m.desc), box, scale, metaLine(m));
+  addCanvasExport(controls, page, () => discs.map((d) => [d.canvas, d.el.querySelector('figcaption').textContent]));
+  const paint = (chance, sun) => { last = [chance, sun]; if (land) for (const d of discs) drawDisc(d.canvas, d.north, land[d.north > 0 ? 'north' : 'south'], chance, sun); };
+  loadLayer('polar').then((p) => { land = p; paint(...last); }).catch(() => {});
+  return { box, paint, stop() {} };
+}
+
+/** The Earth with its day and its night, and the aurora standing over it at about its real height (100 to 400 km). */
+function auroraGlobe(page, m, views, scale, tip, south) {
+  // straight to one pole or the other
+  const pole = segmented([['', tr('Northern hemisphere')], ['south', tr('Southern hemisphere')]], south ? 'south' : '', (v) => { setQuery({ pole: v }); scene?.turnTo(-60, v ? -62 : 62); }, tr('Which pole'));
+  const { box, state } = frame(page, m, [pole], scale);
+  box.append(views);
+  state.textContent = '';
+  const scene = scene3d(box, { start: [-60, south ? -62 : 62], land: 'rgba(140, 168, 150, .3)', line: 'rgba(190, 210, 235, .3)', label: tr('Aurora'), ...reader(() => scene, (at) => tip(at.lon, at.lat)) });
+  if (!scene) return null;
+  plain(scene, [13, 22, 36]);
+  scene.frame(1.1);
+  /** A picture of the whole ball, `w` × `w / 2`, from a colour [r, g, b, a] for each place. */
+  const sheet = (w, colour) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = w / 2;
+    const x = c.getContext('2d'), img = x.createImageData(w, w / 2);
+    for (let j = 0, k = 0; j < w / 2; j++) for (let i = 0; i < w; i++, k += 4) { const v = colour(((i + 0.5) / w) * 360 - 180, 90 - ((j + 0.5) / w) * 360); if (v) img.data.set(v, k); }
+    x.putImageData(img, 0, 0);
+    return c;
+  };
+  const NIGHT = [13, 22, 36], DAY = [66, 104, 152];
+  return {
+    box,
+    paint(chance, sun) {
+      scene.picture(sheet(720, (lon, lat) => { const f = Math.max(0, Math.min(1, (sunAltitude(sun, lon, lat) + 12) / 20)); return [...NIGHT.map((v, i) => v + (DAY[i] - v) * f), 255]; }));
+      if (chance) scene.shells(sheet(1440, (lon, lat) => (Math.abs(lat) > 35 ? glow(chance(lon, lat)) : null)), 1.016, 1.075);
+    },
+    stop() { scene.destroy(); },
+  };
+}
+
+function aurora(page, route, m) {
+  let chance = null, sun = subsolar(new Date()), gone = false, busy = false;
+  const status = statusBar();
+  const after = h('div'), activity = h('div');
+  // (?v= is how older links say it)
+  const old = { south: '3d', poles: 'above' }[route.query.v];
+  let view = ['3d', 'above'].includes(route.query.view) ? route.query.view : old || '';
+  const viewsOf = (now) => Object.assign(segmented([['', tr('Map')], ['3d', '3D'], ['above', tr('From above')]], now, (v) => go('map', ['aurora'], { view: v }, { replace: true }), tr('Show as')), { className: 'seg map-views' }); // i18n-ignore
   const scale = h('div.mv-legend.ml-scale', h('div.mv-bar-wrap',
     h('div.mv-bar', { style: { background: `linear-gradient(90deg, ${GLOW.map(([v, c]) => `rgb(${c.join(',')}) ${v}%`).join(', ')})` } }),
     h('div.mv-ticks.ml-ticks', [10, 30, 50, 75, 95].map((v) => h('span', { style: { left: `${v}%` } }, `${v}%`)))),
     h('span.mv-unit', tr('chance of aurora overhead')), h('span.ml-keytext', h('i.ml-sw.au-day'), tr('Daylight')));
-  const row = h('div.ml-controls', status.el);
-  page.append(h('p.ml-desc', m.desc), row, box, scale, activity, metaLine(m), after);
-  addCanvasExport(row, page, () => discs.map((d) => [d.canvas, d.el.querySelector('figcaption').textContent]));
-
-  const paint = () => { if (land) for (const d of discs) drawDisc(d.canvas, d.north, land[d.north > 0 ? 'north' : 'south'], chance, sun); };
-  loadLayer('polar').then((p) => { if (gone) return; land = p; paint(); }).catch(() => status.set(tr('The map could not be loaded.'), false));
+  /** What is told of a place pointed at. */
+  const tip = (lon, lat) => {
+    const alt = sunAltitude(sun, lon, lat);
+    return { title: coord(lon, lat), lines: chance ? [tr('Chance of aurora overhead: {a}%', { a: number(chance(lon, lat)) }), alt < -12 ? tr('Dark sky') : alt < 0 ? tr('Twilight') : tr('Daylight')] : [tr('No forecast loaded yet')] };
+  };
+  let views = viewsOf(view);
+  let picture = view === '3d' ? auroraGlobe(page, m, views, scale, tip, route.query.pole === 'south' || route.query.v === 'south') : view ? null : auroraFlat(page, m, views, scale, tip);
+  if (!picture) { clear(page); view = 'above'; views = viewsOf(view); picture = auroraDiscs(page, m, views, scale, tip); } // also where 3D graphics are missing
+  // the forecast of now, or what the magnetic index says of the years since 1932 (m.eras)
+  const eras = segmented(m.eras, 'now', (v) => go('map', ['aurora'], { era: v === 'now' ? '' : v, view: view ? '' : new URLSearchParams(location.search).get('view') || '' }), m.erasLabel || tr('Which view'));
+  const row = page.querySelector(':scope > .ml-controls');
+  if (row) row.prepend(eras); else page.querySelector('.ml-desc').after(h('div.ml-controls', eras));
+  placeViews(views, picture.box);
+  const { box, paint } = picture;
+  status.over(box);
+  page.append(activity, after);
+  paint(null, sun);
 
   function capitals() {
     const list = [];
@@ -280,27 +386,26 @@ function aurora(page, route, m) {
   function refresh() {
     if (busy) return;
     busy = true;
-    status.set(tr('Asking for the latest forecast…'), false);
+    if (!chance) status.ask(tr('Asking for the latest forecast…'));
     Promise.all([loadFeed('aurora'), loadFeed('kp').catch(() => null)]).then(([a, kp]) => {
       if (gone) return;
       chance = grid(a.coordinates);
       const when = new Date(a['Forecast Time']); // i18n-ignore
       sun = subsolar(when);
-      forecast = tr('Forecast for {when}.', { when: utc(when) });
       const steps = kpSteps(kp);
       const last = steps.filter((s) => !s.predicted).pop();
-      status.set(`${forecast}${last ? tr(' Planetary K index {last} of 9 ({last2}).', { last: number(last.k, 1), last2: KP(last.k) }) : ''}`);
-      paint();
+      status.done(`${tr('Forecast for {when}.', { when: utc(when) })}${last ? tr(' Planetary K index {last} of 9 ({last2}).', { last: number(last.k, 1), last2: KP(last.k) }) : ''}`);
+      paint(chance, sun);
       capitals();
       clear(activity);
       const chart = kpChart(steps);
       if (chart) activity.append(chart);
-    }).catch(() => { if (!gone) status.set(`${m.host} did not answer. Check the connection and try again.${forecast ? tr(' Showing the earlier one. {forecast}', { forecast }) : ''}`); })
+    }).catch(() => { if (!gone) status.fail(tr('No answer from the source after several tries. Check the connection.'), refresh); })
       .finally(() => { busy = false; });
   }
   let stopTimer = () => {};
   gate(box, m, () => { refresh(); stopTimer = every(5, refresh); });
-  return () => { gone = true; stopTimer(); hideTip(); };
+  return () => { gone = true; stopTimer(); hideTip(); picture.stop(); };
 }
 
 // ── Photographs from space ────────────────────────────────────────────────
@@ -317,14 +422,16 @@ function photo(page, route, m) {
   let day = valid(route.query.d) ? route.query.d : last;
   let borders = route.query.b === '1';
   let started = false, gone = false, timer = 0, playing = false, focus = null;
-  const status = statusBar(null); // a photo of a past day does not change
+  const status = statusBar(); // a photo of a past day does not change
+  let missed = '';
   const box = h('div.map-wrap.map-layer.map-photo');
   const sourceOf = (d) => DAILY.find(([from]) => d >= from);
   const layer = () => (view === 'day' ? earthTiles(sourceOf(day)[1], day, 9) : earthTiles('BlueMarble_ShadedRelief_Bathymetry', null, 8));
   const at = (d) => days.indexOf(d);
 
   // the time line: a slider over the last year, a play button and a date field for any day
-  const label = h('output.mv-year');
+  // (the date stands in the field: the same words for a reader of the screen and for the saved picture)
+  const label = h('output.mv-year.sr-only');
   const range = h('input.mv-range', { type: 'range', min: '0', max: String(SPAN - 1), step: '1', 'aria-label': tr('Day'),
     oninput: (e) => { pause(); pick(days[Number(e.target.value)], false); }, onchange: () => save() });
   // a date typed by hand reports each digit: the picture is asked once the typing pauses
@@ -334,12 +441,12 @@ function photo(page, route, m) {
     typing = setTimeout(() => { if (!gone && valid(field.value) && field.value !== day) { pause(); pick(field.value); } }, 800);
   } });
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play day by day'), 'aria-pressed': 'false', html: icon('play'), onclick: () => (playing ? pause() : play()) });
-  const line = h('div.mv-years.ph-line', playBtn, h('span.mv-y0', tr('A year ago')), range, h('span.mv-y1', tr('Yesterday')), label, field);
+  const line = h('div.mv-years.ph-line', playBtn, range, field, label);
   const check = h('label.check', h('input', { type: 'checkbox', checked: borders || undefined, onchange: (e) => { borders = e.target.checked; setQuery({ b: borders ? 1 : '' }); box.classList.toggle('with-borders', borders); } }), h('span', tr('Borders')));
   const choose = segmented([['marble', tr('Without clouds')], ['day', tr('One day')]], view, (v) => { view = v; pause(); setQuery({ v: v === 'day' ? 'day' : '' }); line.hidden = v !== 'day'; if (started) show(); }, tr('Which picture'));
   line.hidden = view !== 'day';
   box.classList.toggle('with-borders', borders);
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose, check, status.el), h('div.ml-timeline', line), box, h('div.ml-legend', h('span.ph-unseen', tr('On one day, the dim parts were not photographed: the winter pole in its long night, and gaps between passes.')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
+  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose, check), h('div.ml-timeline', line), box, h('div.ml-legend', h('span.ph-unseen', tr('On one day, the dim parts were not photographed: the winter pole in its long night, and gaps between passes.')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
 
   let tiles = null, beneath = null; // the map reports its view while it is being made
   const map = createMap(box, { globe: true, exportable: true,
@@ -351,6 +458,7 @@ function photo(page, route, m) {
     probe: (x, y, id) => (id ? layerTip({ id, lines: [] }) : null),
     onView: () => { tiles?.refresh(); beneath?.refresh(); },
   });
+  status.over(box);
   tiles = tileLayer(box.querySelector('.map-svg'), box.querySelector('.ph-tiles'));
   beneath = tileLayer(box.querySelector('.map-svg'), box.querySelector('.ph-under'));
   let marble = false;
@@ -364,19 +472,25 @@ function photo(page, route, m) {
     const i = at(day);
     range.value = String(i < 0 ? 0 : i);
     range.classList.toggle('off', i < 0);
-    label.textContent = day === last ? tr('Yesterday') : day;
+    label.textContent = day;
+    range.setAttribute('aria-valuetext', day);
     field.value = day;
   }
-  function pick(d, keep = true) { day = d; mark(); if (keep) save(); if (started) show(); }
+  function pick(d, keep = true) { day = d; missed = ''; mark(); if (keep) save(); if (started) show(); }
   function show() {
     const asked = `${view} ${day}`;
-    status.set(tr('Asking NASA for the picture…'), false);
+    status.ask(tr('Asking NASA for the picture…'));
     const top = view === 'day' ? 9 : 8;
     underlay();
-    return tiles.show(layer(), top).then((ok) => {
-      if (gone || asked !== `${view} ${day}`) return false;
-      if (!ok) { status.set(view === 'day' ? tr('{host} sent no picture for {day}. Try another day, or again later.', { host: m.host, day }) : tr('{host} sent no picture. Try another day, or again later.', { host: m.host })); return false; }
-      status.set(view === 'day' ? tr('Seen on {day} (UTC) by {day2}.', { day, day2: sourceOf(day)[2] }) : tr('A year without clouds, put together by NASA.'));
+    const mine = () => !gone && asked === `${view} ${day}`;
+    const older = view === 'day' && at(day) >= SPAN - 2 ? days[at(day) - 1] : null; // the newest pictures may not be out yet
+    return persist(() => tiles.show(layer(), top), mine, playing ? 1 : older ? 2 : 5).then((ok) => {
+      if (!mine()) return false;
+      if (!ok && older && !playing) { missed ||= day; day = older; mark(); return show(); }
+      if (!ok) { status.fail(view === 'day' ? tr('{host} sent no picture for {day}. Try another day, or again later.', { host: m.host, day }) : tr('{host} sent no picture. Try again later.', { host: m.host }), show); return false; }
+      status.done(view === 'day' ? `${missed ? `${tr('There is no picture of {day} yet, so this is the last one there is.', { day: missed })} ` : ''}${tr('Seen on {day} (UTC) by {day2}.', { day, day2: sourceOf(day)[2] })}` : tr('A year without clouds, put together by NASA.'));
+      // the days on each side are asked ahead
+      if (view === 'day' && !playing && at(day) >= 0) for (const d of [days[at(day) - 1], days[at(day) + 1]]) if (d) tiles.preload(earthTiles(sourceOf(d)[1], d, 9), 9);
       return true;
     });
   }
@@ -422,12 +536,12 @@ function fires(page, route, m) {
   const md = mapData(), W = md.width, H = md.height;
   const days = Array.from({ length: 8 }, (_, i) => dayString(i));
   let day = days.includes(route.query.d) ? route.query.d : days[1];
-  let started = false, gone = false, timer = 0, wanted = 0, view = '';
-  const status = statusBar(() => whole());
+  let started = false, gone = false, timer = 0, wanted = 0, view = '', missed = ''; // missed: the day asked for that has no picture yet
+  const status = statusBar();
   const box = h('div.map-wrap.map-layer.map-fire');
-  const select = h('select.select', { 'aria-label': tr('Day (UTC)'), onchange: () => { day = select.value; setQuery({ d: day === days[1] ? '' : day }); if (started) whole(); } },
+  const select = h('select.select.ml-day', { 'aria-label': tr('Day (UTC)'), onchange: () => { day = select.value; missed = ''; setQuery({ d: day === days[1] ? '' : day }); if (started) whole(); } },
     days.map((d, i) => h('option', { value: d, selected: d === day }, i === 0 ? tr('{a} (today, still arriving)', { a: d }) : i === 1 ? tr('{a} (yesterday)', { a: d }) : d)));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select, status.el), box, h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.fi-dot'), tr('Heat detected')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
+  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select), box, h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.fi-dot'), tr('Heat detected')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
 
   let focus = null;
   const map = createMap(box, { globe: true, exportable: true,
@@ -437,6 +551,7 @@ function fires(page, route, m) {
     probe: (x, y, id) => (id ? layerTip({ id, lines: [] }) : null),
     onView: () => { clearTimeout(timer); timer = setTimeout(near, 600); },
   });
+  status.over(box);
   const svg = box.querySelector('.map-svg'), world = box.querySelector('.fi-world'), close = box.querySelector('.fi-near');
 
   /** The box in Web Mercator metres of a rectangle in map units. */
@@ -446,11 +561,12 @@ function fires(page, route, m) {
     return [x * unit - EARTH / 2, top - (y + hh) * unit, (x + w) * unit - EARTH / 2, top - y * unit];
   };
   /** Loads a picture and shows it only if nothing newer was asked for meanwhile. */
-  function picture(rect, width, done, fail) {
+  function picture(rect, width, done, fail, still, tries = 5) {
     const url = firePicture(day, metres(rect), width, Math.round((width * rect[3]) / rect[2]));
     const img = new Image();
     img.onload = () => { if (!gone) done(url); };
-    img.onerror = () => { if (!gone) fail?.(); };
+    // up to five times, then it is said
+    img.onerror = () => { if (gone) return; if (tries > 1) setTimeout(() => { if (!gone && still()) picture(rect, width, done, fail, still, tries - 1); }, tries === 2 ? 700 : 500 * 2 ** (6 - tries)); else fail?.(); };
     img.src = url;
   }
   function whole() {
@@ -459,13 +575,21 @@ function fires(page, route, m) {
     close.style.display = 'none';
     svg.classList.remove('sharp-ready');
     world.removeAttribute('href');
-    status.set(tr('Asking for the fires of {day}…', { day }), false);
+    status.ask(tr('Asking for the fires of {day}…', { day }));
+    // NASA puts out a day's picture some hours into it: the last days are asked twice, and then the day before is shown
+    const older = days[days.indexOf(day) + 1], fresh = days.indexOf(day) < 3 && older;
     picture([0, 0, W, H], 2000, (url) => {
       if (asked !== wanted) return;
       world.setAttribute('href', url);
-      status.set(tr('Heat detected on {day} (UTC).', { day }));
+      status.done(`${missed ? `${tr('There is no picture of {day} yet, so this is the last one there is.', { day: missed })} ` : ''}${tr('Heat detected on {day} (UTC).', { day })}`);
       near();
-    }, () => { if (asked === wanted) status.set(tr('{host} sent no picture for {day}. Try another day, or again later.', { host: m.host, day })); });
+      // the days on each side are asked ahead
+      for (const d of [days[days.indexOf(day) - 1], days[days.indexOf(day) + 1]]) if (d) new Image().src = firePicture(d, metres([0, 0, W, H]), 2000, Math.round((2000 * H) / W));
+    }, () => {
+      if (asked !== wanted) return;
+      if (fresh) { missed ||= day; day = select.value = older; whole(); return; }
+      status.fail(tr('{host} sent no picture for {day}. Try another day, or again later.', { host: m.host, day }), whole);
+    }, () => asked === wanted, fresh ? 2 : 5);
   }
   /** When zoomed in, asks for a picture of just the part on screen. */
   function near() {
@@ -515,14 +639,14 @@ function liveTiles(page, route, m) {
   const T = m.tiles;
   const days = T.days ? Array.from({ length: T.days }, (_, i) => dayString(i + 1)) : null;
   let day = days?.includes(route.query.d) ? route.query.d : days?.[0] ?? null;
-  let started = false, gone = false, focus = null, refresh = () => {};
-  const status = statusBar(days ? null : () => show());
+  let started = false, gone = false, focus = null, turn = 0, refresh = () => {}, missed = '';
+  const status = statusBar();
   const box = h('div.map-wrap.map-layer.map-tiles');
-  const select = days ? h('select.select', { 'aria-label': tr('Day (UTC)'), onchange: () => { day = select.value; setQuery({ d: day === days[0] ? '' : day }); if (started) show(); } },
+  const select = days ? h('select.select.ml-day', { 'aria-label': tr('Day (UTC)'), onchange: () => { day = select.value; missed = ''; setQuery({ d: day }); if (started) show(); } },
     days.map((d, i) => h('option', { value: d, selected: d === day }, i === 0 ? tr('{a} (yesterday)', { a: d }) : d))) : null;
   // the legend: the classes the layer keeps (T.key), or its scales of colour (T.scales)
   const legend = h('div.ml-legend', T.scales ? rateScales(T) : null, T.key?.map(([c, label]) => h('span.ml-keytext', h('i.ml-sw', { style: `background:${c}` }), label)), h('span.ml-hint', tr('Zoom in for a sharper picture')));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select, status.el), box, legend, metaLine(m));
+  page.append(...[h('p.ml-desc', m.desc), select && h('div.ml-controls', select), box, legend, metaLine(m)].filter(Boolean));
   let tiles = null, drawnDay;
   const map = createMap(box, { globe: true, exportable: true,
     onSelect: (id) => focus.select(id),
@@ -541,6 +665,7 @@ function liveTiles(page, route, m) {
     probe: (x, y, id) => (id ? layerTip({ id, lines: [] }) : null),
     onView: () => { tiles?.refresh(); grow(); },
   });
+  status.over(box);
   tiles = tileLayer(box.querySelector('.map-svg'), box.querySelector('.lt-tiles'));
   function grow() {
     const svg = box.querySelector('.map-svg'), m = box.querySelector('#lt-warm feMorphology');
@@ -549,17 +674,21 @@ function liveTiles(page, route, m) {
   }
   grow();
   function show() {
-    const asked = day;
-    status.set(T.only === 'clouds' ? tr('Asking EUMETSAT for the picture…') : tr('Asking NASA for the picture…'), false);
+    status.ask(T.only === 'clouds' ? tr('Asking EUMETSAT for the picture…') : tr('Asking NASA for the picture…'));
     // these pictures are see-through: another day's leaves before the new one arrives
     if (drawnDay !== undefined && drawnDay !== day) tiles.clear();
     drawnDay = day;
     const urls = T.only === 'clouds' ? cloudTiles(Math.floor(Date.now() / 3600000)) : earthTiles(T.layer, day, T.top, 'png');
-    return tiles.show(urls, T.top).then((ok) => {
-      if (gone || asked !== day) return;
+    const n = ++turn, mine = () => !gone && n === turn;
+    // the newest days may not be out yet: they are asked twice, and then the day before is shown
+    const older = days?.[days.indexOf(day) + 1], fresh = days?.indexOf(day) < 3 && older;
+    return persist(() => tiles.show(urls, T.top), mine, fresh ? 2 : 5).then((ok) => {
+      if (!mine()) return;
+      if (!ok && fresh) { missed ||= day; day = select.value = older; show(); return; }
       // the days on each side are asked ahead (only those: the pictures come from NASA's servers)
       if (days) for (const k of [days.indexOf(day) - 1, days.indexOf(day) + 1]) if (days[k]) tiles.preload(earthTiles(T.layer, days[k], T.top, 'png'), T.top);
-      status.set(ok ? (day ? tr('Seen on {day} (UTC).', { day }) : T.now) : tr('{host} sent no picture. Try again later.', { host: m.host }));
+      if (ok) status.done(day ? `${missed ? `${tr('There is no picture of {day} yet, so this is the last one there is.', { day: missed })} ` : ''}${tr('Seen on {day} (UTC).', { day })}` : T.now);
+      else status.fail(tr('{host} sent no picture. Try again later.', { host: m.host }), show);
     });
   }
   focus = countryFocus(box, map, () => ({ note: tr('A picture from satellites: there are no figures for each country.') }), route.query.country);
@@ -576,16 +705,30 @@ function liveTiles(page, route, m) {
 // the kingdom of a name → its icon in the search list
 const KINDS = { Animalia: ['paw', tr('Animal')], Plantae: ['leaf', tr('Plant')], Fungi: ['mushroom', tr('Fungus')] };
 
+/** The most recorded species with their names in the language of the page and in English: [{ key, name, label, rank, kingdom, records, find }]. */
+async function loadSpecies() {
+  const { rows, kingdoms, languages } = await loadLayer('species');
+  const [own, en] = await Promise.all([languages.includes(LOCALE) && LOCALE !== 'en' ? loadLayer(`species-${LOCALE}`) : [], loadLayer('species-en')]);
+  return rows.map(([key, name, kingdom, records], i) => {
+    const names = [own[i], en[i]].filter(Boolean).flatMap((v) => v.split('|'));
+    return { key, name, label: names[0] || name, rank: 'species', kingdom: kingdoms[kingdom], records, names, find: [...names, name].map(normalize) };
+  });
+}
+
 function species(page, route, m) {
   let key = Number(route.query.s) || 0, name = '', records = null;
   let started = false, gone = false, focus = null, asked = 0;
-  const status = statusBar(null);
+  const status = statusBar();
   const box = h('div.map-wrap.map-layer.map-tiles');
   const list = h('div.sp-found');
   const input = h('input.input.sp-search', { type: 'search', placeholder: tr('A plant or animal, e.g. jaguar or Quercus'), 'aria-label': tr('Search for a species'), autocomplete: 'off' });
-  let wait = 0;
-  input.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(search, 300); });
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', h('div.sp-box', input, list), status.el), box,
+  // the scientific name of the species chosen, beside its common name in the box (an unseen copy of that keeps its place)
+  const latin = h('span.sp-latin', { id: 'sp-latin' });
+  input.setAttribute('aria-describedby', 'sp-latin');
+  const put = (label, sci) => { input.value = label; input.title = sci && sci !== label ? `${label} (${sci})` : ''; input.dataset.chosen = input.title || label; clear(latin); if (input.title) latin.append(h('span.sp-gap', { 'aria-hidden': 'true' }, label), h('i', { lang: 'la', dir: 'ltr' }, sci)); };
+  let asking = 0;
+  input.addEventListener('input', () => { clear(latin); input.title = ''; delete input.dataset.chosen; search(); });
+  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', h('div.sp-box', input, latin, list)), box,
     h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.sp-few')), tr('Few records'), h('span.ml-keytext', h('i.ml-sw.sp-many')), tr('Many records'), h('span.ml-hint', tr('Each hexagon counts the records made there'))), metaLine(m));
   let tiles = null;
   const map = createMap(box, { globe: true, exportable: true,
@@ -596,43 +739,77 @@ function species(page, route, m) {
     probe: (x, y, id) => (id ? layerTip({ id, lines: [] }) : null),
     onView: () => tiles?.refresh(),
   });
+  status.over(box);
   tiles = tileLayer(box.querySelector('.map-svg'), box.querySelector('.lt-tiles'));
+  const met = new Map(); // every species the searches of this visit found on GBIF: key → species
+  let common = []; // the most recorded species, kept on this site: they answer the search at once
+  loadSpecies().then((all) => { if (gone) return; common = all; if (document.activeElement === input && input.value.trim().length > 1) search(); }).catch(() => {});
+  /** Those at hand whose names have the text: the exact name first, then names and words that start with it, the most recorded of each before. */
+  const known = (q) => {
+    const t = normalize(q), hits = [];
+    const fit = (n) => (n === t ? 0 : n.startsWith(t) ? 1 : n.includes(` ${t}`) ? 2 : t.length > 2 && n.includes(t) ? 3 : 9);
+    for (const f of common) {
+      // by its first name before its other ones; the name that has the text is the one shown
+      let best = 9, at = 0;
+      f.find.forEach((n, i) => { const w = fit(n) + (i ? 0.5 : 0); if (w < best) { best = w; at = i; } });
+      if (best < 9) hits.push([best, at && at < f.names.length ? { ...f, label: f.names[at] } : f]);
+    }
+    for (const f of met.values()) if (!hits.some(([, o]) => o.key === f.key)) { const w = Math.min(fit(normalize(f.label)), fit(normalize(f.name))); if (w < 9) hits.push([w + 0.5, f]); }
+    return hits.sort((x, y) => x[0] - y[0]).slice(0, 8).map(([, f]) => f);
+  };
+  function offer(found, more = false) {
+    if (!more) clear(list);
+    for (const f of found) {
+      const [ic, kind] = KINDS[f.kingdom] || ['microbe', tr('Other living thing')];
+      const count = h('span.sp-n');
+      const hit = h('button.sp-hit', { type: 'button', onclick: () => { asked++; key = f.key; name = f.name; records = f.records; put(f.label, f.name); clear(list); setQuery({ s: key }); if (started) show(); } },
+        h(`span.sp-kind.sp-${ic}`, { html: icon(ic), title: kind, role: 'img', 'aria-label': kind }),
+        h('span.sp-text', h('b', f.label), f.label !== f.name ? h('span.muted', ` ${f.name}`) : null, h('span.muted', ` · ${RANK_NAMES[f.rank] || f.rank}`)),
+        count);
+      list.append(hit);
+      // the count comes after the name, and a name with nothing to map leaves the list
+      const say = (n) => { f.records = n; if (n === 0) { hit.remove(); if (!list.children.length) list.append(h('p.muted', tr('Nothing with openly licensed records found.'))); } else if (n != null) count.textContent = trn(n, '{n} record', '{n} records'); };
+      if (f.records != null) say(f.records); else countRecords(f).then(say);
+    }
+  }
   function search() {
-    const q = input.value.trim();
+    const q = input.value.trim(), n = ++asked;
+    clearTimeout(asking);
     clear(list);
     if (q.length < 2) return;
-    if (!started) { list.append(h('p.muted', tr('Press “Load live data” on the map first: the search asks GBIF.'))); return; }
-    const n = ++asked;
-    findSpecies(q).then((found) => {
+    const at = known(q);
+    if (at.length) offer(at);
+    if (at.length >= 8) return;
+    if (!started) { if (!at.length) list.append(h('p.muted', tr('Press “Just once” or “Always” on the map first: the search asks GBIF.'))); return; }
+    // the rest of GBIF's names, after a pause in the typing
+    if (!at.length) list.append(h('p.muted', tr('Searching…')));
+    asking = setTimeout(() => findSpecies(q).then((found) => {
       if (gone || n !== asked) return;
-      clear(list);
-      if (!found.length) { list.append(h('p.muted', tr('Nothing with openly licensed records found.'))); return; }
-      for (const f of found.slice(0, 8)) {
-        const [ic, kind] = KINDS[f.kingdom] || ['microbe', tr('Other living thing')];
-        list.append(h('button.sp-hit', { type: 'button', onclick: () => { key = f.key; name = f.name; records = f.records; input.value = f.label; clear(list); setQuery({ s: key }); show(); } },
-          h(`span.sp-kind.sp-${ic}`, { html: icon(ic), title: kind, role: 'img', 'aria-label': kind }),
-          h('span.sp-text', h('b', f.label), f.label !== f.name ? h('span.muted', ` ${f.name}`) : null, h('span.muted', ` · ${RANK_NAMES[f.rank] || f.rank}`)),
-          f.records != null ? h('span.sp-n', trn(f.records, '{n} record', '{n} records')) : null));
-      }
-    }).catch(() => { if (!gone && n === asked) list.append(h('p.muted', tr('The search did not answer. Try again.'))); });
+      for (const f of found) if (!met.has(f.key)) met.set(f.key, f);
+      const more = found.filter((f) => !at.some((o) => o.key === f.key)).slice(0, 8 - at.length);
+      if (!at.length) clear(list);
+      if (more.length) offer(more, true); else if (!at.length) list.append(h('p.muted', tr('Nothing with openly licensed records found.')));
+    }).catch(() => { if (!gone && n === asked && !at.length) { clear(list); list.append(h('p.muted', tr('The search did not answer. Try again.'))); } }), 250);
   }
   function show() {
-    if (!key) { status.set(''); return; }
-    if (records === 0) { tiles.clear(); status.set(tr('GBIF has no records of {name} with a place.', { name: name || tr('this species') })); return; }
-    status.set(tr('Asking GBIF for the records…'), false);
+    if (!key) { status.done(); return; }
+    if (records === 0) { tiles.clear(); status.fail(tr('GBIF has no records of {name} with a place.', { name: name || tr('this species') })); return; }
+    status.ask(tr('Asking GBIF for the records…'));
     tiles.clear(); // the species shown before leaves first
     const asked2 = key;
-    tiles.show(speciesTiles(key), 7).then((ok) => {
+    // GBIF draws some squares slowly: the notice leaves with the first one, and the others join as they come
+    tiles.show(speciesTiles(key), 7, () => { if (!gone && asked2 === key) status.done(); }).then((ok) => {
       if (gone || asked2 !== key) return;
       // GBIF answers an empty tile with no picture, so "nothing" means no open records or no answer.
       // A map that shows says nothing: only trouble is told.
-      status.set(ok ? '' : tr('GBIF has no records of {name} to map, or did not answer.', { name: name || tr('this species') }));
+      if (ok) status.done();
+      else status.fail(tr('GBIF has no records of {name} to map, or did not answer.', { name: name || tr('this species') }), show);
     });
   }
   focus = countryFocus(box, map, () => ({ note: tr('Records of a species: there are no figures for each country here.') }), route.query.country);
   gate(box, m, () => {
     started = true;
-    if (key) findSpecies(String(key), true).then((f) => { if (gone) return; name = f[0]?.name || ''; records = f[0]?.records ?? null; input.value = f[0]?.label || ''; if (records === 0) show(); }).catch(() => {});
+    if (key) findSpecies(String(key), true).then((f) => { if (gone) return; name = f[0]?.name || ''; records = f[0]?.records ?? null; put(f[0]?.label || '', name); if (records === 0) show(); }).catch(() => {});
     else if (input.value.trim().length > 1) search(); // typed before agreeing
     show();
   });

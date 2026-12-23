@@ -1,9 +1,10 @@
-// Practical rules per country: speed limits, minimum paid leave, drinking and driving ages
-// (Wikipedia tables, CC BY-SA 4.0), road-traffic convention membership (UN Treaty
+// Practical rules per country: minimum paid leave (World Bank, Employing Workers), paid
+// public holidays (Wikipedia tables, CC BY-SA 4.0), road-traffic convention membership (UN Treaty
 // Collection) and main international airports (OurAirports, public domain).
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAW, readJSON, parseCSVObjects, log, stripTags, stripComments, stripRefs } from '../lib/util.mjs';
+import { readXLSX } from '../lib/xlsx.mjs';
 
 const ALIASES = {
   'ivory coast': 'CI', "côte d'ivoire": 'CI', 'east timor': 'TL', 'timor-leste': 'TL', 'the gambia': 'GM', 'gambia': 'GM', 'the bahamas': 'BS', 'bahamas': 'BS',
@@ -83,30 +84,44 @@ function parseTreaty(file, idx) {
   return set;
 }
 
-export function buildLaws(entities, cities = {}) {
+// Raised since that edition. Mexico, from 1 January 2023: https://www.dof.gob.mx/nota_detalle.php?codigo=5675889&fecha=27/12/2022
+const LEAVE_SINCE = { MX: [12, 22] };
+
+/** Paid leave the law gives at the least, in working days: { ISO2: [after 1 year in the job, after 10 years] }.
+ *  The rules are those of 1 May 2019, the last edition; the economies it measures in two cities count once. */
+export function paidLeave(iso3to2) {
+  const OLD = { ZAR: 'CD', KSV: 'XK', ROM: 'RO', TMP: 'TL', WBG: 'PS' };
+  const rows = readXLSX(path.join(RAW, 'employing-workers', 'panel.xlsx'))['EW04-EW20']();
+  const at = rows.findIndex((r) => r.includes('Economy Code'));
+  const col = (start) => rows[at].findIndex((h) => String(h || '').startsWith(start));
+  const [code, year, one, ten] = ['Economy Code', 'EW Year', 'Paid annual leave for a worker with 1 year', 'Paid annual leave for a worker with 10 years'].map(col);
+  const out = {};
+  for (const r of rows.slice(at + 1)) {
+    const id = OLD[r[code]] || iso3to2[r[code]];
+    const a = Number(r[one]), b = Number(r[ten]);
+    if (!id || Number(r[year]) !== 2020 || r[one] == null || r[one] === '' || !Number.isFinite(a)) continue;
+    // a figure above 60 days (Somalia, 150 after ten years) is a slip of the table
+    out[id] = [Math.round(a), b >= a && b <= 60 ? Math.round(b) : Math.round(a)];
+  }
+  if (Object.keys(out).length < 180) throw new Error(`paid leave: only ${Object.keys(out).length} countries`);
+  return { ...out, ...LEAVE_SINCE };
+}
+
+export function buildLaws(entities, cities = {}, iso3to2 = {}) {
   const idx = nameIndex(entities);
   const ids = new Set(entities.map((e) => e.id));
   const laws = {};
   const L = (id) => (laws[id] ||= {});
   const meta = {};
 
+  // the paid public holidays of the Wikipedia table stand in where the calendar of a country is missing
+  const holidays = {};
   const lv = readWiki('List_of_minimum_annual_leave_by_country.json');
   if (lv) {
-    meta.leave = { title: lv.title, rev: lv.rev };
-    for (const r of flagRows(lv.text, idx)) {
-      const days = nums(r.cells[0] || '')[0], hol = nums(r.cells[1] || '')[0];
-      if (days != null && days <= 60) L(r.id).leave = { days, holidays: hol != null && hol <= 40 ? hol : null };
-    }
+    meta.holidays = { title: lv.title, rev: lv.rev };
+    for (const r of flagRows(lv.text, idx)) { const n = nums(r.cells[1] || '')[0]; if (n > 0 && n <= 40) holidays[r.id] = n; }
   }
-  const dv = readWiki('List_of_minimum_driving_ages.json');
-  if (dv) {
-    meta.drive = { title: dv.title, rev: dv.rev };
-    for (const r of flagRows(dv.text, idx)) {
-      if (L(r.id).driveAge) continue;
-      const n = nums(r.cells[0] || '').find((x) => x >= 14 && x <= 21);
-      if (n) L(r.id).driveAge = n;
-    }
-  }
+  for (const [id, [days, later]] of Object.entries(paidLeave(iso3to2))) L(id).leave = { days, later: later > days ? later : undefined, holidays: holidays[id] ?? null };
   const c1949 = parseTreaty('road-traffic-1949.html', idx), c1968 = parseTreaty('road-traffic-1968.html', idx);
   for (const id of ids) {
     const conv = [c1949.has(id) && 1949, c1968.has(id) && 1968].filter(Boolean);
@@ -138,6 +153,6 @@ export function buildLaws(entities, cities = {}) {
     }
   }
   const count = (k) => Object.values(laws).filter((x) => x[k]).length;
-  log(`laws: leave ${count('leave')}, driving age ${count('driveAge')}, road conventions ${count('roadConventions')}; airports ${Object.keys(airports).length}`);
+  log(`laws: leave ${count('leave')}, road conventions ${count('roadConventions')}; airports ${Object.keys(airports).length}`);
   return { laws, airports, meta };
 }

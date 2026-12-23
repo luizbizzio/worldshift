@@ -103,10 +103,11 @@ export const PAGES = {
         tr('To fill in “From” on the home page, the site asks its own host which country the visit comes from. Cloudflare answers from your IP address. Only the two-letter country code is read. It is not stored and not sent anywhere else. The site never asks for the location of your device.'),
       ]],
       ['live', tr('Live maps'), [
-        tr('A few maps show live data. They contact another server only after you press “Load live data”. Your browser then asks that server directly, so it sees your IP address and what any web request carries. These are the servers:'),
+        tr('A few maps show live data. They contact another server only after you press “Just once” or “Always”. Your browser then asks that server directly, so it sees your IP address and what any web request carries. These are the servers:'),
         LIVE,
         tr('The addresses ending in .gov belong to agencies of the United States government. The others are independent services: celestrak.org publishes satellite orbits, GBIF is an international network of research institutions and Open-Meteo is a weather data service. Each follows its own policy. No other page contacts them.'),
-        tr('If you tick “Remember my choice” next to the button, this browser keeps that choice and loads live maps without asking again. Nothing is sent to us: the choice is a setting in your browser, and you can undo it here.'),
+        tr('If you press “Always”, this browser keeps that choice and loads live maps without asking again. Nothing is sent to us: the choice is a setting in your browser.'),
+        tr('You can change it at any time in the settings (the gear at the top).'),
       ]],
       ['radio', tr('Listening to the radio'), [
         tr('The radio map plays a station only when you click it. Your browser then connects directly to that station’s own server, which sees your IP address and what any web request carries, and decides what it does with them. WorldShift does not receive, relay or store the sound, and does not count what you listen to. The stations come from the public Radio Browser database, which is read when the site is built, never when you visit.'),
@@ -117,7 +118,7 @@ export const PAGES = {
           tr('the last countries you opened;'),
           tr('quiz results and times;'),
           tr('the lists of satellite orbits you loaded, for two hours;'),
-          tr('whether live maps may load without asking, only if you tick “Remember my choice”;'),
+          tr('whether live maps may load without asking, only if you press “Always”;'),
           tr('choices such as the language, the country you are moving from, the ticks on a moving list, whether the list of maps is open and which map details (borders of states, roads, city names…) you switched on.'),
         ],
         tr('The site also keeps copies of its own files so that it works offline. You can delete everything at any time by clearing the data of worldshift.org in your browser settings.'),

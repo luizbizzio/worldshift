@@ -5,3 +5,6 @@ h5py==3.16.0
 pyogrio==0.13.0
 scipy==1.17.1
 tifffile==2026.3.3
+openpyxl==3.1.5
+exchange_calendars==4.13.4
+tzdata==2026.6

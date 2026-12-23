@@ -1,44 +1,22 @@
-// Armed forces and internet speed: nuclear warheads and aircraft carriers (Wikipedia)
-// and the median speed of M-Lab's tests in each country.
+// Armed forces and internet speed: nuclear warheads (Federation of American Scientists), aircraft carriers
+// (read by hand in the pages of each navy) and the median speed of M-Lab's tests in each country.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, log } from '../lib/util.mjs';
-import { parseHistory, parseCurrent } from './nukes.mjs';
-import { nameKey } from './extras.mjs';
+import { ROOT, RAW, readJSON, parseCSVObjects, log } from '../lib/util.mjs';
 
 const exists = (f) => fs.existsSync(path.join(RAW, f));
 
-/** Warheads by country and year (the newest figures win); countries with none are not stored. */
-function nuclear(store) {
-  if (!exists('nukes/history.json') || !exists('nukes/list.json')) return;
-  const text = (f) => readJSON(path.join(RAW, 'nukes', f)).parse.wikitext;
-  const now = parseCurrent(text('list.json'));
-  if (now.length < 9) throw new Error(`warheads: only ${now.length} states read`);
-  for (const r of [...parseHistory(text('history.json')), ...now]) store.set('nuclear_warheads', r.id, r.year, r.value);
+/** Warheads in the stockpile of each state, every year since 1945; years with none are not stored. */
+function nuclear(store, iso3to2) {
+  const rows = parseCSVObjects(fs.readFileSync(path.join(RAW, 'owid', 'nuclear-warhead-stockpiles.csv'), 'utf8')).filter((r) => iso3to2[r.code] && Number(r.number_of_warheads) > 0);
+  if (new Set(rows.map((r) => r.code)).size < 9) throw new Error('warheads: fewer than nine states read');
+  for (const r of rows) store.set('nuclear_warheads', iso3to2[r.code], r.year, r.number_of_warheads);
 }
 
-/** Carriers in service: the "Commissioned" column of the summary table, by the flag of each row. */
-function carriers(store, entities, year) {
-  const f = 'wikitables/List_of_aircraft_carriers_in_service.json';
-  if (!exists(f)) return;
-  const text = readJSON(path.join(RAW, f)).parse.wikitext;
-  const summary = text.slice(text.indexOf('== Summary =='), text.indexOf('== Commissioned carriers =='));
-  const nameToId = {};
-  for (const e of entities) for (const n of [e.name, ...(e.aliases || [])]) nameToId[nameKey(n)] = e.id;
-  Object.assign(nameToId, { [nameKey('South Korea')]: 'KR', [nameKey('Turkey')]: 'TR', [nameKey('Russia')]: 'RU', [nameKey('United States')]: 'US', [nameKey('United Kingdom')]: 'GB' });
-  let n = 0;
-  for (const row of summary.split(/\n\|-/)) {
-    const flag = /\{\{Flag\|([^}|]+)/i.exec(row);
-    if (!flag) continue;
-    const id = nameToId[nameKey(flag[1])];
-    if (!id) throw new Error(`carriers: unknown country ${flag[1]}`);
-    // cells: country, navy, commissioned, …
-    const cells = row.split(/\n\|(?![-}])/).map((c) => c.replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/\{\{hsp\}\}/g, '').trim());
-    const v = Number(cells[3]);
-    if (!Number.isInteger(v)) throw new Error(`carriers: no count for ${flag[1]}`);
-    if (v > 0) { store.set('carriers', id, year, v); n++; }
-  }
-  if (n < 10) throw new Error(`carriers: only ${n} countries read`);
+/** Aircraft carriers in commission (data/curated/carriers.json), counted from the names of the ships. */
+function carriers(store) {
+  const { checked, countries } = readJSON(path.join(ROOT, 'data', 'curated', 'carriers.json'));
+  for (const c of countries) store.set('carriers', c.id, Number(checked.slice(0, 4)), c.ships.length);
 }
 
 /** Median of the days' median download speeds, over a year of tests; at least 3,000 tests. */
@@ -57,9 +35,9 @@ function speeds(store, year) {
   log(`internet speed: ${n} countries`);
 }
 
-export function loadMilitary(store, entities, iso3to2, retrieved) {
-  nuclear(store);
-  carriers(store, entities, retrieved);
+export function loadMilitary(store, iso3to2) {
+  nuclear(store, iso3to2);
+  carriers(store);
   speeds(store, 2024);
 }
 

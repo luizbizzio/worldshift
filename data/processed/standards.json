@@ -282,17 +282,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   44.1,
-   21.9,
-   20.9,
-   4.3,
-   4.3,
-   2.1,
-   2,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -1088,17 +1077,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   34.1,
-   31.2,
-   14.5,
-   5.2,
-   6,
-   5.5,
-   2.6,
-   0.9
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -1357,17 +1335,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29,
-   46.3,
-   12,
-   5.6,
-   2,
-   3.7,
-   1,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -1909,17 +1876,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   50.34,
-   31.09,
-   8.2,
-   2.16,
-   4.29,
-   2.98,
-   0.74,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -2440,17 +2396,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   30,
-   37,
-   12,
-   5,
-   6,
-   7,
-   2,
-   0.45
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -2695,6 +2640,12 @@
    "religions": "Roman Catholic 55.2%, Muslim 8.3%, Orthodox 4.9%, Evangelical Christian 3.8%, Jewish 0.1%, other 5.4%, none 22.4% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "1.975 million VIENNA (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Gesundheit.gv.at",
+   "url": "https://www.gesundheit.gv.at/labor/laborwerte/blutgruppenserologie-transfusion/blutgruppenuntersuchung.html",
+   "year": 2026
   }
  },
  "AU": {
@@ -2715,17 +2666,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38,
-   32,
-   12,
-   4,
-   7,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -2874,14 +2814,13 @@
    "subdivisions": 8
   },
   "timezones": {
-   "count": 6,
+   "count": 5,
    "offsets": [
     480,
     525,
     570,
     600,
-    630,
-    660
+    630
    ],
    "dst": true,
    "zones": 12
@@ -2942,6 +2881,12 @@
    "religions": "Roman Catholic 20%, Protestant 18.1% (Anglican 9.8%, Uniting Church 2.6%, Presbyterian and Reformed 1.6%, Baptist 1.4%, Pentecostal 1%, other Protestant 1.7%), other Christian 3.5%, Muslim 3.2%, Hindu 2.7%, Buddhist 2.4%, Orthodox 2.3% (Eastern Orthodox 2.1%…",
    "religionsYear": 2021,
    "urbanAreas": "5.235 million Melbourne, 5.121 million Sydney, 2.505 million Brisbane, 2.118 million Perth, 1.367 million Adelaide, 472,000 CANBERRA (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35172375/",
+   "year": 2022
   }
  },
  "AW": {
@@ -3188,17 +3133,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29.8,
-   30,
-   21.1,
-   9,
-   3.3,
-   3.4,
-   2.4,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -3511,17 +3445,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   31,
-   36,
-   12,
-   6,
-   5,
-   7,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -3995,17 +3918,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "B+",
-  "bloodShares": [
-   29.21,
-   26.3,
-   33.12,
-   9.59,
-   0.53,
-   0.48,
-   0.6,
-   0.17
-  ],
   "holidays": [
    [
     "2026-02-04",
@@ -4261,17 +4173,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38,
-   34,
-   8.5,
-   4,
-   7,
-   6,
-   1.5,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -4503,6 +4404,12 @@
    "religions": "Roman Catholic 57.1%, Protestant 2.3%, other Christian, 2.8%, Muslim 6.8%, other 1.7%, atheist 9.1%, nonbeliever/agnostic 20.2% (2018 est.)",
    "religionsYear": 2018,
    "urbanAreas": "2.122 million BRUSSELS (capital), 1.057 million Antwerp (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Rode Kruis-Vlaanderen",
+   "url": "https://bloedinzameling.rodekruis.be/NL/PDF/brochure_nuttigeinfo.pdf",
+   "year": 2026
   }
  },
  "BF": {
@@ -4523,17 +4430,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   39.94,
-   20.79,
-   26.34,
-   5.17,
-   3.36,
-   1.75,
-   2.22,
-   0.43
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -4820,6 +4716,12 @@
    "religions": "Muslim 63.8%, Roman Catholic 20.1%, Animiste 9%, Protestant 6.2%, other 0.2%, none 0.7% (2019 est.)",
    "religionsYear": 2019,
    "urbanAreas": "3.204 million OUAGADOUGOU (capital), 1.129 million Bobo-Dioulasso (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30447055/",
+   "year": 2018
   }
  },
  "BG": {
@@ -4840,17 +4742,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   28,
-   37.4,
-   12.8,
-   6.8,
-   5,
-   6.6,
-   2.2,
-   1.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -6592,17 +6483,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   36,
-   34,
-   8,
-   2.5,
-   9,
-   8,
-   2,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -6842,6 +6722,12 @@
    "religions": "Roman Catholic 56.8%, Evangelical 26.9%, none 9.3%, other 4%, Spirtism (Espírita) 1.8%, unspecified 1.4%, Umbanda and Candomblé 1.1%, Indigenous religions .06%, undeclared 0.2% (2022)",
    "religionsYear": 2022,
    "urbanAreas": "22.620 million São Paulo, 13.728 million Rio de Janeiro, 6.248 million Belo Horizonte, 4.873 million BRASÍLIA (capital), 4.264 million Recife, 4.212 million Porto Alegre (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "HEMOAM",
+   "url": "https://web.archive.org/web/20130309160736/http://www.hemoam.org.br/?secao=sangue_tipos",
+   "year": 2013
   }
  },
  "BS": {
@@ -7094,17 +6980,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38.15,
-   29.45,
-   23.86,
-   8.41,
-   0.06,
-   0.04,
-   0.04,
-   0.01
-  ],
   "holidays": [
    [
     "2026-01-02",
@@ -7670,17 +7545,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   32.3,
-   30.6,
-   15.3,
-   6.8,
-   5.7,
-   5.4,
-   2.7,
-   1.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -8193,17 +8057,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   39,
-   36,
-   7.6,
-   2.5,
-   7,
-   6,
-   1.4,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -8360,9 +8213,8 @@
    "subdivisions": 13
   },
   "timezones": {
-   "count": 6,
+   "count": 5,
    "offsets": [
-    -480,
     -420,
     -360,
     -300,
@@ -8449,17 +8301,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   59.5,
-   21.3,
-   15.2,
-   2.4,
-   1,
-   0.3,
-   0.2,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -9199,17 +9040,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35,
-   38,
-   8,
-   4,
-   6,
-   7,
-   1,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -9445,6 +9275,12 @@
    "religions": "Roman Catholic 34.4%, Protestant 22.5%, other Christian 5.7%, Muslim 5.4%, other 1.5%, none 29.4%, unspecified 1.1% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "1.432 million Zurich, 441,000 BERN (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Blutspende SRK Schweiz",
+   "url": "https://www.blutspende.ch/de/wissen-ueber-blut/blutgruppen",
+   "year": 2026
   }
  },
  "CI": {
@@ -9465,17 +9301,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   47.24,
-   20.19,
-   21.7,
-   3.82,
-   3.73,
-   1.54,
-   1.48,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -9707,6 +9532,12 @@
    "religions": "Muslim 42.9%, Catholic 17.2%, Evangelical 11.8%, Methodist 1.7%, other Christian 3.2%, animist 3.6%, other religion 0.5%, none 19.1% (2014 est.)",
    "religionsYear": 2014,
    "urbanAreas": "231,000 YAMOUSSOUKRO (capital) (2018), 5.686 million ABIDJAN (seat of government) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://web.archive.org/web/20210416235929/http://inveniov1.uvci.edu.ci/record/10155?ln=fr",
+   "year": 2021
   }
  },
  "CL": {
@@ -9727,17 +9558,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   55.01,
-   28.08,
-   8.02,
-   1.81,
-   4.19,
-   2.14,
-   0.61,
-   0.14
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -9916,9 +9736,10 @@
    "subdivisions": 15
   },
   "timezones": {
-   "count": 2,
+   "count": 3,
    "offsets": [
-    -300,
+    -360,
+    -240,
     -180
    ],
    "dst": true,
@@ -9999,17 +9820,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   46.83,
-   24.15,
-   21.06,
-   4.29,
-   1.79,
-   0.92,
-   0.8,
-   0.16
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -10216,6 +10026,12 @@
    "religions": "Roman Catholic 33.1%, Muslim 30.6%, Protestant 27.1% other Christian 6.1%, animist 1.3%, other 0.7%, none 1.2% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "4.509 million YAOUNDE (capital), 4.063 million Douala (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19642486/",
+   "year": 2009
   }
  },
  "CN": {
@@ -10236,17 +10052,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   34,
-   27.6,
-   28.9,
-   8.4,
-   0.4,
-   0.25,
-   0.2,
-   0.15
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -10499,6 +10304,12 @@
    "religions": "folk religion 21.9%, Buddhist 18.2%, Christian 5.1%, Muslim 1.8%, Hindu < 0.1%, Jewish < 0.1%, other 0.7% (includes Daoist (Taoist)), unaffiliated 52.1% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "29.211 million Shanghai, 21.766 million BEIJING (capital), 17.341 million Chongqing, 14.284 million Guangzhou, 14.239 million Tianjin, 13.073 million Shenzhen (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29193618/",
+   "year": 2017
   }
  },
  "CO": {
@@ -10519,17 +10330,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   61.3,
-   21.11,
-   7.28,
-   1.47,
-   5.13,
-   2.7,
-   0.7,
-   0.31
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -10735,6 +10535,12 @@
    "religions": "Roman Catholic 63.6%, Protestant 17.2% (Evangelical 16.7%, Adventist 0.3%, other Protestant 0.2%), Jehovah's Witness 0.6%, Church of Jesus Christ 0.1%, other 0.3%, believer, 0.2%. agnostic 1%, atheist 1%, none 14.2%, unspecified 1.8% (2023 est.)",
    "religionsYear": 2023,
    "urbanAreas": "11.508 million BOGOTA (capital), 4.102 million Medellin, 2.864 million Cali, 2.349 million Barranquilla, 1.381 million Bucaramanga, 1.088 million Cartagena (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Instituto Nacional de Salud",
+   "url": "https://www.minsalud.gov.co/salud/MT/Documents/ABECE%20Donacion%20de%20Sandre.pdf",
+   "year": 2026
   }
  },
  "CR": {
@@ -10755,17 +10561,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   49.7,
-   28.5,
-   12.4,
-   3,
-   3.4,
-   1.9,
-   0.9,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -10986,17 +10781,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   45.8,
-   33.5,
-   10.2,
-   2.9,
-   3.6,
-   2.8,
-   1,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -11146,9 +10930,9 @@
   "timezones": {
    "count": 1,
    "offsets": [
-    -300
+    -240
    ],
-   "dst": true,
+   "dst": false,
    "zones": 1
   },
   "plugs": [
@@ -11187,7 +10971,7 @@
   },
   "capitalZone": {
    "zone": "America/Havana",
-   "jan": -300,
+   "jan": -240,
    "jul": -240
   },
   "landlocked": "Coast",
@@ -11696,17 +11480,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35.22,
-   40.35,
-   11.11,
-   4.72,
-   3.85,
-   3.48,
-   0.87,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -11981,17 +11754,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   27,
-   36,
-   15,
-   7,
-   5,
-   6,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -12228,6 +11990,12 @@
    "religions": "Roman Catholic 7%, other believers belonging to a church or religious society 6% (includes Evangelical United Brethren Church and Czechoslovak Hussite Church), believers unaffiliated with a religious society 9.1%, none 47.8%, unspecified 30.1% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "1.323 million PRAGUE (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Český červený kříž",
+   "url": "https://web.archive.org/web/20090624015829/http://www.cckpraha1.cz/krev.htm",
+   "year": 2009
   }
  },
  "DE": {
@@ -12248,17 +12016,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35,
-   37,
-   9,
-   4,
-   6,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -12458,6 +12215,12 @@
    "religions": "Roman Catholic 24.8%, Protestant 22.6%, Muslim 3.7%, other 5.1%, none 43.8% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "3.574 million BERLIN (capital), 1.788 million Hamburg, 1.576 million Munich, 1.144 million Cologne, 796,000 Frankfurt (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "DRK-Blutspendedienst",
+   "url": "https://www.blutspendedienst.com/blutspende/blut-blutgruppen/verteilung-der-blutgruppen",
+   "year": 2026
   }
  },
  "DJ": {
@@ -12725,17 +12488,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35,
-   37,
-   8,
-   4,
-   6,
-   7,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -12948,6 +12700,12 @@
    "religions": "Evangelical Lutheran (official) 71.4%, Muslim 4.3%, other/none/unspecified (denominations include Roman Catholic, Jehovah's Witness, Serbian Orthodox Christian, Jewish, Baptist, Buddhist, Church of Jesus Christ, Pentecostal, and nondenominational Christian)…",
    "religionsYear": 2024,
    "urbanAreas": "1.381 million COPENHAGEN (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7594382/",
+   "year": 2020
   }
  },
  "DM": {
@@ -13180,17 +12938,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   47.2,
-   26.4,
-   16.9,
-   2.1,
-   3.7,
-   2.1,
-   1.4,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -13415,17 +13162,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   40,
-   30,
-   15,
-   4.25,
-   6.6,
-   2.3,
-   1.1,
-   0.75
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -13678,17 +13414,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   75,
-   14,
-   7.1,
-   0.5,
-   2.38,
-   0.7,
-   0.3,
-   0.02
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -13927,17 +13652,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29.5,
-   30.8,
-   20.7,
-   6.3,
-   4.3,
-   4.5,
-   3,
-   0.9
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -14386,6 +14100,12 @@
    "industries": "textiles, food processing, tourism, chemicals, pharmaceuticals, hydrocarbons, construction, cement, metals, light manufactures",
    "religions": "Muslim (predominantly Sunni) 90%, Christian (majority Coptic Orthodox, other Christians include Armenian Apostolic, Catholic, Maronite, Orthodox, and Anglican) 10%",
    "urbanAreas": "22.183 million CAIRO (capital), 5.588 million Alexandria, 778,000 Bur Sa'id (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13825850/",
+   "year": 2026
   }
  },
  "ER": {
@@ -14681,17 +14401,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35,
-   36,
-   8,
-   2.5,
-   9,
-   7,
-   2,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -14906,6 +14615,13 @@
    "religions": "Roman Catholic 58.2%, atheist 16.2%, agnostic 10.8%, other 2.7%, non-believer 10.5%, unspecified 1.7% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "6.751 million MADRID (capital), 5.687 million Barcelona, 838,000 Valencia (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10237493/",
+   "year": 2023,
+   "place": "Barcelona"
   }
  },
  "ET": {
@@ -14926,17 +14642,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   39,
-   28,
-   21,
-   5,
-   3,
-   2,
-   1,
-   1
-  ],
   "holidays": [
    [
     "2026-01-07",
@@ -15222,6 +14927,13 @@
    "religions": "Ethiopian Orthodox 43.8%, Muslim 31.3%, Protestant 22.8%, Catholic 0.7%, traditional 0.6%, other 0.8% (2016 est.)",
    "religionsYear": 2016,
    "urbanAreas": "5.461 million ADDIS ABABA (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10777802/",
+   "year": 2024,
+   "place": "Nekemte"
   }
  },
  "FI": {
@@ -15242,17 +14954,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   28,
-   35,
-   16,
-   7,
-   5,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -15482,6 +15183,12 @@
    "religions": "Lutheran 66.6%, Greek Orthodox 1.1%, other 1.7%, none 30.6% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "1.338 million HELSINKI (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Veripalvelu",
+   "url": "https://web.archive.org/web/20170317173720/https://www.veripalvelu.fi/verenluovutus/pisarat",
+   "year": 2017
   }
  },
  "FJ": {
@@ -15502,17 +15209,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   43,
-   33.3,
-   16.5,
-   4.8,
-   1,
-   0.7,
-   0.5,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -16199,17 +15895,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   36.5,
-   38.2,
-   7.7,
-   2.5,
-   6.5,
-   6.8,
-   1.4,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -16427,6 +16112,12 @@
    "religions": "Roman Catholic 47%, Muslim 4%, Protestant 2%, Buddhist 2%, Orthodox 1%, Jewish 1%, other 1%, none 33%, unspecified 9% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "11.208 million PARIS (capital), 1.761 million Lyon, 1.628 million Marseille-Aix-en-Provence, 1.079 million Lille, 1.060 million Toulouse, 1.000 million Bordeaux (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Établissement français du sang",
+   "url": "https://dondesang.efs.sante.fr/articles/tout-savoir-sur-les-groupes-sanguins",
+   "year": 2026
   }
  },
  "GA": {
@@ -16447,17 +16138,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   57.55,
-   20.52,
-   17.19,
-   2.54,
-   1.35,
-   0.48,
-   0.41,
-   0.06
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -16911,6 +16591,12 @@
    "religions": "Christian (includes Anglican, Roman Catholic, Presbyterian, Methodist) 59.5%, Muslim 4.4%, Hindu 1.3%, other 2%, unspecified 7.2%, none 25.7% (2011 est.)",
    "religionsYear": 2011,
    "urbanAreas": "9.648 million LONDON (capital), 2.791 million Manchester, 2.665 million Birmingham, 1.929 million West Yorkshire, 1.698 million Glasgow, 952,000 Southampton/Portsmouth (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "NHS Blood and Transplant",
+   "url": "https://www.blood.co.uk/why-give-blood/blood-types/",
+   "year": 2026
   }
  },
  "GD": {
@@ -17146,17 +16832,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   34.8,
-   32.3,
-   11.9,
-   6,
-   6.2,
-   5.7,
-   2.1,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -17445,17 +17120,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   53.8,
-   17.6,
-   18.3,
-   2.8,
-   4.5,
-   1.3,
-   1.3,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -17734,6 +17398,12 @@
    "religions": "Christian 71.3% (Pentecostal/Charismatic 31.6%, Protestant 17.4%, Catholic 10%, other 12.3%), Muslim 19.9%, traditionalist 3.2%, other 4.5%, none 1.1% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "3.768 million Kumasi, 2.660 million ACCRA (capital), 1.078 million Sekondi Takoradi (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11669777/",
+   "year": 2024
   }
  },
  "GI": {
@@ -18464,17 +18134,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   46.88,
-   21.64,
-   22.86,
-   4.52,
-   2,
-   0.9,
-   1,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -18685,6 +18344,12 @@
    "religions": "Muslim 85.2%, Christian 13.4%, animist 0.2%, none 1.2% (2018 est.)",
    "religionsYear": 2018,
    "urbanAreas": "2.111 million CONAKRY (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18296094/",
+   "year": 2008
   }
  },
  "GQ": {
@@ -18930,17 +18595,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   37.8,
-   32.2,
-   11,
-   4,
-   6.6,
-   5.7,
-   2,
-   0.7
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -20159,17 +19813,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   42.8,
-   25.5,
-   25.8,
-   5.9,
-   0.7,
-   0.1,
-   0.2,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -20391,6 +20034,12 @@
    "religions": "Buddhist or Taoist 27.9%, Protestant 6.7%, Roman Catholic 5.3%, Muslim 4.2%, Hindu 1.4%, Sikh 0.2%, other or none 54.3% (2016 est.)",
    "religionsYear": 2016,
    "urbanAreas": "7.685 million Hong Kong (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Hong Kong Red Cross Blood Transfusion Service",
+   "url": "https://aob.amegroups.org/article/view/8418/html",
+   "year": 2023
   }
  },
  "HN": {
@@ -20411,17 +20060,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   57.5,
-   25,
-   7.8,
-   2.5,
-   2.7,
-   1.7,
-   0.6,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -20644,17 +20282,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29,
-   36,
-   15,
-   5,
-   5,
-   6,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -20892,6 +20519,12 @@
    "religions": "Roman Catholic 79%, Orthodox 3.3%, Protestant 0.3%, other Christian 4.8%, Muslim 1.3%, other 1.1%, agnostic 1.7%, none or atheist 4.7%, unspecified 3.9% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "684,000 ZAGREB (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9726616/",
+   "year": 2022
   }
  },
  "HT": {
@@ -21162,17 +20795,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   27,
-   33,
-   16,
-   8,
-   5,
-   7,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -21423,6 +21045,12 @@
    "religions": "Catholic 30.1% (Roman Catholic 27.5%, Greek Catholic 1.7%, other Catholic 0.9%), Calvinist 9.8%, Lutheran 1.8%, other Christian (includes Orthodox) 1.6%, other 0.4%, none 16.1%, no answer 40.1% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "1.778 million BUDAPEST (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Országos Vérellátó Szolgálat",
+   "url": "https://www.ovsz.hu/sites/ovsz.hu/files/kepzes/quota_ver_utja_venatol_venaigquot/vergazdalkodas_szabalyai_beke_kata.pdf",
+   "year": 2026
   }
  },
  "ID": {
@@ -21443,17 +21071,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   36.82,
-   25.87,
-   28.85,
-   7.96,
-   0.18,
-   0.13,
-   0.15,
-   0.04
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -21693,6 +21310,13 @@
    "religions": "Muslim 87.4%, Protestant 7.5%, Roman Catholic 3.1%, Hindu 1.7%, other 0.8% (includes Buddhist and Confucian) (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "11.249 million JAKARTA (capital), 3.729 million Bekasi, 3.044 million Surabaya, 3.041 million Depok, 2.674 million Bandung, 2.514 million Tangerang (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409473/",
+   "year": 2024,
+   "place": "Yogyakarta"
   }
  },
  "IE": {
@@ -21713,17 +21337,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   47,
-   26,
-   9,
-   2,
-   8,
-   5,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -21946,17 +21559,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   32,
-   34,
-   17,
-   7,
-   3,
-   4,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-04-02",
@@ -22171,6 +21773,12 @@
    "religions": "Jewish 73.5%, Muslim 18.1%, Christian 1.9%, Druze 1.6%, other 4.9% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "4.421 million Tel Aviv-Yafo, 1.174 million Haifa, 970,000 JERUSALEM (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Magen David Adom",
+   "url": "https://web.archive.org/web/20101126002311/http://mdais.org/362/",
+   "year": 2010
   }
  },
  "IM": {
@@ -22410,17 +22018,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   32.53,
-   21.8,
-   32.1,
-   7.7,
-   2.03,
-   1.36,
-   2,
-   0.48
-  ],
   "holidays": [
    [
     "2026-01-26",
@@ -22748,6 +22345,12 @@
    "religions": "Hindu 79.8%, Muslim 14.2%, Christian 2.3%, Sikh 1.7%, other and unspecified 2% (2011 est.)",
    "religionsYear": 2011,
    "urbanAreas": "32.941 million NEW DELHI (capital), 21.297 million Mumbai, 15.333 million Kolkata, 13.608 million Bangalore, 11.776 million Chennai, 10.801 million Hyderabad (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4140055/",
+   "year": 2014
   }
  },
  "IQ": {
@@ -22768,17 +22371,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   32.1,
-   25,
-   25.6,
-   7.4,
-   3.6,
-   2.7,
-   2.7,
-   0.9
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -23044,17 +22636,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   36.5,
-   27,
-   22.2,
-   4,
-   5,
-   2,
-   2.5,
-   0.8
-  ],
   "holidays": [
    [
     "2026-01-03",
@@ -23399,17 +22980,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   47.6,
-   27.2,
-   9,
-   2,
-   8.4,
-   4.8,
-   1.6,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -23633,6 +23203,12 @@
    "religions": "Evangelical Lutheran Church of Iceland (official) 58.6% Roman Catholic 3.8%, Independent Congregation of Reykjavik 2.6%, Independent Congregation of Hafnarfjordur 1.9%, pagan worship 1.5%, Icelandic Ethical Humanist Association 1.4%, other (includes Zuist and…",
    "religionsYear": 2024,
    "urbanAreas": "216,000 REYKJAVIK (capital) (2018)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Landspítali",
+   "url": "https://web.archive.org/web/20110719064601/http://www4.landspitali.is/lsh_ytri.nsf/htmlpages/bb_blodflokkarnir.html",
+   "year": 2011
   }
  },
  "IT": {
@@ -23653,17 +23229,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   39,
-   36,
-   7.5,
-   2.5,
-   7,
-   6,
-   1.5,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -23909,6 +23474,12 @@
    "religions": "Christian 80.8% (overwhelmingly Roman Catholic with very small groups of Jehovah's Witnesses and Protestants), Muslim 4.9%, unaffiliated 13.4%, other 0.9% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "4.316 million ROME (capital), 3.155 million Milan, 2.179 million Naples, 1.802 million Turin, 913,000 Bergamo, 850,000 Palermo (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "AVIS",
+   "url": "https://www.avis.it/programmare-la-donazione-perche-e-cosi-importante-avis-risponde-alle-domande-dei-donatori/",
+   "year": 2026
   }
  },
  "JM": {
@@ -23929,17 +23500,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   51.1,
-   20,
-   20,
-   1.9,
-   3.5,
-   2,
-   1,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -24178,17 +23738,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   33.03,
-   32.86,
-   16.56,
-   6.28,
-   4.4,
-   3.97,
-   2.06,
-   0.04
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -24409,6 +23958,12 @@
    "religions": "Muslim 97.1% (official; predominantly Sunni), Christian 2.1% (majority Greek Orthodox, but some Greek and Roman Catholics, Syrian Orthodox, Coptic Orthodox, Armenian Orthodox, and Protestant denominations), Buddhist 0.4%, Hindu 0.1%, Jewish <0.1%, folk <0.1%…",
    "religionsYear": 2020,
    "urbanAreas": "2.232 million AMMAN (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7765551/",
+   "year": 2020
   }
  },
  "JP": {
@@ -24429,17 +23984,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29.9,
-   39.8,
-   19.9,
-   9.9,
-   0.15,
-   0.2,
-   0.1,
-   0.05
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -24673,6 +24217,12 @@
    "religions": "Shintoism 48.6%, Buddhism 46.4%, Christianity 1.1%, other 4% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "37.194 million TOKYO (capital), 19.013 million Osaka, 9.569 million Nagoya, 5.490 million Kitakyushu-Fukuoka, 2.937 million Shizuoka-Hamamatsu, 2.666 million Sapporo (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Japanese Red Cross",
+   "url": "https://mito.jrc.or.jp/about/media/20250723.html",
+   "year": 2025
   }
  },
  "KE": {
@@ -24693,17 +24243,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   45.6,
-   25.2,
-   21.28,
-   4.2,
-   1.8,
-   1,
-   0.9,
-   0.02
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -24918,6 +24457,12 @@
    "religions": "Christian 85.5% (Protestant 33.4%, Catholic 20.6%, Evangelical 20.4%, African Instituted Churches 7%, other Christian 4.1%), Muslim 10.9%, other 1.8%, none 1.6%, don't know/no answer 0.2% (2019 est.)",
    "religionsYear": 2019,
    "urbanAreas": "5.325 million NAIROBI (capital), 1.440 million Mombassa (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://repository.mut.ac.ke/xmlui/handle/123456789/4578",
+   "year": 2017
   }
  },
  "KG": {
@@ -25223,17 +24768,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   46.7,
-   27.2,
-   18.5,
-   4.9,
-   1.3,
-   0.8,
-   0.5,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -26239,17 +25773,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   27.15,
-   31.08,
-   30.15,
-   11.32,
-   0.08,
-   0.1,
-   0.1,
-   0.03
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -26514,17 +26037,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   27.4,
-   34,
-   26.7,
-   11.5,
-   0.1,
-   0.1,
-   0.1,
-   0
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -26783,6 +26295,12 @@
    "religions": "Protestant 17%, Buddhist 16%, Catholic 6%, none 60% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "9.988 million SEOUL (capital), 3.472 million Busan, 2.849 million Incheon, 2.181 million Daegu (Taegu), 1.577 million Daejon (Taejon), 1.529 million Gwangju (Kwangju) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504236/",
+   "year": 2023
   }
  },
  "KW": {
@@ -27268,17 +26786,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   30.7,
-   29.8,
-   24.2,
-   8.3,
-   2.3,
-   2.2,
-   1.8,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -27542,17 +27049,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   37.52,
-   19.73,
-   35.36,
-   6.85,
-   0.2,
-   0.1,
-   0.2,
-   0.05
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -27786,17 +27282,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38.4,
-   32.3,
-   9.5,
-   3.2,
-   7.7,
-   6.5,
-   1.7,
-   0.7
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -28555,17 +28040,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   43.42,
-   21,
-   25.78,
-   5.13,
-   2.12,
-   1.04,
-   1.25,
-   0.26
-  ],
   "holidays": [
    [
     "2026-01-03",
@@ -29075,6 +28549,12 @@
    "religions": "Christian 84.9%, Muslim 12%, Traditional 0.5%, other 0.1%, none 2.6% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "1.678 million MONROVIA (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13149757/",
+   "year": 2026
   }
  },
  "LS": {
@@ -29345,17 +28825,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   36,
-   33,
-   11,
-   4,
-   7,
-   6,
-   2,
-   0.7
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -29615,17 +29084,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35,
-   37,
-   9,
-   4,
-   6,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -29858,6 +29316,12 @@
    "religions": "Christian (predominantly Roman Catholic) 70.6%, Muslim 2.3%, other (includes Buddhist, folk religions, Hindu, Jewish) 0.4%, unaffiliated 26.7% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "120,000 LUXEMBOURG (capital) (2018)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Croix-Rouge luxembourgeoise",
+   "url": "https://web.archive.org/web/20170101094029/http://www.croix-rouge.lu/en/faq-2",
+   "year": 2017
   }
  },
  "LV": {
@@ -29878,17 +29342,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   30.6,
-   31,
-   17,
-   6,
-   5.4,
-   6,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -30409,17 +29862,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   42.3,
-   30.8,
-   14,
-   4,
-   4.5,
-   3.1,
-   1.5,
-   0.4
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -30613,7 +30055,7 @@
   "timezones": {
    "count": 1,
    "offsets": [
-    60
+    0
    ],
    "dst": false,
    "zones": 1
@@ -30654,8 +30096,8 @@
   },
   "capitalZone": {
    "zone": "Africa/Casablanca",
-   "jan": 60,
-   "jul": 60
+   "jan": 0,
+   "jul": 0
   },
   "landlocked": "Coast",
   "factbook": {
@@ -30673,6 +30115,12 @@
    "religions": "Muslim 99% (official; virtually all Sunni, <0.1% Shia), other 1% (includes Christian, Jewish, and Baha'i); note - Jewish about 3,000-3,500 (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "3.893 million Casablanca, 1.959 million RABAT (capital), 1.290 million Fes, 1.314 million Tangier, 1.050 million Marrakech, 979,000 Agadir (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13831521/",
+   "year": 2026
   }
  },
  "MC": {
@@ -30927,17 +30375,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   28.5,
-   31.8,
-   17.6,
-   7,
-   5,
-   6,
-   3,
-   1.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -31912,6 +31349,12 @@
    "religions": "Church of Jesus Christ in Madagascar/Malagasy Lutheran Church/Anglican Church 34%, Roman Catholic 32.3%, other Christian 8.1%, traditional/Animist 1.7%, Muslim 1.4%, other 0.6%, none 21.9% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "3.872 million ANTANANARIVO (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22613080/",
+   "year": 2012
   }
  },
  "MH": {
@@ -32136,17 +31579,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   30,
-   34,
-   15,
-   6,
-   5,
-   6,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -32715,17 +32147,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   35.7,
-   23.8,
-   32.7,
-   6.95,
-   0.3,
-   0.2,
-   0.3,
-   0.05
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -33013,17 +32434,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   37.66,
-   22.89,
-   29.93,
-   7.83,
-   0.34,
-   0.21,
-   0.27,
-   0.01
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -33718,17 +33128,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   46.3,
-   26.68,
-   17.47,
-   3.85,
-   2.8,
-   1.6,
-   1.1,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -33938,6 +33337,12 @@
    "industries": "fish processing, oil production, mining (iron ore, gold, copper)",
    "religions": "Muslim (official) 100%",
    "urbanAreas": "1.492 million NOUAKCHOTT (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22128837/",
+   "year": 2011
   }
  },
  "MT": {
@@ -34179,17 +33584,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38.3,
-   26,
-   25,
-   6.7,
-   1.7,
-   1,
-   1,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -34981,17 +34375,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   59.09,
-   26.23,
-   8.53,
-   1.73,
-   2.73,
-   1.21,
-   0.4,
-   0.08
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -35189,6 +34572,12 @@
    "religions": "Catholic 77.7%, no religion 10.6%, other Evangelical Churches 7.5%, Jehovah Witness 1.2%; less than 1 percent: Pentecostal, Seventh Day Adventist, Historics, not specified, Latter Day Saints, other religions (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "22.281 million MEXICO CITY (capital), 5.420 million Guadalajara, 5.117 million Monterrey, 3.345 million Puebla, 2.626 million Toluca de Lerdo, 2.260 million Tijuana (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528783/",
+   "year": 2026
   }
  },
  "MY": {
@@ -35209,17 +34598,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   34.32,
-   30.35,
-   27.37,
-   7.46,
-   0.17,
-   0.15,
-   0.14,
-   0.04
-  ],
   "holidays": [
    [
     "2026-02-17",
@@ -35748,17 +35126,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   50.58,
-   20.49,
-   20.21,
-   1.02,
-   4.22,
-   1.71,
-   1.69,
-   0.08
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -36511,17 +35878,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   50.23,
-   21.61,
-   19.59,
-   3.47,
-   2.7,
-   1.16,
-   1.05,
-   0.19
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -36749,6 +36105,13 @@
    "religions": "Muslim 53.5%, Roman Catholic 10.6%, other Christian 35.3%, other 0.6% (2018 est.)",
    "religionsYear": 2018,
    "urbanAreas": "15.946 million Lagos, 4.348 million Kano, 3.875 million Ibadan, 3.840 million ABUJA (capital), 3.480 million Port Harcourt, 1.905 million Benin City (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10734795/",
+   "year": 1999,
+   "place": "Ibadan"
   }
  },
  "NI": {
@@ -36769,17 +36132,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   62,
-   20,
-   11,
-   4,
-   1,
-   1,
-   0.7,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -37020,17 +36372,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38.2,
-   36.6,
-   7.7,
-   2.5,
-   6.8,
-   6.4,
-   1.3,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -37232,6 +36573,12 @@
    "religions": "Roman Catholic 20.1%, Protestant 14.8% (includes Dutch Reformed, Protestant Church of The Netherlands, Calvinist), Muslim 5%, other 5.9% (includes Hindu, Buddhist, Jewish), none 54.1% (2019 est.)",
    "religionsYear": 2019,
    "urbanAreas": "1.174 million AMSTERDAM (capital), 1.018 million Rotterdam (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Sanquin",
+   "url": "https://web.archive.org/web/20220606081928/https://www.sanquin.nl/over-bloed/bloedgroepen",
+   "year": 2022
   }
  },
  "NO": {
@@ -37252,17 +36599,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   33.2,
-   41.6,
-   6.8,
-   3.4,
-   5.8,
-   7.4,
-   1.2,
-   0.6
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -37485,6 +36821,12 @@
    "religions": "Church of Norway (Evangelical Lutheran - official) 67.5%, Muslim 3.1%, Roman Catholic 3.1%, other Christian 3.8%, other 2.6%, unspecified 19.9% (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "1.086 million OSLO (capital) (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Røde Kors",
+   "url": "https://www.rodekors.no/gi-blod/informasjon/om-blod/",
+   "year": 2026
   }
  },
  "NP": {
@@ -37505,17 +36847,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   35.2,
-   36.3,
-   27.1,
-   2.6,
-   0.3,
-   0.2,
-   0.2,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-11",
@@ -37864,6 +37195,12 @@
    "religions": "Hindu 81.2%, Buddhist 8.2%, Muslim 5.1%, Kirat 3.2%, Christian 1.8%; less than 1%: Prakriti, Bon, Jains, Sikh (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "1.571 million KATHMANDU (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24362652/",
+   "year": 2013
   }
  },
  "NR": {
@@ -38116,17 +37453,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   38,
-   32,
-   10,
-   3,
-   9,
-   6,
-   1,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -38301,8 +37627,8 @@
   "timezones": {
    "count": 2,
    "offsets": [
-    780,
-    825
+    720,
+    765
    ],
    "dst": true,
    "zones": 2
@@ -38875,17 +38201,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   70,
-   18.4,
-   7.8,
-   1.6,
-   1.4,
-   0.5,
-   0.28,
-   0.02
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -39143,6 +38458,13 @@
    "religions": "Catholic 76%, Evangelical Christian 15.7%, no religion 5.1%, other religions 3.2% (2017 est.)",
    "religionsYear": 2017,
    "urbanAreas": "11.204 million LIMA (capital), 959,000 Arequipa, 904,000 Trujillo (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789512/",
+   "year": 2025,
+   "place": "Lima"
   }
  },
  "PF": {
@@ -39394,17 +38716,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   55.7,
-   32.2,
-   9.6,
-   2.1,
-   1.8,
-   0.5,
-   0.2,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -39647,17 +38958,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   45.9,
-   22.9,
-   24.9,
-   5.97,
-   0.1,
-   0.1,
-   0.1,
-   0.03
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -39945,6 +39245,13 @@
    "religions": "Roman Catholic 78.8%, Muslim 6.4%, Iglesia ni Cristo 2.6%, other Christian 3.9%, other 8.2%, none/unspecified <0.1 (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "14.667 million MANILA (capital), 1.949 million Davao, 1.025 million Cebu City, 931,000 Zamboanga, 960,000 Antipolo, 803,000 Cagayan de Oro City, 803,000 Dasmarinas (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pjns.upv.edu.ph/wp-content/uploads/2022/05/5.-galley-proof_Cabo-C-Dejeto-L.-PJNS-41-58-2020.pdf",
+   "year": 2020,
+   "place": "Tacloban"
   }
  },
  "PK": {
@@ -39965,17 +39272,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "B+",
-  "bloodShares": [
-   30.04,
-   21.53,
-   30.24,
-   8.83,
-   3.1,
-   2.22,
-   3.13,
-   0.91
-  ],
   "holidays": [
    [
     "2026-02-05",
@@ -40232,6 +39528,12 @@
    "religions": "Muslim 96.4%, Hindu 1.6%, Christian 1.4%; less than 1%: scheduled castes, Qadiani/Ahmadi, other, Sikh. (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "17.236 million Karachi, 13.979 million Lahore, 3.711 million Faisalabad, 2.415 million Gujranwala, 2.412 million Peshawar, 1.232 million ISLAMABAD (capital) (2023)"
+  },
+  "blood": "B+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://medcraveonline.com/FRCIJ/abo-and-rh-d-blood-groups-distribution-in-pakistan-a-systematic-review.html",
+   "year": 2016
   }
  },
  "PL": {
@@ -40252,17 +39554,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   31,
-   32,
-   15,
-   7,
-   6,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -40504,6 +39795,12 @@
    "religions": "Roman Catholic 70.7%, refused to answer 20.9%, no religion 6.9%; less than 1 percent: Orthodox, Jehovah Witness, Evangelic of Augsburg, Greek Catholic, Pentecostal, other Protestant, not stated, old Catholic Mariavite Church, other Christians, Islam…",
    "religionsYear": 2021,
    "urbanAreas": "1.798 million WARSAW (capital), 769,000 Krakow (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Krwiodawcy.org",
+   "url": "https://krwiodawcy.org/statystyki/grupy-krwi.html",
+   "year": 2026
   }
  },
  "PR": {
@@ -41007,17 +40304,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   36.2,
-   39.8,
-   6.6,
-   2.9,
-   6.1,
-   6.8,
-   1.1,
-   0.5
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -41231,6 +40517,12 @@
    "religions": "Catholic 68.1%, not applicable 12.9%, no religion 12.0%, no response 2.2%, Protestant 1.8%, other 1.0%; less than 1%: other Christians, Orthodox, Muslim (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "3.001 million LISBON (capital), 1.325 million Porto (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "http://www.ipst.pt/files/IPST/INFORMACAO_DOCUMENTACAO/AB0_29_2007_pag_5a17.pdf",
+   "year": 2007
   }
  },
  "PW": {
@@ -41466,17 +40758,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   63.07,
-   21.32,
-   4.72,
-   1.38,
-   5.89,
-   2.97,
-   0.49,
-   0.15
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -41928,17 +41209,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   28,
-   37,
-   14,
-   7,
-   5,
-   6,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -42189,17 +41459,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   31.92,
-   35.28,
-   12.6,
-   4.2,
-   6.08,
-   6.72,
-   2.4,
-   0.8
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -42456,17 +41715,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   36,
-   31,
-   19,
-   2.1,
-   6,
-   4,
-   1,
-   0.9
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -43250,6 +42498,12 @@
    "religions": "Muslim (official; citizens are 85-90% Sunni and 10-12% Shia), other (includes Eastern Orthodox, Protestant, Roman Catholic, Jewish, Hindu, Buddhist, and Sikh) (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "7.682 million RIYADH (capital), 4.863 million Jeddah, 2.150 million Mecca, 1.573 million Medina, 1.329 million Ad Dammam, 872,000 Hufuf-Mubarraz (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42734007/",
+   "year": 2026
   }
  },
  "SB": {
@@ -43722,17 +42976,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   48,
-   27.7,
-   15.2,
-   2.3,
-   3.5,
-   1.8,
-   0.8,
-   0.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -43986,17 +43229,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   32,
-   37,
-   10,
-   5,
-   6,
-   7,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -44447,6 +43679,12 @@
    "religions": "Buddhist 31.1%, Christian 18.9%, Muslim 15.6%, Taoist 8.8%, Hindu 5%, other 0.6%, none 20% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "6.081 million SINGAPORE (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Singapore Red Cross",
+   "url": "https://www.redcross.sg/faq/what-is-the-population-like-for-the-different-blood-groups-in-singapore/",
+   "year": 2026
   }
  },
  "SI": {
@@ -44467,17 +43705,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   31,
-   33,
-   12,
-   6,
-   7,
-   7,
-   3,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -44727,6 +43954,12 @@
    "religions": "Catholic 69%, Orthodox 4%, Muslim 3%, Christian 1%, other 3%, atheist 14%, non-believer/agnostic 4%, refused to answer 2% (2019 est.)",
    "religionsYear": 2019,
    "urbanAreas": "286,000 LJUBLJANA (capital) (2018)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Zavod RS za transfuzijsko medicino",
+   "url": "https://n1info.si/novice/slovenija/veste-katera-je-vasa-krvna-skupina/",
+   "year": 2026
   }
  },
  "SK": {
@@ -44747,17 +43980,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   27.2,
-   35.7,
-   15.3,
-   6.8,
-   4.8,
-   6.3,
-   2.7,
-   1.2
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -45762,17 +44984,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   52.8,
-   19.36,
-   12.32,
-   3.52,
-   7.2,
-   2.64,
-   1.68,
-   0.48
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -45996,6 +45207,13 @@
    "religions": "Muslim 99.9% (Sunni Muslim 98.1%, Shia Muslim 1.2%, Islamic schismatic 0.6%), ethnic religionist 0.1% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "2.610 million MOGADISHU (capital), 1.127 million Hargeysa (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9078863/",
+   "year": 2022,
+   "place": "Mogadishu"
   }
  },
  "SR": {
@@ -46760,17 +45978,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   62,
-   23,
-   11,
-   1,
-   1,
-   1,
-   0.7,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -46986,6 +46193,12 @@
    "religions": "Roman Catholic 43.9%, Protestant 39.6% (Evangelical - unspecified 38.2%, Evangelical - Methodist 1.3%, Evangelical - Baptist 0.1%), none 16.3%, unspecified 0.2% (2023 est.)",
    "religionsYear": 2023,
    "urbanAreas": "1.116 million SAN SALVADOR (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Cruz Roja Salvadoreña",
+   "url": "https://web.archive.org/web/20170915160828/http://www.cruzrojasal.org.sv/seccion-es.php?seccion=2&cat=18%2F",
+   "year": 2017
   }
  },
  "SX": {
@@ -47240,17 +46453,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   43,
-   30,
-   14,
-   3.7,
-   5,
-   3,
-   1,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -48481,17 +47683,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   40.8,
-   16.9,
-   36.8,
-   4.97,
-   0.2,
-   0.1,
-   0.2,
-   0.03
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -48759,6 +47950,12 @@
    "religions": "Buddhist 92.5%, Muslim 5.4%, Christian 1.2%, other 0.9% (includes animist, Confucian, Hindu, Jewish, Sikh, and Taoist) (2021 est.)",
    "religionsYear": 2021,
    "urbanAreas": "11.070 million BANGKOK (capital), 1.454 Chon Buri, 1.359 million Samut Prakan, 1.213 million Chiang Mai, 1.005 million Songkla, 1.001 million Nothaburi (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Siriraj Hospital",
+   "url": "https://www.si.mahidol.ac.th/th/healthdetail.asp?aid=789",
+   "year": 2026
   }
  },
  "TJ": {
@@ -49559,17 +48756,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   41.86,
-   28.21,
-   16.38,
-   4.55,
-   4.14,
-   2.79,
-   1.62,
-   0.45
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -50041,17 +49227,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29.4,
-   38.3,
-   13.2,
-   6.4,
-   4.4,
-   5.5,
-   2.1,
-   0.7
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -50279,6 +49454,12 @@
    "industries": "textiles, food processing, automobiles, electronics, mining (coal, chromate, copper, boron), steel, petroleum, construction, lumber, paper",
    "religions": "Muslim 99.8% (mostly Sunni), other 0.2% (mostly Christians and Jews)",
    "urbanAreas": "15.848 million Istanbul, 5.397 million ANKARA (capital), 3.088 million Izmir, 2.086 million Bursa, 1.836 million Adana, 1.805 million Gaziantep (2023)"
+  },
+  "blood": "A+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12419050/",
+   "year": 2025
   }
  },
  "TT": {
@@ -50993,6 +50174,12 @@
    "religions": "Buddhist 35.3%, Taoist 33.2%, Christian 3.9%, folk religion (includes Confucian) approximately 10%, none or unspecified 18.2% (2005 est.)",
    "religionsYear": 2005,
    "urbanAreas": "4.504 million New Taipei City, 2.754 million TAIPEI (capital), 2.319 million Taoyuan, 1.553 million Kaohsiung, 1.369 million Taichung, 863,000 Tainan (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Taiwan Blood Services Foundation",
+   "url": "https://www.blood.org.tw/",
+   "year": 2026
   }
  },
  "TZ": {
@@ -51267,6 +50454,12 @@
    "religions": "Christian 63.1%, Muslim 34.1%, folk religion 1.1%, Buddhist <1%, Hindu <1%, Jewish <1%, other <1%, unspecified 1.6% (2020 est.)",
    "religionsYear": 2020,
    "urbanAreas": "262,000 Dodoma (legislative capital) (2018), 7.776 million DAR ES SALAAM (administrative capital), 1.311 million Mwanza, 800,000 Zanzibar (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9930552/",
+   "year": 2023
   }
  },
  "UA": {
@@ -51287,17 +50480,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   32,
-   34,
-   15,
-   5,
-   5,
-   6,
-   2,
-   1
-  ],
   "holidays": [],
   "locale": "uk-UA",
   "localeExact": true,
@@ -51497,17 +50679,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   49.29,
-   24.11,
-   20.29,
-   4.41,
-   1.01,
-   0.49,
-   0.41,
-   0.09
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -51741,6 +50912,12 @@
    "religions": "Protestant 45.1% (Anglican 32.0%, Pentecostal/Born Again/Evangelical 11.1%, Seventh Day Adventist 1.7%, Baptist .3%), Roman Catholic 39.3%, Muslim 13.7%, other 1.6%, none 0.2% (2014 est.)",
    "religionsYear": 2014,
    "urbanAreas": "3.846 million KAMPALA (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5178068/",
+   "year": 2016
   }
  },
  "US": {
@@ -51761,17 +50938,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   37.4,
-   35.7,
-   8.5,
-   3.4,
-   6.6,
-   6.3,
-   1.5,
-   0.6
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -51995,6 +51161,12 @@
    "religions": "Protestant 46.5%, Roman Catholic 20.8%, Jewish 1.9%, Church of Jesus Christ 1.6%, other Christian 0.9%, Muslim 0.9%, Jehovah's Witness 0.8%, Buddhist 0.7%, Hindu 0.7%, other 1.8%, unaffiliated 22.8%, don't know/refused 0.6% (2014 est.)",
    "religionsYear": 2014,
    "urbanAreas": "18.937 million New York-Newark, 12.534 million Los Angeles-Long Beach-Santa Ana, 8.937 million Chicago, 6.707 million Houston, 6.574 million Dallas-Fort Worth, 5.490 million WASHINGTON, D.C. (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505927/",
+   "year": 2026
   }
  },
  "UY": {
@@ -52218,17 +51390,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "A+",
-  "bloodShares": [
-   29.42,
-   30.93,
-   24.98,
-   9.27,
-   1.68,
-   1.77,
-   1.42,
-   0.53
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -52980,17 +52141,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   58.3,
-   28.2,
-   5.6,
-   1.9,
-   4,
-   1.5,
-   0.4,
-   0.1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -53719,17 +52869,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   41.7,
-   20.9,
-   30.8,
-   4.98,
-   0.3,
-   0.1,
-   0.2,
-   0.02
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -53958,6 +53097,13 @@
    "religions": "Catholic 6.1%, Buddhist 5.8%, Protestant 1%, other 0.8%, none 86.3% (2019 est.)",
    "religionsYear": 2019,
    "urbanAreas": "9.321 million Ho Chi Minh City, 5.253 million HANOI (capital), 1.865 million Can Tho, 1.423 million Hai Phong, 1.221 million Da Nang, 1.111 million Bien Hoa (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://tapchiyhcd.vn/index.php/yhcd/en/article/view/4999",
+   "year": 2026,
+   "place": "Hanoi"
   }
  },
  "VU": {
@@ -54704,17 +53850,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   47.84,
-   27.5,
-   15.32,
-   2.14,
-   3.66,
-   2.1,
-   1.17,
-   0.16
-  ],
   "holidays": [
    [
     "2026-03-18",
@@ -54967,17 +54102,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   39,
-   32,
-   12,
-   3,
-   6,
-   5,
-   2,
-   1
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -55624,17 +54748,6 @@
    ],
    "period": "2016–2025"
   },
-  "blood": "O+",
-  "bloodShares": [
-   45.7,
-   28.8,
-   18,
-   4.1,
-   1.7,
-   1,
-   0.4,
-   0.3
-  ],
   "holidays": [
    [
     "2026-01-01",
@@ -55929,6 +55042,12 @@
    "religions": "Apostolic Sect 40.3%, Pentecostal 17%, Protestant 13.8%, other Christian 7.8%, Roman Catholic 6.4%, African traditionalist 5%, other 1.5% (includes Muslim, Jewish, Hindu), none 8.3% (2022 est.)",
    "religionsYear": 2022,
    "urbanAreas": "1.578 million HARARE (capital) (2023)"
+  },
+  "blood": "O+",
+  "bloodSource": {
+   "name": "Published study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4624536/",
+   "year": 2015
   }
  }
 }

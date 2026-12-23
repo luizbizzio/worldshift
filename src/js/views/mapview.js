@@ -1,5 +1,5 @@
 import { DB, val, valueAt, series, inRegion } from '../data.js';
-import { h, clear, infoButton, esc, flagHTML, icon, segmented, ncBadge } from '../ui.js';
+import { h, clear, infoButton, esc, flagHTML, icon, segmented, ncBadge, yearOut } from '../ui.js';
 import * as truesize from './truesize.js';
 import { layerMap } from './layermap.js';
 import { seaMap } from './seamap.js';
@@ -12,20 +12,23 @@ import { skyMap } from './skymap.js';
 import { planetMap } from './planet.js';
 import { threeMap } from './threed.js';
 import { MAPS, hiddenMap } from '../maplayers.js';
+import { taleOf } from '../moving/index.js';
 import { mapShell, liveBadge } from './mapshell.js';
 import { countryFocus } from './countrycard.js';
 import { go, globeQuery } from '../router.js';
 import { fmt, diff, WEEKDAYS, clockShort } from '../format.js';
-import { createMap, continuousScale, GOOD, SIGNED, CAT_COLORS } from '../map.js';
+import { createMap, placeViews, GOOD } from '../map.js';
+import { classScale, SIGNED, CAT_COLORS } from '../engine/scale.js';
 import { CAL_NAMES, MEASURE_NAMES } from '../engine/shift.js';
-import { setTitle, regionSelect, indicatorPicker } from './common.js';
+import { setTitle, regionSelect, zoomRegion as toRegion, indicatorPicker } from './common.js';
 import { weekendText } from './explore.js';
+import { resizer, countable } from './resized.js';
 import { tr, trn, td } from '../i18n.js';
 
 // Categorical layers built from everyday standards
 export const LAYERS = {
   'std:driving': { label: tr('Driving side'), get: (s) => s.driving, names: { left: tr('Left'), right: tr('Right') } },
-  'std:blood': { label: tr('Most common blood type'), get: (s) => s.blood, note: tr('Wikipedia’s table of studies ·'), colors: { 'O+': '#e2575f', 'A+': '#4d9bff', 'B+': '#8fd18b', 'AB+': '#b59cf2', 'O−': '#f2a65a', 'A−': '#67d4c4', 'B−': '#e9d36a', 'AB−': '#f2808f' },
+  'std:blood': { label: tr('Most common blood type'), get: (s) => s.blood, note: tr('Blood services and published studies ·'), colors: { 'O+': '#e2575f', 'A+': '#4d9bff', 'B+': '#8fd18b', 'AB+': '#b59cf2' },
     desc: tr('The commonest of the eight blood types in each country: the group (O, A, B or AB) with the Rh sign.') },
   'std:voltage': { label: tr('Mains voltage'), get: (s) => (s.voltage ? (s.voltage.every((v) => v <= 130) ? '100–127 V' : s.voltage.every((v) => v >= 200) ? '220–240 V' : tr('Both')) : null) },
   'std:frequency': { label: tr('Mains frequency'), get: (s) => (s.frequency ? s.frequency.join(' / ') + ' Hz' : null) },
@@ -55,10 +58,14 @@ const NONE = '#2c3746';
 // 3D maps that had a page of their own before they became a view of the flat one
 const MOVED = { quakes3d: ['earthquakes'], slabs: ['earthquakes', { plates: '1' }], people3d: ['popdensity'], shaking3d: ['shaking'], relief3d: ['topo'], orbits3d: ['orbits'] };
 
-/** Opens another view of the map on screen: 'map', 'globe' or '3d'. */
+/** Opens another view of the map on screen: 'map', 'globe', '3d', or one of its own (m.ways, ?era=). */
 function showAs(id, view) {
-  const query = Object.fromEntries(new URLSearchParams(location.search));
-  go('map', [id], { ...query, view: view === 'map' ? '' : view }, { replace: true });
+  const query = Object.fromEntries(new URLSearchParams(location.search)), own = !['map', 'globe', '3d'].includes(view);
+  go('map', [id], { ...query, era: own ? view : '', view: own || view === 'map' ? '' : view }, { replace: true });
+}
+/** The switch of a view that is neither the flat map nor the globe, in the corner of its box, as on the map. */
+function viewSwitch(m, more, now, page) {
+  placeViews(Object.assign(segmented([['map', tr('Map')], ['globe', tr('Globe')], ...more], now, (v) => showAs(m.id, v), tr('Show as')), { className: 'seg map-views' }), page.querySelector(':scope > .map-wrap') || page); // i18n-ignore
 }
 
 export function render(main, route) {
@@ -96,15 +103,18 @@ export function render(main, route) {
     if (special.three && route.query.view === '3d') {
       const m = { ...special, lines: undefined, lineSrc: undefined, also: undefined, ...special.three, id: special.id, kind: 'three' };
       const stop = threeMap(page, route, m);
-      page.querySelector(':scope > .ml-controls')?.prepend(Object.assign(segmented([['map', tr('Map')], ['globe', tr('Globe')], ['3d', '3D']], '3d', (v) => showAs(special.id, v), tr('Show as')), { className: 'seg map-views' })); // i18n-ignore
+      viewSwitch(special, [['3d', '3D']], '3d', page);
       return stop;
     }
-    // a map of two sources in time (special.eras) takes the fields of the one chosen (?era=time)
-    const shown = special.eras && route.query.era === 'time' ? { ...special, ...special.time, era: 'time' } : special;
-    const stop = ({ tool: mapTool, live: liveMap, quakes: liveMap, paleo: paleoMap, history: historyMap, sky: skyMap, planet: planetMap, three: threeMap, sea: seaMap, covid: covidMap }[special.kind] || layerMap)(page, route, shown);
+    // a map with more than one way to look at it (special.eras) takes the fields of the one chosen (?era=time)
+    // (special.ways: the same, where it is not a map at all: those stand in the switch between map and globe)
+    const era = (special.eras?.slice(1) || special.ways)?.find(([k]) => k === route.query.era)?.[0];
+    const shown = era ? { ...special, ...special[era], era } : special;
+    const stop = taleOf(special.id, era || '')?.(page, route, { ...shown, era: era || special.eras?.[0][0] }) || ({ tool: mapTool, live: liveMap, quakes: liveMap, paleo: paleoMap, history: historyMap, sky: skyMap, planet: planetMap, three: threeMap, sea: seaMap, covid: covidMap }[special.kind] || layerMap)(page, route, shown);
     // the flat map and its globe get the third choice, once their switch is in place (this runs
     // after the task the map queued to place it)
-    if (special.three) queueMicrotask(() => page.querySelector('.map-views')?.append(h('button', { type: 'button', 'aria-pressed': 'false', dataset: { v: '3d' }, onclick: () => showAs(special.id, '3d') }, '3D')));
+    if (special.ways && era) viewSwitch(special, special.ways, era, page);
+    else for (const [v, label] of special.ways || (special.three ? [['3d', '3D']] : [])) queueMicrotask(() => page.closest('.mx')?.querySelector('.map-views')?.append(h('button', { type: 'button', 'aria-pressed': 'false', dataset: { v }, onclick: () => showAs(special.id, v) }, label)));
     return stop;
   }
   const views = countries?.kind === 'set' ? countries.views : null;
@@ -127,10 +137,10 @@ export function render(main, route) {
   const datedEl = h('p.small.muted.ml-dated'); // which year the figures are from, when no year is chosen
   const sliderEl = h('div.mv-years');
   const by = () => (views && layer !== views[0][0] ? layer : '');
-  const sync = () => go('map', [countries ? countries.id : layer], { by: by(), r: region, y: year || '', country: focus?.id || '', ...vsQuery(), ...globeQuery() }, { replace: true, silent: true });
+  const sync = () => go('map', [countries ? countries.id : layer], { by: by(), r: region, y: year || '', country: focus?.id || '', size: sized ? '1' : '', ...vsQuery(), ...globeQuery() }, { replace: true, silent: true });
   let focus = null, shown = null; // the picked country, and the values on the map
 
-  const picker = indicatorPicker(layer, (id) => go('map', [id], { r: region, country: focus?.id || '', ...vsQuery(), ...globeQuery() }), {
+  const picker = indicatorPicker(layer, (id) => go('map', [id], { size: sized && countable(id) ? '1' : '', r: region, country: focus?.id || '', ...vsQuery(), ...globeQuery() }), {
     label: tr('Map layer'),
     filter: (i) => i.rank !== false,
     extra: Object.entries(LAYERS).map(([id, l]) => ({ id, label: l.label, words: id.slice(4) })),
@@ -141,17 +151,20 @@ export function render(main, route) {
   const descEl = h('p.ml-desc', (!views && countries?.desc) || describe(layer));
   // the switch to two years sits with the other choices of how the map is shown
   const both = h('button.btn.btn-sm.mv-vs', { type: 'button', hidden: true, 'aria-pressed': String(compare), title: tr('Show two years side by side'), onclick: () => twoYears(!compare) }, h('span', { html: icon('compare') }), h('span', tr('Two years')));
+  // countries as large as their figure (?size=1), on the maps of figures that count something
+  let sized = route.query.size === '1' && countable(layer) && !compare;
+  const resize = h('button.btn.btn-sm.mv-vs.mv-size', { type: 'button', hidden: !countable(layer), 'aria-pressed': String(sized), title: tr('Size countries by the data'), onclick: () => bend(!sized) }, h('span', { html: icon('resize') }), h('span', tr('Resize')));
   const viewEl = h('div.mapview.mv',
     descEl,
     h('div.mv-controls',
-      views ? segmented(views, layer, (v) => go('map', [countries.id], { by: v === views[0][0] ? '' : v, r: region, country: focus?.id || '', ...vsQuery(), ...globeQuery() }), tr('Which figure')) : null,
+      views ? segmented(views, layer, (v) => go('map', [countries.id], { by: v === views[0][0] ? '' : v, size: sized && countable(v) ? '1' : '', r: region, country: focus?.id || '', ...vsQuery(), ...globeQuery() }), tr('Which figure')) : null,
       countries ? null : h('div.mv-pick', picker),
-      regionSelect(region, (v) => { region = v; sync(); paint(); zoomRegion(); }), both),
+      regionSelect(region, (v) => { region = v; sync(); paint(); zoomRegion(); }), both, resize),
     h('div.ml-timeline', sliderEl),
     mapWrap, legendEl, datedEl);
   body.appendChild(viewEl);
 
-  const exportPathOf = () => `/maps/${countries ? countries.id : layer}${new URLSearchParams(Object.entries({ by: by(), r: region, y: year || '', vs: compare ? String(yearB ?? 'latest') : '', country: focus?.id || '' }).filter(([, v]) => v)).toString().replace(/^(?=.)/, '?')}`;
+  const exportPathOf = () => `/maps/${countries ? countries.id : layer}${new URLSearchParams(Object.entries({ by: by(), size: sized ? '1' : '', r: region, y: year || '', vs: compare ? String(yearB ?? 'latest') : '', country: focus?.id || '' }).filter(([, v]) => v)).toString().replace(/^(?=.)/, '?')}`;
   const map = createMap(mapWrap, { globe: true, exportable: true, exportPath: exportPathOf, urlView: true, onSelect: (id) => focus.select(id) });
 
   // ── the second map, for two years side by side: it shows what the first one shows, moved and zoomed together ──
@@ -181,11 +194,32 @@ export function render(main, route) {
     }
     viewEl.classList.toggle('mv-two', on);
   }
-  map.update({ onView: () => follow(map, mapB), onGlobe: (on) => { if (on && compare) twoYears(false); } });
+  map.update({ onView: () => follow(map, mapB), onGlobe: (on) => { if (on && compare) twoYears(false); if (on && sized) bend(false); } });
+
+  const sizes = resizer(map);
+  /** Resizes the countries by the figures shown. */
+  function bend(on) {
+    sized = on;
+    if (on && compare) twoYears(false);
+    if (on && map.isGlobe()) map.showGlobe(false);
+    resize.setAttribute('aria-pressed', String(on));
+    sync();
+    if (on) grow(); else sizes.off();
+    paint();
+  }
+  let wanted = '';
+  function grow() {
+    const key = `${layer} ${year}`;
+    if (sizes.on && key === wanted) return;
+    wanted = key;
+    const of = (id) => (year ? valueAt(layer, id, year) : val(layer, id))?.v, said = (id) => fmt(DB.ind[layer], of(id));
+    sizes.show(of, said);
+  }
   // the picture of the page holds both maps
   map.pair = () => (compare && mapB ? [{ svg: map.el.querySelector('.map-svg'), label: yearText(year) }, { svg: mapB.el.querySelector('.map-svg'), label: yearText(yearB) }] : null);
   function twoYears(on) {
     stop();
+    if (on && sized) bend(false);
     compare = on;
     if (on) {
       if (map.isGlobe()) map.showGlobe(false);
@@ -196,12 +230,7 @@ export function render(main, route) {
     sync();
   }
 
-  function zoomRegion() {
-    if (!region) { map.reset(); return; }
-    const ids = DB.entities.filter((e) => inRegion(e, region)).map((e) => e.id).filter((id) => !['RU', 'FR', 'US', 'NO', 'NZ', 'GL'].includes(id) || region.startsWith('s:'));
-    const bb = map.bboxOf(ids);
-    if (bb) map.zoomTo(bb);
-  }
+  const zoomRegion = () => { if (sized) map.reset(); else toRegion(map, region); };
 
   // ── years: a slider over the years with enough data, plus "Latest" ──
   let years = [], scale = null, timer = 0;
@@ -217,14 +246,12 @@ export function render(main, route) {
       const enough = Math.max(25, 0.25 * Math.max(...Object.values(count), 0));
       years = Object.keys(count).map(Number).filter((y) => count[y] >= enough).sort((a, b) => a - b);
     }
-    // one colour scale for every year, so the slider shows real change over time
+    // one colour scale for every year, so the slider shows real change over time: its limits are those of the newest
+    // figures, where most readers look, and the earlier years are drawn on them
     if (ind) {
       const pool = [];
-      for (const e of DB.entities) {
-        if (years.length) for (const [y, v] of series(layer, e.id) || []) { if (v !== null && years.includes(y)) pool.push(v); }
-        const p = val(layer, e.id); if (p) pool.push(p.v);
-      }
-      scale = continuousScale(pool, { log: ind.log || null, good: GOOD[layer] || null, signed: SIGNED.has(layer) });
+      for (const e of DB.entities) { const p = val(layer, e.id); if (p) pool.push(p.v); }
+      scale = classScale(pool, { log: ind.log || null, good: GOOD[layer] || null, signed: SIGNED.has(layer) });
     }
     // the newest year is the choice "latest" itself, so it is not listed a second time
     const earlier = years.length ? years.filter((y) => y < lastYear()) : years;
@@ -246,15 +273,15 @@ export function render(main, route) {
     } else if (years.length) {
       const n = years.length; // index n = latest
       const idx = () => (year == null ? n : Math.max(0, years.indexOf(year)));
-      const label = h('output.mv-year', yearText(year));
+      const label = yearOut('', yearText(year), [String(years[0]), yearText(null)]);
       const input = h('input.mv-range', { type: 'range', min: '0', max: String(n), step: '1', value: String(idx()), 'aria-label': tr('Year'),
         oninput: (e) => { const i = Number(e.target.value); year = i >= n ? null : years[i]; label.textContent = yearText(year); paint(); },
-        onchange: () => sync() });
+        onchange: () => { sync(); if (sized) grow(); } });
       playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play through the years'), 'aria-pressed': 'false', html: icon('play'), onclick: () => {
         if (timer) { stop(); return; }
         if (year == null) year = years[0];
         playBtn.setAttribute('aria-pressed', 'true'); playBtn.innerHTML = icon('pause');
-        const step = () => { const i = year == null ? n : years.indexOf(year); input.value = String(i); label.textContent = yearText(year); paint(); if (i >= n) { stop(); sync(); return; } year = years[i + 1] ?? null; };
+        const step = () => { const i = year == null ? n : years.indexOf(year); input.value = String(i); label.textContent = yearText(year); paint(); if (i >= n) { stop(); sync(); if (sized) grow(); return; } year = years[i + 1] ?? null; };
         step();
         timer = setInterval(step, 450);
       } });
@@ -319,21 +346,24 @@ export function render(main, route) {
     // tick labels share one unit ("9.0% of generation"): print it once after the bar so they never collide
     // and "$1.65 billion" becomes "$1.65B" so five labels fit under a narrow bar
     const raw = scale.ticks.map(([, v]) => fmt(ind, v, { short: true }).replace(/ (million|billion|trillion)\b/, (_, w) => w[0].toUpperCase()));
-    const m = raw[0].match(/^[^\s]*\d\S*(\s.+)$/);
+    const m = raw[0]?.match(/^[^\s]*\d\S*(\s.+)$/);
     const unit = m && raw.every((t) => t.endsWith(m[1])) ? m[1].trim() : '';
-    const labels = unit ? raw.map((t) => t.slice(0, -m[1].length)) : raw;
+    const short = unit ? raw.map((t) => t.slice(0, -m[1].length)) : raw;
+    // "50.0" beside "57.0" says no more than 50 beside 57
+    const labels = short.map((t) => t.replace(/(\d)[.,]0{1,2}(?!\d)/, '$1'));
     const good = GOOD[layer];
     shown = { ind, values, valuesB };
     focus?.refresh();
     legendEl.appendChild(h('div.mv-legend',
       good ? h('span.mv-end', good === 'high' ? tr('Worse') : tr('Better')) : null,
-      h('div.mv-bar-wrap',
+      h('div.mv-bar-wrap.mv-classes',
         h('div.mv-bar', { style: { background: scale.gradient } }),
-        h('div.mv-ticks', scale.ticks.map(([x], i) => h('span', { style: { left: `${x * 100}%` } }, `${i === 0 ? '≤ ' : i === scale.ticks.length - 1 ? '≥ ' : ''}${labels[i]}`)))),
-      unit ? h('span.mv-unit', unit) : null,
+        h('div.mv-ticks', scale.ticks.map(([x], i) => h('span', { style: { left: `${x * 100}%` } }, labels[i])))),
       good ? h('span.mv-end', good === 'high' ? tr('Better') : tr('Worse')) : null,
+      unit ? h('span.mv-unit', unit) : null,
       ind.none ? h('span.mv-nodata', h('i.ml-sw', { style: { background: NONE } }), ind.none) : h('span.mv-nodata', { html: `<i class="hatch-sw"></i>${esc(tr('No data'))}` }),
       // the layer name is already the page title; count and source sit with the legend
+      sized ? h('span.mv-sized', tr('Size: {text}', { text: ind.label })) : null,
       h('span.mv-meta', infoButton(ind, undefined, undefined, { up: true }), compare
         ? tr('{a} countries with data for {ya} and {b} for {yb} · Source: {source}', { a: Object.keys(values).length, ya: yearText(year), b: Object.keys(valuesB).length, yb: yearText(yearB), source: DB.sources[ind.src]?.name || ind.src })
         : tr('{countries} countries with data{year} · Source: {source}', { countries: Object.keys(values).length, year: year ? tr(' in {year}', { year }) : '', source: DB.sources[ind.src]?.name || ind.src }))));
@@ -341,6 +371,7 @@ export function render(main, route) {
   const tipEl = (id, line) => h('div', h('div.tt-title', { html: `${flagHTML(id)}<span>${esc(DB.byId[id].name)}</span>` }), h('div.tt-row', h('b', line)));
   setup();
   if (region) zoomRegion();
+  if (sized) grow();
   focus = countryFocus(mapWrap, map, summary, route.query.country);
   return stop;
 

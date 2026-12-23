@@ -1,0 +1,5 @@
+# Advisories that do not reach this project (https://google.github.io/osv-scanner/configuration/).
+# Remove an entry as soon as a fixed release is out.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Pillow's ImageMath can crash on an integer division by -1. No script here imports ImageMath, there is no fixed release yet, and Pillow only runs on the maintainer's computer: it is not part of the website."

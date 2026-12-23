@@ -15,14 +15,18 @@ import { tr } from '../i18n.js';
 const RAD = Math.PI / 180, MIN = 60000;
 const coord = ({ lon, lat }) => `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
 
-export function issMap(page, route, m, choose = null) {
+const HOUR = 60 * MIN;
+let kept = null; // the last answer { at, rows }: two days of positions, good for some hours
+
+/** `after`: what to ask for once the station is on the map. */
+export function issMap(page, route, m, choose = null, after = () => {}) {
   const md = mapData(), W = md.width, H = md.height;
   let rows = null, gone = false, timer = 0, asked = 0, busy = false;
-  const status = statusBar(() => refresh());
+  const status = statusBar();
   const box = h('div.map-wrap.map-layer.map-day.map-iss');
   const now = h('p.iss-now', { 'aria-live': 'off' });
   const key = (cls, text) => h('span.ml-keytext', h(`i.ml-sw.${cls}`), text);
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose, status.el), box,
+  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose), box,
     h('div.ml-legend', key('iss-k-dot', tr('Space station')), h('span.ml-keytext', h('i.iss-k-line'), tr('Next 90 minutes')), h('span.ml-keytext', h('i.iss-k-line.past'), tr('Last 45 minutes')), key('iss-k-ring', tr('Above the horizon here')), key('dn-night', tr('Night'))),
     now, metaLine(m));
 
@@ -33,6 +37,7 @@ export function issMap(page, route, m, choose = null) {
     overlay: () => '<path class="dn-shade"/><path class="iss-ring"/><path class="iss-path past"/><path class="iss-path"/><path class="iss-glow"/><path class="iss-dot"/>',
     probe: (x, y, id) => (id ? layerTip({ id, lines: [] }) : null),
   });
+  status.over(box);
   const el = (c) => box.querySelector(c);
   const worlds = (d) => [-W, 0, W].map(d).join('');
   /** Path of a stretch of the orbit, broken where it leaves one side of the map. */
@@ -79,15 +84,16 @@ export function issMap(page, route, m, choose = null) {
     if (busy || Date.now() - asked < 20000) return;
     busy = true;
     asked = Date.now();
-    status.set(tr('Asking for the path of the station…'), false);
-    loadStation(asked - 50 * MIN, asked + 48 * 60 * MIN).then((r) => {
+    status.ask(tr('Asking for the path of the station…'));
+    stationRows().then((r) => {
       if (gone) return;
       rows = r;
       drawn = 0;
-      status.set(tr('Positions from NASA for the next two days.'));
+      status.done(tr('Positions from NASA for the next two days.'));
       tick();
       focus.refresh();
-    }).catch(() => { if (!gone) status.set(tr('{host} did not answer. Check the connection and try again.', { host: m.host })); })
+      after();
+    }).catch(() => { if (!gone) status.fail(tr('No answer from the source after several tries. Check the connection.'), () => { asked = 0; refresh(); }); })
       .finally(() => { busy = false; });
   }
 
@@ -112,4 +118,11 @@ export function issMap(page, route, m, choose = null) {
   let stopTimer = () => {};
   gate(box, m, () => { refresh(); timer = setInterval(tick, 1000); stopTimer = every(360, () => { asked = 0; refresh(); }); });
   return () => { gone = true; clearInterval(timer); stopTimer(); };
+}
+
+/** The positions of the station, from the last answer while it is fresh. */
+export function stationRows() {
+  if (kept && Date.now() - kept.at < 3 * HOUR) return Promise.resolve(kept.rows);
+  const at = Date.now();
+  return loadStation(at - 50 * MIN, at + 48 * HOUR).then((rows) => { kept = { at, rows }; return rows; });
 }

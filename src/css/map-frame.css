@@ -10,7 +10,9 @@
 .mv-years > :not(.mv-range, .cv-range) { flex: none; } /* the play button and the years keep their size on a narrow phone; the bar of the pandemic takes what is left */
 @media (max-width: 360px) { .mv-years { gap: 6px; } .mv-y1 { display: none; } }
 .mv-y0, .mv-y1 { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.mv-year { min-width: 56px; text-align: right; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.mv-year { display: inline-grid; text-align: start; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+/* the longest text it has shown keeps its width */
+.mv-year::after { content: attr(data-wide); height: 0; visibility: hidden; overflow: hidden; }
 .mv-unit { font-size: 12.5px; color: var(--muted); line-height: 12px; white-space: nowrap; }
 .mv-play svg { width: 16px; height: 16px; }
 .mv-legend { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 14px; }
@@ -20,7 +22,12 @@
 .mv-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .mv-ticks span:first-child { transform: none; }
 .mv-ticks span:last-child { transform: translateX(-100%); }
+/* the limits between the classes of an indicator stand under the line where the colour changes */
+.mv-classes .mv-bar { height: 16px; }
+.mv-classes .mv-ticks { color: var(--text-2); font-size: 12.5px; }
+.mv-classes .mv-ticks span:nth-child(n) { transform: translateX(-50%); }
 .mv-end { font-size: 12.5px; color: var(--muted); line-height: 12px; }
+.mv-sized { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .mv-nodata { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); line-height: 12px; }
 .mv-nodata i { width: 14px; height: 12px; border-radius: 3px; display: inline-block; }
 .mv-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); line-height: 12px; }
@@ -30,7 +37,6 @@
 .ml-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 12px; }
 .ml-controls .input { width: auto; height: 36px; }
 .ml-months { max-width: 620px; }
-.ml-months .mv-year { min-width: 92px; }
 .ml-label { font-size: 13px; color: var(--muted); }
 .ml-state { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 .ml-state:empty { display: none; }
@@ -47,7 +53,11 @@
 .ml-scale { margin-top: 12px; }
 .ml-ticks span, .ml-ticks span:first-child, .ml-ticks span:last-child { transform: translateX(-50%); }
 .ml-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 5px 16px; margin-top: 12px; font-size: 13px; }
-.ml-zones > span { display: inline-flex; align-items: center; gap: 8px; }
+.ml-zones > :is(span, button) { display: inline-flex; align-items: center; gap: 8px; }
+.ml-zones > button { min-height: 26px; padding: 2px 6px; margin-left: -6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; }
+.ml-zones > button:hover { background: var(--surface-2); }
+.ml-zones > button[aria-pressed="true"] { border-color: var(--line-3); background: var(--surface-3); font-weight: 600; }
+.ml-zones:has(> [aria-pressed="true"]) > button[aria-pressed="false"] { opacity: .6; }
 .ml-zones .ml-sw { border-radius: 3px; width: 16px; }
 .ml-zones .muted { font-size: 12px; }
 .ml-meta { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 110ch; }
@@ -74,6 +84,7 @@
 .ml-fill.ml-edged { fill-opacity: .72; fill-rule: evenodd; stroke-opacity: .75; stroke-width: .8px; }
 .map-see .ml-fills .ml-fill { fill-opacity: .36; }
 .ml-fill { fill-opacity: .55; stroke-opacity: .9; stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.wv-key { background: none; border: 0; border-top: 2px solid #dce8f5; border-radius: 50% 50% 0 0; height: 7px; width: 15px; }
 .dn-shade { fill: #040813; fill-opacity: .34; }
 .dn-glow { stroke: #ffd65a; stroke-opacity: .3; stroke-width: 34px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .dn-dot { stroke: #ffd65a; stroke-width: 14px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -107,7 +118,8 @@
 @media (max-width: 760px) {
   .ml-hint { display: none; }
   .ml-months { flex-basis: 100%; min-width: 0; }
-  .ml-zones { grid-template-columns: 1fr; }
+  .ml-zones { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  .ml-zones > button { min-height: 36px; margin-left: 0; }
 }
 /* live maps: the notice before contacting a source, status, polar discs for the aurora */
 .map-layer, .au-box { position: relative; }
@@ -116,20 +128,36 @@
 .au-box .ml-gate { align-items: flex-start; padding-top: clamp(24px, 12vw, 120px); }
 .ml-gate p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .ml-gate b { color: var(--text); }
-.ml-gate .ml-remember { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 13.5px; color: var(--text); cursor: pointer; }
-.ml-gate .ml-remember input { width: 16px; height: 16px; accent-color: var(--accent, #4da3ff); }
-.ml-gate .ml-remember-note { margin: 6px 0 0; font-size: 12.5px; }
-.ml-manage { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
-.ml-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
-.ml-status .btn svg { width: 15px; height: 15px; }
-.ml-status .btn span { display: inline-flex; }
+.ml-gate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ml-gate-row .btn { justify-content: center; min-width: 0; white-space: normal; }
+.ml-gate .ml-gate-note { margin: 12px 0 0; font-size: 12.5px; }
+/* what a live map says over itself: only while it waits for its source, and when no answer came */
+.ml-status { position: absolute; left: 50%; bottom: 14px; z-index: 3; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100% - 28px)); padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 8px; background: rgba(23, 28, 37, .94); font-size: 13px; line-height: 1.4; color: var(--text-2); pointer-events: none; }
+.ml-status[hidden] { display: none; }
+/* on a phone the strip of buttons is at the foot of the box: the message stands over the map */
+@media (max-width: 640px) { .mx:not(.mx-full) .map-wrap > .ml-status { bottom: 72px; } }
+.ml-status .btn { flex: none; pointer-events: auto; }
+/* the note on the map already says that the data is on its way */
+.mx .mapview:has(.ml-status:not([hidden])) > .ml-state { display: none; }
+/* an answer that comes at once never shows it */
+.ml-status[data-state="asking"] { animation: ml-soon .2s .5s both; }
+.ml-status[data-state="asking"]::before { content: ""; flex: none; width: 12px; height: 12px; border: 2px solid var(--line-3); border-top-color: var(--text-2); border-radius: 50%; animation: ml-turn .9s linear infinite; }
+.ml-status[data-state="failed"] { border-color: var(--warn, #c98a3a); color: var(--text); }
+@keyframes ml-soon { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ml-turn { to { transform: rotate(360deg); } }
 .ml-controls .select { width: auto; height: 36px; }
+/* the day of a live map: one width on every map, whatever is written after the date */
+.mx .ml-controls .select.ml-day, .mx .has-hud .map-hud .select.ml-day { width: 200px; max-width: 200px; text-overflow: ellipsis; }
 .ml-more { margin-right: 10px; font-size: 13px; }
 .au-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #090d13; }
 .au-disc { flex: 1 1 300px; max-width: max(300px, min(560px, calc(100vh - 330px))); margin: 0; text-align: center; }
 .au-canvas { display: block; width: 100%; height: auto; border-radius: 50%; background: #0d1724; touch-action: pan-y; }
 .au-disc figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .au-day { background: #3f5470; }
+.au-south { fill: #33453f; }
+.map-aurora .map-svg .sphere, .au-sea { fill: #1d3049; }
+.map-aurora .dn-shade { fill-opacity: .42; }
+.map-aurora .map-svg .bg path { fill: #33453f; }
 .au-v { margin-left: auto; align-items: flex-end; }
 .map-fire .countries path { stroke: #101823; }
 .fi-dot { background: #ee640f; }
@@ -165,15 +193,24 @@
 .mx-main { min-width: 0; padding: 12px max(20px, env(safe-area-inset-right)) 48px 20px; }
 .mx-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; min-height: 36px; }
 .mx-title { margin: 0; font-size: 24px; line-height: 1.2; }
-.mx-toggle { flex: none; display: inline-flex; align-items: center; gap: 7px; }
-.mx-toggle span { display: inline-flex; }
-.mx-toggle svg { width: 15px; height: 15px; }
-.mx .mx-toggle { display: none; }
+/* on a small screen the name of the map is the button of the list */
+.mx-toggle { display: flex; align-items: center; gap: 6px; max-width: 100%; min-height: 40px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.mx-toggle-ic { display: inline-flex; flex: none; color: var(--pa-text); transition: transform .15s; }
+.mx-toggle-ic svg { width: 20px; height: 20px; }
+.mx-toggle[aria-expanded="true"] .mx-toggle-ic { transform: rotate(180deg); }
+.mx-find { display: flex; gap: 6px; }
+.mx-box { position: relative; flex: 1; min-width: 0; }
+.mx-box .mx-search { padding-inline-end: 34px; }
+.mx-search::-webkit-search-cancel-button { display: none; }
+.mx-wipe { position: absolute; inset-inline-end: 2px; top: 2px; width: 32px; height: calc(100% - 4px); display: grid; place-items: center; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--muted); cursor: pointer; }
+.mx-wipe:hover { background: var(--surface-3); color: var(--text); }
+.mx-wipe svg { width: 15px; height: 15px; }
+.mx-search:placeholder-shown + .mx-wipe { display: none; }
+.mx-surprise { flex: none; width: 38px; height: auto; }
 .mx:not(.mx-full) .mx-hud-btn { display: none; }
 /* Full screen: the frame covers the window; the choices and the time line stay on top, the legend below the map, the rest is hidden */
 html.mx-fullscreen { overflow: hidden; }
 .mx.mx-full { position: fixed; inset: 0; z-index: 90; display: grid; align-items: stretch; background: var(--bg); overflow: hidden; }
-.mx-full .mx-toggle { display: none; }
 /* the list of maps stays as its closed strip (it opens over the same place), so that the reader can go on from map to map */
 .mx.mx-full .mx-panel { top: 0; height: 100%; }
 .mx.mx-bare .mx-panel { display: none; }
@@ -200,8 +237,7 @@ html.mx-fullscreen { overflow: hidden; }
   .mx.mx-full .ml-timeline .ml-year { height: 26px; }
   .mx.mx-full .ml-timeline .mv-years { padding-top: 0; padding-bottom: 0; }
 }
-.mx.mx-full .mx-toggle { display: none !important; }
-.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips) { min-height: 0; font-size: 12.5px; }
+.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones) { min-height: 0; font-size: 12.5px; }
 .mx.mx-full .map-wrap .map, .mx.mx-full .mapview > .ts-map { border-radius: 8px; }
 /* the controls hidden: the map, and the buttons on it, are all that is left */
 .mx.mx-bare .mx-bar, .mx.mx-bare .mapview > :not(.map-wrap, .au-box, .ts-map) { display: none !important; }
@@ -212,11 +248,12 @@ html.mx-fullscreen { overflow: hidden; }
 .mx.mx-full .mapview > :is(.ml-controls, .mv-controls, .ml-timeline) { display: flex; flex: none !important; align-self: stretch; max-width: 100%; }
 .mx.mx-full .mapview > :is(.ml-controls, .mv-controls) { justify-content: flex-start; }
 .mx.mx-full .mapview > .ml-timeline .mv-years { max-width: none; }
-.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips) { display: flex; flex: none !important; margin: 8px 0 0; }
+.mx.mx-full .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones) { display: flex; flex: none !important; margin: 8px 0 0; }
 .mx.mx-full .mapview > :is(.map-wrap, .au-box, .ts-map) { display: flex; flex: 1 1 0 !important; min-height: 0; }
 .mx.mx-full .map-wrap .map, .mx.mx-full .mapview > .ts-map { flex: 1; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
 .mx.mx-full .map-wrap .map-svg, .mx.mx-full .ts-svg { width: 100%; height: 100%; }
-.mx.mx-full .au-box { aspect-ratio: auto; }
+.mx.mx-full :is(.au-box, .map-3d) { aspect-ratio: auto; }
+.mx.mx-full .mapview > .map-3d { aspect-ratio: auto; }
 /* the two discs share the window, side by side or one over the other, and never run past it */
 .mx.mx-full .au-box { flex-wrap: nowrap; align-items: stretch; gap: 8px; }
 .mx.mx-full .au-disc { flex: 1 1 0; min-width: 0; min-height: 0; max-width: none; display: flex; flex-direction: column; align-items: center; }
@@ -230,10 +267,9 @@ html.mx-fullscreen { overflow: hidden; }
 .mx .mv-controls .select { flex: 0 1 190px; }
 /* every kind of legend (classes, a colour scale, climate zones, chosen countries) sits the same
    distance under the map, with the same height and type, so the page below never shifts */
-.mx .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones, .ts-chips) { margin: 10px 0 0; min-height: 30px; font-size: 13.5px; }
+.mx .mapview > :is(.map-legend, .ml-legend, .ml-scale, .ml-zones) { margin: 10px 0 0; min-height: 30px; font-size: 13.5px; }
 .mx .mapview > .ml-state { margin: 8px 0 0; }
 .mx .ml-meta { margin-top: 6px; max-width: none; }
-.mx .ts-chips { margin-bottom: 10px; }
 /* Every map sits in the same frame: title, one row of controls, the map in its own shape (no
    empty bands beside it), then legend, description and source. The column is as wide as lets
    the map and its legend fit the height of the window, so nothing moves from map to map. */
@@ -254,10 +290,8 @@ html.mx-fullscreen { overflow: hidden; }
 .ml-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-left: auto; }
 .ml-jumps .btn { flex: none; height: 36px; padding: 0 14px; }
 .ml-jumps .select { height: 36px; }
+.ml-controls > .select.ml-jump { flex: 0 1 190px; width: auto; min-width: 120px; }
 .ml-timeline .ml-year { height: 36px; }
-/* the live status and its Refresh button sit at the end of the row of choices */
-.ml-controls > .ml-status { margin-left: auto; min-width: 0; justify-content: flex-end; text-align: right; }
-.ml-status:not(:has(> .btn)):has(> span:empty) { display: none; }
 .mx .mapview > .map-wrap, .mx .mapview > .au-box, .mx .mapview > .ts-map { order: 2; }
 /* two years side by side: the year over each map, the two maps in one row on a wide screen and one under the other on a phone */
 .mv-side-y { display: none; }
@@ -265,7 +299,10 @@ html.mx-fullscreen { overflow: hidden; }
 .mv-two .mv-side-y { display: block; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2; padding: 3px 12px; border: 1px solid var(--line-3); border-radius: 6px; background: rgba(10, 16, 25, .85); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; pointer-events: none; }
 .mv-two > .mv-second { margin-top: 10px; }
 /* half a map is short: its buttons go on in a second column instead of running past its foot */
-.mv-two .map-controls { flex-wrap: wrap; align-content: flex-end; max-height: calc(100% - 20px); }
+@media (min-width: 641px) {
+  .map-controls { flex-wrap: wrap-reverse; max-height: calc(100% - 20px); }
+  .mv-two .map-controls { max-height: calc(100% - 62px); }
+}
 .mv-vs { flex: none; height: 36px; padding: 0 12px; gap: 6px; }
 .mv-vs[hidden] { display: none; }
 .mv-vs > span { display: inline-flex; align-items: center; line-height: 1; }
@@ -279,6 +316,8 @@ html.mx-fullscreen { overflow: hidden; }
 .mx .mapview > .ml-meta { order: 5; }
 .mx .map-wrap .map { width: 100%; height: auto; aspect-ratio: 4000 / 2305; box-sizing: content-box; }
 .mx .map-wrap .map-svg, .mx .ts-svg { display: block; width: 100%; height: auto; }
+/* the drawing takes the box whatever its shape: with a shape of its own it hung below a box that is wider than the world, and the far south was lost */
+.mx .map-wrap .map > .map-svg { height: 100%; }
 .mx .au-box { aspect-ratio: 4000 / 2305; box-sizing: border-box; flex-wrap: nowrap; align-items: center; align-content: center; padding: 8px; }
 .mx .au-disc { flex: 0 1 47%; max-width: 47%; }
 @media (min-width: 901px) {
@@ -300,11 +339,6 @@ html.mx-fullscreen { overflow: hidden; }
   .mx .ml-timeline .select { width: auto; max-width: 190px; height: 36px; }
   .mx .mapview > .mv-controls { flex: 0 0 auto; max-width: 100%; }
   .mx .mv-pick { flex: none; width: 250px; min-width: 0; }
-  /* a row with a live status takes the whole width, so the status reaches its end */
-  .mx .mapview > .ml-controls:has(> .ml-status) { flex: 1 1 100%; }
-  /* as wide as what it holds: a lone Refresh button stays on the row of the choices when there is room */
-  .mx .ml-controls > .ml-status { flex: 1 1 240px; flex-wrap: nowrap; }
-  .mx .ml-controls > .ml-status > span { min-width: 0; }
   /* the species search keeps beside Map | Globe */
   .mx .mapview > .ml-controls:has(> .sp-box) { flex-wrap: nowrap; }
   .mx .sp-box { flex: 0 1 380px; min-width: 0; }
@@ -314,6 +348,8 @@ html.mx-fullscreen { overflow: hidden; }
   .mx .ml-controls .btn, .mx .ml-controls .seg { flex: none; }
 }
 @media (max-width: 900px) {
+  /* a list with long names (the tsunamis) never widens the page */
+  .mx .ml-controls .select, .mx .mv-controls .select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
   /* the list opens under the title bar, above the map */
   .mx, .mx.mx-closed { display: flex; flex-direction: column; align-items: stretch; }
   .mx-main { display: contents; }
@@ -325,9 +361,13 @@ html.mx-fullscreen { overflow: hidden; }
   .mx-body { order: 3; min-width: 0; padding: 0 16px 40px; }
   .mx-item { min-height: 40px; }
   .mx .seg button { padding: 0 8px; font-size: 12.5px; }
-  .mx .mv .mv-ticks span:nth-child(2), .mx .mv .mv-ticks span:nth-child(4) { display: none; }
+  .mx .mv .mv-ticks span:nth-child(odd) { display: none; }
+  .mx .mv .mv-bar-wrap { flex-basis: 100%; order: -1; }
+  /* "Worse" and "Better" under the two ends of the bar */
+  .mx .mv .mv-end ~ .mv-end { margin-left: auto; }
+  .mx .mv .mv-legend > :is(.mv-unit, .mv-nodata, .mv-sized) { order: 1; }
+  .mx .mv .mv-legend > .mv-meta { order: 2; }
   .mx-title { font-size: 22px; }
-  .mx .mx-toggle { display: inline-flex; }
   .mx-bar, .mx-body { width: auto; margin-inline: 0; }
   .mx .au-box { aspect-ratio: auto; flex-wrap: wrap; }
   .mx .au-disc { flex: 1 1 300px; max-width: 100%; }
@@ -412,9 +452,9 @@ div.field > .field-label { color: var(--muted); }
 .cn-zones b { margin-left: auto; font-variant-numeric: tabular-nums; }
 .ml-cap { width: 14px; height: 12px; border-radius: 3px; display: inline-block; }
 .ts-add { flex: 0 0 240px; }
+.ts-add :is(.picker, .combo, .input, .picker-btn) { box-sizing: border-box; width: 100%; }
 .ts-add .picker-btn { height: 38px; }
 .ts-add .combo .input { height: 38px; font-size: 14px; }
-.mx .ts-chips { margin: 10px 0 0; }
 /* the layers of the map beside a country's guide */
 .ib-layers { margin: 0 0 8px; }
 .ib-stage .ib-shape { margin: 0; }
@@ -498,3 +538,19 @@ html.mx-fullscreen { scrollbar-gutter: auto; overflow: hidden; }
 /* in a full window the globe keeps the shape of its picture, in the middle, instead of being stretched into an oval */
 .mx.mx-full .map-paleo { container-type: size; align-items: center; justify-content: center; }
 .mx.mx-full .map-paleo .map { flex: none; width: min(100cqw, calc(100cqh * 1200 / 692)); height: min(100cqh, calc(100cqw * 692 / 1200)); }
+
+/* on a phone the buttons stand in a row under the map: over it they hid East Asia and Australia, and the last ones
+   (save as image, full screen) did not fit in its height */
+@media (max-width: 640px) {
+  .mx:not(.mx-full) .mapview > .map-wrap:not(.map-paleo):has(.map-controls) { padding-bottom: 50px; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map { overflow: visible; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map :is(.map-svg, .globe-canvas) { overflow: hidden; border-radius: var(--radius-lg); }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) :is(.map-controls, .map-zoom) { top: calc(100% + 8px); bottom: auto; flex-direction: row; gap: 5px; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map-controls { left: 0; right: auto; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) .map-zoom { right: 0; }
+  .mx:not(.mx-full) .map-wrap:not(.map-paleo) :is(.map-controls, .map-zoom) .btn { width: 38px; height: 40px; }
+  .mx:not(.mx-full) .map-details { right: 8px; top: 8px; }
+}
+/* in full screen the legend is one row as wide as its content: room for the figures under the bar, and names in one line */
+.mx.mx-full .mv-classes { min-width: min(480px, 80vw); }
+.mx.mx-full .ml-zones > button { flex: none; white-space: nowrap; }

@@ -26,6 +26,10 @@ export function compact(v, digits = 3) {
   return nf({ maximumSignificantDigits: digits }).format(v);
 }
 
+/** A figure with its unit written out in the language of the visitor: 3 days, 12 h ('short'). `unit` is one of those of Intl. */
+export const amount = (v, unit, dec = 0, unitDisplay = 'long') => nf({ style: 'unit', unit, unitDisplay, minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+/** A span of time, given in minutes: 45 min, 3 hr 20 min. */
+export const lasting = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60), part = (v, u) => amount(v, u, 0, 'short'); return !h ? part(m, 'minute') : m ? `${part(h, 'hour')} ${part(m, 'minute')}` : part(h, 'hour'); };
 export function number(v, dec = 0) {
   return nf({ minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
 }

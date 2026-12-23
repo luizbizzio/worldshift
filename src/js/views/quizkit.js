@@ -1,7 +1,20 @@
-// Pieces shared by the quizzes: the stopwatch and the "type a country" box.
+// Pieces shared by the quizzes: the places they ask about, the stopwatch and the "type a country" box.
 import { DB, normalize, isSovereign } from '../data.js';
 import { h, clear, flag, icon } from '../ui.js';
-import { tr } from '../i18n.js';
+import { tr, td } from '../i18n.js';
+import { loadPoints, assetURL } from '../maplayers.js';
+import { cityNames } from '../moving/tale.js';
+import { setPlaces } from '../engine/quiz.js';
+
+let places = null;
+/** The World Heritage sites and the names of cities that some questions are made of; without them the quiz asks the others. */
+export function loadPlaces() {
+  return (places ||= Promise.all([loadPoints('heritage').catch(() => { places = null; return []; }), cityNames()]).then(([sites, names]) => setPlaces(sites, names)));
+}
+/** A photograph of a place, named only by its file: the text for screen readers must not give the answer. */
+export const placePhoto = (photo) => h('img.qz-photo', { src: assetURL(`photos/${photo[0]}.webp`), alt: tr('Photo'), decoding: 'async' });
+/** Who took it and the licence, while the question is open: "CC BY-SA 3.0 ro" would say Romania, so the country of the licence waits, with the link, for the answer. */
+export const openCredit = (photo) => `${photo[1]}, ${td(photo[2]).replace(/(\d) [a-z]{2}$/i, '$1')}`;
 
 /** 83400 → "1:23" (or "1:23.4" with tenths); hours appear only when needed. */
 export function clockText(ms, tenths = false) {

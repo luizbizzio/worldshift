@@ -2,10 +2,16 @@
 // time and quietly, so that moving the line does not wait. Nothing is held in memory here: the
 // pictures stay in the browser's cache. A visitor who asks the browser to save data is left alone.
 
-/** preload(addresses, wait) → stop(). The addresses are asked for in the order given. */
-export function preload(urls, wait = 500) {
+/** Calls `fn` after `wait` ms, unless the visitor saves data or has a slow line. Returns the canceller. */
+export function whenIdle(wait, fn) {
   const line = navigator.connection;
   if (line?.saveData || /(^|-)2g$/.test(line?.effectiveType || '')) return () => {};
+  const timer = setTimeout(fn, wait);
+  return () => clearTimeout(timer);
+}
+
+/** preload(addresses, wait) → stop(). The addresses are asked for in the order given. */
+export function preload(urls, wait = 500) {
   const queue = [...urls];
   const next = () => {
     const url = queue.shift();
@@ -16,6 +22,6 @@ export function preload(urls, wait = 500) {
     img.src = url;
   };
   // after the picture on screen, three at a time
-  const timer = setTimeout(() => { next(); next(); next(); }, wait);
-  return () => { clearTimeout(timer); queue.length = 0; };
+  const cancel = whenIdle(wait, () => { next(); next(); next(); });
+  return () => { cancel(); queue.length = 0; };
 }

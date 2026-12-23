@@ -1,7 +1,7 @@
 // /map/history: the states and civilizations of any year since 3400 BCE, with their borders.
 //   ?y=117 (negative years are BCE)   ?s=Roman Empire   ?flags=1
 import { mapData } from '../data.js';
-import { h, icon, clear, esc } from '../ui.js';
+import { h, icon, clear, esc, yearOut } from '../ui.js';
 import { createMap, project, unproject } from '../map.js';
 import { setQuery } from '../router.js';
 import { loadLayer, assetURL } from '../maplayers.js';
@@ -27,7 +27,7 @@ export function historyMap(page, route, m) {
 
   function nearestStep(y) { let best = 0; YEARS.forEach((v, i) => { if (Math.abs(v - y) < Math.abs(YEARS[best] - y)) best = i; }); return best; }
 
-  const label = h('output.mv-year.hist-year');
+  const label = yearOut('.hist-year', '', YEARS.map(yearText));
   const range = h('input.mv-range', { type: 'range', min: '0', max: String(YEARS.length - 1), step: '1', value: String(index), 'aria-label': tr('Year'), oninput: () => { stop(); index = Number(range.value); show(YEARS[index]); }, onchange: () => save() });
   const playBtn = h('button.btn.btn-icon.btn-sm.mv-play', { type: 'button', 'aria-label': tr('Play through the years'), 'aria-pressed': 'false', html: icon('play'), onclick: () => (timer ? (stop(), save()) : play()) });
   const typed = h('input.input.hist-type', { type: 'number', min: String(YEARS[0]), max: '2024', placeholder: tr('Year'), 'aria-label': tr('Go to a year; negative for BCE'), title: tr('Negative numbers are years BCE'), onchange: () => { const y = Math.round(Number(typed.value)); if (y && y >= YEARS[0] && y <= 2024) { stop(); index = nearestStep(y); show(y); save(); } } });
@@ -37,9 +37,8 @@ export function historyMap(page, route, m) {
   const status = h('p.ml-state', { role: 'status' }, tr('Loading the borders…'));
   const after = h('div');
   page.append(h('p.ml-desc', m.desc),
-    h('div.ml-controls', typed, showFlags),
-    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label),
-      h('div.ml-jumps', jumpSelect(tr('Jump to…'), JUMPS.map((y) => [y, yearText(y)]), (y) => { stop(); index = nearestStep(y); show(y); save(); }))),
+    h('div.ml-controls', typed, showFlags, jumpSelect(tr('Jump to…'), JUMPS.map((y) => [y, yearText(y)]), (y) => { stop(); index = nearestStep(y); show(y); save(); })),
+    h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label)),
     box, status,
     metaLine(m), after);
 

@@ -22,8 +22,8 @@ const sources = P('sources.json');
 const map = P('map.json');
 const flags = P('flags.json');
 
-export const ALLOWED_LICENSES = [
-  'Free licences (per image)', 'CC BY 4.0', 'CC BY 3.0', 'Facts compiled by WorldShift', 'CC BY 3.0 IGO', 'CC0 1.0', 'Public domain', 'Public domain (U.S. Government work)', 'MIT', 'BSD 3-Clause', 'Apache-2.0',
+export const ALLOWED_LICENSES = ['Copernicus free, full and open data', 'CC BY 4.0, CC BY 3.0', 
+  'Free licences (per image)', 'CC BY 4.0', 'CC BY 3.0', 'Facts compiled by WorldShift', 'CC BY 3.0 IGO', 'CC0 1.0', 'CC0 1.0 and CC BY 4.0, by study', 'Public domain', 'Public domain (U.S. Government work)', 'MIT', 'BSD 3-Clause', 'Apache-2.0',
   'Unicode License v3', 'Factual list', 'CC BY-SA 4.0', 'CC BY 4.0 (Copernicus / ECMWF)', 'ODC-By 1.0', 'ODbL 1.0', 'Free to use under the CelesTrak usage policy', 'Free to use with acknowledgment',
 ];
 /** Licences of the sources flagged `nc`: shown on the website, never served by the API (build-api.mjs). */
@@ -52,10 +52,10 @@ for (const e of entities) for (const n of e.neighbors) {
   if (!other.neighbors.includes(e.id)) err(`neighbours not symmetric: ${e.id} → ${n}`);
 }
 // Known land borders as a sanity check of the geometry-derived adjacency
-for (const [a, b] of [['US', 'CA'], ['US', 'MX'], ['FR', 'ES'], ['CN', 'IN'], ['BR', 'AR'], ['DE', 'PL'], ['ZA', 'LS'], ['RU', 'KP'], ['FR', 'BR']]) {
+for (const [a, b] of [['US', 'CA'], ['US', 'MX'], ['FR', 'ES'], ['CN', 'IN'], ['BR', 'AR'], ['DE', 'PL'], ['ZA', 'LS'], ['RU', 'KP'], ['FR', 'BR'], ['ES', 'MA'], ['ES', 'GI'], ['DJ', 'SO'], ['CO', 'PE']]) {
   if (!entities.find((e) => e.id === a).neighbors.includes(b)) err(`missing known land border ${a}–${b}`);
 }
-for (const [a, b] of [['GB', 'FR'], ['JP', 'KR'], ['AU', 'NZ']]) {
+for (const [a, b] of [['GB', 'FR'], ['JP', 'KR'], ['AU', 'NZ'], ['NA', 'ZW'], ['CO', 'PY']]) {
   if (entities.find((e) => e.id === a).neighbors.includes(b)) err(`unexpected land border ${a}–${b}`);
 }
 

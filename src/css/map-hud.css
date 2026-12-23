@@ -1,0 +1,62 @@
+/* The choices of a map, on the map itself (src/js/views/maphud.js): the switch, the choices and the time line at the upper left,
+   clear of the column of buttons. Only what can be pressed takes the
+   pointer: the map is dragged and read between them. */
+.map-hud { position: absolute; left: 10px; top: 10px; right: 58px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; pointer-events: none; }
+.map-hud > * > *, .map-hud > .map-views { pointer-events: auto; }
+.map-hud > :is(.ml-controls, .mv-controls):not([hidden]) { display: contents; }
+.map-hud > .map-views { flex: none; background: rgba(23, 28, 37, .92); }
+/* the time line fills what is left of the row, within reason, and drops under it only when that is too little */
+.map-hud > .ml-timeline { display: flex; flex: 1 1 240px; max-width: 560px; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: min-content; min-height: 0; margin: 0; }
+.map-hud > .ml-timeline[hidden], .map-hud:empty { display: none; }
+.map-hud > .ml-timeline:has(.ml-jumps) { flex-basis: 270px; max-width: 620px; }
+.map-hud > .ml-timeline:has(.ph-date) { flex-basis: 320px; }
+.mx .map-day > .map-hud > .ml-timeline { flex-basis: 340px; }
+.mx .has-hud .map-hud .mv-years { flex: 1 1 150px; min-width: min-content; max-width: none; margin: 0; }
+/* never narrower than its date, however long the language writes it */
+.map-hud .mv-range { width: 110px; min-width: 110px; }
+/* the maps of countries keep all in one row on a common laptop */
+.map-hud:has(.mv-pick) .mv-range { width: 84px; min-width: 84px; }
+.mx .has-hud .map-hud:has(.mv-pick) .select { max-width: 160px; }
+.map-hud .cv-range { flex: 1 1 64px; min-width: 64px; }
+.map-hud .cv-range .mv-range { width: 100%; }
+.map-hud .ml-jumps { flex: none; display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; }
+.mx .has-hud .map-hud .select.ml-jump { min-width: 0; max-width: 128px; padding-left: 10px; padding-right: 22px; background-position-x: calc(100% - 7px); text-overflow: ellipsis; }
+/* every control keeps one height and an even ground, whatever the map has under it */
+.has-hud .map-hud :is(.select, .input, .btn, .picker-btn, .mv-years, .ml-year, .mv-vs, .combo-input) { box-sizing: border-box; height: 36px; min-height: 36px; background-color: rgba(23, 28, 37, .92); }
+.has-hud .map-hud .mv-years .btn { height: 28px; min-height: 28px; background: none; }
+.has-hud .map-hud .btn:is(:hover, [aria-pressed="true"]) { background-color: var(--surface-3); }
+.has-hud .map-hud .seg { box-sizing: border-box; flex: none; flex-wrap: nowrap; align-items: center; height: 36px; background: rgba(23, 28, 37, .92); }
+.has-hud .map-hud .ml-controls > .picker { flex: none; width: 210px; }
+.has-hud .map-hud .picker .input { width: 100%; font-size: 14px; }
+.has-hud .map-hud .picker-btn { padding: 0 11px; border-radius: var(--radius); font-size: 14px; }
+.has-hud .map-hud .picker-btn .flag { flex: none; width: 24px; height: 18px; }
+/* words without a box of their own get one */
+.map-hud :is(.check, .an-fade-l) { box-sizing: border-box; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 6px; background: rgba(23, 28, 37, .92); }
+.map-hud .check { display: inline-flex; align-items: center; gap: 8px; }
+.map-hud .ml-controls > .ml-label { padding: 3px 8px; border-radius: 6px; background: rgba(23, 28, 37, .82); }
+.mx .has-hud .map-hud .select { flex: none; width: auto; max-width: 260px; }
+.map-hud .mv-pick { width: clamp(200px, 18vw, 320px); }
+.map-hud :is(.sky-find, .sp-box, .ts-add) { flex: none; width: 220px; }
+.map-hud .sp-box { width: clamp(260px, 34vw, 460px); max-width: none; }
+.map-hud .ts-add { width: 190px; }
+.map-hud .an-fade { width: 150px; }
+@media (max-width: 1300px) {
+  .mx .has-hud .map-hud .select { max-width: 185px; }
+  .mx .has-hud .map-hud .ml-controls:has(.ml-jump) > .select:not(.ml-jump) { max-width: 150px; }
+  .map-hud .mv-range { width: 84px; min-width: 84px; }
+  .mx .has-hud .map-hud .mv-years { gap: 6px; flex-basis: 130px; }
+  .map-hud > .ml-timeline { flex-basis: 200px; }
+  .mx .has-hud .map-hud .select.ml-jump { max-width: 120px; }
+  .mx .has-hud .map-hud .mv-controls .select { max-width: 128px; }
+}
+/* what shares the map with them stands clear of both */
+.map-wrap.has-hud > .mx-card { top: calc(var(--hud-top, 36px) + 20px); max-height: calc(100% - var(--hud-top, 36px) - 40px); }
+.map-wrap.has-hud > .rp-card { bottom: 10px; }
+/* the notice before live data keeps the choices out of its way */
+.has-hud:has(> .ml-gate) > .map-hud > :not(.map-views) { visibility: hidden; }
+.mx.mx-bare .map-hud { display: none; }
+/* the map takes the height of the row that stood above it */
+@media (min-width: 901px) and (max-height: 800px) {
+  .mx-main:has(.has-hud) { --around: 106px; }
+  .mx-main:has(.has-hud):has(.ml-zones > :nth-child(9)) { --around: 136px; }
+}

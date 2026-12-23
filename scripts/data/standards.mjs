@@ -165,7 +165,14 @@ function parseCoord(s) {
   return [lat, lon];
 }
 
+// The offsets of the tz database as scripts/python/build_world.py read them ({ zone: [15 January, 15 July] }); those of
+// Node are only used for a zone that is missing there, since its copy of the database can be older.
+const OFFSETS = path.join(RAW, 'layers', 'out', 'offsets.json');
+const offsets = fs.existsSync(OFFSETS) ? JSON.parse(fs.readFileSync(OFFSETS, 'utf8')) : {};
+
 function offsetMinutes(zone, date) {
+  const known = offsets[zone]?.[date.getUTCMonth() ? 1 : 0];
+  if (known != null) return known;
   const s = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' }).formatToParts(date).find((p) => p.type === 'timeZoneName').value;
   const m = /GMT([+-])(\d{2}):?(\d{2})?/.exec(s);
   if (!m) return 0;
@@ -186,8 +193,8 @@ function parseZones() {
   return out;
 }
 
-const JAN = new Date(Date.UTC(2026, 0, 15, 12));
-const JUL = new Date(Date.UTC(2026, 6, 15, 12));
+const JAN = new Date(Date.UTC(2027, 0, 15, 12));
+const JUL = new Date(Date.UTC(2027, 6, 15, 12));
 
 function haversine([lat1, lon1], [lat2, lon2]) {
   const r = Math.PI / 180;
@@ -441,7 +448,8 @@ export function buildStandards(entities, standards, speakers) {
     const zl = zones[id] || [];
     if (zl.length) {
       const offs = zl.map((z) => ({ zone: z.zone, jan: offsetMinutes(z.zone, JAN), jul: offsetMinutes(z.zone, JUL), coord: z.coord }));
-      const distinct = [...new Set(offs.map((o) => o.jan))].sort((a, b) => a - b);
+      // standard time is the earlier of the two: south of the equator, summer time is that of January
+      const distinct = [...new Set(offs.map((o) => Math.min(o.jan, o.jul)))].sort((a, b) => a - b);
       s.timezones = { count: distinct.length, offsets: distinct, dst: offs.some((o) => o.jan !== o.jul), zones: zl.length };
       s._zoneOffsets = offs;
     }

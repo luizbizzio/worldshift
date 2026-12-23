@@ -39,7 +39,7 @@
 .map-wrap { position: relative; }
 .map { position: relative; background: #0a0d12; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; touch-action: none; user-select: none; outline: none; }
 .map:focus-visible { box-shadow: var(--ring); }
-.map-svg { display: block; width: 100%; height: auto; cursor: grab; }
+.map-svg { display: block; width: 100%; height: auto; cursor: default; }
 .map-svg:active { cursor: grabbing; }
 .map-svg .sphere { fill: #0d1219; stroke: #1b2330; stroke-width: calc(2px / var(--k, 1)); }
 .map-svg .bg path { fill: #1a2029; stroke: #0a0d12; stroke-width: calc(1.2px / var(--k, 1)); }
