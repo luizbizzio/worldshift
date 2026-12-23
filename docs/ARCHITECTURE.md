@@ -167,7 +167,7 @@ Datasets published as one large file that does not change (shipping traffic, sol
 
 ### Sharper tiles
 
-A picture map is one picture of the world, about 11 km to a pixel. `scripts/python/build_sharp.py` cuts the same data into Web Mercator tiles of 1024 pixels at levels 4 and 5 (about 2.4 and 1.2 km at the equator), writing only squares that hold something; `layers/sharp.json` lists them, so no missing file is ever asked for. `views/tiles.js` fetches those in view once the map is enlarged enough, and the picture then makes way for them. Only the default year of a map has them. Large tiles keep the number of files low: a static host limits it.
+A picture map is one picture of the world, about 11 km to a pixel. `scripts/python/build_sharp.py` cuts the same data into Web Mercator tiles of 1024 pixels at levels 4 and 5 (about 2.4 and 1.2 km at the equator), writing only squares that hold something; `layers/sharp.json` lists them, so no missing file is ever asked for. `views/tiles.js` fetches those in view once the map is enlarged enough, and the picture then makes way for them. Only the default year of a map has them. Large tiles keep the number of files low: Cloudflare Pages takes up to 20,000, and `scripts/build.mjs` stops when `dist/` has more. For the pictures in `WIDE` the squares of level 5 are 2048 pixels, four in one (`"wide": 5` in the index).
 
 ### Globe
 

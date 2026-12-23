@@ -314,6 +314,8 @@ const ROUTES = [
   ['#/map/pipelines?country=US', '/Gas pipelines in operation/.test(document.querySelector(".mx-card")?.textContent || "") && /Source: Global Energy Monitor/.test(document.querySelector(".ml-meta")?.textContent || "")'],
   // enlarged, a picture map asks for its sharper tiles; the globe keeps the whole picture under them
   ['#/map/lightpollution?country=NL&x=2', '/sharp\\/skyglow\\//.test(document.querySelector(".sharp-tiles image.on")?.getAttribute("href") || "")'],
+  // the finest squares of some pictures are four in one: twice as wide, numbered as those of the level above
+  ['#/map/climate?v=46.5,9,30', '(() => { const t = document.querySelector(".sharp-tiles image.on"); return /sharp\\/koppen\\/5\\/8-5\\.webp/.test(t?.getAttribute("href") || "") && Math.abs(t.getAttribute("width") / document.querySelector(".map-picture image.coarse").getAttribute("width") * 16 - 1) < 0.01; })()'],
   ['#/map/cells?view=globe', '!!document.querySelector(".as-globe .map-svg")?.dataset.focus && getComputedStyle(document.querySelector(".map-svg image.coarse")).opacity === "1"'],
   ['#/map/topo?country=CH', '/above the sea/.test(document.querySelector(".mx-card")?.textContent || "") && document.querySelector(".ml-state")?.textContent === ""'],
   // the rain scale is the site's own, there before anything is asked of NASA

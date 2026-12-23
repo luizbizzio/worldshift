@@ -656,14 +656,14 @@ function pictureMap(page, route, m) {
       drawn = which;
       sharp?.clear();
       sharp = null;
-      const found = index[which];
-      if (!found) return;
+      if (!index[which]) return;
+      const { wide = 0, ...found } = index[which];
       held = Object.fromEntries(Object.entries(found).map(([z, ids]) => [z, new Set(ids)]));
       const levels = Object.keys(held).map(Number);
       // only the tiles the index lists exist; the others are empty and are not asked for
-      const u = (z, r, c) => (held[z]?.has(c * 2 ** z + r) ? assetURL(`sharp/${which}/${z}/${c}-${r}.webp`) : '');
+      const u = (z, r, c) => (held[z]?.has(c * 2 ** (z === wide ? z - 1 : z) + r) ? assetURL(`sharp/${which}/${z}/${c}-${r}.webp`) : '');
       u.load = (src) => Promise.resolve(src);
-      sharp = tileLayer(svg, g, { from: Math.min(...levels), size: 1024, over: 5400, onSharp: (on) => svg.classList.toggle('sharp-ready', on) });
+      sharp = tileLayer(svg, g, { from: Math.min(...levels), size: 1024, over: 5400, wide, onSharp: (on) => svg.classList.toggle('sharp-ready', on) });
       sharp.show(u, Math.max(...levels));
     };
     sharpOf(sharpName(frame));

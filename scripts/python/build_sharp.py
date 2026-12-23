@@ -5,6 +5,9 @@ is enlarged, flat or as a globe. Level 5 has pixels of about 1.2 km at the equat
   -> data/raw/layers/out/sharp/<picture>/<level>/<column>-<row>.webp
      data/raw/layers/out/sharp/<picture>.json   {level: [column × 2^level + row]}
 
+The site may hold 20,000 files (Cloudflare Pages), so the pictures of WIDE have level 5 in squares of
+2048 pixels: four squares in one, numbered as those of level 4, and "wide": 5 in their index.
+
 Usage: python scripts/python/build_sharp.py NAME...   (requires Pillow and numpy)
 Names: skyglow footprint koppen traveltime net seismic popdensity nightlights topo
 (the mobile network cells are cut by build_cells.py, with the same functions)
@@ -26,6 +29,8 @@ Image.MAX_IMAGE_PIXELS = None
 SIDE = 1024
 LEVELS = (4, 5)
 OUT = bl.OUT / "sharp"
+# pictures whose finest squares are light, so that four of them in one file are still quick to load
+WIDE = {"koppen", "traveltime", "healthwalk", "healthdrive", "popdensity", "seafloor", "waterchange", "cells", "cells2g", "cells3g", "cells4g", "cells5g"}
 RAW = bl.SRC.parent
 
 
@@ -54,14 +59,15 @@ def cut(name, square, colors, levels=LEVELS):
     lut = np.array([[0, 0, 0, 0]] + [[*(bytes.fromhex(c[1:]) if isinstance(c, str) else c), 255] for c in colors], np.uint8)
     index = {}
     for z in levels:
-        n = 2 ** z
+        wide = z == 5 and name in WIDE
+        n = 2 ** (z - wide)
         top, bottom = (int((1 - math.log(math.tan(math.pi / 4 + math.radians(v) / 2)) / math.pi) / 2 * n) for v in (bl.LAT_N, bl.LAT_S))
         wanted = [(x, y) for x in range(n) for y in range(top, min(n - 1, bottom) + 1)]
         (folder / str(z)).mkdir()
 
         def one(at):
             x, y = at
-            found = square(z, x, y)
+            found = joined(square, z, x, y) if wide else square(z, x, y)
             if found is None or not found.any():
                 return None
             Image.fromarray(lut[found.astype(np.uint8)], "RGBA").save(folder / str(z) / f"{x}-{y}.webp", "WEBP", lossless=True, method=4, exact=True)
@@ -69,10 +75,19 @@ def cut(name, square, colors, levels=LEVELS):
 
         with ThreadPoolExecutor(6) as pool:
             index[str(z)] = sorted(i for i in pool.map(one, wanted) if i is not None)
-    (OUT / f"{name}.json").write_text(json.dumps(index, separators=(",", ":")) + "\n", encoding="utf8")
     made = sum(map(len, index.values()))
+    if 5 in levels and name in WIDE:
+        index["wide"] = 5
+    (OUT / f"{name}.json").write_text(json.dumps(index, separators=(",", ":")) + "\n", encoding="utf8")
     size = sum(f.stat().st_size for f in folder.rglob("*.webp"))
     print(f"[worldshift] sharp {name}: {made} tiles, {size / 1e6:.1f} MB", flush=True)
+
+
+def joined(square, z, x, y):
+    """Four squares of level z as one: that of column x and row y of the level above."""
+    found = [[square(z, 2 * x + i, 2 * y + j) for i in (0, 1)] for j in (0, 1)]
+    none = np.zeros((SIDE, SIDE), np.uint8)
+    return np.block([[none if v is None else v.astype(np.uint8) for v in row] for row in found])
 
 
 def of_grid(arrays, west, north, to_levels):

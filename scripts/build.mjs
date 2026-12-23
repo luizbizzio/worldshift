@@ -332,6 +332,7 @@ export async function buildDev(out) {
   return page({ head: headTags(HOME_META) });
 }
 
+const MAX_FILES = 20000;
 async function main() {
   const out = path.join(ROOT, 'dist');
   fs.mkdirSync(out, { recursive: true });
@@ -347,6 +348,9 @@ async function main() {
   console.log(`[worldshift] website: ${buildSite(page)} URLs in sitemap.xml`);
   const { buildApi } = await import('./build-api.mjs');
   console.log(`[worldshift] api: ${buildApi(out, SITE)} files in dist/api/v1`);
+  const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length;
+  console.log(`[worldshift] ${files} files in dist (Cloudflare Pages takes up to ${MAX_FILES})`);
+  if (files > MAX_FILES) throw new Error(`dist has ${files} files: Cloudflare Pages refuses more than ${MAX_FILES}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT, 'scripts', 'build.mjs')) {

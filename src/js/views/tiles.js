@@ -19,8 +19,9 @@ export function onScreen(svg) {
  * With `from`, the layer only sharpens a picture the map already shows: no tiles below that level,
  * and `onSharp(true | false)` says when the picture may be hidden. `size` is the side of a tile in
  * pixels, and `over` the width of the whole world in screen pixels from which tiles are worth it.
+ * The squares of level `wide` are twice as large: four in one, numbered as those of the level above.
  */
-export function tileLayer(svg, g, { from = 0, size = 256, over = 0, onSharp } = {}) {
+export function tileLayer(svg, g, { from = 0, size = 256, over = 0, wide = 0, onSharp } = {}) {
   const md = mapData(), W = md.width, H = md.height;
   const R = W / (2 * Math.PI);
   // how far the top of the square Web Mercator world lies above the top of the map
@@ -32,7 +33,7 @@ export function tileLayer(svg, g, { from = 0, size = 256, over = 0, onSharp } = 
 
   /** The tiles of level z that cover a rectangle of map units: [z, row, column, x, y, size]. */
   function cells(z, [vx, vy, vw, vh]) {
-    const n = 2 ** z, s = W / n, out = [];
+    const n = 2 ** (z === wide ? z - 1 : z), s = W / n, out = [];
     const r0 = Math.max(0, Math.floor((Math.max(0, vy) + off) / s));
     const r1 = Math.min(n - 1, Math.floor((Math.min(H, vy + vh) + off - 1e-6) / s));
     const c0 = Math.floor(vx / s), c1 = Math.floor((vx + vw - 1e-6) / s);
