@@ -79,7 +79,7 @@ test('every record of the known world names a source with a link', () => {
     rows.forEach((r, i) => {
       assert.ok(sources[r.src], `${view}: ${r.year} ${r.who} has no source`);
       if (i) assert.ok(r.year >= rows[i - 1].year, `${view}: ${r.year} ${r.who} is out of order`);
-      if (sources[r.src][2].includes('archive.org/details/') && r.src !== 'internetarchiv') assert.ok(r.find, `${view}: ${r.year} ${r.who} does not say where in the book`);
+      if (new URL(sources[r.src][2]).host === 'archive.org' && r.src !== 'internetarchiv') assert.ok(r.find, `${view}: ${r.year} ${r.who} does not say where in the book`);
       used.add(r.src);
     });
   }

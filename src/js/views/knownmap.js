@@ -182,7 +182,7 @@ export function knownMap(page, route, m) {
   /** A book opens where it names the traveller, as it spells the name. */
   function sourceLink(key, find) {
     const [name, title, url] = data.sources[key];
-    return h('a', { href: url + (find && url.includes('archive.org') ? `?q=${encodeURIComponent(find)}` : ''), title, target: '_blank', rel: 'noopener' }, name);
+    return h('a', { href: url + (find && new URL(url).host === 'archive.org' ? `?q=${encodeURIComponent(find)}` : ''), title, target: '_blank', rel: 'noopener' }, name);
   }
   const lands = (ids, most = 99) => {
     const names = ids.map(nameOf);
