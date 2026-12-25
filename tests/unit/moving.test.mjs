@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Tide } from '../../src/js/engine/tide.js';
-import { Sea } from '../../src/js/engine/tsunami.js';
+import { Sea, onCoast, ceiling, atSea, harm } from '../../src/js/engine/tsunami.js';
 import { elements, core, local } from '../../src/js/engine/eclipse.js';
 import { lineUp, tower, isDrawn, MARKS } from '../../src/js/engine/towers.js';
 import { trueShape, reach, settle, ringsOf } from '../../src/js/engine/cartogram.js';
@@ -47,7 +47,20 @@ test('a tsunami crosses the Pacific in the time it took in 2011 and 1960', () =>
   const japan = sea.spread(142.4, 38.3), chile = sea.spread(-74.5, -39.5);
   near(sea.at(japan, -158, 21.2), 7.6, 0.6, 'hours from Tohoku to Honolulu');
   near(sea.at(chile, -154.9, 19.9), 14.8, 0.8, 'hours from Chile to Hilo');
+  // it goes round America, and does not slip through Panama, Suez or the isthmus of Kra
+  assert.ok(sea.at(chile, -78, 14) > 20, 'hours from Chile to the Caribbean');
+  assert.ok(sea.at(sea.spread(18, 35), 38, 20) > 24, 'hours from the Mediterranean to the Red Sea');
+  for (const [lon, lat] of [[34, 43], [19, 57], [51, 27], [-85, 60], [135, 40], [-112, 27], [38, 20]]) assert.ok(sea.at(chile, lon, lat) < Infinity, `the sea at ${lat}, ${lon} is reached`);
   assert.equal(sea.spread(85, 45), null, 'no wave starts in the middle of Asia');
+});
+
+test('the height guessed for a tsunami is of the size of those measured', () => {
+  assert.ok(onCoast(9, 100, 0.4) > 6 && onCoast(9, 100, 0.4) < 15, 'metres of water near a magnitude 9');
+  assert.ok(onCoast(9, 6200, 8) > 0.3 && onCoast(9, 6200, 8) < 1.2, 'Hawaii in 2011: most places about a metre or less');
+  assert.ok(onCoast(8, 100, 0.4) < onCoast(9, 100, 0.4) / 3, 'a unit of magnitude is more than three times the height');
+  near(ceiling(9), 31.7, 0.1, 'the most a magnitude 9 runs up by Abe');
+  near(atSea(5, 4000), 0.63, 0.01, 'five metres on the coast are 60 cm over the deep sea');
+  assert.deepEqual([0.1, 0.5, 1, 3, 5, 10, 30].map(harm), [0, 1, 2, 3, 4, 5, 6]);
 });
 
 test('skyscrapers: only what stands, each once, the tallest first', () => {

@@ -2,7 +2,7 @@
 // U.S. travel advisories (U.S. Department of State) and visa requirements (Wikipedia).
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, log, stripTags, stripRefs } from '../lib/util.mjs';
+import { RAW, ROOT, readJSON, log, stripTags, stripRefs } from '../lib/util.mjs';
 import zlib from 'node:zlib';
 import { openZip } from '../lib/zip.mjs';
 
@@ -47,14 +47,20 @@ export function buildCities(ids) {
   return out;
 }
 
-/** WUP 2025 urban centres in 2025: { ISO2: [{ lat, lon, pop, area }] } (CC BY 3.0 IGO). */
+/** The six largest urban areas of each country: { id: [[name, people]] }. */
+export function buildUrban(ids) {
+  const urban = loadUrbanCentres();
+  return Object.fromEntries(ids.filter((id) => urban[id]).map((id) => [id, urban[id].sort((a, b) => b.pop - a.pop).slice(0, 6).map((u) => [u.name, u.pop])]));
+}
+
+/** WUP 2025 urban centres in 2025: { ISO2: [{ lat, lon, pop, area, name }] } (CC BY 3.0 IGO). */
 function loadUrbanCentres() {
   const f = path.join(RAW, 'wup', 'WUP2025-DB-DEGURBA-Cities-Population-Surface-Data.csv.gz');
   if (!fs.existsSync(f)) return {};
   const lines = zlib.gunzipSync(fs.readFileSync(f)).toString('utf8').split('\n');
   const head = lines[0].replace(/^\uFEFF/, '').split(',');
   const col = (n) => head.indexOf(n);
-  const [iIso, iYear, iLat, iLon, iPop, iArea] = ['ISO2_Code', 'Year', 'PWCent_Latitude', 'PWCent_Longitude', 'Pop', 'AREA_km2'].map(col);
+  const [iIso, iYear, iLat, iLon, iPop, iArea, iName] = ['ISO2_Code', 'Year', 'PWCent_Latitude', 'PWCent_Longitude', 'Pop', 'AREA_km2', 'City_Name'].map(col);
   const out = {};
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i];
@@ -64,7 +70,7 @@ function loadUrbanCentres() {
     if (c[iYear] !== '2025') continue;
     const pop = Number(c[iPop]) * 1000;
     if (!(pop > 0)) continue;
-    (out[c[iIso]] ||= []).push({ lat: Number(c[iLat]), lon: Number(c[iLon]), pop: Math.round(pop / 1000) * 1000, area: Number(c[iArea]) || 0 });
+    (out[c[iIso]] ||= []).push({ lat: Number(c[iLat]), lon: Number(c[iLon]), pop: Math.round(pop / 1000) * 1000, area: Number(c[iArea]) || 0, name: (/\(([^)]+)\)/.exec(c[iName])?.[1] || c[iName]).trim() });
   }
   return out;
 }
@@ -166,6 +172,44 @@ export function parseVisaPage(wikitext, nameToId) {
   return { nat, dest };
 }
 
+/** The page each of those rules was read in: { destination: url }. */
+export function visaRulePages() {
+  const { policies, checked } = readJSON(path.join(ROOT, 'data', 'curated', 'visa-policies.json'));
+  return { checked, pages: Object.fromEntries(policies.flatMap((p) => p.to.map((to) => [to, p.url]))) };
+}
+
+/**
+ * Puts what the governments of the most visited destinations say (data/curated/visa-policies.json)
+ * over what Wikipedia says. Free movement, refused and restricted admission are left as they are.
+ * Returns the differences found: [passport, destination, Wikipedia's code, the official code].
+ */
+export function applyPolicies(visas) {
+  const { policies } = readJSON(path.join(ROOT, 'data', 'curated', 'visa-policies.json'));
+  const changed = [];
+  for (const p of policies) {
+    const say = {};
+    for (const id of p.visa || []) say[id] = ['R'];
+    for (const id of p.visaOnline || []) say[id] = ['R?'];
+    for (const [code, lists] of [['N', p.free], ['E', p.online], ['N?', p.novisa]]) for (const [stay, ids] of Object.entries(lists || {})) for (const id of ids) say[id] = stay ? [code, stay] : [code];
+    for (const [nat, v] of Object.entries(visas)) {
+      if (p.skip?.includes(nat)) continue;
+      for (const to of p.to) {
+        const was = v.d[to];
+        if (nat === to || (was && ['F', 'X', 'S'].includes(was[0]))) continue;
+        let now = say[nat] || (p.rest ? (p.rest !== 'R' && p.stay ? [p.rest, p.stay] : [p.rest]) : null);
+        if (!now) continue;
+        // no visa, but the page does not say who also needs an authorisation: Wikipedia's word stands if it agrees
+        if (now[0] === 'N?') now = [was?.[0] === 'E' ? 'E' : 'N', ...now.slice(1)];
+        if (now[0] === 'R?') now = [was?.[0] === 'E' ? 'E' : 'R'];
+        if (now.length === 1 && was?.[1] && was[0] === now[0]) now = was;
+        if (was?.[0] !== now[0]) changed.push([nat, to, was?.[0] || '', now[0]]);
+        v.d[to] = [now[0], now[1] || '', 1]; // 1: the official rule
+      }
+    }
+  }
+  return changed;
+}
+
 export function buildVisas(entities) {
   const dir = path.join(RAW, 'visas');
   if (!fs.existsSync(dir)) return {};
@@ -194,6 +238,7 @@ export function buildVisas(entities) {
     if (out[nat] && !TITLE_NAT[j.parse.title] && Object.keys(out[nat].d).length >= Object.keys(dest).length) continue;
     out[nat] = { title: j.parse.title, rev: j.parse.revid, d: dest };
   }
+  applyPolicies(out);
   log(`visas: ${Object.keys(out).length} passports, ${Object.values(out).reduce((a, v) => a + Object.keys(v.d).length, 0)} passport-destination pairs`);
   return out;
 }

@@ -1,0 +1,157 @@
+{
+  "checked": "2026-12-25",
+  "note": "What the governments of the most visited destinations say of short tourist stays with an ordinary passport, read in the official page linked for each. Codes are passports. free: no visa; online: an authorisation or visa asked for online before the trip; novisa: no visa, though some of them need an online authorisation (the page does not say which); visa: visa required; visaOnline: visa required, which some can ask for online; rest: every passport not named. skip: passports with their own rules there. Nauru needs a visa for the European Union until the agreement its exemption depends on is in force. These win over Wikipedia (scripts/data/extras.mjs).",
+  "policies": [
+    {
+      "to": ["AT", "BE", "BG", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH", "CY"],
+      "name": "European Union",
+      "title": "Regulation (EU) 2018/1806, annexes I and II, as in force since 30 December 2025",
+      "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+      "skip": ["AT", "BE", "BG", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH", "CY", "IE"],
+      "visa": ["AF", "AM", "AO", "AZ", "BD", "BF", "BH", "BI", "BJ", "BO", "BT", "BW", "BY", "BZ", "CD", "CF", "CG", "CI", "CM", "CN", "CU", "CV", "DJ", "DO", "DZ", "EC", "EG", "ER", "ET", "FJ", "GA", "GH", "GM", "GN", "GQ", "GW", "GY", "HT", "ID", "IN", "IQ", "IR", "JM", "JO", "KE", "KG", "KH", "KM", "KP", "KW", "KZ", "LA", "LB", "LK", "LR", "LS", "LY", "MA", "MG", "ML", "MM", "MN", "MR", "MV", "MW", "MZ", "NA", "NE", "NG", "NP", "OM", "PG", "PH", "PK", "PS", "QA", "RU", "RW", "SA", "SD", "SL", "SN", "SO", "SR", "SS", "ST", "SY", "SZ", "TD", "TG", "TH", "TJ", "TM", "TN", "TR", "TZ", "UG", "UZ", "VN", "VU", "YE", "ZA", "ZM", "ZW", "NR"],
+      "free": {
+        "90 days": ["AD", "AE", "AG", "AL", "AR", "AU", "BA", "BB", "BN", "BR", "BS", "CA", "CL", "CO", "CR", "DM", "FM", "GB", "GD", "GE", "GT", "HK", "HN", "IL", "JP", "KI", "KN", "KR", "LC", "MC", "MD", "ME", "MH", "MK", "MO", "MU", "MX", "MY", "NI", "NZ", "PA", "PE", "PW", "PY", "RS", "SB", "SC", "SG", "SM", "SV", "TL", "TO", "TT", "TV", "TW", "UA", "US", "UY", "VA", "VC", "VE", "WS", "XK"]
+      }
+    },
+    {
+      "to": ["GB"],
+      "name": "United Kingdom",
+      "title": "Immigration Rules, Appendix Visitor: Visa national list, and Appendix Electronic Travel Authorisation (10 December 2026)",
+      "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list",
+      "stay": "6 months",
+      "rest": "E",
+      "skip": ["IE"],
+      "visa": ["AF", "AL", "AM", "AO", "AZ", "BA", "BD", "BF", "BI", "BJ", "BO", "BT", "BW", "BY", "CD", "CF", "CG", "CI", "CM", "CN", "CO", "CU", "CV", "DJ", "DM", "DO", "DZ", "EC", "EG", "ER", "ET", "FJ", "GA", "GE", "GH", "GM", "GN", "GQ", "GW", "HN", "HT", "ID", "IN", "IQ", "IR", "JM", "JO", "KE", "KG", "KH", "KM", "KP", "KZ", "LA", "LB", "LC", "LK", "LR", "LS", "LY", "MA", "MD", "ME", "MG", "MK", "ML", "MM", "MN", "MR", "MW", "MZ", "NA", "NE", "NG", "NI", "NP", "NR", "PH", "PK", "PS", "RS", "RU", "RW", "SD", "SL", "SN", "SO", "SR", "SS", "ST", "SV", "SY", "SZ", "TD", "TG", "TH", "TJ", "TL", "TM", "TN", "TR", "TT", "TZ", "UA", "UG", "UZ", "VE", "VN", "VU", "XK", "YE", "ZA", "ZM", "ZW"]
+    },
+    {
+      "to": ["US"],
+      "name": "United States",
+      "title": "Department of Homeland Security, Visa Waiver Program",
+      "url": "https://www.dhs.gov/visa-waiver-program",
+      "rest": "R",
+      "skip": ["CA", "BM", "BS", "MH", "FM", "PW", "AS", "GU", "MP", "PR", "VI", "KY", "VG", "TC"],
+      "online": {
+        "90 days": ["AD", "AT", "AU", "BE", "BN", "CH", "CL", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IL", "IS", "IT", "JP", "KR", "LI", "LT", "LU", "LV", "MC", "MT", "NL", "NO", "NZ", "PL", "PT", "QA", "SE", "SG", "SI", "SK", "SM", "TW"]
+      }
+    },
+    {
+      "to": ["SG"],
+      "name": "Singapore",
+      "title": "Immigration and Checkpoints Authority, visa guidelines (25 November 2026)",
+      "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+      "rest": "N",
+      "visa": ["AF", "AM", "AZ", "BD", "BY", "DZ", "EG", "GE", "IN", "IQ", "IR", "JO", "KG", "KP", "KZ", "LB", "LY", "MA", "MD", "ML", "NG", "PK", "RU", "SD", "SO", "SS", "SY", "TJ", "TM", "TN", "UA", "UZ", "XK", "YE", "PS"]
+    },
+    {
+      "to": ["HK"],
+      "name": "Hong Kong",
+      "title": "Immigration Department, visit visa requirements",
+      "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+      "skip": ["CN", "MO", "TW"],
+      "visa": ["AF", "AO", "AZ", "BD", "BI", "CD", "CF", "CG", "CI", "CM", "CU", "ER", "ET", "GH", "GM", "GW", "IQ", "IR", "KG", "KH", "KP", "LA", "LB", "LK", "LR", "LY", "MD", "MM", "NG", "NP", "PK", "PS", "RW", "SD", "SL", "SN", "SO", "SS", "SY", "SZ", "TG", "TJ", "TM", "UZ", "VN", "YE"],
+      "free": {
+        "14 days": ["AL", "BA", "BF", "BJ", "BT", "DJ", "DZ", "FM", "GA", "GN", "GQ", "HT", "KM", "KZ", "LS", "ME", "MG", "MH", "MK", "ML", "MN", "MR", "MZ", "NE", "PH", "PW", "RS", "RU", "SR", "ST", "TD", "UA", "VA"],
+        "90 days": ["AD", "AG", "AR", "AT", "AU", "BB", "BE", "BG", "BM", "BN", "BR", "BS", "BW", "BZ", "CA", "CH", "CL", "CO", "CY", "CZ", "DE", "DK", "DM", "EC", "EE", "EG", "ES", "FI", "FJ", "FO", "FR", "GD", "GI", "GL", "GR", "GY", "HR", "HU", "IE", "IL", "IS", "IT", "JM", "JP", "KE", "KI", "KN", "KR", "KY", "LC", "LI", "LT", "LU", "LV", "MC", "MT", "MU", "MV", "MW", "MX", "MY", "NA", "NL", "NO", "NR", "NZ", "PG", "PL", "PT", "RO", "SA", "SC", "SE", "SG", "SI", "SK", "SM", "TC", "TO", "TR", "TT", "TV", "TZ", "UY", "VC", "VE", "VG", "VU", "ZM", "ZW"],
+        "30 days": ["AE", "AM", "BH", "BO", "BY", "CR", "CV", "DO", "GE", "GT", "HN", "ID", "JO", "KW", "MA", "NI", "OM", "PA", "PE", "PY", "QA", "SB", "SV", "TH", "TN", "UG", "WS", "ZA"],
+        "180 days": ["GB"]
+      },
+      "online": {
+        "14 days": ["IN"]
+      }
+    },
+    {
+      "to": ["TW"],
+      "name": "Taiwan",
+      "title": "Bureau of Consular Affairs, visa-exempt entry (17 July 2026)",
+      "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
+      "free": {
+        "90 days": ["AD", "AL", "AT", "AU", "BE", "BG", "CA", "CH", "CL", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "GT", "HN", "HR", "HU", "IE", "IL", "IS", "IT", "JP", "KR", "LI", "LT", "LU", "LV", "MC", "MH", "MK", "MT", "NL", "NO", "NZ", "PL", "PT", "PW", "PY", "RO", "SE", "SI", "SK", "SM", "SZ", "TV", "US", "VA", "XK"],
+        "30 days": ["BZ", "DO", "KN", "LC", "MY", "SG", "VC"],
+        "14 days": ["BN", "OM", "PH", "TH"]
+      }
+    },
+    {
+      "to": ["ZA"],
+      "name": "South Africa",
+      "title": "Department of Home Affairs, countries exempt from visas (9 December 2025)",
+      "url": "https://www.dha.gov.za/index.php/immigration-services/exempt-countries",
+      "free": {
+        "90 days": ["AD", "AE", "AO", "AR", "AT", "AU", "BE", "BG", "BR", "BW", "CA", "CH", "CL", "CZ", "DE", "DK", "EC", "EE", "ES", "FI", "FR", "GB", "GH", "GR", "HR", "HU", "IE", "IL", "IS", "IT", "JM", "JP", "KE", "LI", "LS", "LT", "LU", "LV", "MC", "MG", "MT", "MU", "MY", "NA", "NL", "NO", "NZ", "PA", "PT", "PY", "QA", "RO", "RU", "SA", "SC", "SE", "SG", "SI", "SK", "SM", "ST", "TN", "TT", "TZ", "US", "UY", "VC", "VE", "ZM", "ZW"],
+        "30 days": ["AG", "BB", "BJ", "BO", "BS", "BZ", "CR", "CV", "CY", "GA", "GY", "HK", "JO", "KR", "MO", "MV", "MW", "MZ", "PE", "PL", "SZ", "TH", "TR"]
+      }
+    },
+    {
+      "to": ["TR"],
+      "name": "Türkiye",
+      "title": "Ministry of Foreign Affairs, visa information for foreigners",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "visa": ["AF", "AO", "BD", "BJ", "BT", "BW", "BF", "BI", "KH", "CV", "CF", "TD", "KM", "CI", "CU", "CD", "DJ", "DM", "TL", "EG", "GQ", "ER", "SZ", "ET", "GA", "GM", "GH", "GN", "GW", "HT", "IN", "KE", "KI", "LA", "LS", "LR", "MG", "MW", "ML", "MH", "MR", "FM", "ME", "MZ", "MM", "NR", "NP", "NE", "NG", "KP", "PK", "PW", "PS", "PG", "RW", "KN", "ST", "SN", "SL", "SB", "SO", "SS", "LK", "SD", "SY", "TJ", "TZ", "TG", "TO", "TM", "TV", "UG", "VU", "WS", "YE", "ZM", "ZW"],
+      "free": {
+        "90 days": ["AD", "AE", "AL", "AR", "AT", "AU", "AZ", "BA", "BE", "BG", "BH", "BO", "BR", "BZ", "CA", "CH", "CL", "CN", "CO", "CZ", "DE", "DK", "EC", "EE", "ES", "FI", "FR", "GB", "GE", "GR", "GT", "HK", "HN", "HR", "HU", "IE", "IL", "IR", "IS", "IT", "JO", "JP", "KG", "KR", "KW", "KZ", "LB", "LI", "LT", "LU", "LV", "MA", "MC", "MD", "MK", "MT", "MY", "NI", "NL", "NO", "NZ", "OM", "PA", "PE", "PL", "PT", "PY", "QA", "RO", "RS", "SA", "SC", "SE", "SG", "SI", "SK", "SM", "SV", "TN", "TT", "UA", "US", "UY", "UZ", "VA", "VE", "XK"],
+        "30 days": ["BN", "BY", "CR", "ID", "MN", "MO", "TH"],
+        "60 days": ["RU"]
+      },
+      "online": {
+        "3 months": ["AG", "BB", "BS", "GD", "JM", "LC", "MV", "VC"],
+        "": ["AM", "CY", "NA", "ZA"],
+        "1 month": ["FJ", "MU", "TW"],
+        "30 days": ["SR", "VN"]
+      }
+    },
+    {
+      "to": ["CA"],
+      "name": "Canada",
+      "title": "Immigration, Refugees and Citizenship Canada, entry requirements by country (7 December 2026)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html",
+      "rest": "R",
+      "skip": ["US"],
+      "online": {
+        "6 months": ["AD", "AE", "AT", "AU", "BB", "BE", "BG", "BN", "BS", "CH", "CL", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HK", "HR", "HU", "IE", "IL", "IS", "IT", "JP", "KR", "LI", "LT", "LU", "LV", "MC", "MT", "NL", "NO", "NZ", "PG", "PL", "PT", "QA", "RO", "SB", "SE", "SG", "SI", "SK", "SM", "TW", "VA", "WS"]
+      }
+    },
+    {
+      "to": ["NZ"],
+      "name": "New Zealand",
+      "title": "Immigration New Zealand, visa waiver countries",
+      "url": "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/visa-waiver-countries",
+      "rest": "R",
+      "skip": ["AU"],
+      "online": {
+        "3 months": ["AD", "AE", "AR", "AT", "BE", "BG", "BH", "BN", "BR", "CA", "CH", "CL", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HK", "HR", "HU", "IE", "IL", "IS", "IT", "JP", "KR", "LI", "LT", "LU", "LV", "MC", "MO", "MT", "MU", "MX", "MY", "NL", "NO", "OM", "PL", "PT", "QA", "RO", "SA", "SC", "SE", "SG", "SI", "SK", "SM", "TW", "US", "UY", "VA"],
+        "6 months": ["GB"]
+      }
+    },
+    {
+      "to": ["CN"],
+      "name": "China",
+      "title": "National Immigration Administration, unilateral visa-free entry (1 December 2026)",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+      "free": {
+        "30 days": ["AD", "AR", "AT", "AU", "BE", "BG", "BH", "BR", "CA", "CH", "CL", "CY", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "JP", "KR", "KW", "LI", "LU", "LV", "MC", "ME", "MK", "MT", "NL", "NO", "NZ", "OM", "PE", "PL", "PT", "RO", "RU", "SA", "SE", "SI", "SK", "UY"]
+      }
+    },
+    {
+      "to": ["KR"],
+      "name": "South Korea",
+      "title": "Korea Electronic Travel Authorization, nationalities that need no visa",
+      "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
+      "rest": "R",
+      "novisa": {
+        "30 days": ["AD", "AL", "BA", "BH", "BN", "CY", "FJ", "FM", "GY", "HN", "KI", "KZ", "MC", "ME", "MH", "MU", "NR", "OM", "PW", "PY", "SA", "SB", "SC", "SM", "SZ", "TN", "TO", "TV", "VA", "WS", "ZA"],
+        "60 days": ["LS", "RU"],
+        "90 days": ["AE", "AG", "AR", "AT", "AU", "BB", "BE", "BG", "BR", "BS", "BW", "CH", "CL", "CO", "CR", "CZ", "DE", "DK", "DM", "DO", "EC", "EE", "ES", "FI", "FR", "GB", "GD", "GR", "GT", "HK", "HR", "HT", "HU", "IE", "IL", "IS", "IT", "JM", "JP", "KN", "KW", "LC", "LI", "LT", "LU", "LV", "MA", "MO", "MT", "MX", "MY", "NI", "NL", "NO", "NZ", "PA", "PE", "PL", "PT", "QA", "RO", "RS", "SE", "SG", "SI", "SK", "SR", "SV", "TH", "TR", "TT", "TW", "US", "UY", "VC", "VE"],
+        "6 months": ["CA"]
+      }
+    },
+    {
+      "to": ["AE"],
+      "name": "United Arab Emirates",
+      "title": "Ministry of Foreign Affairs, visa information to enter the country",
+      "url": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen",
+      "visaOnline": ["AF", "AG", "AO", "BD", "BF", "BI", "BJ", "BO", "BT", "BW", "BZ", "CD", "CF", "CG", "CI", "CM", "CU", "CV", "DJ", "DM", "DO", "DZ", "EG", "ER", "ET", "FM", "GA", "GD", "GH", "GM", "GN", "GQ", "GT", "GW", "HT", "ID", "IN", "IQ", "IR", "JM", "JO", "KE", "KG", "KH", "KM", "KN", "KP", "LA", "LB", "LC", "LK", "LR", "LS", "LY", "MA", "MD", "MG", "MH", "MK", "ML", "MM", "MO", "MR", "MW", "MZ", "NA", "NE", "NG", "NI", "NP", "PA", "PG", "PH", "PK", "PS", "PW", "RW", "SD", "SL", "SN", "SO", "SR", "SS", "ST", "SY", "SZ", "TD", "TG", "TH", "TJ", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TZ", "UG", "VE", "VN", "VU", "WS", "YE", "ZA", "ZM", "ZW"],
+      "novisa": {
+        "": ["AD", "AL", "AM", "AR", "AT", "AU", "AZ", "BA", "BB", "BE", "BG", "BH", "BN", "BR", "BS", "BY", "CA", "CH", "CL", "CN", "CO", "CR", "CY", "CZ", "DE", "DK", "EC", "EE", "ES", "FI", "FJ", "FR", "GB", "GE", "GR", "GY", "HK", "HN", "HR", "HU", "IE", "IL", "IS", "IT", "JP", "KI", "KR", "KW", "KZ", "LI", "LT", "LU", "LV", "MC", "ME", "MN", "MT", "MU", "MV", "MX", "MY", "NL", "NO", "NR", "NZ", "OM", "PE", "PL", "PT", "PY", "QA", "RO", "RS", "RU", "SA", "SB", "SC", "SE", "SG", "SI", "SK", "SM", "SV", "UA", "US", "UY", "UZ", "VA", "VC", "XK"]
+      }
+    }
+  ]
+}

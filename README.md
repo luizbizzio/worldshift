@@ -56,11 +56,11 @@ It is a static website: no backend, no accounts, no advertising and no cookies. 
 | Health | the COVID-19 pandemic week by week and its vaccines, hospitals, malaria, blood types, time to reach a hospital |
 | Hazards | earthquakes and faults (also 3D), volcanic eruptions, tsunamis and the way of their waves, lightning, fires, hurricane seasons played day by day |
 | Climate | climate zones, air temperature, rain, wind, snow, sea temperature month by month |
-| People and places | population density (also 3D), time zones and how far the clock is from the Sun, spoken languages, migration between countries, the growth of cities to 2050, armed conflicts, nuclear tests, World Heritage sites |
+| People and places | population density (also 3D), time zones and how far the clock is from the Sun, spoken languages, sign languages, migration between countries, the growth of cities to 2050, armed conflicts, nuclear tests, nuclear accidents, World Heritage sites |
 | Transport and infrastructure | shipping routes, airports, skyscrapers on the map and side by side, metro systems, radio stations, data centers, railways |
 | Energy and industry | power plants by fuel, coal mines, pipelines, steel and cement plants, critical minerals |
-| Companies and markets | stock exchanges open now, the size of stock markets, the largest multinationals |
-| Earth history | the continents over 540 million years, states and civilizations since 3400 BCE, fossils |
+| Companies and markets | stock exchanges open now, external debt, the size of stock markets, the largest multinationals |
+| Earth history | the continents over 540 million years, people, farmland and states since 10,000 BCE, the land on record in Europe, the Islamic world and China year by year, fossils |
 | Sky and space | solar eclipses to 2100 with the shadow minute by minute, the aurora on every day since 1932, satellites, the Moon, Mercury, Venus, Mars and Saturn in 3D, nearby stars, launch sites |
 | Tools | the true size of countries, antipodes |
 
@@ -95,12 +95,12 @@ Data keep the licence of their source. **Non-commercial data is not in the API**
 
 <table>
 <tr><td>Countries and territories</td><td>218 (193 UN members, 2 observer states, Kosovo, Taiwan and 21 territories)</td></tr>
-<tr><td>Statistical indicators</td><td>238, plus about 40 everyday-standard fields per country</td></tr>
-<tr><td>Indicators with yearly history</td><td>64, from 1960 where available</td></tr>
-<tr><td>Sources</td><td>144, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA</td></tr>
+<tr><td>Statistical indicators</td><td>240, plus about 40 everyday-standard fields per country</td></tr>
+<tr><td>Indicators with yearly history</td><td>69, from 1960 where available</td></tr>
+<tr><td>Sources</td><td>152, among them the World Bank, ILOSTAT, UN agencies, Our World in Data, Copernicus, Wikidata, OpenStreetMap, USGS and NASA</td></tr>
 </table>
 
-The principles: every statistic has a source and a reference year; missing values stay missing (never zero, never estimated by WorldShift); only openly licensed data is used; AI is not used as a data source; cultural notes are quoted from Wikivoyage with a link to the exact revision.
+The principles: every statistic has a source and a reference year; missing values stay missing (never zero, never estimated by WorldShift); only openly licensed data is used; AI is not used as a data source, with one exception that the site states (how far the land reached in the map The known world is a rough drawing made with its help); cultural notes are quoted from Wikivoyage with a link to the exact revision.
 
 See [DATA_LICENSES.md](DATA_LICENSES.md) for every dataset and its licence, [docs/COVERAGE.md](docs/COVERAGE.md) for coverage per indicator, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design.
 

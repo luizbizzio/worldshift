@@ -56,7 +56,7 @@ const coalSize = (r) => (r.mtpa >= 20 ? 8 : r.mtpa >= 5 ? 5.4 : r.mtpa >= 1 ? 3.
 /** The states a plant can be in, as the maps of Global Energy Monitor choose between them. */
 const STATES = [['operating', tx('Operating')], ['building', tx('Being built')], ['planned', tx('Planned')], ['idle', tx('Idle or shelved')], ['retired', tx('Retired')]];
 const FUELS = [[tr('Coal'), '#c8c7c7'], [tr('Gas'), '#f26d25'], [tr('Oil'), '#9b4635'], [tr('Nuclear'), '#9768e8'], [tr('Hydro'), '#58a5ff'], [tr('Wind'), '#0bb082'], [tr('Solar'), '#ffee18'], [tr('Bioenergy'), '#95ce4c'], [tr('Geothermal'), '#cc3a6f'], [tr('Other'), '#df86bf']];
-const FAMILIES = [['Atlantic-Congo', '#c77a05'], [tr('Austronesian'), '#77e0ff'], ['Indo-European', '#4695fc'], ['Sino-Tibetan', '#ec5d80'], ['Afro-Asiatic', '#ffdc34'], [tr('Nuclear Trans New Guinea'), '#8bf596'], ['Pama-Nyungan', '#c394cd'], [tr('Otomanguean'), '#05cfa2'], [tr('Austroasiatic'), '#faa85c'], [tr('Isolate'), '#f7f5f1'], [tr('Other families'), '#645f5b']];
+const FAMILIES = [['Atlantic-Congo', '#c77a05'], [tr('Austronesian'), '#77e0ff'], ['Indo-European', '#4695fc'], ['Sino-Tibetan', '#ec5d80'], ['Afro-Asiatic', '#ffdc34'], [tr('Nuclear Trans New Guinea'), '#8bf596'], ['Pama-Nyungan', '#c394cd'], [tr('Otomanguean'), '#05cfa2'], [tr('Austroasiatic'), '#faa85c'], [tr('Isolate'), '#f7f5f1'], [tr('Sign languages'), '#a33cf5'], [tr('Other families'), '#645f5b']];
 const STATUS = [[tr('Not endangered'), '#33b99c'], [tr('Threatened'), '#f3ec4a'], [tr('Shifting'), '#e98304'], [tr('Moribund'), '#ffd0b6'], [tr('Nearly extinct'), '#c4202c'], [tr('Extinct'), '#8a8a8a'], [tr('Not assessed'), '#4d5f74']];
 const TRAVEL = { 15: '15 min', 60: '1 h', 240: '4 h', 1440: '1 day', 4320: '3 days' };
 
@@ -92,8 +92,12 @@ const OCEAN = { NA: tr('North Atlantic'), EP: tr('Eastern Pacific'), WP: tr('Wes
 
 // who set off nuclear tests: the Soviet Union's stay under its name
 const TESTERS = { US: [regionName('US', 'United States'), '#4695ee'], SU: [tr('Soviet Union'), '#f3442f'], FR: [regionName('FR', 'France'), '#e394ec'], GB: [regionName('GB', 'United Kingdom'), '#ffc685'], CN: [regionName('CN', 'China'), '#f4e230'], IN: [regionName('IN', 'India'), '#67c586'], PK: [regionName('PK', 'Pakistan'), '#70ecd2'], KP: [regionName('KP', 'North Korea'), '#e66c97'] }; // i18n-ignore
+const SOUTH_ATLANTIC = tr('Off Brazil only Catarina, in 2004, is known to have reached hurricane strength; most of the weaker storms there are not in the archive.');
 const TEST_KINDS = { ground: tr('Under the ground'), air: tr('In the air or on the surface'), water: tr('Under water') };
 const testPower = (kt) => (kt == null ? tr('Not known') : kt < 20 ? '< 20 kt' : kt < 150 ? '20 – 150 kt' : kt < 1000 ? '150 kt – 1 Mt' : '≥ 1 Mt');
+const ACCIDENTS = { reactor: [tr('Reactors'), '#f3442f'], fuel: [tr('Nuclear fuel and weapons'), '#ffb347'], source: [tr('Lost or stolen sources'), '#e394ec'], use: [tr('Hospitals and industry'), '#5fd39a'], vehicle: [tr('Submarines, aircraft and spacecraft'), '#4695ee'] };
+const inesText = (n) => (n ? tr('Level {n}', { n: number(n) }) : tr('No level'));
+const accidentSize = (r) => Math.max([4.5, 4.5, 5, 6, 7.5, 9.5, 12, 15][r.ines || 0], !r.deaths ? 0 : r.deaths < 5 ? 5.5 : r.deaths < 30 ? 7.5 : 10);
 const testSize = (r) => (r.kt == null || r.kt < 20 ? 3.2 : r.kt < 150 ? 4.4 : r.kt < 1000 ? 6.2 : r.kt < 10000 ? 9 : 14);
 
 /** The classes of the earthquake hazard picture (scripts/python/build_nc.py), in g. */
@@ -127,7 +131,7 @@ export const MAPS = {
     // the last choice of the periods (?p=deaths): the earthquakes that killed, from antiquity (NOAA)
     deadliest: {
       src: 'ncei', file: 'quakedeaths', decades: true, cumulative: true, since: 1500, when: tr('From antiquity to today'),
-      desc: tr('The earthquakes with recorded deaths, from antiquity to today. Move the slider, or press play, to see them gather; the table lists the deadliest up to the year shown.'),
+      how: 1, desc: tr('The earthquakes with recorded deaths, from antiquity to today. Move the slider, or press play, to see them gather; the table lists the deadliest up to the year shown.'),
       legend: tr('Deaths'),
       classes: steps('deaths', [[1, tr('Under 100'), '#94690c', 3], [100, tr('100 to 999'), '#ffdb2e', 4.2], [1000, tr('1,000 to 9,999'), '#f8761a', 6], [10000, tr('10,000 to 99,999'), '#e8257a', 8.6], [100000, tr('100,000 or more'), '#ffbdda', 12]]),
       title: (r) => r.place,
@@ -155,7 +159,7 @@ export const MAPS = {
     eras: [['volcanoes', tr('By volcano')], ['time', tr('Eruption by eruption')]],
     time: {
       file: 'eruptionlist', decades: true, cumulative: true, since: 1500, when: tr('Significant eruptions of recorded history'),
-      desc: tr('Every significant eruption by itself, from antiquity to today. Move the slider, or press play, to see them gather; the table lists the deadliest up to the year shown.'),
+      how: 1, desc: tr('Every significant eruption by itself, from antiquity to today. Move the slider, or press play, to see them gather; the table lists the deadliest up to the year shown.'),
       legend: tr('Explosivity'),
       title: (r) => place(r.name, r.country),
       rows: (r) => [tr('Erupted in {year}', { year: year(r.year) }), r.vei == null ? null : tr('Explosivity: VEI {vei}', { vei: r.vei }), r.deaths ? tr('{deaths} recorded deaths', { deaths: number(r.deaths) }) : null],
@@ -167,8 +171,8 @@ export const MAPS = {
     group: 'hazards', label: tr('Tsunamis'), icon: 'tsunami', kind: 'points', src: 'ncei', decades: true, lines: PLATES, lineSrc: 'plates',
     eras: [['all', tr('All tsunamis')], ['wave', tr('Follow a wave')]],
     wave: {
-      desc: tr('How long a tsunami takes to reach each coast: choose one that happened, or imagine one that starts elsewhere. The time does not depend on the size of the tsunami: the deeper the sea, the faster it goes.'),
-      note: tr('Worked out by WorldShift from the depth of the sea, so the times are estimates, good to about half an hour on a far coast. Not for warnings.'),
+      desc: `${tr('How long a tsunami takes to reach each coast: choose one that happened, or imagine one that starts elsewhere. The time does not depend on the size of the tsunami: the deeper the sea, the faster it goes.')} ${tr('Point at the wave or at a country to see how high the water is and what it destroys.')}`,
+      note: `${tr('Worked out by WorldShift from the depth of the sea, so the times are estimates, good to about half an hour on a far coast. Not for warnings.')} ${tr('The heights are rough guesses from what past tsunamis left on the coasts.')}`,
       also: ['etopo', tr('Depth')], lineSrc: undefined,
     },
     desc: tr('Where the tsunamis recorded since 1800 started, coloured by the highest water measured on any coast, or by what set them off.'),
@@ -177,7 +181,7 @@ export const MAPS = {
       cause: { label: tr('Cause'), classes: named('cause', [[tr('Earthquake'), '#51a7e1'], [tr('Earthquake with a landslide'), '#77f7d0'], [tr('Volcano'), '#e4552d'], [tr('Landslide'), '#d4a246'], [tr('Weather'), '#926ced'], [tr('Explosion'), '#e77ba8'], [tr('Tide'), '#ebd66d'], [tr('Not known'), '#707070']], (r) => (r.height >= 10 ? 7.4 : r.height >= 1 ? 5 : 3.8)) },
     },
     title: (r) => r.place,
-    rows: (r) => [r.height == null ? null : tr('Water up to {height}', { height: metres(r.height) }), String(r.year), r.cause === 'Not known' ? null : tr('Cause: {cause}', { cause: td(r.cause).toLowerCase() }), r.mag ? tr('Earthquake of magnitude {mag}', { mag: r.mag }) : null, r.deaths ? tr('{deaths} deaths from the wave', { deaths: number(r.deaths) }) : null, r.total > r.deaths ? tr('{total} deaths with the earthquake or eruption behind it', { total: number(r.total) }) : null],
+    rows: (r) => [r.height == null ? null : tr('Water up to {height}', { height: metres(r.height) }), String(r.year), r.coast ? tr('Shown where it was measured: where it began is not known') : null, r.cause === 'Not known' ? null : tr('Cause: {cause}', { cause: td(r.cause).toLowerCase() }), r.mag ? tr('Earthquake of magnitude {mag}', { mag: r.mag }) : null, r.deaths ? tr('{deaths} deaths from the wave', { deaths: number(r.deaths) }) : null, r.total > r.deaths ? tr('{total} deaths with the earthquake or eruption behind it', { total: number(r.total) }) : null],
     top: [{ title: tr('Highest tsunamis since 1800'), head: [tr('Height'), tr('Start'), tr('Year')], by: (r) => r.height ?? 0, cells: (r) => [metres(r.height), r.place, String(r.year)] },
       { title: tr('Deadliest tsunamis since 1800'), head: [tr('Deaths from the wave'), tr('Start'), tr('Year')], by: (r) => r.deaths, cells: (r) => [number(r.deaths), r.place, String(r.year)] }],
     note: tr('The deadliest are ranked by the deaths the source puts down to the wave itself, which are missing for many events. Heights are the highest point the water reached, so a landslide into a narrow bay can rank above an ocean-wide tsunami. Events the source rates as definite or probable.'),
@@ -267,7 +271,7 @@ export const MAPS = {
     eras: [['all', tr('All paths')], ['season', tr('Play a season')]],
     season: {
       desc: tr('One year of tropical storms, day by day: where they are born, how strong they grow and where they end.'),
-      note: tr('Tropical storms with winds of 63 km/h or more, by the highest one-minute mean. The newest seasons are provisional.'),
+      note: `${tr('Tropical storms with winds of 63 km/h or more, by the highest one-minute mean. The newest seasons are provisional.')} ${SOUTH_ATLANTIC}`,
       year: 2005, stormOf: (basin) => STORM[basin] || tr('Cyclone'),
     },
     desc: tr('The path of every tropical cyclone since 1980 that reached hurricane strength, coloured by the strongest wind it had. Hurricane, typhoon and cyclone are names for the same storm in different oceans.'),
@@ -276,7 +280,7 @@ export const MAPS = {
     title: (r) => [STORM[r.basin] || tr('Cyclone'), r.name].filter(Boolean).join(' ') + ` (${r.year})`,
     rows: (r) => [tr('Category {cat}, winds up to {wind} km/h', { cat: r.cat, wind: number(r.wind * 1.852) }), r.pres ? tr('Lowest pressure {pres} hPa', { pres: number(r.pres) }) : null, OCEAN[r.basin] || null],
     top: { title: tr('Strongest storms since 1980'), head: [trc('weather', 'Wind'), tr('Storm'), tr('Year')], by: (r) => r.wind, cells: (r) => [`${number(r.wind * 1.852)} km/h`, [STORM[r.basin] || tr('Cyclone'), r.name].filter(Boolean).join(' '), String(r.year)] },
-    note: tr('Wind is the highest one-minute mean the U.S. agencies estimated. Positions every six hours. Before satellites watched every ocean, around 1980, many storms were missed, so the map starts then.'),
+    note: `${tr('Wind is the highest one-minute mean the U.S. agencies estimated. Positions every six hours. Before satellites watched every ocean, around 1980, many storms were missed, so the map starts then.')} ${SOUTH_ATLANTIC}`,
   },
   rivers: {
     group: 'water', label: tr('Rivers and lakes'), icon: 'river', kind: 'points', src: 'naturalearth',
@@ -301,7 +305,7 @@ export const MAPS = {
   // RESOLVE Ecoregions 2017 (scripts/python/build_world.py)
   ecoregions: {
     group: 'nature', label: tr('Biomes and ecoregions'), icon: 'biome', kind: 'points', src: 'resolve', edge: '#10151d',
-    desc: tr('The natural regions of the land: 846 ecoregions, each coloured by its biome, the kind of life its climate supports. Point anywhere to read the region.'),
+    how: 1, desc: tr('The natural regions of the land: 846 ecoregions, each coloured by its biome, the kind of life its climate supports. Point anywhere to read the region.'),
     legend: tr('Biome'),
     classes: { key: (r) => BIOMES.find(([k]) => k === r.biome)?.[1] ?? tr('Rock and ice'), list: BIOMES.map(([, label, color]) => ({ label, color, size: 1 })) },
     title: (r) => td(r.name),
@@ -328,7 +332,7 @@ export const MAPS = {
       desc: tr('An eclipse minute by minute, and the Sun as it looks from the place you choose.'),
       note: tr('Worked out from the elements NASA publishes, for places at sea level: good to a few seconds. Never look at the Sun without eclipse glasses. Eclipse Predictions by Fred Espenak, NASA’s GSFC.'),
     },
-    desc: tr('The paths of the total and annular eclipses of the Sun from 2001 to 2100: only inside these bands does the Moon cover the middle of the Sun. Choose a country to see which pass over it.'),
+    how: 1, desc: tr('The paths of the total and annular eclipses of the Sun from 2001 to 2100: only inside these bands does the Moon cover the middle of the Sun. Choose a country to see which pass over it.'),
     classes: { key: (r) => td(r.kind), list: [[tr('Annular'), '#ff9922'], [tr('Hybrid'), '#a374cc'], [tr('Total'), '#a0d4ff']].map(([label, color]) => ({ label, color, size: 1 })) },
     title: (r) => tr('{kind} eclipse, {date}', { kind: td(r.kind), date: dayText(r.date) }),
     rows: (r) => [r.seconds == null ? null : (r.kind === 'Annular' ? tr('The ring lasts up to {min} min {s} s', { min: Math.floor(r.seconds / 60), s: r.seconds % 60 }) : tr('Darkness lasts up to {min} min {s} s', { min: Math.floor(r.seconds / 60), s: r.seconds % 60 })), r.width ? tr('Band about {width} km wide where it is longest', { width: number(r.width) }) : null],
@@ -336,8 +340,8 @@ export const MAPS = {
     note: tr('Never look at the Sun without proper eclipse glasses, except during the minutes of a total eclipse when it is wholly covered. Eclipse Predictions by Fred Espenak, NASA’s GSFC.'),
   },
   meteorites: {
-    group: 'sky', label: tr('Meteorites'), icon: 'meteor', kind: 'points', src: 'meteoritical',
-    desc: tr('Rocks from space that reached the ground, where they were found. Bigger dots are heavier.'),
+    group: 'sky', label: tr('Meteorites'), icon: 'meteor', kind: 'points', src: 'meteoritical', decades: true, cumulative: true, since: 1800, undated: true,
+    how: 1, desc: tr('Rocks from space that reached the ground, where they were found. Bigger dots are heavier. Move the slider, or press play, to see them appear by the year they fell or were found.'),
     classes: steps('mass', [[-1, tr('Mass not recorded'), '#6b7688', 3], [0, tr('Under 10 kg'), '#a0660c', 3.4], [10, tr('10 kg to 1 tonne'), '#f59a30', 5.4], [1000, tr('1 tonne or more'), '#fff2a8', 8.5]]),
     title: (r) => r.name,
     rows: (r) => [r.mass == null ? null : r.mass >= 1000 ? tr('{mass} tonnes', { mass: number(r.mass / 1000, 1) }) : tr('{mass} kg', { mass: number(r.mass, r.mass < 10 ? 2 : 0) }), r.year ? (r.fell ? tr('Seen falling in {year}', { year: year(r.year) }) : tr('Found in {year}', { year: year(r.year) })) : null],
@@ -347,14 +351,14 @@ export const MAPS = {
   // ── Climate ──
   climate: {
     group: 'climate', label: tr('Climate zones'), icon: 'globe', kind: 'picture', raster: 'koppen', src: 'koppen', when: tr('Six periods from 1901 to 2099'),
-    desc: tr('The Köppen–Geiger climate zones, from the temperature and rain of each period. Move the slider to see how they shifted since 1901, and where they are expected to go by 2100.'),
+    how: 1, desc: tr('The Köppen–Geiger climate zones, from the temperature and rain of each period. Move the slider to see how they shifted since 1901, and where they are expected to go by 2100.'),
     note: tr('The two future periods are projections under a middle-of-the-road emissions scenario (SSP2-4.5), not measurements.'),
     gap: tr('No data'),
     zones: ['Af', 'Am', 'Aw', 'BWh', 'BWk', 'BSh', 'BSk', tr('Csa'), tr('Csb'), tr('Csc'), tr('Cwa'), tr('Cwb'), tr('Cwc'), tr('Cfa'), tr('Cfb'), tr('Cfc'), tr('Dsa'), tr('Dsb'), tr('Dsc'), tr('Dsd'), tr('Dwa'), tr('Dwb'), tr('Dwc'), tr('Dwd'), tr('Dfa'), tr('Dfb'), tr('Dfc'), tr('Dfd'), 'ET', 'EF'],
   },
   atmosphere: {
     group: 'climate', label: tr('Atmosphere'), icon: 'layers', kind: 'planet', in3d: true, src: 'atmosphere',
-    desc: tr('The layers of the air from the ground to space, with the temperature and pressure at each height. Click a layer, or point at any height.'),
+    how: 1, desc: tr('The layers of the air from the ground to space, with the temperature and pressure at each height. Click a layer, or point at any height.'),
     note: tr('Temperature, pressure and density up to 86 km follow the U.S. Standard Atmosphere of 1976, an average for mid-latitudes: the air of a real day differs. The layers’ limits and what happens in them follow NOAA.'),
   },
   rainnow: {
@@ -484,7 +488,7 @@ export const MAPS = {
     eras: [['range', tr('How far it rises')], ['now', tr('Hour by hour')]],
     now: {
       when: '',
-      desc: tr('How high the tide stands over every sea, hour by hour for the next three days. To see the tide of a place, press the button and then click on the sea.'),
+      how: 1, desc: tr('How high the tide stands over every sea, hour by hour for the next three days. To see the tide of a place, press the button and then click on the sea.'),
       note: tr('Worked out by WorldShift from the seven main waves of NASA’s GOT5.5 model: right to a few centimetres in the open ocean, less so on the coast. Not for navigation or safety.'),
     },
     desc: tr('How far the sea rises from low to high water at spring tides. The greatest are in the Bay of Fundy, the Bristol Channel and the Gulf of Saint-Malo.'),
@@ -518,7 +522,7 @@ export const MAPS = {
   // JRC Global Surface Water (scripts/python/build_world.py waterchange)
   waterchange: {
     group: 'water', label: tr('Water that came and went'), icon: 'shore', kind: 'picture', src: 'gsw', when: '1984–2024', land: '#1a212c', places: true, also: ['landsat', tr('pictures of the places')],
-    desc: tr('Lakes that dried up, reservoirs that filled and coasts won from the sea in forty years of satellite pictures. Choose one of the places, or click its dot, to watch it change since 1985.'),
+    how: 1, desc: tr('Lakes that dried up, reservoirs that filled and coasts won from the sea in forty years of satellite pictures. Choose one of the places, or click its dot, to watch it change since 1985.'),
     names: [tr('Water that stayed'), tr('New water'), tr('Water that is gone'), tr('Water only at times')],
     blank: tr('No lasting water'),
     note: tr('From far away the changes are drawn larger than they are; get closer to see their true shape. In the far north the first years have few pictures, so some changes there may not be real.'),
@@ -597,7 +601,7 @@ export const MAPS = {
   // Global Forest Change (scripts/python/build_forest.py)
   forestloss: {
     group: 'farm', label: tr('Forest loss'), icon: 'stump', kind: 'picture', src: 'hansen', when: tr('2001 to 2025'), land: '#222b37', frameEnds: [tr('All'), '2025'],
-    desc: tr('Where trees have been lost since 2000, seen by satellite: cleared for farms and pasture, logged, burnt or blown down. Move the slider through the periods.'),
+    how: 1, desc: tr('Where trees have been lost since 2000, seen by satellite: cleared for farms and pasture, logged, burnt or blown down. Move the slider through the periods.'),
     ticks: [1, 4, 10, 20, 40, 70], unit: tr('% of the land that lost its trees in the period shown'), value: (v) => (v >= 70 ? tr('More than 70% of the land here lost its trees') : tr('About {pct}% of the land here lost its trees', { pct: number(v, v < 10 ? 1 : 0) })),
     blank: tr('Little or no tree loss here'),
     note: tr('Loss of tree cover is not always deforestation: harvested plantations and forests that grow back count too, and regrowth is not subtracted. Every lost pixel counts, however sparse the trees were, so totals are higher than those of Global Forest Watch, which by default counts only land at least 30% tree-covered. Later years are measured with better methods, so compare periods with care.'),
@@ -642,7 +646,7 @@ export const MAPS = {
   // Malaria Atlas Project (scripts/python/build_world.py)
   malaria: {
     group: 'health', label: tr('Malaria'), icon: 'mosquito', kind: 'picture', src: 'malaria', when: tr('Yearly estimates, 2000 to 2025'), land: '#222b37',
-    desc: tr('Where malaria is caught: the share of children of 2 to 10 who carry the most dangerous malaria parasite, year by year. Move the slider to see it retreat since 2000.'),
+    how: 1, desc: tr('Where malaria is caught: the share of children of 2 to 10 who carry the most dangerous malaria parasite, year by year. Move the slider to see it retreat since 2000.'),
     ticks: [0.5, 2, 7, 15, 30, 55], unit: tr('% of children carrying the parasite'), value: (v) => (v >= 55 ? tr('More than half of the children carry the parasite') : tr('About {pct}% of children carry the parasite', { pct: number(v, v < 10 ? 1 : 0) })),
     blank: tr('Little or no falciparum malaria, or not modelled'),
     note: tr('Modelled from surveys of blood samples. Only Plasmodium falciparum, the deadliest kind; the milder vivax malaria, common in Asia and South America, is not in this picture. The cases of each country are among the rankings (Malaria cases).'),
@@ -663,7 +667,7 @@ export const MAPS = {
     eras: [['today', tr('Today (OpenStreetMap)')], ['time', tr('Through time (Wikidata)')]],
     time: {
       file: 'hospitalhistory', src: 'wikidata', parts: undefined, linkLicense: false, decades: true, cumulative: true, since: 1500, when: tr('Founding years recorded in Wikidata'),
-      desc: tr('Watch hospitals appear, from before 1500 to today. Press play, or move the slider. No source has both every hospital and when it was founded, so this view holds only those Wikidata dates: far fewer than the ones mapped today.'),
+      how: 2, desc: tr('Watch hospitals appear, from before 1500 to today. Press play, or move the slider. No source has both every hospital and when it was founded, so this view holds only those Wikidata dates: far fewer than the ones mapped today.'),
       classes: steps('year', [[-9999, tr('Before 1800'), '#fcdb1c', 4.2], [1800, tr('1800 to 1899'), '#e6b890', 3.6], [1900, tr('1900 to 1949'), '#e17187', 3.4], [1950, tr('1950 to 1999'), '#71b8ef', 3.2], [2000, tr('2000 and after'), '#52c630', 3.2]]),
       title: (r) => r.name,
       rows: (r) => [tr('Founded {year}', { year: year(r.year) })],
@@ -718,7 +722,7 @@ export const MAPS = {
   // non-commercial: the world atlas of Falchi and others
   lightpollution: {
     group: 'people', label: tr('Light pollution'), icon: 'stars', kind: 'picture', raster: 'skyglow', src: 'lightatlas', when: tr('Atlas published in 2016, from satellite data of 2014'), land: '#1a212c',
-    desc: tr('How much brighter than natural the night sky is overhead, because of artificial light. Point anywhere to read the sky there.'),
+    how: 1, desc: tr('How much brighter than natural the night sky is overhead, because of artificial light. Point anywhere to read the sky there.'),
     ticks: [0.0035, 0.014, 0.087, 0.688, 3], tick: (v) => ({ 0.0035: '2%', 0.014: '8%', 0.087: '50%', 0.688: '4×', 3: '17×' })[v], unit: tr('artificial light, compared with a natural sky'),
     value: (v) => skyText(v), blank: [tr('No measurable light pollution'), tr('Artificial light under 1% of a natural sky')],
     note: tr('A model, for clear nights and the sky straight overhead. Places with no colour are within 1% of a natural sky. The classes are those of the atlas’s authors.'),
@@ -773,7 +777,7 @@ export const MAPS = {
   },
   power: {
     group: 'industry', label: tr('Power plants'), icon: 'plug', kind: 'points', regions: true, src: 'energymonitor', when: tr('September 2026'), decades: true, cumulative: true, since: 1900, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('Power plants of 100 megawatts or more, by fuel: running, being built, planned, idle or retired. Bigger dots are more capacity. For running and retired plants, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('Power plants of 100 megawatts or more, by fuel: running, being built, planned, idle or retired. Bigger dots are more capacity. For running and retired plants, move the slider or press play to see them appear.'),
     states: STATES,
     classes: named('fuel', FUELS, (r) => (r.mw >= 2000 ? 8 : r.mw >= 750 ? 5.4 : 3.2)),
     title: (r) => r.name,
@@ -811,16 +815,21 @@ export const MAPS = {
       desc: tr('Where people born in each region of the world live now. The wider the ribbon, the more people.'),
       note: tr('People living in a country they were not born in, not those who moved each year: nobody counts that between every pair of countries. Some countries count citizenship instead.'),
     },
-    desc: tr('Where people born in one country live now. Click a country to see where its people went, or where those born elsewhere came from.'),
-    note: tr('People living in a country they were not born in, not those who moved each year: nobody counts that between every pair of countries. Some countries count citizenship instead. Lines run from capital to capital.'),
+    how: 1, desc: tr('Where people born in one country live now. Click a country to see where its people went, or where those born elsewhere came from.'),
+    note: tr('People living in a country they were not born in, not those who moved each year: nobody counts that between every pair of countries. Some countries count citizenship instead.'),
   },
   // exchange_calendars (scripts/python/build_companies.py bourses)
   bourses: {
     group: 'money', label: tr('Stock exchanges open now'), icon: 'bourse', kind: 'tale', src: 'bourses', also: ['wdi', tr('size of the markets')],
-    desc: tr('Which stock exchanges are trading at this moment. Move the slider, or press play, to follow the day around the world. The larger the circle, the more the listed companies of the country are worth.'),
+    how: 2, desc: tr('Which stock exchanges are trading at this moment. Move the slider, or press play, to follow the day around the world. The larger the circle, the more the listed companies of the country are worth.'),
     note: tr('Holidays and short days are included. Bangkok, Jakarta and Manila also stop at midday, which the data does not say, and holidays announced late can be missing.'),
   },
   // World Bank series (scripts/indicators.mjs)
+  externaldebt: {
+    group: 'money', label: tr('External debt'), icon: 'economy', kind: 'set',
+    desc: tr('What the government, banks and companies of each country owe to the rest of the world, year by year.'),
+    views: [['external_debt', tr('Compared with GDP')], ['external_debt_usd', tr('Total')]],
+  },
   stockmarkets: {
     group: 'money', label: tr('Size of stock markets'), icon: 'economy', kind: 'set',
     desc: tr('What the listed companies of each country are worth on the stock market, in dollars and next to the size of its economy, and how many there are.'),
@@ -829,26 +838,26 @@ export const MAPS = {
   // OECD and United Nations (scripts/python/build_companies.py giants)
   multinationals: {
     group: 'money', label: tr('Largest multinationals'), icon: 'briefcase', kind: 'tale', src: 'meip', when: '2024',
-    desc: tr('Where the headquarters of 500 of the largest companies of the world are. Click a company, or look for it, to see the countries where it has subsidiaries.'),
+    how: 1, desc: tr('Where the headquarters of 500 of the largest companies of the world are. Click a company, or look for it, to see the countries where it has subsidiaries.'),
     note: tr('The OECD and the United Nations chose the 500 worth the most on the stock market. Missing are those not listed, such as Huawei and Bosch, and those that sell a lot but were worth less, such as Ford and Carrefour. Companies of the same city stand around it.'),
   },
   newbusiness: { group: 'money', label: tr('New businesses'), icon: 'shop', kind: 'alias', alias: 'new_business', desc: `${tr('New limited liability companies registered in a year for every 1,000 people aged 15 to 64.')} ${tr('Small tax havens register many companies that do business elsewhere.')}` },
   // Movebank Data Repository (scripts/python/build_stories.py journeys)
   journeys: {
-    group: 'nature', label: tr('Journeys of animals'), icon: 'paw', kind: 'tale', src: 'movebank',
-    desc: tr('Where birds, whales and turtles go in a year, as the trackers they carried recorded it. Choose an animal, or click one on the map.'),
-    note: tr('A few animals of each species, each on its own year over the same calendar. Others of the same species take other ways.'),
+    group: 'nature', label: tr('Journeys of animals'), icon: 'paw', kind: 'tale', src: 'movebank', also: ['phylopic', tr('drawings')],
+    how: 1, desc: tr('Where birds, whales and turtles go in a year, as the trackers they carried recorded it. Choose an animal, or click one on the map.'),
+    note: `${tr('With all the animals on the map, one of each species is shown; choose a species to see up to five.')} ${tr('A few animals of each species, each on its own year over the same calendar. Others of the same species take other ways.')} ${tr('Where the line is dotted, the tracker gave no position: it shows the shortest way, or the way by sea for sea animals.')}`,
   },
   // UN World Urbanization Prospects 2025 (scripts/python/build_stories.py cities)
   citygrowth: {
     group: 'people', label: tr('Growth of cities'), icon: 'skyscraper', kind: 'tale', src: 'wup', when: tr('{from} to {to}', { from: 1975, to: 2050 }),
-    desc: tr('How the large cities of the world grew since 1975 and are expected to grow until 2050. Move the slider, or press play.'),
+    how: 1, desc: tr('How the large cities of the world grew since 1975 and are expected to grow until 2050. Move the slider, or press play.'),
     note: tr('The whole dense urban area of cities that reach half a million people. After 2025 the figures are projections of the United Nations.'),
   },
   // Wikidata (scripts/python/build_stories.py nuclear)
   nucleartests: {
     group: 'people', label: tr('Nuclear tests'), icon: 'nuclear', kind: 'points', src: 'wikidata', decades: true, everyYear: true, cumulative: true,
-    desc: tr('Every nuclear test since 1945, by who did it, its power or where it went off. Press play to watch them add up.'),
+    how: 1, desc: tr('Every nuclear test since 1945, by who did it, its power or where it went off. Press play to watch them add up.'),
     views: {
       by: { label: tr('Country'), classes: { key: (r) => TESTERS[r.by][0], list: Object.values(TESTERS).map(([label, color]) => ({ label, color })), size: testSize } },
       power: { label: tr('Power'), classes: { key: (r) => testPower(r.kt), list: [[tr('Not known'), '#6b7688'], ['< 20 kt', '#f5d76e'], ['20 – 150 kt', '#ffab4a'], ['150 kt – 1 Mt', '#f2603f'], ['≥ 1 Mt', '#d13bd1']].map(([label, color]) => ({ label, color })), size: testSize } },
@@ -858,6 +867,21 @@ export const MAPS = {
     rows: (r) => [TESTERS[r.by][0], r.date.length > 4 ? dayText(r.date) : r.date, r.kt ? (r.kt >= 1000 ? `${number(r.kt / 1000, 1)} Mt` : `${number(r.kt, r.kt < 10 ? 1 : 0)} kt`) : null, r.site || null, TEST_KINDS[r.kind] || null],
     top: { title: tr('The most powerful tests'), head: [tr('Power'), tr('Name'), tr('Date')], by: (r) => r.kt || 0, cells: (r) => [r.kt >= 1000 ? `${number(r.kt / 1000, 1)} Mt` : `${number(r.kt || 0)} kt`, r.name, r.date.length > 4 ? dayText(r.date) : r.date] },
     note: tr('Explosions recorded in Wikidata, so tests of several bombs count more than once. Hiroshima and Nagasaki were not tests and are not here.'),
+  },
+  // compiled by hand from the reports of UNSCEAR and the IAEA (data/curated/nuclear-accidents.json)
+  nuclearaccidents: {
+    group: 'people', label: tr('Nuclear accidents'), icon: 'nuclear', kind: 'points', src: 'nuclearaccidents', photo: true, also: ['placephotos', tr('photographs')], decades: true, everyYear: true, cumulative: true,
+    desc: tr('Accidents with radiation since 1945: reactors, weapons plants, sources lost or stolen, hospitals, submarines and satellites. The larger the dot, the worse the accident.'),
+    views: {
+      kind: { label: tr('Kind'), classes: { key: (r) => ACCIDENTS[r.kind][0], list: Object.values(ACCIDENTS).map(([label, color]) => ({ label, color })), size: accidentSize } },
+      ines: { label: tr('Level'), classes: { key: (r) => inesText(r.ines), list: [[null, '#6b7688'], [1, '#8fd3ff'], [3, '#4fc49a'], [4, '#f5d76e'], [5, '#ffab4a'], [6, '#f2603f'], [7, '#d13bd1']].map(([n, color]) => ({ label: inesText(n), color })), size: accidentSize } },
+    },
+    title: (r) => `${r.name} (${r.year})`,
+    rows: (r) => [r.country ? country(r.country) : tr('At sea'), ACCIDENTS[r.kind][0], r.date.length > 7 ? dayText(r.date) : null, r.ines ? tr('Level {n} of 7 on the INES scale', { n: number(r.ines) }) : null, r.deaths == null ? null : r.deaths ? `${tr('Deaths')}: ${number(r.deaths)}` : tr('No deaths in the accident'),
+      td(r.story)], // i18n-data
+    top: { title: tr('The deadliest accidents'), head: [tr('Deaths'), tr('What happened')], by: (r) => r.deaths || 0, cells: (r) => [number(r.deaths || 0), [`${r.name}, ${r.date.length > 7 ? dayText(r.date) : r.year}`,
+      td(r.story)]] }, // i18n-data
+    note: tr('The main accidents, not all of them. Only deaths in the accident and from strong radiation soon after are counted, not later cancers or deaths in evacuations. In the submarines most died of fire or drowning. The INES scale began in 1990, so many accidents have no level.'),
   },
   landlocked: { group: 'people', label: tr('Landlocked countries'), icon: 'border', kind: 'alias', alias: 'std:landlocked', desc: tr('Countries with no coast on the open sea. Doubly landlocked ones have only landlocked neighbours, so reaching the sea means crossing two borders.') },
   // Ookla's tiles (non-commercial): ?by=mobile for the other network
@@ -883,7 +907,7 @@ export const MAPS = {
   // GAIA (Teoh et al. 2024; non-commercial): scripts/python/build_world.py draws each month
   aircraft: {
     group: 'infra', label: tr('Aircraft'), icon: 'plane', kind: 'picture', src: 'gaia', when: tr('Month by month, 2019 to 2021'), land: '#2c3644', frameEnds: 'labels',
-    desc: tr('Where aircraft flew, month by month, over land and over the oceans. Move the slider and watch air traffic collapse in the spring of 2020, when COVID-19 closed the borders, and come back.'),
+    how: 1, desc: tr('Where aircraft flew, month by month, over land and over the oceans. Move the slider and watch air traffic collapse in the spring of 2020, when COVID-19 closed the borders, and come back.'),
     ends: [tr('Quiet'), tr('Busiest')], value: (v) => (v >= 14 ? tr('Among the busiest skies') : v >= 11 ? tr('Very busy') : v >= 8 ? tr('Busy') : v >= 5 ? tr('Some traffic') : tr('Little traffic')),
     blank: tr('Hardly any flights here'),
     note: tr('The distance flown in a month over each 1,000 km², added up from squares of one degree (about 110 km) and smoothed, all months on one scale and shown as more or less busy. Flights seen by satellite and ground ADS-B receivers, so the oceans are included, but military flights and aircraft without ADS-B are not. The data ends in December 2021.'),
@@ -892,7 +916,7 @@ export const MAPS = {
   fishing: {
     group: 'people', label: tr('Fishing at sea'), icon: 'fish', kind: 'picture', src: 'gfw', when: '2024', land: '#2c3644',
     byMonth: true, flagsAt: 'fishing-flags',
-    desc: tr('Where fishing vessels were seen fishing in 2024: the hours in each square, worked out from the position signals the vessels send. Point at the sea to see which countries’ flags fish there.'),
+    how: 1, desc: tr('Where fishing vessels were seen fishing in 2024: the hours in each square, worked out from the position signals the vessels send. Point at the sea to see which countries’ flags fish there.'),
     ticks: [1, 10, 100, 1000, 10000], unit: tr('fishing hours per 100 km², in the year or month shown'), value: (v) => (v >= 10000 ? tr('More than 10,000 fishing hours per 100 km²') : tr('About {n} fishing hours per 100 km²', { n: number(v, v < 10 ? 1 : 0) })),
     note: tr('Only vessels that send AIS positions: most small boats do not, some switch it off, and some seas are poorly received, so a dark sea may still be fished. Fishing is recognised by a computer model; the hours say nothing about the catch. A flag is the country a vessel is registered in, not whose waters it fishes in. The map stops at 56° south.'),
   },
@@ -907,7 +931,7 @@ export const MAPS = {
   // Radio Browser (public domain; scripts/data/radio.mjs): each dot is a station, played from its own server
   radio: {
     group: 'infra', label: tr('Radio stations'), icon: 'radio', kind: 'points', regions: true, src: 'radiobrowser', play: true, when: tr('Stations working in December 2026'),
-    desc: tr('Internet radio stations of the world that have a place on the map. Click a dot to listen, or take a random station: the sound comes straight from the station.'),
+    how: 1, desc: tr('Internet radio stations of the world that have a place on the map. Click a dot to listen, or take a random station: the sound comes straight from the station.'),
     views: {
       lang: { label: tr('Language'), classes: named('lang', [[tr('English'), '#07a6ff'], [tr('Spanish'), '#fe923f'], [tr('German'), '#f5e4aa'], [tr('Portuguese'), '#4bc886'], [tr('French'), '#925fd8'], [tr('Dutch'), '#d53845'], [tr('Italian'), '#6bfbed'], [tr('Arabic'), '#c4e73a'], [tr('Other languages'), '#e3b2d7'], [tr('Not stated'), '#767676']], () => 2.6) },
       genre: { label: tr('Genre'), classes: named('genre', [[tr('News and talk'), '#4fbcff'], [tr('Sport'), '#76d5a4'], [tr('Religion'), '#e5c963'], [tr('Rock and metal'), '#fb596a'], [tr('Hip hop and R&B'), '#be6502'], [tr('Dance and electronic'), '#a772f1'], [tr('Jazz, blues and classical'), '#aaf5ed'], [tr('Folk and regional'), '#dcff59'], [tr('Pop and hits'), '#cb9dc2'], [tr('Community and public'), '#ec8e00'], [tr('Other or not stated'), '#675858']], () => 2.6) },
@@ -920,7 +944,7 @@ export const MAPS = {
   // Global Energy Monitor (CC BY 4.0)
   coalmines: {
     group: 'industry', label: tr('Coal mines'), icon: 'mountain', kind: 'points', regions: true, src: 'energymonitor', when: tr('August 2026'), decades: true, cumulative: true, since: 1900, undated: true,
-    desc: tr('Coal mines running, planned, being built, idle or closed, coloured by their state, depth or number of workers. Bigger dots can dig more coal in a year. Move the slider, or press play, to see them open.'),
+    how: 1, desc: tr('Coal mines running, planned, being built, idle or closed, coloured by their state, depth or number of workers. Bigger dots can dig more coal in a year. Move the slider, or press play, to see them open.'),
     views: {
       status: { label: tr('State'), classes: named('status', [[tr('Closed'), '#606060'], [tr('Idle or shelved'), '#b094b8'], [tr('Planned or being built'), '#2ea8ff'], [tr('Operating'), '#ffc04d']], coalSize) },
       depth: { label: tr('Depth'), classes: { ...steps('depth', [[-1, tr('Depth not recorded'), '#797979'], [0, tr('Under 100 m'), '#66b6ec'], [100, tr('100 to 299 m'), '#54c54e'], [300, tr('300 to 599 m'), '#ffec8e'], [600, tr('600 m and more'), '#d54328']]), size: coalSize } },
@@ -934,7 +958,7 @@ export const MAPS = {
   },
   pipelines: {
     group: 'industry', label: tr('Oil and gas pipelines'), icon: 'pipe', kind: 'points', src: 'energymonitor', when: '2026', decades: true, cumulative: true, since: 1920, undated: true, edge: '#e6eefb',
-    desc: tr('The long pipelines that carry gas, oil and natural gas liquids, running, planned or being built. Move the slider, or press play, to see the network grow.'),
+    how: 1, desc: tr('The long pipelines that carry gas, oil and natural gas liquids, running, planned or being built. Move the slider, or press play, to see the network grow.'),
     classes: { key: (r) => td(`${r.kind}, ${r.status}`), list: [[tr('Gas, planned or being built'), '#21819b', 0.9], [tr('Oil and NGL, planned or being built'), '#906123', 0.9], [tr('Gas, operating'), '#45d3f7', 1.2], [tr('Oil and NGL, operating'), '#efa84d', 1.2]].map(([label, color, size]) => ({ label, color, size })) },
     title: (r) => r.name,
     rows: (r) => [td(`${r.kind}, ${r.status}`), r.km ? tr('About {km} km', { km: number(r.km) }) : null, r.year ? `${r.status === 'operating' ? tr('Started') : tr('Expected to start')} ${r.year}` : null, r.owner ? tr('Owner: {owner}', { owner: r.owner }) : null, r.countries ? r.countries.split(' ').map(country).filter(Boolean).slice(0, 6).join(', ') : null],
@@ -942,7 +966,7 @@ export const MAPS = {
   },
   lng: {
     group: 'industry', label: tr('Gas terminals (LNG)'), icon: 'tank', kind: 'points', regions: true, src: 'energymonitor', when: tr('October 2026'), decades: true, cumulative: true, since: 1960, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('The ports where natural gas is chilled to a liquid and shipped out, or taken in and warmed again. For running and retired ones, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('The ports where natural gas is chilled to a liquid and shipped out, or taken in and warmed again. For running and retired ones, move the slider or press play to see them appear.'),
     states: STATES,
     classes: named('kind', [[tr('Export'), '#f2a65a'], [tr('Import'), '#58cdec']], (r) => (r.mtpa >= 15 ? 7.5 : r.mtpa >= 7 ? 5.6 : r.mtpa >= 3 ? 4.4 : 3.4)),
     title: (r) => r.name,
@@ -952,7 +976,7 @@ export const MAPS = {
   },
   oilgas: {
     group: 'industry', label: tr('Oil and gas fields'), icon: 'derrick', kind: 'points', src: 'energymonitor', when: '2026', decades: true, cumulative: true, since: 1900, undated: true,
-    desc: tr('The fields oil and gas come out of: producing, being developed, discovered or idle. Move the slider, or press play, to see when they were found.'),
+    how: 1, desc: tr('The fields oil and gas come out of: producing, being developed, discovered or idle. Move the slider, or press play, to see when they were found.'),
     states: [['producing', tx('Producing')], ['developing', tx('Being developed')], ['discovered', tx('Discovered')], ['idle', tx('Idle or shelved')]],
     classes: named('fuel', [[tr('Oil'), '#d3874d'], [tr('Gas'), '#75dffb'], [tr('Oil and gas'), '#a87afa']], () => 3.4),
     title: (r) => r.name,
@@ -962,7 +986,7 @@ export const MAPS = {
   },
   steel: {
     group: 'industry', label: tr('Iron and steel plants'), icon: 'factory', kind: 'points', regions: true, src: 'energymonitor', when: tr('September 2026'), decades: true, cumulative: true, since: 1900, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('The large works that make iron and steel, by the way they make it. Bigger dots have more capacity. For running and retired ones, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('The large works that make iron and steel, by the way they make it. Bigger dots have more capacity. For running and retired ones, move the slider or press play to see them appear.'),
     states: STATES,
     classes: named('method', [[tr('Blast furnace'), '#b8495e'], [tr('Electric furnace'), '#f9d821'], [tr('Direct reduced iron'), '#44b999'], [tr('Other or not recorded'), '#d2cbe6']], (r) => { const t = r.steel || r.iron || 0; return t >= 10000 ? 8 : t >= 4000 ? 5.6 : t >= 1500 ? 4.2 : 3; }),
     title: (r) => r.name,
@@ -972,7 +996,7 @@ export const MAPS = {
   },
   cement: {
     group: 'industry', label: tr('Cement plants'), icon: 'bricks', kind: 'points', regions: true, src: 'energymonitor', when: tr('July 2026'), decades: true, cumulative: true, since: 1900, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('The plants that make cement: whole works with their kilns, and mills that only grind. For running and retired ones, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('The plants that make cement: whole works with their kilns, and mills that only grind. For running and retired ones, move the slider or press play to see them appear.'),
     states: STATES,
     classes: named('type', [[tr('Integrated'), '#a380ff'], [tr('Grinding only'), '#fea33e'], [tr('Clinker only'), '#59deba'], [tr('Not recorded'), '#879a8a']], (r) => (r.mtpa >= 5 ? 6.5 : r.mtpa >= 2 ? 4.4 : 3)),
     title: (r) => r.name,
@@ -982,7 +1006,7 @@ export const MAPS = {
   },
   ironore: {
     group: 'industry', label: tr('Iron ore mines'), icon: 'ore', kind: 'points', regions: true, src: 'energymonitor', when: tr('September 2026'), decades: true, cumulative: true, since: 1900, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('The mines the world’s iron ore comes from. Bigger dots dig more. For running and retired ones, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('The mines the world’s iron ore comes from. Bigger dots dig more. For running and retired ones, move the slider or press play to see them appear.'),
     states: [['operating', tx('Operating')], ['planned', tx('Planned')], ['idle', tx('Idle or shelved')], ['retired', tx('Retired')]],
     classes: { key: () => tr('Iron ore mine'), list: [{ label: tr('Iron ore mine'), color: '#e0784f' }], size: (r) => { const t = r.made ?? r.capacity ?? 0; return t >= 30000 ? 8 : t >= 10000 ? 5.6 : t >= 2000 ? 4.2 : 3; } },
     title: (r) => r.name,
@@ -992,7 +1016,7 @@ export const MAPS = {
   },
   chemicals: {
     group: 'industry', label: tr('Chemical plants'), icon: 'flask', kind: 'points', regions: true, src: 'energymonitor', when: tr('November 2026'), decades: true, cumulative: true, since: 1920, undated: true, timed: [tx('Operating'), tx('Retired')],
-    desc: tr('The plants that make the basic chemicals of fertiliser, plastics and fuel: ammonia, methanol, olefins and aromatics. For running and retired ones, move the slider or press play to see them appear.'),
+    how: 1, desc: tr('The plants that make the basic chemicals of fertiliser, plastics and fuel: ammonia, methanol, olefins and aromatics. For running and retired ones, move the slider or press play to see them appear.'),
     states: STATES,
     classes: named('product', [[tr('Ammonia'), '#53c147'], [tr('Methanol'), '#ffe887'], [tr('Olefins'), '#cb3b56'], [tr('Aromatics'), '#8a88fc'], [tr('Not recorded'), '#b6b6b6']], (r) => (r.ktpa >= 2000 ? 6.5 : r.ktpa >= 800 ? 4.8 : 3.2)),
     title: (r) => r.name,
@@ -1069,12 +1093,12 @@ export const MAPS = {
     note: tr('Places recorded in Wikidata with coordinates: well covered in parts of Europe and thin in much of the world, and most have no length or depth recorded.'),
   },
   dams: {
-    group: 'infra', label: tr('High dams'), icon: 'dam', kind: 'points', regions: true, src: 'gdat', photo: true, also: ['placephotos', tr('photographs')], decades: true, cumulative: true, since: 1900, undated: true,
-    desc: tr('Dams 100 m high or more, by height. Move the slider, or press play, to see them being built.'),
+    group: 'infra', label: tr('High dams'), icon: 'dam', kind: 'points', regions: true, src: 'gdat', photo: true, also: [['wikidata', tr('dams it lacks')], ['placephotos', tr('photographs')]], decades: true, cumulative: true, since: 1900, undated: true,
+    how: 1, desc: tr('Dams 100 m high or more, by height. Move the slider, or press play, to see them being built.'),
     classes: steps('height', [[100, tr('100 to 150 m'), '#3165b9', 3.6], [150, tr('150 to 200 m'), '#75bcf7', 4.8], [200, tr('200 m or more'), '#e6f2ff', 6.2]]),
     title: (r) => r.name,
     rows: (r) => [tr('{height} m high', { height: r.height }), r.river || null, r.year ? tr('Built {year}', { year: year(r.year) }) : null],
-    note: tr('From the Global Dam Tracker, which gathers national registers: most dams finished after 2015 are missing. Heights are measured from the riverbed in some countries and from the foundation in others.'),
+    note: tr('From the Global Dam Tracker, which gathers national registers: most dams finished after 2015 are missing. Heights are measured from the riverbed in some countries and from the foundation in others. Dams it lacks that Wikidata has were added, without a year.'),
   },
   // Wikidata (scripts/data/places.mjs): buildings 150 m or taller that it measures, with photographs from Wikimedia Commons
   skyscrapers: {
@@ -1085,7 +1109,7 @@ export const MAPS = {
       desc: tr('The tall buildings of the world at one scale, side by side.'),
       note: tr('The best known are drawn by WorldShift, simplified. The others have the outline mapped in OpenStreetMap; where only the width is mapped, or nothing is, the shape is a common one. Only finished buildings are shown.') + ' ' + tr('Those without a recorded name are only on the map.'),
     },
-    desc: tr('Buildings 150 m tall or more, by height or by when they were finished. Move the slider, or press play, to watch the skylines rise.'),
+    how: 1, desc: tr('Buildings 150 m tall or more, by height or by when they were finished. Move the slider, or press play, to watch the skylines rise.'),
     views: {
       height: { label: tr('Height'), classes: steps('height', [[0, tr('150 to 199 m'), '#4f7fc0', 3.2], [200, tr('200 to 299 m'), '#96d8f5', 4.2], [300, tr('300 to 399 m'), '#ffdc4a', 5.4], [400, tr('400 m or more'), '#f2603f', 7]]) },
       built: { label: tr('Built'), classes: { ...steps('year', [[0, tr('Year not recorded'), '#705844', 3.2], [1000, tr('Before 1950'), '#fce25f', 3.2], [1950, tr('1950 to 1979'), '#fd9812', 3.2], [1980, tr('1980 to 1999'), '#e6627e', 3.2], [2000, tr('2000 to 2009'), '#8f9df9', 3.2], [2010, tr('2010 or later'), '#74d6a0', 3.2]]), size: (r) => (r.height >= 400 ? 7 : r.height >= 300 ? 5.4 : r.height >= 200 ? 4.2 : 3.2) } },
@@ -1098,7 +1122,7 @@ export const MAPS = {
   // Wikipedia’s list of metro systems (scripts/data/metros.mjs), placed in the city, opened year by year
   metros: {
     group: 'infra', label: tr('Metro systems'), icon: 'metro', kind: 'points', regions: true, src: 'metros', linkLicense: true, decades: true, cumulative: true, since: 1860, undated: true,
-    desc: tr('The metro, subway and underground systems of the world, by the length of their lines. Move the slider, or press play, to see the cities that opened one.'),
+    how: 1, desc: tr('The metro, subway and underground systems of the world, by the length of their lines. Move the slider, or press play, to see the cities that opened one.'),
     classes: steps('km', [[0, tr('Under 25 km'), '#727272', 3.4], [25, tr('25 to 99 km'), '#6dbefd', 4.6], [100, tr('100 to 299 km'), '#fdde59', 6.2], [300, tr('300 km or more'), '#ff7e5c', 8.2]]),
     title: (r) => r.name,
     rows: (r) => [place(r.city, country(r.country)), `${tr('{km} km', { km: number(r.km, r.km < 100 ? 1 : 0) })}${r.stations ? tr(', {stations} stations', { stations: number(r.stations) }) : ''}`, r.year ? tr('Opened {year}', { year: r.year }) : null, r.riders ? tr('{riders} million trips a year', { riders: number(r.riders) }) : null],
@@ -1127,7 +1151,7 @@ export const MAPS = {
   },
   heritage: {
     group: 'people', label: tr('World Heritage sites'), icon: 'heritage', kind: 'points', regions: true, src: 'unesco', linkLicense: true, photo: true, also: ['placephotos', tr('photographs')], decades: true,
-    desc: tr('The places on UNESCO’s World Heritage List, cultural, natural or both. Move the slider to see the list grow since 1978.'),
+    how: 1, desc: tr('The places on UNESCO’s World Heritage List, cultural, natural or both. Move the slider to see the list grow since 1978.'),
     classes: { key: (r) => td(r.kind), list: [[tr('Cultural'), '#ffbf2f', 4.2], [tr('Natural'), '#46aa72', 4.2], [tr('Mixed'), '#bd8be5', 4.8]].map(([label, color, size]) => ({ label, color, size })) },
     title: (r) => (r.name ? td(r.name) : tr('World Heritage site')),
     rows: (r) => [tr('{kind} site', { kind: td(r.kind) }), tr('Listed in {year}', { year: r.year }), r.danger ? tr('In danger since {year}', { year: r.danger }) : null],
@@ -1135,7 +1159,7 @@ export const MAPS = {
   },
   stadiums: {
     group: 'people', label: tr('Large stadiums'), icon: 'stadium', kind: 'points', regions: true, src: 'wikidata', photo: true, also: ['placephotos', tr('photographs')], decades: true, cumulative: true, since: 1900, undated: true,
-    desc: tr('Stadiums with 40,000 seats or more, by capacity. Move the slider, or press play, to see them open.'),
+    how: 1, desc: tr('Stadiums with 40,000 seats or more, by capacity. Move the slider, or press play, to see them open.'),
     classes: steps('seats', [[40000, tr('40,000 to 60,000'), '#814f3d', 3.6], [60000, tr('60,000 to 80,000'), '#fc7400', 4.8], [80000, tr('80,000 or more'), '#ffe0af', 6.2]]),
     title: (r) => r.name,
     rows: (r) => [tr('{seats} seats', { seats: number(r.seats) }), r.year ? tr('Opened {year}', { year: year(r.year) }) : null],
@@ -1151,7 +1175,7 @@ export const MAPS = {
   },
   seas: {
     group: 'water', label: tr('Oceans and seas'), icon: 'wave', kind: 'points', src: 'naturalearth', edge: '#e6eefb',
-    desc: tr('Where each ocean and sea begins and ends: every ocean has its colour, and its seas, gulfs and bays a lighter shade of it. Point at the water to read its name.'),
+    how: 1, desc: tr('Where each ocean and sea begins and ends: every ocean has its colour, and its seas, gulfs and bays a lighter shade of it. Point at the water to read its name.'),
     classes: { key: (r) => (r.basin === 'Inland' ? tr('Inland seas') : r.kind === 'ocean' ? td(`${r.basin} Ocean`) : td(`${r.basin} seas, gulfs, bays`)), list: [
       [tr('Atlantic Ocean'), '#0864ca'], [tr('Atlantic seas, gulfs, bays'), '#62abff'], [tr('Pacific Ocean'), '#228e82'], [tr('Pacific seas, gulfs, bays'), '#10e2c1'],
       [tr('Indian Ocean'), '#c06e34'], [tr('Indian seas, gulfs, bays'), '#eb9f51'], [tr('Arctic Ocean'), '#a8a8a8'], [tr('Arctic seas, gulfs, bays'), '#f5f5f5'],
@@ -1163,7 +1187,7 @@ export const MAPS = {
   },
   inside: {
     group: 'nature', label: tr('Inside the Earth'), icon: 'layers', kind: 'planet', in3d: true, src: 'prem',
-    desc: tr('The Earth cut open, from the crust to the inner core: what each layer is, how deep it goes and how dense and squeezed it is. Click a layer, or point at any depth.'),
+    how: 1, desc: tr('The Earth cut open, from the crust to the inner core: what each layer is, how deep it goes and how dense and squeezed it is. Click a layer, or point at any depth.'),
     note: tr('The Preliminary Reference Earth Model is a global average built from earthquake waves; pressure is worked out from its densities. Temperatures inside the Earth are only estimates that differ widely between studies, so none are shown.'),
   },
   geoid: {
@@ -1197,7 +1221,7 @@ export const MAPS = {
   },
   lighthouses: {
     group: 'infra', label: tr('Lighthouses'), icon: 'lighthouse', kind: 'points', regions: true, src: 'wikidata', decades: true, cumulative: true, since: 1700, undated: true,
-    desc: tr('Lighthouses along the coasts of the world, coloured by the year they were built. Move the slider, or press play, to see them go up.'),
+    how: 1, desc: tr('Lighthouses along the coasts of the world, coloured by the year they were built. Move the slider, or press play, to see them go up.'),
     classes: { key: (r) => (r.year == null ? tr('Year not recorded') : r.year < 1850 ? tr('Before 1850') : r.year < 1900 ? tr('1850 to 1899') : tr('1900 or later')), list: [[tr('Year not recorded'), '#6d6d6d', 2.6], [tr('1900 or later'), '#7fb7f2', 3.2], [tr('1850 to 1899'), '#fed879', 3.6], [tr('Before 1850'), '#fb7239', 4.2]].map(([label, color, size]) => ({ label, color, size })) },
     title: (r) => r.name,
     rows: (r) => [r.year ? tr('Built {year}', { year: year(r.year) }) : null, r.height ? tr('{height} m tall', { height: r.height }) : null],
@@ -1205,31 +1229,41 @@ export const MAPS = {
   },
   speakers: {
     group: 'people', label: tr('Spoken languages'), icon: 'language', kind: 'speakers', src: 'factbook',
-    desc: tr('The languages spoken in each country. Choose one to see where, and by what share of the people when the source gives a figure.'),
+    how: 1, desc: tr('The languages spoken in each country. Choose one to see where, and by what share of the people when the source gives a figure.'),
     note: tr('Figures come from different years and measure different things; many countries have none. Where no figure settles which language is spoken most, the card says it is an estimate and why (the Factbook and Unicode CLDR).'),
   },
   languages: {
     group: 'people', label: tr('Language origins'), icon: 'globe', kind: 'points', src: 'glottolog',
-    desc: tr('Where each spoken language comes from: a point for each one, living or extinct. A point says nothing about the number of speakers; for that, see Spoken languages.'),
+    desc: tr('Where each spoken language comes from: a point for each one, living or extinct. A point says nothing about the number of speakers; for that, see Spoken languages. Sign languages are shown too.'),
     views: {
       family: { label: tr('Family'), classes: named('family', FAMILIES, () => 3.4) },
       status: { label: tr('Endangerment'), classes: named('status', STATUS, () => 3.4) },
     },
     title: (r) => r.name,
-    rows: (r) => [r.family === 'Isolate' ? tr('Language isolate') : tr('{family} family', { family: r.family }), r.status ? td(r.status) : null],
+    rows: (r) => [r.family === 'Isolate' ? tr('Language isolate') : r.family === 'Sign languages' ? tr('Sign language') : tr('{family} family', { family: r.family }), r.status ? td(r.status) : null],
     note: tr('Glottolog places each language at one point, even when it is spoken across a continent.'),
+  },
+  signlanguages: {
+    group: 'people', label: tr('Sign languages'), icon: 'hand', kind: 'signs', src: 'glottolog', also: ['signlaws', tr('laws')],
+    desc: tr('The sign language of each country, and since when its law recognises it. The colour is the family the language belongs to.'),
+    note: tr('A sign language does not follow the spoken one: many came from the first schools for the deaf, so the one of the United States is related to the French and not to the British. What each law grants varies from country to country, and the list (June 2026) leaves some out, such as that of France for its schools (2005).'),
   },
 
   // ── Earth history ──
   paleo: {
     group: 'past', label: tr('Continents through time'), icon: 'layers', kind: 'paleo', src: 'paleomap',
-    desc: tr('The land and the sea over the last 540 million years. Choose a country to follow the ground it stands on as the continents join into Pangaea and break apart.'),
+    how: 1, desc: tr('The land and the sea over the last 540 million years. Choose a country to follow the ground it stands on as the continents join into Pangaea and break apart.'),
     note: tr('A reconstruction: the positions come from magnetism, rocks and fossils, and the older the map, the less certain it is. Heights are in relation to the sea of that time. Land that formed later is missing from earlier maps.'),
   },
   history: {
-    group: 'past', label: tr('Civilizations and states'), icon: 'landmark', kind: 'history', src: 'cliopatria',
-    desc: tr('Who held which land, from the first cities of Sumer to today. Move through the years and watch the borders change.'),
+    group: 'past', label: tr('History of humanity'), icon: 'landmark', kind: 'history', src: 'cliopatria', also: ['hyde', tr('people and farmland')],
+    how: 1, desc: tr('How people spread over the Earth, turned it into farmland and divided it into states, from 10,000 BCE to today. Move through the years and watch the world change; the borders begin with the first cities of Sumer.'),
     note: tr('Old borders are reconstructions and often rough: many peoples had no fixed frontier, and large parts of the world are blank because nothing is drawn for them, not because nobody lived there. A flag appears only where Wikidata dates it to the year.'),
+  },
+  knownworld: {
+    group: 'past', label: tr('The known world'), icon: 'compass', kind: 'known', src: 'knownworld',
+    how: 1, desc: tr('How the world came to be known on paper: land lights up in the year a traveller, a book or a map first described it. In 1400 almost all of the Americas is still dark in the records of Europe, of the Islamic world and of China. Play the years and watch the map fill in.'),
+    note: `${tr('Dark means unknown to those who wrote, not empty: people already lived in almost all of these lands. The outlines are approximate and a first account may be second-hand or forgotten later. The lists of the Islamic world and of China end when their atlases already followed those of Europe.')} ${tr('These three are followed because their travel accounts and maps of the world reach across the centuries; other peoples also knew and recorded distant lands, and are not on this map. The source of each record gives who and when; how far the land reached is an estimate.')}`,
   },
   fossils: {
     group: 'past', label: tr('Fossils'), icon: 'fossil', kind: 'points', src: 'pbdb',
@@ -1252,7 +1286,7 @@ export const MAPS = {
     // the first choice of the map: the International Space Station alone, with NASA's own positions
     iss: {
       src: 'ssc', host: 'sscweb.gsfc.nasa.gov',
-      desc: tr('Where the International Space Station is now and where it goes next. Choose a country to see when it passes over the capital.'),
+      how: 1, desc: tr('Where the International Space Station is now and where it goes next. Choose a country to see when it passes over the capital.'),
       note: tr('Positions are predictions for each minute, good to a few kilometres; the station sometimes changes its orbit.'),
     },
     three: {
@@ -1301,7 +1335,7 @@ export const MAPS = {
   },
   launchsites: {
     group: 'sky', label: tr('Launch sites'), icon: 'rocket', kind: 'points', src: 'gcat', yearly: true,
-    desc: tr('Every place on Earth a rocket has been launched into orbit from, by the number of orbital launches. Move the slider, or press play, to follow them year by year since 1957.'),
+    how: 1, desc: tr('Every place on Earth a rocket has been launched into orbit from, by the number of orbital launches. Move the slider, or press play, to follow them year by year since 1957.'),
     // r.now is what the site did in the year on the slider: [launches, failures, rockets]
     classes: {
       key: (r) => { const n = r.now ? r.now[0] : r.launches; return n >= 100 ? tr('100 or more') : n >= 10 ? tr('10 to 99') : tr('Fewer than 10 launches'); },

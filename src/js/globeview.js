@@ -552,6 +552,8 @@ export function globeView(box, svg, { hit, start = [0, 15], onFocus, onScale, de
     if (images.has(src)) { if (images.get(src) === null) missing++; return images.get(src) || null; }
     images.set(src, null);
     missing++;
+    // maps that draw a picture for each year: the oldest ones are let go
+    if (src.startsWith('blob:')) [...images.keys()].filter((k) => k.startsWith('blob:')).slice(0, -6).forEach((k) => images.delete(k));
     const img = new Image();
     if (/^https?:/.test(src)) img.crossOrigin = 'anonymous';
     img.onload = () => { images.set(src, img); repaint(); };

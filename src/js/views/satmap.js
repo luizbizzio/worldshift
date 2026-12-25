@@ -10,7 +10,7 @@ import { number } from '../format.js';
 import { loadSatellites } from '../live.js';
 import { orbitOf, positionOf, minutes } from '../engine/satellite.js';
 import { geodetic, place, elevation } from '../engine/orbit.js';
-import { layerTip, metaLine } from './layermap.js';
+import { layerTip, metaLine, descLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
 import { gate, statusBar, every } from './livekit.js';
 import { tr, trn } from '../i18n.js';
@@ -58,7 +58,7 @@ export function satMap(page, route, m) {
   const names = h('datalist', { id: 'sat-names' });
   const find = h('input.input.sat-find', { type: 'search', list: 'sat-names', placeholder: tr('Find a satellite'), 'aria-label': tr('Find a satellite'), disabled: true, onchange: () => { const s = list.find((x) => x.o.name === find.value); if (s) pick(s.o.id); } });
   const info = h('p.iss-now', { 'aria-live': 'polite' });
-  page.append(h('p.ml-desc', m.desc),
+  page.append(descLine(m),
     h('div.ml-controls', choose, find, names),
     box, info, metaLine(m));
 

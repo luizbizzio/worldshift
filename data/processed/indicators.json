@@ -21,7 +21,7 @@
   "coverage": {
    "countries": 216,
    "sovereign": 194,
-   "minYear": 2025,
+   "minYear": 2023,
    "maxYear": 2025
   }
  },
@@ -357,7 +357,7 @@
   "cmp": "ratio",
   "range": [
    10,
-   300000
+   400000
   ],
   "desc": "GDP divided by population, at market exchange rates (current US$).",
   "sourceName": "GDP per capita (current US$)",
@@ -484,13 +484,14 @@
    -30,
    100000
   ],
+  "minYear": 2019,
   "desc": "Annual change in the consumer price index.",
   "sourceName": "Inflation, consumer prices (annual % growth)",
   "originalSource": "International Financial Statistics database, International Monetary Fund (IMF)",
   "coverage": {
-   "countries": 193,
-   "sovereign": 185,
-   "minYear": 2011,
+   "countries": 185,
+   "sovereign": 180,
+   "minYear": 2019,
    "maxYear": 2025
   }
  },
@@ -620,6 +621,56 @@
    "countries": 192,
    "sovereign": 176,
    "minYear": 2005,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "external_debt",
+  "src": "extdebt",
+  "code": "DT.DOD.DECT.CD.AR.US/GDP",
+  "cat": "economy",
+  "label": "External debt",
+  "unit": "% of GDP",
+  "fmt": "pct",
+  "dec": 0,
+  "ts": true,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   0.1,
+   10000
+  ],
+  "minYear": 2015,
+  "desc": "What the government, banks and companies of a country owe to the rest of the world at the end of the year, relative to GDP.",
+  "note": "It is not the debt of the government alone, and says nothing of what other countries owe in return. Financial centres such as Luxembourg stand out because of the money that passes through their banks.",
+  "coverage": {
+   "countries": 175,
+   "sovereign": 173,
+   "minYear": 2018,
+   "maxYear": 2025
+  }
+ },
+ {
+  "id": "external_debt_usd",
+  "src": "extdebt",
+  "code": "DT.DOD.DECT.CD.AR.US",
+  "cat": "economy",
+  "label": "External debt, total",
+  "unit": "",
+  "fmt": "usd",
+  "ts": true,
+  "log": true,
+  "cmp": "ratio",
+  "range": [
+   100000,
+   100000000000000
+  ],
+  "minYear": 2015,
+  "desc": "What the government, banks and companies of a country owe to the rest of the world at the end of the year, current US dollars.",
+  "coverage": {
+   "countries": 176,
+   "sovereign": 174,
+   "minYear": 2020,
    "maxYear": 2025
   }
  },
@@ -802,10 +853,10 @@
   "sourceName": "Central government debt, total (% of GDP)",
   "originalSource": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
   "coverage": {
-   "countries": 81,
-   "sovereign": 81,
+   "countries": 80,
+   "sovereign": 80,
    "minYear": 2007,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -827,10 +878,10 @@
   "sourceName": "Tax revenue (% of GDP)",
   "originalSource": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
   "coverage": {
-   "countries": 155,
-   "sovereign": 154,
+   "countries": 154,
+   "sovereign": 153,
    "minYear": 2007,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -996,7 +1047,7 @@
   "cmp": "ratio",
   "range": [
    100,
-   200000000
+   300000000
   ],
   "beforePandemic": true,
   "desc": "Overnight visitors arriving from abroad in a year. Where the newest figure is from 2020 or 2021, when borders were closed, the last one before it is shown.",
@@ -1023,14 +1074,15 @@
    0.0001,
    1000000
   ],
+  "minYear": 2020,
   "desc": "Annual average local currency units per US dollar.",
   "rank": false,
   "sourceName": "Official exchange rate (LCU per US$, period average)",
   "originalSource": "International Financial Statistics database, International Monetary Fund (IMF)",
   "coverage": {
-   "countries": 211,
-   "sovereign": 190,
-   "minYear": 2017,
+   "countries": 209,
+   "sovereign": 188,
+   "minYear": 2020,
    "maxYear": 2025
   }
  },
@@ -1664,8 +1716,8 @@
   "desc": "Monthly statutory minimum wage converted with purchasing power parities.",
   "note": "Some countries set several minimum wages by sector, region or age; ILO reports the main rate.",
   "coverage": {
-   "countries": 167,
-   "sovereign": 165,
+   "countries": 166,
+   "sovereign": 164,
    "minYear": 2011,
    "maxYear": 2026
   }
@@ -1685,8 +1737,8 @@
   ],
   "desc": "Monthly statutory minimum wage at market exchange rates.",
   "coverage": {
-   "countries": 167,
-   "sovereign": 165,
+   "countries": 168,
+   "sovereign": 166,
    "minYear": 2011,
    "maxYear": 2026
   }
@@ -2096,7 +2148,7 @@
    "countries": 155,
    "sovereign": 153,
    "minYear": 2005,
-   "maxYear": 2025
+   "maxYear": 2026
   }
  },
  {
@@ -2234,7 +2286,7 @@
   "sourceName": "Compulsory education, duration (years)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 197,
+   "countries": 199,
    "sovereign": 184,
    "minYear": 2025,
    "maxYear": 2025
@@ -2331,10 +2383,10 @@
   "sourceName": "Literacy rate, adult total (% of people ages 15 and above)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 155,
-   "sovereign": 151,
+   "countries": 160,
+   "sovereign": 155,
    "minYear": 2000,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -2356,10 +2408,10 @@
   "sourceName": "Literacy rate, youth total (% of people ages 15-24)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 160,
-   "sovereign": 155,
-   "minYear": 2000,
-   "maxYear": 2024
+   "countries": 164,
+   "sovereign": 158,
+   "minYear": 2001,
+   "maxYear": 2025
   }
  },
  {
@@ -2407,7 +2459,7 @@
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
    "countries": 203,
-   "sovereign": 192,
+   "sovereign": 193,
    "minYear": 2005,
    "maxYear": 2025
   }
@@ -2432,8 +2484,8 @@
   "sourceName": "School enrollment, tertiary (% gross)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 189,
-   "sovereign": 179,
+   "countries": 193,
+   "sovereign": 183,
    "minYear": 2005,
    "maxYear": 2025
   }
@@ -2456,9 +2508,9 @@
   "sourceName": "Primary completion rate, total (% of relevant age group)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 191,
-   "sovereign": 181,
-   "minYear": 2007,
+   "countries": 193,
+   "sovereign": 184,
+   "minYear": 2009,
    "maxYear": 2025
   }
  },
@@ -2475,15 +2527,15 @@
   "twin": "education",
   "cmp": "pp",
   "range": [
-   0,
+   0.1,
    20
   ],
   "desc": "General government expenditure on education.",
   "sourceName": "Government expenditure on education, total (% of GDP)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 199,
-   "sovereign": 188,
+   "countries": 196,
+   "sovereign": 186,
    "minYear": 2006,
    "maxYear": 2025
   }
@@ -2499,15 +2551,15 @@
   "dec": 1,
   "cmp": "pp",
   "range": [
-   0,
+   0.5,
    60
   ],
   "desc": "Education as a share of total government expenditure.",
   "sourceName": "Government expenditure on education, total (% of government expenditure)",
   "originalSource": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for ",
   "coverage": {
-   "countries": 195,
-   "sovereign": 184,
+   "countries": 192,
+   "sovereign": 181,
    "minYear": 2006,
    "maxYear": 2025
   }
@@ -2529,12 +2581,12 @@
   ],
   "desc": "Average number of pupils per primary-school teacher.",
   "sourceName": "Pupil-teacher ratio, primary",
-  "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+  "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institut",
   "coverage": {
-   "countries": 193,
-   "sovereign": 183,
+   "countries": 201,
+   "sovereign": 191,
    "minYear": 2007,
-   "maxYear": 2019
+   "maxYear": 2025
   }
  },
  {
@@ -2936,10 +2988,10 @@
   "sourceName": "Prevalence of HIV, total (% of population ages 15-49)",
   "originalSource": "UNAIDS estimates, Joint United Nations Programme on HIV/AIDS (UNAIDS), uri: https://aidsinfo.unaids.org/, publisher: UNAIDS, date accessed: 2025-08-27, date published: 2025-07",
   "coverage": {
-   "countries": 153,
-   "sovereign": 153,
+   "countries": 145,
+   "sovereign": 145,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -3530,10 +3582,10 @@
   "sourceName": "Antiretroviral therapy coverage (% of people living with HIV)",
   "originalSource": "UNAIDS estimates, Joint United Nations Programme on HIV/AIDS (UNAIDS), uri: https://aidsinfo.unaids.org/, publisher: UNAIDS, date accessed: 2025-08-27, date published: 2025-07",
   "coverage": {
-   "countries": 144,
-   "sovereign": 144,
-   "minYear": 2017,
-   "maxYear": 2024
+   "countries": 142,
+   "sovereign": 142,
+   "minYear": 2022,
+   "maxYear": 2025
   }
  },
  {
@@ -3608,7 +3660,7 @@
   "coverage": {
    "countries": 216,
    "sovereign": 194,
-   "minYear": 2025,
+   "minYear": 2023,
    "maxYear": 2025
   }
  },
@@ -3903,8 +3955,8 @@
   "coverage": {
    "countries": 193,
    "sovereign": 192,
-   "minYear": 2023,
-   "maxYear": 2023
+   "minYear": 2025,
+   "maxYear": 2025
   }
  },
  {
@@ -3944,14 +3996,14 @@
    -10000000,
    10000000
   ],
-  "desc": "Immigrants minus emigrants in a year (estimate).",
+  "desc": "Immigrants minus emigrants in a year. UN figures after 2023 are projections and are left out.",
   "sourceName": "Net migration",
   "originalSource": "World Population Prospects, United Nations (UN), publisher: UN Population Division",
   "coverage": {
    "countries": 216,
    "sovereign": 194,
-   "minYear": 2025,
-   "maxYear": 2025
+   "minYear": 2023,
+   "maxYear": 2023
   }
  },
  {
@@ -3981,8 +4033,9 @@
  },
  {
   "id": "mil_spend",
-  "src": "wdi",
+  "src": "sipri",
   "code": "MS.MIL.XPND.GD.ZS",
+  "from": 2010,
   "cat": "society",
   "label": "Military spending",
   "unit": "% of GDP",
@@ -4008,8 +4061,9 @@
  },
  {
   "id": "mil_spend_usd",
-  "src": "wdi",
+  "src": "sipri",
   "code": "MS.MIL.XPND.CD",
+  "from": 2015,
   "cat": "society",
   "label": "Military spending in US$",
   "unit": "",
@@ -4693,7 +4747,7 @@
    "countries": 210,
    "sovereign": 194,
    "minYear": 2021,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -4719,7 +4773,7 @@
    "countries": 208,
    "sovereign": 193,
    "minYear": 2021,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -4812,10 +4866,10 @@
   "sourceName": "Research and development expenditure (% of GDP)",
   "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
   "coverage": {
-   "countries": 150,
-   "sovereign": 143,
+   "countries": 148,
+   "sovereign": 141,
    "minYear": 2005,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -4836,10 +4890,10 @@
   "sourceName": "Researchers in R&D (per million people)",
   "originalSource": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
   "coverage": {
-   "countries": 140,
-   "sovereign": 135,
+   "countries": 141,
+   "sovereign": 136,
    "minYear": 2005,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -4860,10 +4914,10 @@
   "sourceName": "High-technology exports (% of manufactured exports)",
   "originalSource": "Comtrade database, United Nations (UN), uri: comtrade.un.org, publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS), World Bank (WB), uri: https://wits.worldbank.org/",
   "coverage": {
-   "countries": 186,
-   "sovereign": 176,
+   "countries": 187,
+   "sovereign": 177,
    "minYear": 2007,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -5182,8 +5236,8 @@
  },
  {
   "id": "renewables_elec",
-  "src": "owid_energy",
-  "code": "renewables_share_elec",
+  "src": "ember",
+  "code": "Renewables",
   "cat": "environment",
   "label": "Renewable electricity",
   "unit": "% of generation",
@@ -5198,16 +5252,16 @@
   ],
   "desc": "Hydro, wind, solar, bioenergy and other renewables as a share of electricity generation.",
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "low_carbon_elec",
-  "src": "owid_energy",
-  "code": "low_carbon_share_elec",
+  "src": "ember",
+  "code": "Clean",
   "cat": "environment",
   "label": "Low-carbon electricity",
   "unit": "% of generation",
@@ -5220,16 +5274,16 @@
   ],
   "desc": "Renewables plus nuclear as a share of electricity generation.",
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_coal",
-  "src": "owid_energy",
-  "code": "coal_share_elec",
+  "src": "ember",
+  "code": "Coal",
   "cat": "environment",
   "label": "Coal share of electricity",
   "unit": "% of generation",
@@ -5243,16 +5297,16 @@
   "desc": "Coal as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 199,
+   "sovereign": 183,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_gas",
-  "src": "owid_energy",
-  "code": "gas_share_elec",
+  "src": "ember",
+  "code": "Gas",
   "cat": "environment",
   "label": "Gas share of electricity",
   "unit": "% of generation",
@@ -5266,18 +5320,18 @@
   "desc": "Gas as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 198,
+   "sovereign": 182,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_oil",
-  "src": "owid_energy",
-  "code": "oil_share_elec",
+  "src": "ember",
+  "code": "Other fossil",
   "cat": "environment",
-  "label": "Oil share of electricity",
+  "label": "Oil and other fossil fuels share of electricity",
   "unit": "% of generation",
   "fmt": "pct",
   "dec": 1,
@@ -5286,19 +5340,19 @@
    0,
    100
   ],
-  "desc": "Oil as a share of electricity generation.",
+  "desc": "Oil and other fossil fuels as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_nuclear",
-  "src": "owid_energy",
-  "code": "nuclear_share_elec",
+  "src": "ember",
+  "code": "Nuclear",
   "cat": "environment",
   "label": "Nuclear share of electricity",
   "unit": "% of generation",
@@ -5312,16 +5366,16 @@
   "desc": "Nuclear as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
-   "minYear": 2022,
-   "maxYear": 2024
+   "countries": 191,
+   "sovereign": 175,
+   "minYear": 2006,
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_hydro",
-  "src": "owid_energy",
-  "code": "hydro_share_elec",
+  "src": "ember",
+  "code": "Hydro",
   "cat": "environment",
   "label": "Hydropower share of electricity",
   "unit": "% of generation",
@@ -5335,16 +5389,16 @@
   "desc": "Hydropower as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 198,
+   "sovereign": 182,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_wind",
-  "src": "owid_energy",
-  "code": "wind_share_elec",
+  "src": "ember",
+  "code": "Wind",
   "cat": "environment",
   "label": "Wind share of electricity",
   "unit": "% of generation",
@@ -5358,16 +5412,16 @@
   "desc": "Wind as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 199,
+   "sovereign": 183,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_solar",
-  "src": "owid_energy",
-  "code": "solar_share_elec",
+  "src": "ember",
+  "code": "Solar",
   "cat": "environment",
   "label": "Solar share of electricity",
   "unit": "% of generation",
@@ -5381,16 +5435,16 @@
   "desc": "Solar as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_other_renew",
-  "src": "owid_energy",
-  "code": "other_renewables_share_elec",
+  "src": "ember",
+  "code": "Bioenergy + Other renewables",
   "cat": "environment",
   "label": "Bioenergy & other renewables share of electricity",
   "unit": "% of generation",
@@ -5404,16 +5458,16 @@
   "desc": "Bioenergy & other renewables as a share of electricity generation.",
   "mix": true,
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "elec_pc",
-  "src": "owid_energy",
-  "code": "per_capita_electricity",
+  "src": "ember",
+  "code": "Total generation / population",
   "cat": "environment",
   "label": "Electricity generation per person",
   "unit": "kWh/year",
@@ -5427,16 +5481,16 @@
   ],
   "desc": "Electricity generated per person.",
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 200,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
   "id": "carbon_elec",
-  "src": "owid_energy",
-  "code": "carbon_intensity_elec",
+  "src": "ember",
+  "code": "Emissions intensity",
   "cat": "environment",
   "label": "Carbon intensity of electricity",
   "unit": "g CO₂/kWh",
@@ -5449,10 +5503,10 @@
   ],
   "desc": "Life-cycle greenhouse gas emissions per kilowatt-hour of electricity generated (Ember).",
   "coverage": {
-   "countries": 203,
-   "sovereign": 186,
+   "countries": 201,
+   "sovereign": 185,
    "minYear": 2022,
-   "maxYear": 2024
+   "maxYear": 2025
   }
  },
  {
@@ -5758,7 +5812,7 @@
   "coverage": {
    "countries": 213,
    "sovereign": 194,
-   "minYear": 2023,
+   "minYear": 2022,
    "maxYear": 2024
   }
  },

@@ -7,7 +7,7 @@ import { loadStation } from '../live.js';
 import { subsolar, sunAltitude, darkRing, HORIZON } from '../engine/sun.js';
 import { circle } from '../engine/sky.js';
 import { geodetic, place, sunlit, positionAt, passes, EARTH } from '../engine/orbit.js';
-import { layerTip, metaLine } from './layermap.js';
+import { layerTip, metaLine, descLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
 import { gate, statusBar, every } from './livekit.js';
 import { tr } from '../i18n.js';
@@ -26,7 +26,7 @@ export function issMap(page, route, m, choose = null, after = () => {}) {
   const box = h('div.map-wrap.map-layer.map-day.map-iss');
   const now = h('p.iss-now', { 'aria-live': 'off' });
   const key = (cls, text) => h('span.ml-keytext', h(`i.ml-sw.${cls}`), text);
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose), box,
+  page.append(descLine(m), h('div.ml-controls', choose), box,
     h('div.ml-legend', key('iss-k-dot', tr('Space station')), h('span.ml-keytext', h('i.iss-k-line'), tr('Next 90 minutes')), h('span.ml-keytext', h('i.iss-k-line.past'), tr('Last 45 minutes')), key('iss-k-ring', tr('Above the horizon here')), key('dn-night', tr('Night'))),
     now, metaLine(m));
 

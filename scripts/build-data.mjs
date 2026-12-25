@@ -7,12 +7,12 @@ import { RAW, ROOT, PROCESSED, readJSON, writeJSON, sig, log } from './lib/util.
 import { INDICATORS, CATEGORIES } from './indicators.mjs';
 import { SOURCES } from './sources.mjs';
 import { buildEntities } from './data/entities.mjs';
-import { Store, loadWDI, loadWBAPI, loadOWID, loadILO, loadWBL, loadINFORM, loadHolidays } from './data/stats.mjs';
+import { Store, loadWDI, loadWBAPI, loadExternalDebt, loadEmber, loadOWID, loadILO, loadWBL, loadINFORM, loadHolidays } from './data/stats.mjs';
 import { buildStandards } from './data/standards.mjs';
 import { buildMap } from './data/geo.mjs';
 import { buildFlags } from './data/flags.mjs';
 import { buildGuides } from './data/guides.mjs';
-import { buildCities, buildUnesco, buildAdvisories, buildVisas } from './data/extras.mjs';
+import { buildCities, buildUnesco, buildAdvisories, buildVisas, visaRulePages, buildUrban } from './data/extras.mjs';
 import { buildLaws } from './data/laws.mjs';
 import { buildClimate, KOPPEN } from './data/climate.mjs';
 import { buildLayers, loadSatellites } from './data/layers.mjs';
@@ -61,6 +61,8 @@ async function main() {
   const standards = {};
   await loadWDI(store, iso3to2);
   loadWBAPI(store, iso3to2);
+  loadExternalDebt(store, iso3to2);
+  loadEmber(store, iso3to2);
   // the World Bank gives only the ice-free part of Greenland as its area (410,000 of 2,166,000
   // km²): those figures and the density worked out from them are left out
   for (const k of ['area', 'land_area', 'density']) store.data[k]?.GL && delete store.data[k].GL;
@@ -85,6 +87,13 @@ async function main() {
 
   // Latest values and history
   const issues = [...std.issues];
+  // figures known to be wrong at their source (each with its reason in the file) are left out
+  for (const w of readJSON(path.join(ROOT, 'data', 'curated', 'withheld.json')).withheld) {
+    for (const id of w.id === '*' ? Object.keys(store.data[w.ind] || {}) : [w.id]) {
+      const m = store.data[w.ind]?.[id];
+      for (const y of m ? [...m.keys()] : []) if (y >= w.from && y <= w.to) m.delete(y);
+    }
+  }
   const values = {};
   const series = {};
   const coverage = {};
@@ -139,7 +148,7 @@ async function main() {
     const pairs = ag.pairs || ag.members.flatMap((x) => ag.members.filter((y) => y !== x).map((y) => [x, y]));
     for (const [x, y] of pairs) { if (!ids.includes(x) || !ids.includes(y)) throw new Error(`free movement: unknown code in ${ag.id}`); ((freeMove[x] ||= {})[y] ||= []).push(ag.id); }
   }
-  const extras = { freeMove, freeMoveAgreements: fm.agreements.map(({ members, pairs, ...a }) => a), freeMoveChecked: fm.checked, cities, unesco: buildUnesco(ids), advisories: buildAdvisories(ids), laws: lw.laws, airports: lw.airports, lawSources: lw.meta, climate: clim.climate, koppen: KOPPEN, passportPhotos: passportPhotos(ids), layers: buildLayers(iso3to2, ids, Object.fromEntries(ids.filter((id) => standards[id]?.capitals?.[0]?.lat != null).map((id) => [id, [standards[id].capitals[0].lon, standards[id].capitals[0].lat]])), spoken) };
+  const extras = { freeMove, freeMoveAgreements: fm.agreements.map(({ members, pairs, ...a }) => a), freeMoveChecked: fm.checked, cities, urban: buildUrban(ids), unesco: buildUnesco(ids), advisories: buildAdvisories(ids), visaRules: visaRulePages(), laws: lw.laws, airports: lw.airports, lawSources: lw.meta, climate: clim.climate, koppen: KOPPEN, passportPhotos: passportPhotos(ids), layers: buildLayers(iso3to2, ids, Object.fromEntries(ids.filter((id) => standards[id]?.capitals?.[0]?.lat != null).map((id) => [id, [standards[id].capitals[0].lon, standards[id].capitals[0].lat]])), spoken) };
   const visas = buildVisas(entities);
   for (const id of ids) {
     const e = speakers[id];

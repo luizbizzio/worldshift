@@ -22,7 +22,7 @@ import { MAPS, GROUPS } from '../src/js/maplayers.js';
 
 // Maps of single places (one row each), offered as data. Maps whose substance is a line or an area (rivers, railways, roads,
 // faults, pipelines, currents, reefs, storm tracks, ecoregions) or a count per cell (hospitals, mines) are not: their drawing is not in a table.
-const POINT_MAPS = new Set(['eruptions', 'tsunamis', 'eclipses', 'meteorites', 'airports', 'power', 'coalmines', 'lng', 'oilgas', 'steel', 'cement', 'ironore', 'chemicals', 'datacenters', 'ports', 'caves', 'dams', 'skyscrapers', 'metros', 'heritage', 'stadiums', 'lighthouses', 'languages', 'fossils', 'observatories', 'launchsites', 'conflicts']);
+const POINT_MAPS = new Set(['eruptions', 'tsunamis', 'eclipses', 'meteorites', 'airports', 'power', 'coalmines', 'lng', 'oilgas', 'steel', 'cement', 'ironore', 'chemicals', 'datacenters', 'ports', 'caves', 'dams', 'skyscrapers', 'metros', 'heritage', 'stadiums', 'lighthouses', 'languages', 'fossils', 'observatories', 'launchsites', 'conflicts', 'nuclearaccidents']);
 const DROPPED = new Set(['line', 'photo', 'url', 'hls', 'site']); // drawings and pictures of the website, not data
 const P = (f) => readJSON(path.join(PROCESSED, f));
 const csvCell = (s) => (s === null || s === undefined ? '' : /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s));

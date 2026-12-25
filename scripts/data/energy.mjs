@@ -78,7 +78,8 @@ export function compileEnergy(idOf) {
   for (const [tab, closed] of [['Non-closed mines', false], ['Closed mines', true]]) {
     for (const m of sheet('mines.xlsx', tab)) {
       const status = closed ? 'Closed' : MINE[String(m.Status).trim().toLowerCase()];
-      const lat = num(m.Latitude), lon = num(m.Longitude);
+      let lat = num(m.Latitude), lon = num(m.Longitude);
+      if (Math.abs(lat) > 90) [lat, lon] = [lon, lat]; // a mine of Australia has them the wrong way round
       if (!status || lat === null || lon === null) continue;
       const mtpa = num(m['Capacity (Mtpa)']), made = num(m['Production (Mtpa)']), depth = num(m['Mine Depth (m)']), workers = num(m['Workforce Size']);
       mines.push([at2(lon), at2(lat), status, mtpa === null ? null : at2(mtpa), made === null ? null : at2(made), made === null ? null : num(m['Year of Production']), String(m['Coal Type'] || ''), String(m['Mine Name']), idOf(m['Country / Area']),

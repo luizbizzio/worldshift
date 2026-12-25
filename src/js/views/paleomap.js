@@ -6,7 +6,7 @@ import { setQuery } from '../router.js';
 import { loadLayer, pictureURL } from '../maplayers.js';
 import { periodOf } from '../engine/time.js';
 import { flatMap, mercatorMap, globeMap, turned } from '../engine/globe.js';
-import { metaLine } from './layermap.js';
+import { metaLine, descLine } from './layermap.js';
 import { jumpSelect } from './livekit.js';
 import { gpuSphere } from '../globeview.js';
 import { spinner } from '../spin.js';
@@ -49,7 +49,7 @@ export function paleoMap(page, route, m) {
   const check = (text, on, fn) => h('label.check', h('input', { type: 'checkbox', checked: on || undefined, onchange: (e) => fn(e.target.checked) }), h('span', text));
   const keys = h('span.pal-keys');
   const views = Object.assign(segmented([['flat', tr('Map')], ['mercator', tr('Mercator')], ['globe', tr('Globe')]], globe ? 'globe' : mercator ? 'mercator' : 'flat', (v) => { globe = v === 'globe'; mercator = v === 'mercator'; box.classList.toggle('pal-globe', globe); spin.button.hidden = !globe; setQuery({ view: v === 'flat' ? '' : v, v: '' }); if (!globe && zoom < 1) { zoom = 1; view(); } follow(); draw(); }, tr('Show as')), { className: 'seg map-views' }); // i18n-ignore
-  page.append(h('p.ml-desc', m.desc),
+  page.append(descLine(m),
     h('div.ml-controls', country,
       jumpSelect(tr('Jump to…'), JUMPS.map(([v, text]) => [v, v ? tr('{text} million years ago', { text }) : text]), (v) => { stop(); show(v); save(); })),
     h('div.ml-timeline', h('div.mv-years.ml-months', playBtn, range, label)),

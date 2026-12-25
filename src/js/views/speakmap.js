@@ -8,7 +8,7 @@ import { setQuery } from '../router.js';
 import { loadLayer } from '../maplayers.js';
 import { number, compact } from '../format.js';
 import { countryFocus } from './countrycard.js';
-import { metaLine, layerTip } from './layermap.js';
+import { metaLine, descLine, layerTip } from './layermap.js';
 import { tr, trn, LOCALE, languageLabel } from '../i18n.js';
 
 // the leading languages with the most people behind them get a colour of their own
@@ -39,7 +39,7 @@ export function speakerMap(page, route, m) {
   const box = h('div.map-wrap.map-layer.map-speakers');
   const legend = h('div.ml-legend', tr('Loading the data…'));
   const after = h('div');
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select), box, legend, metaLine(m), after);
+  page.append(descLine(m), h('div.ml-controls', select), box, legend, metaLine(m), after);
 
   const entry = (id) => data?.by[id] || null;
   const found = (id, name) => entry(id)?.l.find((x) => x[0] === name) || null;

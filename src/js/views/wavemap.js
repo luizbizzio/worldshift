@@ -6,7 +6,7 @@ import { h, clear } from '../ui.js';
 import { createMap, project, unproject } from '../map.js';
 import { number } from '../format.js';
 import { loadWaves } from '../live.js';
-import { layerTip, metaLine } from './layermap.js';
+import { layerTip, metaLine, descLine } from './layermap.js';
 import { countryFocus, ringsOf } from './countrycard.js';
 import { gate, statusBar, every } from './livekit.js';
 import { stage, calm } from '../moving/stage.js';
@@ -83,7 +83,7 @@ export function waves(page, route, m) {
     h('div.mv-bar', { style: { background: `linear-gradient(90deg, ${COLOURS.map(([v, c]) => `rgb(${c.join(',')}) ${((v / TOP) * 100).toFixed(1)}%`).join(', ')})` } }),
     h('div.mv-ticks.ml-ticks', TICKS.map((v) => h('span', { style: { left: `${((v / TOP) * 100).toFixed(1)}%` } }, String(v))))),
     h('span.mv-unit', tr('height of the waves, in metres')), h('span.ml-keytext', h('i.ml-sw.wv-key'), tr('The crests move the way the waves go')));
-  page.append(h('p.ml-desc', m.desc), box, legend, metaLine(m), after);
+  page.append(descLine(m), box, legend, metaLine(m), after);
 
   const PHASES = 4; // the crests come and go in four turns, so that there are always some
   const map = createMap(box, { globe: true, urlView: true, exportable: true,

@@ -23,7 +23,10 @@ const bySrc = (src) => INDICATORS.filter((i) => i.src === src);
 
 // ── World Bank WDI (bulk CSV) ────────────────────────────────────────────────
 export async function loadWDI(store, iso3to2) {
-  const wanted = new Map(bySrc('wdi').map((i) => [i.code, i.id]));
+  // SIPRI's figures come in the same file, under SIPRI's own terms
+  const inds = [...bySrc('wdi'), ...bySrc('sipri')];
+  const wanted = new Map(inds.map((i) => [i.code, i.id]));
+  const from = Object.fromEntries(inds.map((i) => [i.id, i.from ?? 0]));
   const series = parseCSVObjects(fs.readFileSync(path.join(RAW, 'wdi', 'WDISeries.csv'), 'utf8'));
   for (const s of series) {
     const id = wanted.get(s['Series Code']);
@@ -45,7 +48,7 @@ export async function loadWDI(store, iso3to2) {
     const id = wanted.get(m[2]);
     if (!iso2 || !id) continue;
     const cells = parseCSVLine(line);
-    for (let k = 4; k < cells.length; k++) store.set(id, iso2, years[k - 4], cells[k]);
+    for (let k = 4; k < cells.length; k++) if (years[k - 4] >= from[id]) store.set(id, iso2, years[k - 4], cells[k]);
   }
   log(`WDI: ${wanted.size} series loaded`);
 }
@@ -75,6 +78,51 @@ export function loadWBAPI(store, iso3to2) {
       store.set(ind.id, iso3to2[r.iso3], r.year, r.value);
     }
   }
+}
+
+// ── External debt (World Bank: Quarterly External Debt Statistics, International Debt Statistics) ──
+/**
+ * What a country owes abroad at the end of each year. Taken from the quarterly statistics (the
+ * position of the fourth quarter); a country absent there, or that stopped reporting while the
+ * yearly statistics went on, comes whole from the latter: the two are never mixed in one country.
+ */
+export function loadExternalDebt(store, iso3to2) {
+  const quarterly = {}, yearly = {};
+  const put = (to, iso3, year, value) => { const id = iso3to2[iso3]; if (id && value > 0) (to[id] ||= new Map()).set(Number(year), value); };
+  for (const d of [readJSON(path.join(RAW, 'extdebt', 'qeds.json')).source].flat()[0].data) {
+    const v = Object.fromEntries(d.variable.map((x) => [x.concept, x.id]));
+    const m = /^YR(\d{4})Q4$/.exec(v.Time);
+    if (m) put(quarterly, v.Country, m[1], d.value);
+  }
+  for (const d of readJSON(path.join(RAW, 'extdebt', 'ids.json'))[1]) put(yearly, d.countryiso3code, d.date, d.value);
+  const last = (m) => (m ? Math.max(...m.keys()) : 0);
+  for (const id of new Set([...Object.keys(quarterly), ...Object.keys(yearly)])) {
+    const from = last(quarterly[id]) >= last(yearly[id]) - 1 ? quarterly[id] : yearly[id];
+    for (const [year, value] of from) {
+      store.set('external_debt_usd', id, year, value);
+      const gdp = store.data.gdp?.[id]?.get(year);
+      if (gdp) store.set('external_debt', id, year, (100 * value) / gdp);
+    }
+  }
+}
+
+// ── Ember: electricity by source ────────────────────────────────────────────
+/** Shares of the electricity generated, its carbon intensity and how much is generated per person. */
+export function loadEmber(store, iso3to2) {
+  const by = Object.fromEntries(bySrc('ember').map((i) => [i.code, i.id]));
+  const other = {};
+  for (const r of parseCSVObjects(fs.readFileSync(path.join(RAW, 'ember', 'generation-yearly.csv'), 'utf8').replace(/^\uFEFF/, ''))) {
+    const id = iso3to2[r['ISO 3 code']], year = Number(r.Year), of = r['Electricity source'], share = num(r['Share of generation (%)']);
+    if (!id) continue;
+    if (of === 'Total generation') {
+      const made = num(r['Generation (TWh)']), people = store.data.pop?.[id]?.get(year);
+      store.set(by['Emissions intensity'], id, year, r['Emissions intensity (gCO2e/kWh)']);
+      if (made !== null && people) store.set(by['Total generation / population'], id, year, (made * 1e9) / people);
+    } else if (of === 'Bioenergy' || of === 'Other renewables') {
+      if (share !== null) ((other[id] ||= {})[year] ||= []).push(share);
+    } else if (by[of]) store.set(by[of], id, year, share);
+  }
+  for (const [id, years] of Object.entries(other)) for (const [year, parts] of Object.entries(years)) store.set(by['Bioenergy + Other renewables'], id, Number(year), parts.reduce((a, b) => a + b, 0));
 }
 
 // ── Our World in Data ────────────────────────────────────────────────────────
@@ -116,8 +164,6 @@ export function loadOWID(store, iso3to2, standards) {
   }
   const co2 = owidCSV('owid-co2-data.csv');
   for (const ind of bySrc('owid_co2')) for (const r of co2) store.set(ind.id, iso3to2[r.iso_code], r.year, r[ind.code]);
-  const energy = owidCSV('owid-energy-data.csv');
-  for (const ind of bySrc('owid_energy')) for (const r of energy) store.set(ind.id, iso3to2[r.iso_code], r.year, r[ind.code]);
 
   // Monthly temperature (ERA5): annual mean and 12-month climatology over the last
   // 10 complete calendar years available for each country.

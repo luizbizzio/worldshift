@@ -7,7 +7,7 @@ import { number } from '../format.js';
 import { loadLayer, assetURL } from '../maplayers.js';
 import { unproject, project } from '../map.js';
 import { levelReader } from './countrystats.js';
-import { metaLine, layerTip } from './layermap.js';
+import { metaLine, descLine, layerTip } from './layermap.js';
 import { addSceneExport } from '../sceneexport.js';
 import { tr } from '../i18n.js';
 
@@ -72,7 +72,7 @@ export function frame(page, m, controls, legend) {
   const box = h('div.map-wrap.map-3d');
   const state = h('p.ml-state', { role: 'status' }, tr('Loading the data…'));
   const row = h('div.ml-controls', controls);
-  page.append(h('p.ml-desc', m.desc), row, box, state, legend, metaLine(m));
+  page.append(descLine(m), row, box, state, legend, metaLine(m));
   addSceneExport(box, page);
   return { box, state };
 }

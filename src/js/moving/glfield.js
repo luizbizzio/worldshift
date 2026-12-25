@@ -47,9 +47,10 @@ vec4 smooth4(sampler2D t, vec2 ll) {
 /**
  * `layers`: up to four grids of four figures a square (Float32Array, w × h × 4, from the north), read in `shade` as smooth4(g0, ll) … ;
  * `shade` is the body of `vec4 shade(vec2 ll)` (a colour from 0 to 1 and how solid it is); `extra` declares its own uniforms.
- * Returns { fill(ctx, lens, values), load(n, data), stop() }.
+ * `dryLand` colours the land instead of the sea.
+ * Returns { fill(ctx, lens, values), load(n, data), bytes(n, data, width, height, figures), stop() }.
  */
-export function glField({ w, h, lon0, lat0, step, layers, extra = '', shade }) {
+export function glField({ w, h, lon0 = 0, lat0 = 0, step = 1, layers, extra = '', shade, dryLand = false }) {
   const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); return s; };
@@ -57,7 +58,7 @@ export function glField({ w, h, lon0, lat0, step, layers, extra = '', shade }) {
   try {
     gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, make(gl.FRAGMENT_SHADER, `${HEAD}${layers.map((_, n) => `uniform sampler2D g${n};`).join('')}\n${extra}\nvec4 shade(vec2 ll) {${shade}}
-void main() { vec2 ll; if (!place(ll)) { colour = vec4(0.); return; } vec4 c = shade(ll); float dry = rough.x > 0. ? clamp((textureLod(earth, vec2(ll.x / 360. + .5, .5 - ll.y / 180.), rough.y).r - .5) * rough.z + .5, 0., 1.) : texture(land, gl_FragCoord.xy / size).a, a = c.a * (1. - dry); colour = vec4(c.rgb * a, a); }`));
+void main() { vec2 ll; if (!place(ll)) { colour = vec4(0.); return; } vec4 c = shade(ll); float dry = rough.x > 0. ? clamp((textureLod(earth, vec2(ll.x / 360. + .5, .5 - ll.y / 180.), rough.y).r - .5) * rough.z + .5, 0., 1.) : texture(land, gl_FragCoord.xy / size).a, a = c.a * ${dryLand ? 'min(1., dry * 2.)' : '(1. - dry)'}; colour = vec4(c.rgb * a, a); }`));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
   } catch (err) { console.warn(err); return null; }
@@ -91,13 +92,21 @@ void main() { vec2 ll; if (!place(ll)) { colour = vec4(0.); return; } vec4 c = s
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, data);
   }
+  /** Whole numbers from 0 to 255, two or four to a square, read one by one with texelFetch. */
+  function bytes(n, data, wide_, high, figures) {
+    gl.activeTexture(gl.TEXTURE1 + n);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, figures === 2 ? gl.RG8 : gl.RGBA8, wide_, high, 0, figures === 2 ? gl.RG : gl.RGBA, gl.UNSIGNED_BYTE, data);
+  }
   gl.uniform4f(u('grid'), lon0, lat0, step, 0);
   gl.uniform2f(u('cells'), w, h);
   let held = '', drawn = '';
   let near = true; // whether the drawing of the whole world is sharp enough
   const mask = document.createElement('canvas');
   return {
-    load,
+    load, bytes,
     fill(ctx, lens, values = {}) {
       const m = Math.min(ctx.getTransform().a, 8192 / Math.max(lens.w, lens.h)), W = Math.ceil(lens.w * m), H = Math.ceil(lens.h * m), key = `${lens.key} ${W} ${lens.left} ${lens.top} ${landMask.done()}`;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }

@@ -4,7 +4,7 @@ import { h, clear, segmented, combobox, flag, icon, zoomPad } from '../ui.js';
 import { loadLayer } from '../maplayers.js';
 import { createMap, project, unproject } from '../map.js';
 import { go, globeQuery } from '../router.js';
-import { layerTip, metaLine } from '../views/layermap.js';
+import { layerTip, metaLine, descLine } from '../views/layermap.js';
 import { countryFocus } from '../views/countrycard.js';
 import { tr, LOCALE } from '../i18n.js';
 
@@ -47,7 +47,7 @@ export function aimer(label, hint) {
 }
 
 /**
- * Builds the page of a moving map. `controls` and `bar` go above it, `keys` ([[colour, text, 'line'?]…] or elements) into its legend;
+ * Builds the page of a moving map. `controls` and `bar` go above it, `keys` ([[colour, text, 'line' or 'dots'?]…] or elements) into its legend;
  * `at(lon, lat, id)` gives the lines of the tooltip ([title, ...lines]) or null, `press(lon, lat, id)` takes a click and says whether it was used,
  * `card(id)` fills the card of a country ({ rows, list, note } or null while the data is on its way).
  */
@@ -57,7 +57,7 @@ export function tale(page, route, m, { controls = [], bar = null, keys = [], at 
   const legend = h('div.ml-legend'), after = h('div');
   const row = [looks(m, m.era, () => focus?.id), ...controls].filter(Boolean);
   let focus = null;
-  page.append(h('p.ml-desc', m.desc), ...(row.length ? [h('div.ml-controls', row)] : []), ...(bar ? [bar] : []), box, legend, metaLine(m), after);
+  page.append(descLine(m), ...(row.length ? [h('div.ml-controls', row)] : []), ...(bar ? [bar] : []), box, legend, metaLine(m), after);
   const toDegrees = (x, y) => unproject(((x % W) + W) % W, y, W, H);
   const map = createMap(box, { globe: true, urlView: true, exportable: true, fill: () => '#243040',
     probe: (x, y, id, scale) => {
@@ -75,7 +75,7 @@ export function tale(page, route, m, { controls = [], bar = null, keys = [], at 
   setKeys(keys);
   function setKeys(list) {
     clear(legend);
-    for (const k of list) legend.append(Array.isArray(k) ? h('span.ml-key.ml-still', { 'aria-pressed': 'true' }, k[2] === 'line' ? h('i.ml-ln', { style: { borderColor: k[0] } }) : h('i.ml-sw', { style: { background: k[0], width: '12px', height: '12px' } }), h('span', k[1])) : k);
+    for (const k of list) legend.append(Array.isArray(k) ? h('span.ml-key.ml-still', { 'aria-pressed': 'true' }, k[2] ? h(`i.ml-ln${k[2] === 'dots' ? '.ml-dots' : ''}`, { style: { borderColor: k[0] } }) : h('i.ml-sw', { style: { background: k[0], width: '12px', height: '12px' } }), h('span', k[1])) : k);
   }
   return {
     box, map, legend, after, focus, setKeys,

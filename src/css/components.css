@@ -97,6 +97,7 @@ a.chip:hover { color: var(--text); border-color: var(--line-3); text-decoration:
 .sl-list .combo-opt.sl-now { color: var(--text); font-weight: 600; box-shadow: inset 2px 0 0 var(--pa); }
 .sl-list .combo-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
 .sl-list .combo-group { text-transform: none; }
+.sl-list .combo-opt .ml-art { flex: none; }
 .picker-all { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; color: var(--pa-text); }
 .picker-all svg { width: 18px; height: 18px; }
 .combo-group { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 9px 4px; font-weight: 600; }
@@ -116,9 +117,11 @@ a.chip:hover { color: var(--text); border-color: var(--line-3); text-decoration:
   border-radius: 4px; padding: 8px 10px; font-size: 13px; line-height: 1.4;
   box-shadow: var(--shadow);
 }
-.tooltip .tt-photo { margin: 0 0 7px; }
-.tooltip .tt-img { display: block; width: 240px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; background: #151c28; }
-.tooltip .tt-photo figcaption { margin-top: 3px; max-width: 240px; font-size: 11px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* a photograph fills the card from side to side and up to its top */
+.tooltip:has(.tt-photo) { width: 300px; padding-top: 0; overflow: hidden; }
+.tooltip .tt-photo { margin: 0 -10px 7px; }
+.tooltip .tt-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #151c28; }
+.tooltip .tt-photo figcaption { margin: 4px 10px 0; font-size: 11px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tooltip .tt-title { font-weight: 600; margin-bottom: 3px; display: flex; align-items: center; gap: 7px; }
 .tooltip .tt-row { display: flex; justify-content: space-between; gap: 16px; color: var(--text-2); }
 .tooltip .tt-row b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }

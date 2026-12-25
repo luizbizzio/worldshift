@@ -94,7 +94,7 @@ test('data under non-commercial licences is on the website and never in the API'
   const sources = read(ROOT, 'data', 'processed', 'sources.json');
   const indicators = read(ROOT, 'data', 'processed', 'indicators.json');
   const nc = Object.keys(sources).filter((k) => sources[k].nc).sort();
-  assert.deepEqual(nc, ['epi', 'gaia', 'gbif', 'gemhazard', 'gfw', 'lightatlas', 'ookla', 'openmeteoair', 'openmeteomarine']);
+  assert.deepEqual(nc, ['epi', 'gaia', 'gbif', 'gemhazard', 'gfw', 'lightatlas', 'ookla', 'openmeteoair', 'openmeteomarine', 'sipri']);
   for (const [k, s] of Object.entries(sources)) assert.equal(/-NC\b|non-commercial/.test(s.license), !!s.nc, `${k}: ${s.license}`);
   const held = indicators.filter((i) => sources[i.src].nc).map((i) => i.id);
   assert.ok(held.includes('ookla_fixed_down') && held.includes('epi') && held.includes('fishing_hours'));
@@ -137,5 +137,5 @@ test('the build is reproducible', async () => {
 
 test('download size budget (gzip)', () => {
   const kib = [site.app, site.css, site.data].reduce((n, s) => n + zlib.gzipSync(s).length, 0) / 1024;
-  assert.ok(kib < 3160, `app, styles and data are ${kib.toFixed(0)} KiB compressed (budget 3160 KiB)`);
+  assert.ok(kib < 3200, `app, styles and data are ${kib.toFixed(0)} KiB compressed (budget 3200 KiB)`);
 });

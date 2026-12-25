@@ -23,7 +23,7 @@ function show(select) {
   const add = (o) => {
     if (o.hidden) return;
     const n = items.length, off = o.disabled;
-    const el = h('div.combo-opt', { role: 'option', id: `${id}-${n}`, 'aria-selected': 'false', 'aria-disabled': off ? 'true' : null, onpointermove: () => { if (!off && active !== n) mark(n, false); }, onclick: () => { if (!off) take(n); } }, h('span', o.textContent));
+    const el = h('div.combo-opt', { role: 'option', id: `${id}-${n}`, 'aria-selected': 'false', 'aria-disabled': off ? 'true' : null, onpointermove: () => { if (!off && active !== n) mark(n, false); }, onclick: () => { if (!off) take(n); } }, o.art?.(), h('span', o.textContent)); // o.art: makes a small picture of the choice
     if (o.selected) el.classList.add('sl-now');
     items.push({ o, el, off, key: normalize(o.textContent) });
     box.append(el);

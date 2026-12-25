@@ -1,5 +1,5 @@
 {
-  "note": "COVID-19 vaccines: developer, the developer’s city and the first time a regulator allowed each, as read in the English Wikipedia article named in each entry (CC BY-SA 4.0); city coordinates from the city’s article. A date of year and month means the article gives no day. Checked 2026-12-06.",
+  "note": "COVID-19 vaccines: developer, the developer’s city and the first time a regulator allowed each, as read in the English Wikipedia article named in each entry (CC BY-SA 4.0); city coordinates from the city’s article. A date of year and month means the article gives no day. Checked 2026-12-06. Where an entry has a \"source\", the date was also read there on 2026-12-25 (the regulator, the press of the day or a published study); it wins over the article.",
   "vaccines": [
     {
       "key": "CanSino",
@@ -61,10 +61,11 @@
       "country": "RU",
       "lon": 83.18,
       "lat": 54.94,
-      "authorised": "2020-10",
+      "authorised": "2020-10-14",
       "by": "RU",
       "article": "EpiVacCorona",
-      "label": "EpiVacCorona"
+      "label": "EpiVacCorona",
+      "source": "https://www.cnbc.com/2020/10/14/russia-approves-second-covid-19-vaccine-after-preliminary-trials-.html"
     },
     {
       "key": "Moderna",
@@ -74,10 +75,11 @@
       "country": "US",
       "lon": -71.11,
       "lat": 42.37,
-      "authorised": "2020-12",
+      "authorised": "2020-12-18",
       "by": "US",
       "article": "Moderna COVID-19 vaccine",
-      "label": "Moderna (Spikevax)"
+      "label": "Moderna (Spikevax)",
+      "source": "https://www.fda.gov/news-events/press-announcements/fda-takes-additional-action-fight-against-COVID-19-issuing-emergency-use-authorization-second-COVID"
     },
     {
       "key": "Pfizer/BioNTech",
@@ -90,7 +92,8 @@
       "authorised": "2020-12-02",
       "by": "GB",
       "article": "Pfizer–BioNTech COVID-19 vaccine",
-      "label": "Pfizer/BioNTech (Comirnaty)"
+      "label": "Pfizer/BioNTech (Comirnaty)",
+      "source": "https://www.gov.uk/government/news/uk-medicines-regulator-gives-approval-for-first-uk-covid-19-vaccine"
     },
     {
       "key": "Oxford/AstraZeneca",
@@ -103,7 +106,8 @@
       "authorised": "2020-12-30",
       "by": "GB",
       "article": "Oxford–AstraZeneca COVID-19 vaccine",
-      "label": "Oxford/AstraZeneca"
+      "label": "Oxford/AstraZeneca",
+      "source": "https://www.gov.uk/government/news/oxford-universityastrazeneca-covid-19-vaccine-approved"
     },
     {
       "key": "Covaxin",
@@ -116,7 +120,8 @@
       "authorised": "2021-01-03",
       "by": "IN",
       "article": "Covaxin",
-      "label": "Covaxin (Bharat Biotech)"
+      "label": "Covaxin (Bharat Biotech)",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1685761"
     },
     {
       "key": "KoviVac/Chumakov",
@@ -129,7 +134,8 @@
       "authorised": "2021-02-20",
       "by": "RU",
       "article": "CoviVac (Russia COVID-19 vaccine)",
-      "label": "CoviVac (Chumakov)"
+      "label": "CoviVac (Chumakov)",
+      "source": "https://www.themoscowtimes.com/2021/02/20/russia-says-registers-third-coronavirus-vaccine-a73023"
     },
     {
       "key": "Sinopharm/Wuhan",
@@ -168,7 +174,8 @@
       "authorised": "2021-03-01",
       "by": "UZ",
       "article": "Zifivax",
-      "label": "Zifivax (ZF2001)"
+      "label": "Zifivax (ZF2001)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8290367/table/t0002"
     },
     {
       "key": "QazVac",
@@ -194,7 +201,8 @@
       "authorised": "2021-05-06",
       "by": "RU",
       "article": "Sputnik Light",
-      "label": "Sputnik Light"
+      "label": "Sputnik Light",
+      "source": "https://www.themoscowtimes.com/2021/05/06/russia-registers-one-dose-sputnik-light-coronavirus-jab-a73829/pdf"
     },
     {
       "key": "KCONVAC",
@@ -207,7 +215,8 @@
       "authorised": "2021-05-14",
       "by": "CN",
       "article": "Minhai COVID-19 vaccine",
-      "label": "KCONVAC"
+      "label": "KCONVAC",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8278575/table/T1"
     },
     {
       "key": "IMBCAMS",
@@ -233,7 +242,8 @@
       "authorised": "2021-06-13",
       "by": "IR",
       "article": "COVIran Barekat",
-      "label": "COVIran Barekat"
+      "label": "COVIran Barekat",
+      "source": "https://www.globalsecurity.org/security/library/news/2021/06/sec-210614-rferl01.htm"
     },
     {
       "key": "Soberana02",
@@ -311,7 +321,8 @@
       "authorised": "2021-12-28",
       "by": "IN",
       "article": "Corbevax",
-      "label": "Corbevax"
+      "label": "Corbevax",
+      "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1786152"
     },
     {
       "key": "Medicago",
@@ -337,7 +348,8 @@
       "authorised": "2022-04-14",
       "by": "GB",
       "article": "Valneva COVID-19 vaccine",
-      "label": "Valneva (VLA2001)"
+      "label": "Valneva (VLA2001)",
+      "source": "https://www.gov.uk/government/news/valneva-covid-19-vaccine-approved-by-mhra"
     },
     {
       "key": "Sanofi/GSK",

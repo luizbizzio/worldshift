@@ -4,6 +4,12 @@
 import { tr } from '../i18n.js';
 import { dateLang } from '../format.js';
 
+/** Stops of the slider before the first states, for the maps of people and fields: every 500 years since 10,000 BCE. */
+export const deepYears = () => Array.from({ length: 14 }, (_, i) => -10000 + 500 * i);
+
+/** The place in a list of years of the one closest to `y`. */
+export const closest = (years, y) => years.reduce((best, v, i) => (Math.abs(v - y) < Math.abs(years[best] - y) ? i : best), 0);
+
 /** Stops of the slider: wide apart in antiquity, every year since 1800. */
 export function stepYears(last) {
   const out = [];

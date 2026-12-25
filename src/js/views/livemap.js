@@ -11,7 +11,7 @@ import { loadFeed, warmFeeds, firePicture, earthTiles, cloudTiles, speciesTiles,
 import { tileLayer, onScreen } from './tiles.js';
 import { loadLayer, loadPoints } from '../maplayers.js';
 import { subsolar, sunAltitude, darkRing, HORIZON } from '../engine/sun.js';
-import { pointMap, layerTip, metaLine } from './layermap.js';
+import { pointMap, layerTip, metaLine, descLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
 import { gate, statusBar, persist, every } from './livekit.js';
 import { scene3d } from '../gl3d.js';
@@ -246,7 +246,7 @@ function auroraFlat(page, m, views, scale, tip) {
   // the projection of the map, which project() ends a little beyond its southern edge
   const spot = (lon, lat) => [((lon + 180) / 360) * W, yEq - (W / (2 * Math.PI)) * Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360))];
   const box = h('div.map-wrap.map-layer.map-day.map-aurora');
-  page.append(h('p.ml-desc', m.desc), box, scale, metaLine(m));
+  page.append(descLine(m), box, scale, metaLine(m));
   const both = (make) => [0, W].map((dx) => `<g transform="translate(${dx} 0)">${make()}</g>`).join('');
   const map = createMap(box, { exportable: true, height: tall, wrap, poles: true,
     fill: () => '#33453f',
@@ -300,7 +300,7 @@ function auroraDiscs(page, m, views, scale, tip) {
   });
   const controls = h('div.map-controls');
   const box = h('div.au-box', discs.map((d) => d.el), controls, views);
-  page.append(h('p.ml-desc', m.desc), box, scale, metaLine(m));
+  page.append(descLine(m), box, scale, metaLine(m));
   addCanvasExport(controls, page, () => discs.map((d) => [d.canvas, d.el.querySelector('figcaption').textContent]));
   const paint = (chance, sun) => { last = [chance, sun]; if (land) for (const d of discs) drawDisc(d.canvas, d.north, land[d.north > 0 ? 'north' : 'south'], chance, sun); };
   loadLayer('polar').then((p) => { land = p; paint(...last); }).catch(() => {});
@@ -446,7 +446,7 @@ function photo(page, route, m) {
   const choose = segmented([['marble', tr('Without clouds')], ['day', tr('One day')]], view, (v) => { view = v; pause(); setQuery({ v: v === 'day' ? 'day' : '' }); line.hidden = v !== 'day'; if (started) show(); }, tr('Which picture'));
   line.hidden = view !== 'day';
   box.classList.toggle('with-borders', borders);
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', choose, check), h('div.ml-timeline', line), box, h('div.ml-legend', h('span.ph-unseen', tr('On one day, the dim parts were not photographed: the winter pole in its long night, and gaps between passes.')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
+  page.append(descLine(m), h('div.ml-controls', choose, check), h('div.ml-timeline', line), box, h('div.ml-legend', h('span.ph-unseen', tr('On one day, the dim parts were not photographed: the winter pole in its long night, and gaps between passes.')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
 
   let tiles = null, beneath = null; // the map reports its view while it is being made
   const map = createMap(box, { globe: true, exportable: true,
@@ -541,7 +541,7 @@ function fires(page, route, m) {
   const box = h('div.map-wrap.map-layer.map-fire');
   const select = h('select.select.ml-day', { 'aria-label': tr('Day (UTC)'), onchange: () => { day = select.value; missed = ''; setQuery({ d: day === days[1] ? '' : day }); if (started) whole(); } },
     days.map((d, i) => h('option', { value: d, selected: d === day }, i === 0 ? tr('{a} (today, still arriving)', { a: d }) : i === 1 ? tr('{a} (yesterday)', { a: d }) : d)));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', select), box, h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.fi-dot'), tr('Heat detected')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
+  page.append(descLine(m), h('div.ml-controls', select), box, h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.fi-dot'), tr('Heat detected')), h('span.ml-hint', tr('Zoom in for a sharper picture'))), metaLine(m));
 
   let focus = null;
   const map = createMap(box, { globe: true, exportable: true,
@@ -646,7 +646,7 @@ function liveTiles(page, route, m) {
     days.map((d, i) => h('option', { value: d, selected: d === day }, i === 0 ? tr('{a} (yesterday)', { a: d }) : d))) : null;
   // the legend: the classes the layer keeps (T.key), or its scales of colour (T.scales)
   const legend = h('div.ml-legend', T.scales ? rateScales(T) : null, T.key?.map(([c, label]) => h('span.ml-keytext', h('i.ml-sw', { style: `background:${c}` }), label)), h('span.ml-hint', tr('Zoom in for a sharper picture')));
-  page.append(...[h('p.ml-desc', m.desc), select && h('div.ml-controls', select), box, legend, metaLine(m)].filter(Boolean));
+  page.append(...[descLine(m), select && h('div.ml-controls', select), box, legend, metaLine(m)].filter(Boolean));
   let tiles = null, drawnDay;
   const map = createMap(box, { globe: true, exportable: true,
     onSelect: (id) => focus.select(id),
@@ -728,7 +728,7 @@ function species(page, route, m) {
   const put = (label, sci) => { input.value = label; input.title = sci && sci !== label ? `${label} (${sci})` : ''; input.dataset.chosen = input.title || label; clear(latin); if (input.title) latin.append(h('span.sp-gap', { 'aria-hidden': 'true' }, label), h('i', { lang: 'la', dir: 'ltr' }, sci)); };
   let asking = 0;
   input.addEventListener('input', () => { clear(latin); input.title = ''; delete input.dataset.chosen; search(); });
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', h('div.sp-box', input, latin, list)), box,
+  page.append(descLine(m), h('div.ml-controls', h('div.sp-box', input, latin, list)), box,
     h('div.ml-legend', h('span.ml-keytext', h('i.ml-sw.sp-few')), tr('Few records'), h('span.ml-keytext', h('i.ml-sw.sp-many')), tr('Many records'), h('span.ml-hint', tr('Each hexagon counts the records made there'))), metaLine(m));
   let tiles = null;
   const map = createMap(box, { globe: true, exportable: true,

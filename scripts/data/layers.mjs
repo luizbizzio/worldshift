@@ -6,11 +6,11 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { compileEnergy, countryLookup } from './energy.mjs';
 import { compileIndustry } from './industry.mjs';
-import { RAW, PROCESSED, readJSON, writeJSON, parseCSV, parseCSVObjects, sig, log } from '../lib/util.mjs';
+import { ROOT, RAW, PROCESSED, readJSON, writeJSON, parseCSV, parseCSVObjects, sig, log } from '../lib/util.mjs';
 import { buildPaleo } from './paleo.mjs';
 import { mergeTall, plainer, review, countryFinder, EXTRACT } from './tall.mjs';
 import { buildSky } from './sky.mjs';
-import { buildPlaces } from './places.mjs';
+import { buildPlaces, photoOf } from './places.mjs';
 import { buildRadio } from './radio.mjs';
 import { buildDetail } from './detail.mjs';
 import { buildConflicts } from './conflicts.mjs';
@@ -18,6 +18,8 @@ import { buildEclipses } from './eclipses.mjs';
 import { buildCovid, buildCovidPlaces, buildCovidVaccines } from './covid.mjs';
 import { parsePorts } from './ports.mjs';
 import { buildHistory } from './history.mjs';
+import { buildWaves } from './waves.mjs';
+import { buildSigns } from './signs.mjs';
 import { periodOf } from '../../src/js/engine/time.js';
 
 const text = (f) => fs.readFileSync(path.join(RAW, f), 'utf8');
@@ -66,16 +68,30 @@ function eruptionlist() {
 const CAUSE = { 1: 'Earthquake', 2: 'Earthquake', 3: 'Earthquake with a landslide', 4: 'Volcano', 5: 'Volcano', 6: 'Volcano', 7: 'Volcano', 8: 'Landslide', 9: 'Weather', 10: 'Explosion', 11: 'Tide' };
 
 /** Definite and probable tsunamis (validity 3 and 4) since 1800 with a known source. */
-function tsunamis() {
-  return { cols: ['lon', 'lat', 'height', 'year', 'mag', 'deaths', 'place', 'cause', 'total'],
-    rows: pages('tsunamis').filter((t) => t.eventValidity >= 3 && t.year >= 1800 && t.latitude != null && t.longitude != null)
-      .map((t) => [deg(t.longitude), deg(t.latitude), t.maxWaterHeight ?? null, t.year, t.eqMagnitude ?? null, t.deaths || 0, title([t.locationName, t.country].filter((x, i, a) => x && (i === 0 || !String(a[0]).toUpperCase().includes(String(x).toUpperCase()))).join(', ')), CAUSE[t.causeCode] || 'Not known', t.deathsTotal || 0])
+export function tsunamis() {
+  // those of the weather, all of Brazil's among them, have no place where they began: they stand where the sea was highest
+  const coast = new Map();
+  for (const r of pages('runups')) if (r.latitude != null && r.longitude != null && !((coast.get(r.tsunamiEventId)?.runupHt ?? -1) >= (r.runupHt ?? 0))) coast.set(r.tsunamiEventId, r);
+  return { cols: ['lon', 'lat', 'height', 'year', 'mag', 'deaths', 'place', 'cause', 'total', 'coast'],
+    rows: pages('tsunamis').filter((t) => t.eventValidity >= 3 && t.year >= 1800)
+      .map((t) => (t.latitude != null && t.longitude != null ? t : coast.has(t.id) ? { ...t, latitude: coast.get(t.id).latitude, longitude: coast.get(t.id).longitude, coast: 1 } : null)).filter(Boolean)
+      .map((t) => [deg(t.longitude), deg(t.latitude), t.maxWaterHeight ?? null, t.year, t.eqMagnitude ?? null, t.deaths || 0, title([t.locationName, t.country].filter((x, i, a) => x && (i === 0 || !String(a[0]).toUpperCase().includes(String(x).toUpperCase()))).join(', ')), CAUSE[t.causeCode] || 'Not known', t.deathsTotal || 0, t.coast || 0])
       .sort((a, b) => (a[2] ?? -1) - (b[2] ?? -1) || a[3] - b[3] || a[0] - b[0]) };
 }
 
-function airports() {
+/** What the great tsunamis did, coast by coast. */
+export const waves = () => buildWaves(pages('tsunamis'), pages('runups'), readJSON(path.join(PROCESSED, 'entities.json')));
+
+/** Accidents with radiation (data/curated/nuclear-accidents.json, by hand from the reports named in it), the smallest first. */
+export function nuclearaccidents() {
+  const { accidents, stories, photos } = readJSON(path.join(ROOT, 'data', 'curated', 'nuclear-accidents.json'));
+  const rows = accidents.map((a) => [a.lon, a.lat, a.name, a.country || '', Number(a.date.slice(0, 4)), a.date, a.kind, a.ines, a.deaths, stories[a.story], photos[a.photo] ? photoOf(a.photo) : null]);
+  return { cols: ['lon', 'lat', 'name', 'country', 'year', 'date', 'kind', 'ines', 'deaths', 'story', 'photo'], rows: rows.sort((a, b) => (a[7] || 0) - (b[7] || 0) || (a[8] || 0) - (b[8] || 0) || String(a[5]).localeCompare(String(b[5]))) };
+}
+
+export function airports() {
   return { cols: ['lon', 'lat', 'large', 'iata', 'name', 'city', 'country', 'elev'],
-    rows: csv('ourairports/airports.csv').filter((a) => a.scheduled_service === 'yes' && /^[A-Z]{3}$/.test(a.iata_code) && /airport$/.test(a.type))
+    rows: csv('ourairports/airports.csv').filter((a) => a.scheduled_service === 'yes' && /^[A-Z]{3}$/.test(a.iata_code) && a.type !== 'closed') // seaplane bases and heliports with scheduled flights too
       .map((a) => [deg(a.longitude_deg), deg(a.latitude_deg), a.type === 'large_airport' ? 1 : 0, a.iata_code, a.name, a.municipality, a.iso_country, a.elevation_ft === '' ? null : Math.round(Number(a.elevation_ft) * 0.3048)]).sort((a, b) => a[2] - b[2] || (a[3] < b[3] ? -1 : 1)) };
 }
 
@@ -112,7 +128,7 @@ function datacenters() {
 }
 
 /** Living and extinct languages with coordinates; the largest families keep their name. */
-function languages() {
+export function languages() {
   const all = csv('glottolog/languages.csv');
   const name = Object.fromEntries(all.map((l) => [l.ID, l.Name]));
   const category = {}, status = {};
@@ -121,8 +137,8 @@ function languages() {
     if (v.Parameter_ID === 'aes') status[v.Language_ID] = v.Value;
   }
   const STATUS = { 1: 'Not endangered', 2: 'Threatened', 3: 'Shifting', 4: 'Moribund', 5: 'Nearly extinct', 6: 'Extinct' };
-  const rows = all.filter((l) => l.Level === 'language' && l.Latitude && l.Longitude && category[l.ID] === 'Spoken_L1_Language')
-    .map((l) => [deg(l.Longitude), deg(l.Latitude), l.Family_ID ? name[l.Family_ID] : 'Isolate', STATUS[status[l.ID]] || status[l.ID]?.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) || '', l.Name]);
+  const rows = all.filter((l) => l.Level === 'language' && l.Latitude && l.Longitude && ['Spoken_L1_Language', 'Sign_Language'].includes(category[l.ID]))
+    .map((l) => [deg(l.Longitude), deg(l.Latitude), category[l.ID] === 'Sign_Language' ? 'Sign languages' : l.Family_ID ? name[l.Family_ID] : 'Isolate', STATUS[status[l.ID]] || status[l.ID]?.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) || '', l.Name]);
   return { cols: ['lon', 'lat', 'family', 'status', 'name'], rows: rows.sort((a, b) => (a[4] < b[4] ? -1 : a[4] > b[4] ? 1 : a[0] - b[0])) };
 }
 
@@ -171,29 +187,35 @@ const flat = (pts, k = 100) => pts.flatMap(([x, y]) => [Math.round(x * k) / k, M
 
 // Saffir–Simpson categories by the highest sustained wind (1-minute, knots)
 const CATEGORY = [[137, 5], [113, 4], [96, 3], [83, 2], [64, 1]];
+// the storms off Brazil, which the archive leaves without a name (also in scripts/python/build_stories.py)
+const OFF_BRAZIL = { '2004086S29318': 'Catarina', '2010067S25317': 'Anita', '2011069S20321': 'Arani' };
 /** Tropical cyclones since 1980 that reached hurricane strength: their track every six hours. */
-function cyclones() {
+export function cyclones() {
   const lines = text('hazards/ibtracs.csv').split('\n');
   const head = lines[0].split(',');
   const [SID, SEASON, BASIN, NAME, TIME, LAT, LON, WIND, PRES, TRACK] = ['SID', 'SEASON', 'BASIN', 'NAME', 'ISO_TIME', 'LAT', 'LON', 'USA_WIND', 'USA_PRES', 'TRACK_TYPE'].map((k) => head.indexOf(k));
+  // the agencies of each ocean, for the storms that have no wind of the U.S. ones
+  const others = head.flatMap((k, i) => (/_WIND$/.test(k) && k !== 'USA_WIND' ? [i] : []));
   const storms = new Map();
   for (let i = 2; i < lines.length; i++) {
     const c = lines[i].split(',');
     if (c.length < 30 || !['main', 'PROVISIONAL', 'US-PROVISIONAL'].includes(c[TRACK]) || // the last two seasons are provisional
        !/ (00|06|12|18):00:00$/.test(c[TIME])) continue;
-    if (!storms.has(c[SID])) storms.set(c[SID], { season: Number(c[SEASON]), basin: c[BASIN], name: c[NAME], pts: [], wind: 0, pres: null, at: null });
+    if (!storms.has(c[SID])) storms.set(c[SID], { season: Number(c[SEASON]), basin: c[BASIN], name: OFF_BRAZIL[c[SID]] || c[NAME], pts: [], wind: 0, pres: null, at: null, local: 0, there: null });
     const s = storms.get(c[SID]);
     const lon = parseFloat(c[LON]), lat = parseFloat(c[LAT]), wind = parseFloat(c[WIND]), pres = parseFloat(c[PRES]);
     if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
     s.pts.push([lon, lat]);
     if (wind > s.wind) { s.wind = wind; s.at = [lon, lat]; }
+    for (const k of others) { const v = parseFloat(c[k]); if (v > s.local) { s.local = v; s.there = [lon, lat]; } }
     if (pres > 850 && (s.pres === null || pres < s.pres)) s.pres = pres;
   }
   const rows = [];
   for (const s of storms.values()) {
+    if (!s.wind) { s.wind = s.local; s.at = s.there; }
     const cat = CATEGORY.find(([w]) => s.wind >= w)?.[1];
     if (!cat || s.pts.length < 2) continue;
-    rows.push([deg(s.at[0]), deg(s.at[1]), cat, Math.round(s.wind), s.pres, s.season, s.name === 'NOT_NAMED' ? '' : title(s.name), s.basin, flat(s.pts, 10)]);
+    rows.push([deg(((s.at[0] + 540) % 360) - 180), deg(s.at[1]), cat, Math.round(s.wind), s.pres, s.season, /^(NOT_|UN)NAMED$/.test(s.name) ? '' : title(s.name.replace(/:/g, '/').replace(/-GU$/, '')), s.basin, flat(s.pts, 10)]);
   }
   return { cols: ['lon', 'lat', 'cat', 'wind', 'pres', 'year', 'name', 'basin', 'line'], rows: rows.sort((a, b) => a[2] - b[2] || a[5] - b[5] || a[0] - b[0]) };
 }
@@ -476,11 +498,12 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   fs.mkdirSync(dst, { recursive: true });
   fs.writeFileSync(path.join(dst, 'towershapes.json'), shapes);
   buildDetail(dst, ids); // what the maps add as they are enlarged: sharper coasts, state borders, water, roads, railways, cities
-  const points = { earthquakes: earthquakes(), eruptions: eruptions(), eruptionlist: eruptionlist(), quakedeaths: quakedeaths(), tsunamis: tsunamis(), airports: airports(), languages: languages(), fossils: fossils(), datacenters: datacenters(), cyclones: cyclones(), rivers: rivers(),
+  const points = { earthquakes: earthquakes(), eruptions: eruptions(), eruptionlist: eruptionlist(), quakedeaths: quakedeaths(), tsunamis: tsunamis(), nuclearaccidents: nuclearaccidents(), airports: airports(), languages: languages(), fossils: fossils(), datacenters: datacenters(), cyclones: cyclones(), rivers: rivers(),
     railways: railways(), roads: roads(), ports: ports(), landforms: landforms(), glaciers: glaciers(), reefs: reefs(), seas: seas(), faults: faults(), eclipses: buildEclipses(), radio: buildRadio(ids), conflicts: buildConflicts(locator(), ids), ...buildPlaces() };
   writeJSON(path.join(dst, 'paleo.json'), buildPaleo(caps, points.fossils), false); // adds the plate of each fossil place
   writeJSON(path.join(dst, 'sky.json'), buildSky(), false);
   buildHistory(dst);
+  writeJSON(path.join(dst, 'tsunamihits.json'), waves(), false);
   for (const [id, data] of Object.entries(points)) writeJSON(path.join(dst, `${id}.json`), data, false);
   let photos = 0;
   fs.mkdirSync(path.join(dst, 'photos'), { recursive: true });
@@ -488,7 +511,7 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   if (fs.existsSync(path.join(RAW, 'places', 'tallbuildings.json'))) points.skyscrapers = mergeTall(points.skyscrapers, plainer(readJSON(path.join(RAW, 'places', 'tallbuildings.json')).results.bindings), countryFinder());
   points.skyscrapers = mergeTall(points.skyscrapers, readJSON(EXTRACT), countryFinder());
   points.skyscrapers.rows = review(points.skyscrapers.rows);
-  for (const id of ['heritage', 'stadiums', 'dams', 'skyscrapers']) {
+  for (const id of ['heritage', 'stadiums', 'dams', 'skyscrapers', 'nuclearaccidents']) {
     const at = points[id].cols.indexOf('photo');
     for (const r of points[id].rows) {
       const q = r[at]?.[0];
@@ -499,6 +522,7 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   fs.rmSync(keep, { recursive: true, force: true });
   log(`place photos: ${photos} on the site`);
   writeJSON(path.join(dst, 'speakers.json'), speakers, false);
+  writeJSON(path.join(dst, 'signlanguages.json'), buildSigns(ids), false);
   for (const [id, data] of Object.entries(energy)) writeJSON(path.join(dst, `${id}.json`), data, false);
   writeJSON(path.join(dst, 'plates.json'), plates(), false);
   writeJSON(path.join(dst, 'polar.json'), polar(), false);
@@ -528,7 +552,7 @@ export function buildLayers(iso3to2, ids, caps, speakers) {
   writeJSON(path.join(dst, 'slabs.json'), slabs(), false);
   writeJSON(path.join(dst, 'stars3d.json'), nearStars(), false);
   // the maps that move (scripts/python/build_stories.py, the tides of build_world.py and the companies of build_companies.py)
-  for (const f of ['flow-sea.json', 'flow-wind.json', 'seasons.json', 'shadows.json', 'seadepth.json', 'kp.json', 'migration.json', 'citygrowth.json', 'nucleartests.json', 'journeys.json', 'tides.json', 'multinationals.json', 'bourses.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  for (const f of ['flow-sea.json', 'flow-wind.json', 'seasons.json', 'shadows.json', 'seadepth.json', 'kp.json', 'migration.json', 'citygrowth.json', 'nucleartests.json', 'journeys.json', 'tides.json', 'multinationals.json', 'bourses.json', 'humanity.json', 'knownworld.json']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   for (const d of ['seasons', 'migration']) fs.cpSync(path.join(src, d), path.join(dst, d), { recursive: true });
   const rasters = readJSON(path.join(src, 'rasters.json'));
   // the pictures of the non-commercial sources (scripts/python/build_nc.py), of the mobile network cells

@@ -5,7 +5,7 @@ import { h, clear, segmented, showTip, hideTip } from '../ui.js';
 import { setQuery } from '../router.js';
 import { number, compact } from '../format.js';
 import { loadLayer } from '../maplayers.js';
-import { metaLine, layerTip } from '../views/layermap.js';
+import { metaLine, descLine, layerTip } from '../views/layermap.js';
 import { addSvgExport } from '../sceneexport.js';
 import { playbar } from './stage.js';
 import { frameOf } from './tale.js';
@@ -52,7 +52,7 @@ export function wheel(page, route, m) {
   const born = tr('Born in');
   const keys = h('div.ml-legend', h('span.ml-label', born), Object.entries(CONTINENTS).map(([c, colour]) => h('span.ml-key.ml-still', h('i.ml-sw', { style: { background: colour, width: '12px', height: '12px' } }), h('span', td(c)))), // i18n-data
     h('span.muted.small', tr('The ribbon stops short of the side where they live now. Click a region to see only its own.')));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', by), bar.el, frame.box, keys, metaLine(m), after);
+  page.append(descLine(m), h('div.ml-controls', by), bar.el, frame.box, keys, metaLine(m), after);
 
   /** The people of every pair at the moment of the bar, between two years where it runs. */
   function flows() {

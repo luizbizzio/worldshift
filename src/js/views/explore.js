@@ -3,7 +3,7 @@ import { imageButton } from '../imageframe.js';
 import { tableCanvas, flagImage, sourcesCredit } from '../cardexport.js';
 import { h, icon, flag, chip, clear, whenVisible } from '../ui.js';
 import { store } from '../store.js';
-import { fmt, number, minutesToOffset, WEEKDAYS, clockText, dateLang } from '../format.js';
+import { fmt, number, compact, minutesToOffset, WEEKDAYS, clockText, dateLang } from '../format.js';
 import { lineChart, climateChart, mixBar, holidayStrip } from '../charts.js';
 import { CAL_NAMES, UNIT_NAMES, MEASURE_NAMES, mainEmergency } from '../engine/shift.js';
 import { setTitle, sectionHead, indicatorRow, catIcon, STATUS_LABEL, tabs } from './common.js';
@@ -161,10 +161,16 @@ function spokenLanguages(id, l) {
 /** Some places with miles per hour are known from their road signs; elsewhere it is CLDR. */
 const speedSrc = (s) => s.speedSrc || 'cldr';
 
+/** A fact of a country with its source; a source that has stopped also says until when it was kept up to date. */
 function factRow(label, value, src) {
   if (!value) return null;
-  return h('div.fact', h('div.fact-l', label), h('div.fact-v', value), src ? h('a.fact-s', { href: `#/sources?s=${src}` }, DB.sources[src]?.name) : null);
+  const s = DB.sources[src];
+  const until = s?.stopped ? `, ${new Date(`${s.stopped}-15T00:00:00Z`).toLocaleDateString(dateLang(), { month: 'long', year: 'numeric', timeZone: 'UTC' })}` : '';
+  return h('div.fact', h('div.fact-l', label), h('div.fact-v', value), src ? h('a.fact-s', { href: `#/sources?s=${src}` }, s?.name, until) : null);
 }
+
+/** The largest urban areas of a country with their people, from the United Nations; null where it lists none. */
+const urbanAreas = (id) => DB.extras.urban[id]?.map(([name, people]) => `${name} ${compact(people)}`).join(' · ') || null;
 
 function extraBlocks(cat, id, s) {
   const fb = s.factbook || {};
@@ -176,7 +182,7 @@ function extraBlocks(cat, id, s) {
       factRow(tr('Lowest point'), s.lowestPoint ? `${s.lowestPoint.name}, ${number(s.lowestPoint.m)} m` : null, 'factbook'),
       factRow(tr('Land neighbours'), DB.byId[id].neighbors.length ? h('span.chips', DB.byId[id].neighbors.map((n) => chip(n))) : tr('None (no land borders)'), 'naturalearth'),
       factRow(tr('Time zones'), s.timezones ? `${s.timezones.offsets.map(minutesToOffset).join(', ')}${s.timezones.dst ? tr(' (with daylight saving)') : ''}` : null, 'tz'),
-      factRow(tr('Major urban areas'), fb.urbanAreas, 'factbook')));
+      factRow(tr('Major urban areas'), urbanAreas(id), 'wup')));
     if (s.climate) wrap.appendChild(h('div.card-flat.climate-card', h('h4', tr('Average monthly temperature, {period}', { period: s.climate.period })), climateChart([{ months: s.climate.months, color: 'var(--brass)' }]), h('p.tiny.muted', tr('ERA5 reanalysis, national area average (Copernicus via Our World in Data).'))));
   }
   if (cat === 'economy') {

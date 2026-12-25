@@ -8,7 +8,7 @@ import { loadLayer } from '../maplayers.js';
 import { number, dateLang } from '../format.js';
 import { subsolar, sunAltitude, darkRing } from '../engine/sun.js';
 import { declinations, seesAll, seesSome, neverSets, highest, under, eveningDay, circle, apart } from '../engine/sky.js';
-import { layerTip, metaLine } from './layermap.js';
+import { layerTip, metaLine, descLine } from './layermap.js';
 import { countryFocus } from './countrycard.js';
 import { tr, trc, translated } from '../i18n.js';
 
@@ -144,7 +144,7 @@ export function skyMap(page, route, m) {
   const box = h('div.map-wrap.map-layer.map-sky');
   const legend = h('div.ml-legend', tr('Loading the data…'));
   const after = h('div');
-  page.append(h('p.ml-desc', m.desc),
+  page.append(descLine(m),
     h('div.ml-controls', select, segmented([['now', tr('Right now')], ['year', tr('Over the year')]], mode, (v) => { mode = v; stop(); setQuery({ year: v === 'year' ? 1 : '' }); time = moment(); draw(); }, tr('When'))),
     days, box, legend, metaLine(m), after);
 

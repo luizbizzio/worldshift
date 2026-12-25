@@ -71,3 +71,21 @@ test('map pages: no map slug hides an indicator page of the same id', () => {
   assert.ok(keys.length > 30);
   assert.deepEqual(keys.filter((k) => DB.ind[k]), []);
 });
+
+test('every record of the known world names a source with a link', () => {
+  const { sources, views } = JSON.parse(fs.readFileSync('data/curated/known-world.json', 'utf8'));
+  const used = new Set();
+  for (const [view, rows] of Object.entries(views)) {
+    rows.forEach((r, i) => {
+      assert.ok(sources[r.src], `${view}: ${r.year} ${r.who} has no source`);
+      if (i) assert.ok(r.year >= rows[i - 1].year, `${view}: ${r.year} ${r.who} is out of order`);
+      if (sources[r.src][2].includes('archive.org/details/') && r.src !== 'internetarchiv') assert.ok(r.find, `${view}: ${r.year} ${r.who} does not say where in the book`);
+      used.add(r.src);
+    });
+  }
+  for (const [key, [name, title, url]] of Object.entries(sources)) {
+    assert.ok(name && title && /^https?:\/\/[^/]*\.[^/]+\//.test(url), `${key}: name, title and link`);
+    assert.ok(!/wikipedia|wikiwand/.test(url), `${key} is Wikipedia`);
+    assert.ok(used.has(key), `${key} is used by no record`);
+  }
+});

@@ -163,7 +163,7 @@ function renderLanguage() {
 function renderFooter() {
   const f = document.getElementById('footer');
   const out = { target: '_blank', rel: 'noopener noreferrer' };
-  const FOOT = { about: tr('About'), contact: tr('Contact'), sources: tr('Sources and methodology'), data: tr('Data and API'), privacy: tr('Privacy policy'), terms: tr('Terms of use'), accessibility: tr('Accessibility') };
+  const FOOT = { about: tr('About'), governance: SITE_PAGES.governance.title, changes: SITE_PAGES.changes.title, contact: tr('Contact'), sources: tr('Sources and methodology'), data: tr('Data and API'), privacy: tr('Privacy policy'), terms: tr('Terms of use'), accessibility: tr('Accessibility') };
   const page = (id) => [`#/${id}`, FOOT[id]];
   // the form on GitHub opens with the address of the page the visitor is on
   const report = h('a', { href: ISSUE, ...out, onclick: () => { report.href = `${ISSUE}&page=${encodeURIComponent(location.href)}`; } }, tr('Report an error'));
@@ -172,7 +172,7 @@ function renderFooter() {
   f.appendChild(h('div.footer-inner',
     h('div.foot-about', h('a.foot-brand', { href: '#/' }, document.querySelector('.brand .brand-mark')?.cloneNode(true), h('span', 'World', h('b', 'Shift'))), h('p', tr('How everyday life differs between countries, from open data.'))), // i18n-ignore: the name beside the logo
     h('nav.foot-cols', { 'aria-label': tr('About the site') },
-      column('WorldShift', page('about'), page('contact'), h('a', { href: REPO, ...out }, tr('Source code'))),
+      column('WorldShift', page('about'), page('governance'), page('changes'), page('contact'), h('a', { href: REPO, ...out }, tr('Source code'))),
       column(tr('Data'), page('sources'), page('data'), report, reportTranslation),
       column(tr('Legal'), page('privacy'), page('terms'), page('accessibility'))),
     h('p.foot-end', `© 2026 Luiz Bizzio · ${tr('Open data, dataset {v}', { v: DB.meta.datasetVersion })} · ${tr('Code under Apache-2.0')}`)));  // i18n-ignore

@@ -82,6 +82,18 @@
 .hist-areas { pointer-events: none; }
 .hist-areas path { fill-opacity: .62; fill-rule: evenodd; stroke: #0d131c; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .hist-areas path.on { fill-opacity: .95; stroke: #fff; stroke-width: 2px; }
+.hist-field { pointer-events: none; image-rendering: pixelated; }
+/* the known world */
+.known-field { pointer-events: none; }
+/* a long table: not laid out again with every year of the slider */
+.known-table { content-visibility: auto; contain-intrinsic-size: auto 16000px; }
+.map-known .countries path { stroke: #2f3947; }
+.km-new { display: block; margin-top: 3px; color: var(--text-2); }
+.km-src { min-width: 150px; }
+.km-land { display: inline-block; margin-right: 8px; white-space: nowrap; }
+/* over the people and the fields the states are lines alone */
+.hist-over .hist-areas path { fill-opacity: 0; stroke: #e8edf5; stroke-opacity: .55; }
+.hist-over .hist-areas path.on { fill-opacity: .2; stroke-opacity: 1; }
 .hist-names { pointer-events: none; }
 .hist-names text { fill: #fff; stroke: #0b1119; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font-weight: 600; }
 
@@ -303,3 +315,10 @@
 .body-fact b { font-size: 16px; }
 .body-fact-label, .body-fact-more { color: var(--muted); font-size: 12px; }
 .mx .mapview > .body-facts { order: 3; }
+/* just wider than that, English fits; longer languages take the tighter menu a little further */
+@media (min-width: 1401px) and (max-width: 1440px) { header.topbar { gap: 10px; } :lang(tr) .nav a svg { display: none; } }
+@media (min-width: 1401px) and (max-width: 1600px) {
+  :not(:lang(en)) > body .topbar { gap: 10px; }
+  :not(:lang(en)) > body .nav a { padding: 0 6px; gap: 4px; font-size: 13.5px; }
+  :not(:lang(en)) > body .topbar .search { flex-basis: 150px; }
+}

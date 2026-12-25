@@ -135,7 +135,7 @@ test('an address can start with its language, and the site serves it the same pa
   // one prefix per language, and none of them is the first part of an address of the site
   const prefixes = LANGUAGES.map(([c]) => prefixOf(c));
   assert.equal(new Set(prefixes).size, LANGUAGES.length);
-  const sections = ['shift', 'countries', 'passports', 'maps', 'compare', 'rankings', 'timeline', 'twin', 'quiz', 'sources', 'data', 'about', 'contact', 'privacy', 'terms', 'accessibility', 'more', 'api', 'assets', 'icons'];
+  const sections = ['shift', 'countries', 'passports', 'maps', 'compare', 'rankings', 'timeline', 'twin', 'quiz', 'sources', 'data', 'about', 'governance', 'changes', 'contact', 'privacy', 'terms', 'accessibility', 'more', 'api', 'assets', 'icons'];
   for (const s of sections) assert.equal(pathLanguage(`/${s}`), null, `/${s} is not a language`);
   const { redirectsFile } = await import('../../scripts/build.mjs');
   const rules = redirectsFile().split('\n').filter((l) => l && !l.startsWith('#'));

@@ -5,7 +5,7 @@ import { h, clear, segmented, combobox, flag, showTip, hideTip } from '../ui.js'
 import { setQuery } from '../router.js';
 import { measure, convert } from '../units-text.js';
 import { loadPoints, loadLayer } from '../maplayers.js';
-import { metaLine, layerTip } from '../views/layermap.js';
+import { metaLine, descLine, layerTip } from '../views/layermap.js';
 import { lineUp, tower, MARKS } from '../engine/towers.js';
 import { frameOf } from './tale.js';
 import { addSvgExport } from '../sceneexport.js';
@@ -51,7 +51,7 @@ export function towers(page, route, m) {
   const state = h('p.ml-state', { role: 'status' });
   // of a long list, or from close up, what is in sight
   addSvgExport(frame.buttons, page, () => copy(plan && (plan.places.length > WHOLE || zoom !== 1)));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', pick, sort, search), frame.box, state,
+  page.append(descLine(m), h('div.ml-controls', pick, sort, search), frame.box, state,
     h('div.ml-legend', COLOURS.map(([from, c], i) => h('span.ml-key.ml-still', h('i.ml-sw', { style: { background: c, width: '12px', height: '12px' } }), h('span', i ? (from ? `${from} – ${COLOURS[i - 1][0] - 1} m` : '150 – 199 m') : `≥ ${from} m`))), marks),
     metaLine(m));
 

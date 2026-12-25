@@ -5,7 +5,7 @@
 import { h, segmented, clear } from '../ui.js';
 import { setQuery } from '../router.js';
 import { number } from '../format.js';
-import { metaLine } from './layermap.js';
+import { metaLine, descLine } from './layermap.js';
 import { inside, air, AIR_TOP, RADIUS } from '../engine/planet.js';
 import { addSvgExport, addSceneExport } from '../sceneexport.js';
 import { scene3d, direction } from '../gl3d.js';
@@ -64,7 +64,7 @@ export function planetMap(page, route, m) {
     ? segmented([['3d', '3D'], ['low', tr('Up to 100 km')], ['space', tr('Up to 10,000 km')]], part, (v) => { part = v; setQuery({ to: v === '3d' ? '' : v }); draw(); }, tr('How high'))
     : segmented([['3d', '3D'], ['all', tr('Whole Earth')], ['top', tr('Outer 800 km')]], part, (v) => { part = v; picked = null; setQuery({ part: v === '3d' ? '' : v, l: '' }); draw(); }, tr('How deep'));
   const row = h('div.ml-controls', choose);
-  page.append(h('p.ml-desc', m.desc), row, box, legend, metaLine(m));
+  page.append(descLine(m), row, box, legend, metaLine(m));
 
   // ── the pictures ──
   let at = () => null; // a point of the picture → its depth or height in km, or null

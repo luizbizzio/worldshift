@@ -21,6 +21,7 @@ import collections
 import csv
 import datetime as dt
 import gzip
+import heapq
 import io
 import json
 import math
@@ -110,6 +111,10 @@ def flow():
 
 # ── Tropical storms, season by season ───────────────────────────────────────
 
+# the storms off Brazil, which the archive leaves without a name (also in scripts/data/layers.mjs)
+OFF_BRAZIL = {"2004086S29318": "CATARINA", "2010067S25317": "ANITA", "2011069S20321": "ARANI"}
+
+
 def seasons():
     epoch = lambda y: dt.datetime(y, 1, 1)
     storms = {}
@@ -117,23 +122,28 @@ def seasons():
         rows = csv.reader(f)
         head = {k: i for i, k in enumerate(next(rows))}
         next(rows)
+        others = [i for k, i in head.items() if k.endswith("_WIND") and k != "USA_WIND"]
         for r in rows:
             # the storms of the last two seasons are provisional; a spur is a second track of the same storm
             if r[head["TRACK_TYPE"]] not in ("main", "PROVISIONAL", "US-PROVISIONAL") or r[head["ISO_TIME"]][11:13] not in ("00", "06", "12", "18") or r[head["ISO_TIME"]][14:16] != "00":
                 continue
-            s = storms.setdefault(r[head["SID"]], {"basin": r[head["BASIN"]], "name": r[head["NAME"]], "pts": []})
+            s = storms.setdefault(r[head["SID"]], {"basin": r[head["BASIN"]], "name": OFF_BRAZIL.get(r[head["SID"]], r[head["NAME"]]), "pts": []})
             w = r[head["USA_WIND"]].strip() or r[head["WMO_WIND"]].strip()
-            s["pts"].append((dt.datetime.strptime(r[head["ISO_TIME"]], "%Y-%m-%d %H:%M:%S"), float(r[head["LON"]]), float(r[head["LAT"]]), float(w) if w else 0))
+            local = max((float(r[i]) for i in others if r[i].strip()), default=0)
+            s["pts"].append((dt.datetime.strptime(r[head["ISO_TIME"]], "%Y-%m-%d %H:%M:%S"), float(r[head["LON"]]), float(r[head["LAT"]]), float(w) if w else 0, local))
     by = collections.defaultdict(list)
     for s in storms.values():
         s["pts"].sort()
+        if not any(p[3] for p in s["pts"]):  # no wind of the U.S. or the official agency: that of any other
+            s["pts"] = [(*p[:3], p[4]) for p in s["pts"]]
+        s["pts"] = [p[:4] for p in s["pts"]]
         if len(s["pts"]) < 4 or max(p[3] for p in s["pts"]) < 34:  # a storm that never reached the strength that gives it a name
             continue
         year = s["pts"][0][0].year
         flat = []
         for t, lon, lat, wind in s["pts"]:
             flat += [round((t - epoch(year)).total_seconds() / 21600), round((lon + 180) % 360 - 180, 1), round(lat, 1), round(wind)]
-        by[year].append([s["name"].title() if s["name"] not in ("NOT_NAMED", "UNNAMED") else "", s["basin"], flat])
+        by[year].append([s["name"].replace(":", "/").removesuffix("-GU").title() if s["name"] not in ("NOT_NAMED", "UNNAMED") else "", s["basin"], flat])
     years = sorted(y for y in by if y >= 1980)
     if len(years) < 45 or not 60 < len(by[2005]) < 140:
         raise ValueError(f"{len(years)} seasons, {len(by[2005])} storms in 2005")
@@ -313,7 +323,7 @@ def migration():
         lists[b]["in"].append([a, s])
     for c, two in lists.items():
         for k in two:
-            two[k] = sorted(two[k], key=lambda p: -p[1][-1])[:60]
+            two[k] = sorted(two[k], key=lambda p: -p[1][-1])
         save(f"migration/{c}", two)
     big = set()
     for i in range(len(years)):
@@ -464,8 +474,9 @@ def daily(fixes, light):
     return keep
 
 
-def thin(path, most, eps=15):
-    """The places a line needs to keep its shape and its pace, as few as asked for (Douglas-Peucker, in kilometres)."""
+def thin(path, most, eps=15, keep=()):
+    """The places a line needs to keep its shape and its pace, as few as asked for (Douglas-Peucker, in kilometres).
+    `keep` holds the numbers of places that stay whatever their use."""
     def run(a, b, e, out):
         worst, at = 0, None
         for i in range(a + 1, b):
@@ -477,13 +488,111 @@ def thin(path, most, eps=15):
             run(a, at, e, out)
             out.append(at)
             run(at, b, e, out)
+    stops = sorted({0, *keep, len(path) - 1})
     while True:
         idx = [0]
-        run(0, len(path) - 1, eps, idx)
-        idx.append(len(path) - 1)
-        if len(idx) <= most:
+        for a, b in zip(stops, stops[1:]):
+            run(a, b, eps, idx)
+            idx.append(b)
+        if len(idx) <= max(most, len(stops)):
             return [path[i] for i in idx]
         eps *= 1.3
+
+
+class SeaWay:
+    """The way round the land over the squares of half a degree of seadepth.json."""
+
+    def __init__(self):
+        d = json.loads((OUT / "seadepth.json").read_text(encoding="utf8"))
+        self.w, self.h, self.step = d["w"], d["h"], d["step"]
+        self.sea = np.frombuffer(base64.b64decode(d["grid"]), np.uint8).reshape(self.h, self.w) > 0
+        near = self.sea.copy()  # squares with no land beside them, where a way costs less
+        for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            near &= np.roll(self.sea, (a, b), (0, 1))
+        self.open = near
+
+    def square(self, lon, lat):
+        return min(self.h - 1, max(0, int((90 - lat) / self.step))), int(((lon + 180) % 360) / self.step) % self.w
+
+    def on_land(self, a, b):
+        """How many kilometres of the shortest line between two places lie over land."""
+        line = arc(a, b, 25)
+        return sum(not self.sea[self.square(*p)] for p in line[1:-1]) * km(a, b) / max(1, len(line) - 1)
+
+    def way(self, a, b):
+        """Places along the shortest way by sea (A*), pulled straight where nothing lies between them; None where there is none."""
+        place = lambda n: (-180 + (n[1] + 0.5) * self.step, 90 - (n[0] + 0.5) * self.step)
+
+        def shore(lon, lat):  # the nearest square of sea
+            j, i = self.square(lon, lat)
+            found = [(math.hypot(y, x * math.cos(lat * RAD)), (j + y, (i + x) % self.w)) for y in range(-8, 9) for x in range(-8, 9) if 0 <= j + y < self.h and self.sea[j + y, (i + x) % self.w]]
+            return min(found)[1] if found else None
+        start, goal = shore(*a), shore(*b)
+        if not start or not goal:
+            return None
+        end, cost, came, queue = place(goal), {start: 0}, {}, [(0, start)]
+        while queue:
+            _, n = heapq.heappop(queue)
+            if n == goal:
+                break
+            here = place(n)
+            for y, x in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                o = (n[0] + y, (n[1] + x) % self.w)
+                if not 0 <= o[0] < self.h or not self.sea[o] or (x and y and not (self.sea[n[0], o[1]] and self.sea[o[0], n[1]])):
+                    continue
+                c = cost[n] + km(here, place(o)) * (1 if self.open[o] else 1.6)
+                if c < cost.get(o, math.inf) - 1e-6:
+                    cost[o], came[o] = c, n
+                    heapq.heappush(queue, (c + km(place(o), end), o))
+        if goal not in cost:
+            return None
+        path = [goal]
+        while path[-1] != start:
+            path.append(came[path[-1]])
+        path = [a, *(place(n) for n in reversed(path)), b]
+        out, i = [a], 0
+        while i < len(path) - 1:
+            j = len(path) - 1
+            while j > i + 1 and self.on_land(path[i], path[j]) > 0:
+                j -= 1
+            out.append(path[j])
+            i = j
+        for _ in range(3):  # corners cut round
+            cut = [out[0]]
+            for p, q in zip(out, out[1:]):
+                x = ((q[0] - p[0] + 180) % 360) - 180
+                cut += [(p[0] + x * f, p[1] + (q[1] - p[1]) * f) for f in (0.25, 0.75)]
+            out = [*cut, out[-1]]
+        far, last = [out[0]], out[0]
+        for p in out[1:-1]:  # one place every 120 km is enough
+            if km(last, p) >= 120:
+                far.append(p)
+                last = p
+        return [*far, out[-1]]
+
+
+def arc(a, b, each):
+    """Places along the shortest line between two on the ball, a step of so many kilometres apart."""
+    v = [np.array([math.cos(p[1] * RAD) * math.cos(p[0] * RAD), math.cos(p[1] * RAD) * math.sin(p[0] * RAD), math.sin(p[1] * RAD)]) for p in (a, b)]
+    n, w = max(1, math.ceil(km(a, b) / each)), km(a, b) / 6371
+    if w < 1e-6:
+        return [a, b]
+    out = []
+    for i in range(n + 1):
+        p = (math.sin((1 - i / n) * w) * v[0] + math.sin(i / n * w) * v[1]) / math.sin(w)
+        out.append((math.degrees(math.atan2(p[1], p[0])), math.degrees(math.asin(max(-1, min(1, p[2]))))))
+    return [a, *out[1:-1], b]
+
+
+def called(key, who):
+    """The name people gave an animal, or none, and the code it has in the study."""
+    ref = RAW / "movebank" / key / "ref.csv"
+    nick = {}
+    if ref.exists():
+        nick = {r["animal-id"]: r.get("animal-nickname") or "" for r in csv.DictReader(ref.open(encoding="utf8", errors="replace"))}
+    who = who.replace('"', "").strip()
+    name = nick.get(who) or who.split(" ")[-1]
+    return (name if re.fullmatch(r"[A-Z][a-z]{2,}", name) else ""), nick.get(who) or who.split(" ")[0]
 
 
 def journeys(each=5, most=90):
@@ -491,6 +600,8 @@ def journeys(each=5, most=90):
     csv.field_size_limit(1 << 26)
     epoch = dt.date(1970, 1, 1)
     species, tracks, credit = [], [], []
+    drawn = json.loads((ROOT / "data" / "curated" / "animal-shapes.json").read_text(encoding="utf8"))["shapes"]
+    ocean = SeaWay()
     for study in json.loads(STUDIES.read_text(encoding="utf8")):
         key, name, kind = study["key"], study["name"], study["kind"]
         path = RAW / "movebank" / key / "data.csv"
@@ -521,21 +632,43 @@ def journeys(each=5, most=90):
                 far = sum(km(a[1:], b[1:]) for a, b in zip(part, part[1:]))
                 reach = max(km(part[0][1:], p[1:]) for p in part)
                 if best is None or reach + far / 4 > best[0]:
-                    best = (reach + far / 4, reach, far, part)
+                    best = (reach + far / 4, reach, far, path_[i:j + 1])
             if best:
                 found.append((who, *best))
         found.sort(key=lambda f: -f[1])
         if not found:
             raise ValueError(f"no journey in {key}")
+        # those with a name come first if they went nearly as far
+        enough = 0.85 * found[0][2]
+        found.sort(key=lambda f: 0 if called(key, f[0])[0] and f[2] > enough else 1)
         at = len(species)
-        species.append({"name": name, "latin": latin, "kind": kind, "study": len(credit), "tracked": len(fixes)})
+        species.append({"name": name, "latin": latin, "kind": kind, "study": len(credit), "tracked": len(fixes), "shape": drawn[latin]["shape"], "art": [drawn[latin][k] for k in ("of", "by", "licence", "licenceUrl", "url")]})
         credit.append({k: study[k] for k in ("title", "url", "licence")})
         for who, _, reach, far, part in found[:each]:
             d0 = epoch + dt.timedelta(days=part[0][0])
-            flat = []
-            for t, lon, lat in part:
-                flat += [t - part[0][0], round(((lon + 180) % 360) - 180, 1), round(lat, 1)]
-            tracks.append([at, d0.year, (d0 - dt.date(d0.year, 1, 1)).days, round(far, -2), round(reach, -2), flat])
+            # where nothing tells the way: no place for a day or more while it went far, and, for the animals of the sea, a line over land
+            blank = {i for i, (a, b) in enumerate(zip(part, part[1:])) if (b[0] - a[0] > 1 and km(a[1:], b[1:]) > 400) or (kind != "bird" and ocean.on_land(a[1:], b[1:]) > 200)}
+            part_ = thin(part, most, keep={k for i in blank for k in (i, i + 1)})
+            blank = {part[i][0] for i in blank}
+            flat, guessed = [], []
+            for a, b in zip(part_, [*part_[1:], None]):
+                flat.append(a)
+                if a[0] not in blank:
+                    continue
+                long = km(a[1:], b[1:])
+                line = arc(tuple(a[1:]), tuple(b[1:]), 250)
+                if kind != "bird" and ocean.on_land(a[1:], b[1:]) > 60:
+                    round_ = ocean.way(tuple(a[1:]), tuple(b[1:]))
+                    # a detour no wings or fins could manage in that time is none
+                    if round_ and sum(km(p, q) for p, q in zip(round_, round_[1:])) <= max(2.2 * long, long + 800):
+                        line = round_
+                steps = [0]
+                for p, q in zip(line, line[1:]):
+                    steps.append(steps[-1] + km(p, q))
+                guessed.append([len(flat) - 1, len(flat) + len(line) - 2])
+                flat += [[a[0] + (b[0] - a[0]) * s / steps[-1], *p] for s, p in zip(steps[1:-1], line[1:-1])]
+            flat = [v for t, lon, lat in flat for v in (round(t - part[0][0], 2), round(((lon + 180) % 360) - 180, 1), round(lat, 1))]
+            tracks.append([at, d0.year, (d0 - dt.date(d0.year, 1, 1)).days, round(far, -2), round(reach, -2), flat, guessed, *called(key, who)])
         print(f"   {name}: {len(fixes)} followed, {[(round(f[2]), round(f[3]), len(f[4]), f[4][-1][0] - f[4][0][0]) for f in found[:each]]}")
     save("journeys", {"species": species, "studies": credit, "tracks": tracks})
 

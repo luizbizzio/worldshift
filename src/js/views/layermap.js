@@ -12,6 +12,7 @@ import { tileLayer, onScreen } from './tiles.js';
 import { preload } from '../preload.js';
 import { countryFocus } from './countrycard.js';
 import { speakerMap } from './speakmap.js';
+import { signMap } from './signmap.js';
 import { pointSummary, pictureSummary, levelReader } from './countrystats.js';
 import { number } from '../format.js';
 import { REST, standOut } from '../engine/scale.js';
@@ -30,6 +31,8 @@ export function layerTip({ id, title, lines, photo }) {
 }
 
 /** Source, licence and note of a map. */
+/** What a map shows. The last sentences of some (m.how: how many) tell how to use the page: a saved picture leaves them out. */
+export const descLine = (m) => h('p.ml-desc', { dataset: { how: m.how || '' } }, m.desc);
 export function metaLine(m) {
   const s = DB.sources[m.src];
   const lines = m.lineSrc ? DB.sources[m.lineSrc] : null;
@@ -48,6 +51,7 @@ export function metaLine(m) {
 
 export function layerMap(page, route, m) {
   if (m.kind === 'speakers') return speakerMap(page, route, m);
+  if (m.kind === 'signs') return signMap(page, route, m);
   return m.kind === 'picture' ? pictureMap(page, route, m) : pointMap(page, route, m).stop;
 }
 
@@ -62,7 +66,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
   const box = h(`div.map-wrap.map-layer.map-points${m.see ? '.map-see' : ''}`);
   const legendEl = h('div.ml-legend');
   const after = h('div');
-  page.append(h('p.ml-desc', m.desc));
+  page.append(descLine(m));
   // m.play: a button that takes the visitor to a station chosen by chance and plays it
   const randomBtn = m.play ? h('button.btn.rp-random', { type: 'button', disabled: true, title: tr('Fly to a station chosen by chance and play it'), onclick: () => randomStation() },
     h('span', { html: icon('shuffle') }), tr('Random station')) : null;
@@ -314,7 +318,7 @@ export function pointMap(page, route, m, { load = () => loadPoints(m.file || m.i
     after.appendChild(h('section.ml-top', h('h2', when),
       h('div.table-wrap', h('table.data',
         h('thead', h('tr', h('th', '#'), top.head.map((t) => h('th', t)), h('th', { 'aria-label': tr('Map') }))),
-        h('tbody', list.map((r, i) => h('tr', h('td.muted', String(i + 1)), top.cells(r).map((t, j) => h('td', j === 0 ? h('b', t) : t)),
+        h('tbody', list.map((r, i) => h('tr', h('td.muted', String(i + 1)), top.cells(r).map((t, j) => h('td', j === 0 ? h('b', t) : Array.isArray(t) ? [t[0], h('div.muted', t[1])] : t)),
           h('td.v', r.url ? h('a.ml-more', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, tr('Details')) : null,
             player && player.canPlay(r) ? h('button.btn.btn-sm', { type: 'button', onclick: () => listen(r) }, tr('Listen')) : null,
             h('button.btn.btn-sm', { type: 'button', onclick: () => show(r) }, tr('Show'))))))))));
@@ -597,7 +601,7 @@ function pictureMap(page, route, m) {
 
   const box = h('div.map-wrap.map-layer.map-picture');
   const note = h('p.ml-state', { role: 'status' });
-  page.append(h('p.ml-desc', m.desc));
+  page.append(descLine(m));
   const looks = m.eras ? segmented(m.eras, m.era || m.eras[0][0], (v) => go('map', [m.id], { era: v === m.eras[0][0] ? '' : v, ...globeQuery() }), m.erasLabel || tr('Which view')) : null;
   const which = variant ? segmented(Object.entries(m.variants).map(([k, v]) => [k, v[1]]), variant,
       (v) => go('map', [m.id], { era: m.era || '', by: v === Object.keys(m.variants)[0] ? '' : v, country: focus?.id || '', ...globeQuery() }), m.variantLabel || tr('Which network')) : null;

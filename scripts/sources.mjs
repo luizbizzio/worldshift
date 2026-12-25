@@ -24,6 +24,17 @@ export const SOURCES = {
     method: 'Price level index (World = 100) by expenditure category, retrieved from the World Bank API (source 90, classification PX.WL).',
     limits: 'Benchmark year 2021. A price level is the ratio of PPP to the exchange rate; it says how expensive a basket is relative to the world average, not what a specific item costs.',
   },
+  extdebt: {
+    name: 'World Bank',
+    dataset: 'Quarterly External Debt Statistics and International Debt Statistics',
+    url: 'https://datacatalog.worldbank.org/search/dataset/0037740',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'World Bank and International Monetary Fund, Quarterly External Debt Statistics; World Bank, International Debt Statistics.',
+    files: ['extdebt/qeds.json', 'extdebt/ids.json'],
+    method: 'Gross external debt of all sectors at the end of the fourth quarter, retrieved from the World Bank API (source 22). Countries that do not report there, or stopped, come from the yearly International Debt Statistics; the two are never mixed in one country. The share of GDP uses the GDP of the same year from the World Development Indicators.',
+    limits: 'The debt is counted before subtracting what others owe the country. Countries report to the World Bank themselves, and some count loans between companies of the same group and others do not.',
+  },
   wgi: {
     name: 'World Bank',
     dataset: 'Worldwide Governance Indicators',
@@ -79,16 +90,16 @@ export const SOURCES = {
     method: 'Territorial (production-based) emissions; per-capita values computed by Our World in Data.',
     limits: 'Excludes emissions embedded in imports; international aviation and shipping are not assigned to countries.',
   },
-  owid_energy: {
-    name: 'Our World in Data',
-    dataset: 'Energy dataset',
-    url: 'https://github.com/owid/energy-data',
+  ember: {
+    name: 'Ember',
+    dataset: 'Yearly electricity data: generation and carbon intensity by country and source',
+    url: 'https://ember-energy.org/data/yearly-electricity-data/',
     license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Our World in Data, based on Ember Yearly Electricity Data (CC BY 4.0) and the U.S. EIA (public domain).',
-    files: ['owid/owid-energy-data.csv'],
-    method: 'Electricity generation shares by source and electricity generation per person, as compiled by Our World in Data.',
-    limits: 'Only electricity indicators are used (electricity mix and generation per person, from Ember). Primary energy series, which come from the Energy Institute Statistical Review under its own terms, are deliberately not used.',
+    licenseUrl: 'https://ember-energy.org/creative-commons/',
+    attribution: 'Ember, Yearly Electricity Data, CC BY 4.0.',
+    files: ['ember/generation-yearly.csv'],
+    method: 'Shares of the electricity generated in each country and its carbon intensity as published; “bioenergy and other renewables” adds two of Ember’s sources, and generation per person divides by the population of the World Bank for the same year.',
+    limits: 'Electricity only, not all energy: transport and heating are mostly left out. The newest year covers fewer countries. “Oil and other fossil fuels” is mostly oil.',
   },
   owid_median_age: {
     name: 'United Nations (via Our World in Data)',
@@ -103,7 +114,7 @@ export const SOURCES = {
   },
   owid_hdi: {
     name: 'UNDP (via Our World in Data)',
-    dataset: 'Human Development Report 2025, Human Development Index',
+    dataset: 'Human Development Report 2026, Human Development Index',
     url: 'https://hdr.undp.org/data-center',
     license: 'CC BY 3.0 IGO',
     licenseUrl: 'https://hdr.undp.org/copyright-and-terms-use',
@@ -147,14 +158,14 @@ export const SOURCES = {
   },
   placephotos: {
     name: 'Wikimedia Commons',
-    dataset: 'Photographs of World Heritage sites, high dams and large stadiums, found through the image property of Wikidata',
+    dataset: 'Photographs of World Heritage sites, high dams and large stadiums, found through the image property of Wikidata, and of nuclear accidents, chosen one by one',
     url: 'https://commons.wikimedia.org/',
     license: 'Free licences (per image)',
     licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Licensing',
     attribution: 'Each photo is credited with its author and licence (public domain, CC0, CC BY or CC BY-SA), in the list of photo credits under its map, with a link to its page on Wikimedia Commons.',
     files: ['place-photos/meta.json'],
     method: 'The image Wikidata records for each place, when Commons gives it a free licence and no restriction (personality, trademark); shrunk to at most 360 by 270 pixels and kept on this site.',
-    limits: 'Only places with a freely licensed image: most World Heritage sites and large stadiums, and about one in five high dams. The photo is the one Wikidata names, not always the best view.',
+    limits: 'Only places with a freely licensed image: most World Heritage sites and large stadiums, and about one in five high dams. The photo is the one Wikidata names, not always the best view. Of the nuclear accidents, only those with a free photograph of the place, the vessel or what happened.',
   },
   passportphotos: {
     name: 'Wikimedia Commons',
@@ -291,6 +302,17 @@ export const SOURCES = {
     method: 'The outlines of single states and peoples, simplified for a map of the world and cut into files by period. Groupings drawn over their own members are left out.',
     limits: 'A reconstruction, rough for much of the past; where nothing is drawn, nothing is claimed.',
   },
+  hyde: {
+    name: 'HYDE, Utrecht University',
+    dataset: 'HYDE 3.3: people and cropland since 10,000 BCE',
+    url: 'https://doi.org/10.24416/UU01-94FNH0',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'Klein Goldewijk, K., Beusen, A., Doelman, J. and Stehfest, E. (2017), Anthropogenic land use estimates for the Holocene, HYDE 3.2, Earth System Science Data 9, 927\u2013953; version 3.3 from its copy on Zenodo, https://doi.org/10.5281/zenodo.23208896. CC BY 4.0.',
+    files: ['hyde/population.nc', 'hyde/cropland.nc'],
+    method: 'People and cropland in squares of about 9 km, averaged to about 18 km, shown per km\u00b2 and as a share of the land in classes. The totals are the sums of all the squares.',
+    limits: 'A model that spreads estimates for whole countries and regions over the land by its soil, water and slope: before censuses it is an educated guess, and other estimates differ widely.',
+  },
   histtexts: {
     name: 'Wikipedia',
     dataset: 'Opening sentences of the articles on the states of the history map',
@@ -391,8 +413,8 @@ export const SOURCES = {
       files: [
           'hazards/ibtracs.csv'
       ],
-      method: 'The main track of each storm at the six-hourly times, with the highest one-minute wind estimated by the U.S. agencies (NHC and JTWC). Storms whose wind reached 64 knots (119 km/h) are kept and placed in the Saffir–Simpson category of that wind; the season played day by day also has those of 34 knots (63 km/h) or more.',
-      limits: 'Agencies of different oceans measure wind over different times (one or ten minutes); the U.S. estimates are used everywhere for one scale, and they can differ from those of the local agency. Storms before regular satellite watch (about 1980) are incomplete, so they are left out.'
+      method: 'The main track of each storm at the six-hourly times, with the highest one-minute wind estimated by the U.S. agencies (NHC and JTWC), or, for the few storms they gave no wind for, the highest wind of any other agency. Storms whose wind reached 64 knots (119 km/h) are kept and placed in the Saffir–Simpson category of that wind; the season played day by day also has those of 34 knots (63 km/h) or more.',
+      limits: 'Agencies of different oceans measure wind over different times (one or ten minutes); the U.S. estimates are used everywhere for one scale, and they can differ from those of the local agency. Storms before regular satellite watch (about 1980) are incomplete, so they are left out. Of the South Atlantic the archive holds three storms: Catarina (2004), the only one known to have reached hurricane strength, Anita (2010) and Arani (2011); weaker ones named later by the Brazilian Navy are not in it.'
   },
   ncei: {
       name: 'NOAA National Centers for Environmental Information',
@@ -404,9 +426,10 @@ export const SOURCES = {
       files: [
           'hazards/eruptions-*.json',
           'hazards/tsunamis-*.json',
+          'hazards/runups-*.json',
           'hazards/quakedeaths-*.json'
       ],
-      method: 'Eruptions are grouped by volcano (number, latest year, largest explosivity index, recorded deaths). Tsunamis are those rated probable or definite since 1800. Earthquakes are the significant ones with recorded deaths.',
+      method: 'Eruptions are grouped by volcano (number, latest year, largest explosivity index, recorded deaths). Tsunamis are those rated probable or definite since 1800. For the great ones since 1850, the highest water measured on each stretch of coast (places the source doubts are left out), and the deaths of each country where they add up to about the total of the wave. Earthquakes are the significant ones with recorded deaths.',
       limits: 'Only significant eruptions are listed (deaths, damage, a large explosion or a tsunami). Old events are incomplete.'
   },
   plates: {
@@ -432,7 +455,7 @@ export const SOURCES = {
       files: [
           'glottolog/*'
       ],
-      method: 'Spoken first languages with coordinates, their top-level family and endangerment status.',
+      method: 'Spoken first languages and sign languages with coordinates, their top-level family and endangerment status; for the map of sign languages, the family of each one.',
       limits: 'One point per language, usually near its historical centre: it does not show the area or the number of speakers.'
   },
   gibs: {
@@ -631,6 +654,17 @@ export const SOURCES = {
     files: ['wikivoyage/*.json'],
     method: 'Article matched to each country through its Wikidata sitelink. Kept: the introduction and the Respect, Tipping, Climate, working hours, Talk, Eat, Drink, Stay safe, Stay healthy, Connect and Get around sections, cut at paragraph or sentence boundaries.',
     limits: 'Written by volunteer travellers: describes general tendencies and customs, not rules about individuals. Coverage and depth vary by country. Text is shown as published, with a link to the full article.',
+  },
+  visarules: {
+    name: 'Governments of the destinations',
+    dataset: 'Entry rules for short visits, as published by 42 destinations',
+    url: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/visa-policies.json',
+    license: 'Facts compiled by WorldShift',
+    licenseUrl: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/visa-policies.json',
+    attribution: 'Compiled from the official page of each destination, linked in data/curated/visa-policies.json and beside each rule.',
+    files: [],
+    method: 'Read on 25 December 2026 in Regulation (EU) 2018/1806, which covers 30 countries of Europe, and in the pages of the governments of Canada, China, Hong Kong, New Zealand, Singapore, South Africa, South Korea, Taiwan, Türkiye, the United Arab Emirates, the United Kingdom and the United States. They win over Wikipedia, which gave another answer for 134 pairs of passport and destination.',
+    limits: 'Ordinary passports and short tourist stays only. Exceptions, such as those for people who already hold a visa of another country, are not shown. China and Taiwan publish only who needs no visa, so the other passports come from Wikipedia.',
   },
   visas: {
     name: 'Wikipedia',
@@ -883,7 +917,8 @@ export const SOURCES = {
     licenseUrl: 'https://www.cia.gov/the-world-factbook/about/copyright-and-contributors/',
     attribution: 'The World Factbook, Central Intelligence Agency.',
     files: ['factbook/factbook.json.zip'],
-    method: 'Short descriptive fields: climate summary, government type, suffrage, administrative divisions, legal system, national holiday, industries, religions, major urban areas; railway length, highest, lowest and mean elevation. Official languages: those the Languages entry marks official; the reviewed exceptions are in data/curated/official-languages.json. Capitals are ordered as the Capital entry names them. Spoken languages: where no figure settles which is spoken most, the language named first is shown when Unicode CLDR also gives it the largest share, else a reviewed entry of data/curated/languages.json. Language names and percentages are read from the sentence of the Languages entry; a few figures that the entry splits (for example Paraguay) are added up by WorldShift, listed in data/curated/languages.json.',
+    stopped: '2026-02',
+    method: 'Short descriptive fields: climate summary, government type, suffrage, administrative divisions, legal system, national holiday, industries, religions; railway length, highest, lowest and mean elevation. Official languages: those the Languages entry marks official; the reviewed exceptions are in data/curated/official-languages.json. Capitals are ordered as the Capital entry names them. Spoken languages: where no figure settles which is spoken most, the language named first is shown when Unicode CLDR also gives it the largest share, else a reviewed entry of data/curated/languages.json. Language names and percentages are read from the sentence of the Languages entry; a few figures that the entry splits (for example Paraguay) are added up by WorldShift, listed in data/curated/languages.json.',
     limits: 'The CIA stopped publishing the Factbook in February 2026, so this copy no longer changes. The area of Greenland shown on the True size map comes from it, because the World Bank gives only the ice-free part. Text summaries are compressed descriptions; reference years vary by field and are shown where the Factbook states them. Language percentages come from different censuses and measure different things, and about half of the countries have none.',
   },
   holidays: {
@@ -932,6 +967,18 @@ export const SOURCES = {
     files: ['epi/*.xlsx'],
     method: 'The overall score and the three policy objectives, from 0 to 100, as published.',
     limits: 'A composite index: its scores depend on the measures and weights its authors chose. Scores of different editions are not comparable.',
+  },
+  sipri: {
+    name: 'SIPRI',
+    dataset: 'SIPRI Military Expenditure Database, as given in the World Development Indicators',
+    url: 'https://doi.org/10.55163/CQGC9685',
+    license: 'SIPRI terms (non-commercial, less than 10% of the database)',
+    licenseUrl: 'https://www.sipri.org/about/terms-and-conditions',
+    nc: true,
+    attribution: 'Information from the Stockholm International Peace Research Institute (SIPRI) Military Expenditure Database, https://doi.org/10.55163/CQGC9685.',
+    files: ['wdi/WDI_CSV.zip'],
+    method: 'Share of GDP since 2010 and the latest year in current US dollars, taken from the World Development Indicators. SIPRI allows less than a tenth of its database to be shown without asking, so earlier years are left out.',
+    limits: 'Includes military pensions and paramilitary forces trained for military operations; some states hide part of their spending.',
   },
   openmeteoair: {
     name: 'Open-Meteo and Copernicus (CAMS)',
@@ -1321,6 +1368,17 @@ export const SOURCES = {
     method: 'For each species the animals followed for the longest and farthest are kept, for at most a year, with one position a day where the line needs it. Positions the researchers marked as wrong, or that would need an impossible speed, are left out.',
     limits: 'A few animals of each species, from the places where researchers caught them: other populations of the same species take other ways, and most species of the world are not here.',
   },
+  phylopic: {
+    name: 'PhyloPic',
+    dataset: 'Silhouettes of the animals followed on the map of journeys',
+    url: 'https://www.phylopic.org/',
+    license: 'Free licences (per image)',
+    licenseUrl: 'https://www.phylopic.org/',
+    attribution: 'Each silhouette is credited with its author and licence (public domain, CC0 or CC BY) beside the study of its species, under the map, with a link to its page on PhyloPic.',
+    files: [],
+    method: 'One silhouette for each species, made small, with fewer points, and turned to look right (data/curated/animal-shapes.json).',
+    limits: 'Four species have no free silhouette of their own that is clear when small, so a close relative stands for them, named in the credit.',
+  },
   jhucovid: {
     name: 'Johns Hopkins University (CSSE)',
     dataset: 'COVID-19 Data Repository: confirmed cases and deaths, 22 January 2020 to 9 March 2023',
@@ -1399,6 +1457,40 @@ export const SOURCES = {
     method: 'Nodes, ways and areas with their centre; the same name at the same spot counted once. Names in English where mapped. The world view gathers them in squares of about 35 km.',
     limits: 'Mapped by volunteers: very complete in some countries and thin in others, and clinics are sometimes tagged as hospitals.',
   },
+  nuclearaccidents: {
+    name: 'UNSCEAR, International Atomic Energy Agency and national authorities',
+    dataset: 'Nuclear and radiation accidents since 1945',
+    url: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/nuclear-accidents.json',
+    license: 'Facts compiled by WorldShift',
+    licenseUrl: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/nuclear-accidents.json',
+    attribution: 'Compiled from UNSCEAR 2008 Report, Annex C, the INES documents and the inventory of accidents at sea of the IAEA (TECDOC-1242), and national authorities, named for each accident in data/curated/nuclear-accidents.json.',
+    files: [],
+    method: 'Accidents that killed, that have a published level of 3 or more on the International Nuclear and Radiological Event Scale, or that are described at length in the reports named. Deaths are those in the accident and from acute radiation. Each is placed at the plant, in the town, or where the vessel sank.',
+    limits: 'Not a complete list: many accidents were never made public, and most with a single injured person are left out. The scale began in 1990: older accidents have a level only where the IAEA or the authority of the country gave one. Some places at sea are approximate, and sources differ on the deaths in the Soviet submarines.',
+  },
+  knownworld: {
+    name: 'Histories of exploration, by record',
+    dataset: 'When each land entered the records of Europe, the Islamic world and China',
+    url: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/known-world.json',
+    license: 'Facts compiled by WorldShift',
+    licenseUrl: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/known-world.json',
+    attribution: 'Compiled by WorldShift from histories of exploration, museums, archives and biographical dictionaries, named with a link for each record in data/curated/known-world.json. Outlines from Natural Earth.',
+    files: [],
+    method: 'Every record has a published source for who and when: most are standard histories of exploration, in the public domain, that anyone can read online; the others are museums, archives, encyclopedias and local institutions. Each voyage, book or map is given the lands it described first: whole countries or regions, what lies near the coast, or what lies along a route. The share of land is measured on the map, without Antarctica.',
+    limits: 'A selection made by hand, not a scholarly atlas: the lands are drawn roughly by WorldShift from the accounts, not taken from the sources, and historians disagree on many first accounts. Several of the histories are a century old, and spell names and tell events as was done then. The peoples who already lived there, and their own records, are not on it.',
+  },
+  signlaws: {
+    name: 'World Federation of the Deaf',
+    dataset: 'Countries whose law recognises their sign language',
+    url: 'https://wfdeaf.org/the-legal-recognition-of-national-sign-languages/',
+    license: 'Facts compiled by WorldShift',
+    licenseUrl: 'https://github.com/luizbizzio/worldshift/blob/main/data/curated/sign-language-laws.json',
+    attribution: 'Countries and years from the list of the World Federation of the Deaf, 18 June 2026.',
+    files: [],
+    method: 'The country and the years of its laws, kept in data/curated/sign-language-laws.json; the map shows them all.',
+    limits: 'A law may make the sign language official, name it in a law on disability or only promise to support it: the rights it gives differ from country to country.',
+  },
+
   bloodgroups: {
     name: 'Blood services and published studies',
     dataset: 'Blood groups (ABO and Rh) by country',
@@ -1430,7 +1522,7 @@ export const SOURCES = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     attribution: 'Wikipedia contributors, the article of each vaccine (named in data/curated/covid-vaccines.json).',
     files: [],
-    method: 'Dates and developers read from each article and kept by hand in data/curated/covid-vaccines.json; the place is the developer\u2019s city.',
+    method: 'Dates and developers read from each article and kept by hand in data/curated/covid-vaccines.json; the place is the developer\u2019s city. The dates of 12 of the 27 vaccines were also read in the notice of the regulator, in the press of the day or in a published study, linked there.',
     limits: 'A first authorisation is a regulator\u2019s act, not the moment of invention; some vaccines were given to some groups before it, and several were developed in more than one place.',
   },
   energymonitor: {

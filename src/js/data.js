@@ -256,14 +256,14 @@ function translatedGuide(g, t) {
   return out;
 }
 
-/** Visa requirement for holders of passport `a` travelling to `b`: { code, stay, title, rev } or null. */
+/** Visa requirement for holders of passport `a` travelling to `b`: { code, stay, title, rev, rule } or null; `rule` is the official page it comes from, where it does. */
 export function visa(a, b) {
   if (!lazy.visas) {
     try { lazy.visas = readBlock('ws-visas'); } catch { lazy.visas = {}; }
   }
   const p = lazy.visas[a];
   const v = p?.d?.[b];
-  return v ? { code: v[0], stay: v[1] || null, title: p.title, rev: p.rev } : null;
+  return v ? { code: v[0], stay: v[1] || null, title: p.title, rev: p.rev, rule: v[2] ? DB.extras.visaRules?.pages[b] : null } : null;
 }
 export function visaPassports() {
   if (!lazy.visas) { try { lazy.visas = readBlock('ws-visas'); } catch { lazy.visas = {}; } }

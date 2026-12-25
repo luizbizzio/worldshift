@@ -10,7 +10,8 @@ import { buildMetros } from './metros.mjs';
 
 const deg = (v) => Math.round(Number(v) * 100) / 100;
 const has = (f) => fs.existsSync(path.join(RAW, f));
-const point = (wkt) => { const m = /Point\(([-\d.eE]+) ([-\d.eE]+)\)/.exec(wkt || ''); return m ? [deg(m[1]), deg(m[2])] : null; };
+// a place on another world begins with the link of that world: Mars and Venus have canyons too
+const point = (wkt) => { const m = /^Point\(([-\d.eE]+) ([-\d.eE]+)\)/i.exec(wkt || ''); return m ? [deg(m[1]), deg(m[2])] : null; };
 const yearOf = (b) => (b?.value ? Number(b.value.slice(0, b.value.startsWith('-') ? 5 : 4)) : null);
 const num = (b) => (b?.value != null ? Number(b.value) : null);
 // labels Wikidata falls back to when an item has no English name are its Q-number: left out
@@ -31,7 +32,7 @@ function items(file, key) {
 }
 // the photograph of an item (scripts/fetch-place-photos.mjs): [id, author, licence, licence link, page on Commons], or null
 const credits = has('place-photos/meta.json') ? readJSON(path.join(RAW, 'place-photos', 'meta.json')) : {};
-const photoOf = (id) => { const c = credits[id]; return c && has(`place-photos/webp/${id}.webp`) ? [id, c.author, c.licence, c.licenceUrl, c.page] : null; };
+export const photoOf = (id) => { const c = credits[id]; return c && has(`place-photos/webp/${id}.webp`) ? [id, c.author, c.licence, c.licenceUrl, c.page] : null; };
 const max = (rows, k) => rows.reduce((m, b) => (num(b[k]) != null && (m == null || num(b[k]) > m) ? num(b[k]) : m), null);
 const minYear = (rows, k) => rows.reduce((m, b) => (yearOf(b[k]) != null && (m == null || yearOf(b[k]) < m) ? yearOf(b[k]) : m), null);
 
@@ -52,7 +53,7 @@ export function heritage() {
   for (const s of readJSON(path.join(RAW, 'whc', 'whc001.json'))) {
     const n = Number(s.id_no), mine = known.get(n) || [];
     // two sites made of many places have no point of their own in the list
-    const at = s.geo_point_2d ? [deg(s.geo_point_2d.lon), deg(s.geo_point_2d.lat)] : mine[0]?.at;
+    const at = s.geo_point_2d ? [deg(s.geo_point_2d.lon), deg(s.geo_point_2d.lat)] : mine[0]?.at || (n === 1567 ? [2.89, 50.85] : null); // the memorials of the Western Front: the Menin Gate, one of them
     if (!at) { log(`heritage: no place for ${s.name_en}`); continue; }
     const danger = s.danger === 'true' ? Number(/Y (\d{4})/.exec(s.danger_list || '')?.[1]) || 1 : null;
     rows.push([at[0], at[1], s.category, Number(s.date_inscribed), s.name_en.trim(), n, danger, mine.map((i) => photoOf(i.id)).find(Boolean) || null]);
@@ -71,6 +72,8 @@ function stadiums() {
 const FINISHED = ['Miaowei', 'Dahuaqiao', 'Huangdeng', 'Wunonglong', 'Guan Yin Yan', 'Bai He Tan', 'Wu Dong De', 'Chang He Ba', 'Zang Mu', 'Nam Ngiep 1', 'Nam Theun 1', 'Nam Ou 7', 'Lai Chau', 'Buyuk Karacay', 'Ban Ve', 'Sardar Sarover Gujarat Dam', 'Kol Dam', 'Rudbar Lorestan', 'Shahriyar (Ostur)', 'Pedra do Cavalo (UHE)', 'Grand Ethiopian Renaissance Dam (GERD)'];
 // not finished, or with a height that is not of the dam (in feet, or of the fall of water to the power station)
 const LEFT_OUT = ['Rogun', 'Mphanda Nkuwa', 'Jamrani Dam', 'Jin Ping II', 'Pulangi IV', 'Nagi Dam', 'SHALOM DAM', 'Sre Pok 4', 'El Nispero', 'Wallings', 'Wanpon'];
+// existing dams of 100 m or more that the tracker lacks and Wikidata has, checked one by one: its dates are often of the start of the works
+const ABSENT = ['Seimare Dam', 'Urayama Dam', 'Nukui Dam', 'Gordon Dam', 'Koishiwaragawa Dam', 'Minamiaiki Dam', 'Ilısu Dam', 'Takizawa Dam', 'El Caracol dam', 'Nagai Dam', 'Gassan Dam', 'Baixo Sabor Dam', 'Presa de la Llosa del Cavall', 'Koudiat Acerdoune Dam', 'Ueno Dam', 'Beni Haroun Dam', 'Sakaigawa Dam', 'Tabellout Dam', 'Origawa Dam', 'Satsunaigawa Dam', 'Yubarisyuparo Dam', 'Seto Dam', 'Taleghan Dam', 'Latyan Dam', 'Sefid-Rud Dam', 'Tomisato Dam', 'Keddara Dam', 'Kazunogawa Dam', 'Koshibu Dam', 'Surikamigawa Dam', 'Enciso Dam', 'Gokayama Dam', 'Hase Dam', 'Presa de Rialb', 'Irganai Dam', 'Otaki Dam'];
 const km = (a, b) => { const r = Math.PI / 180; return 12742 * Math.asin(Math.sqrt(Math.sin(((b[1] - a[1]) * r) / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(((b[0] - a[0]) * r) / 2) ** 2)); };
 const plain = (name) => name.normalize('NFD').toLowerCase().replace(/\(.*?\)|\b(dam|dams|hydroelectric|hydropower|hydro|power|plant|station|project|barrage|barragem|presa|embalse|de|do|la|el|the)\b/g, ' ').replace(/[^a-z0-9]/g, '');
 const alike = (a, b) => a.length > 2 && b.length > 2 && (a.includes(b) || b.includes(a));
@@ -115,6 +118,11 @@ export function dams() {
     twin.photo ||= d.photo;
     twin.river ||= d.river;
   }
+  for (const k of known) {
+    const name = nameOf(k.b.dLabel);
+    if (ABSENT.includes(name) && !kept.some((d) => km(d.at, k.at) < 5)) kept.push({ at: k.at, height: Math.round(max(k.rows, 'h')), year: null, name: name.replace(/ dam$/i, '').replace(/^Presa de (la )?/, ''), river: '', photo: photoOf(k.id) });
+  }
+  kept.sort((a, b) => b.height - a.height);
   if (kept.length < 500) throw new Error(`dams: only ${kept.length}`);
   return { cols: ['lon', 'lat', 'height', 'year', 'name', 'river', 'photo'], rows: kept.reverse().map((d) => [d.at[0], d.at[1], d.height, d.year, d.name, d.river, d.photo]) };
 }

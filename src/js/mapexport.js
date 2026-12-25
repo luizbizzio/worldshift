@@ -28,8 +28,8 @@ export function readPage(page) {
   const year = page.querySelector('.ml-year')?.value;
   const sizeOf = (el) => el?.getBoundingClientRect().width || 0; // in some legends the size of the dot has a meaning too
   const keys = [...page.querySelectorAll('.ml-legend .ml-key')].filter((k) => k.getAttribute('aria-pressed') !== 'false').map((k) => ({
-    color: k.querySelector('.ml-ln') ? getComputedStyle(k.querySelector('.ml-ln')).borderTopColor : getComputedStyle(k.querySelector('.ml-sw') || k).backgroundColor,
-    size: sizeOf(k.querySelector('.ml-sw')), line: !!k.querySelector('.ml-ln'), label: text(k.children[1]), count: text(k.children[2]),
+    color: k.querySelector('.ml-ln') ? getComputedStyle(k.querySelector('.ml-ln')).borderTopColor : k.querySelector('.ml-art') ? getComputedStyle(k.querySelector('.ml-art')).color : getComputedStyle(k.querySelector('.ml-sw') || k).backgroundColor,
+    art: k.querySelector('.ml-art path')?.getAttribute('d'), size: sizeOf(k.querySelector('.ml-sw')), line: !!k.querySelector('.ml-ln'), dots: !!k.querySelector('.ml-dots'), label: text(k.children[1]), count: text(k.children[2]),
   }));
   // legends made of plain swatches with a text (the 3D views, the aurora) have no keys to press
   if (!keys.length) for (const k of page.querySelectorAll('.ml-legend .ml-keytext')) keys.push({ color: swatchColor(k.querySelector('.ml-sw') || k.querySelector('i') || k), label: text(k), count: '' });
@@ -65,12 +65,15 @@ export function readPage(page) {
   } : null;
   const meta = page.querySelector('.ml-meta, .mv-meta, .map-meta')?.cloneNode(true);
   meta?.querySelectorAll('a[href*="sources?s="]').forEach((a) => a.remove());
-  const desc = text(page.querySelector('.ml-desc, .mapview > p, .map-desc'));
+  // what a moving map shows just now (a country, an animal): it says more than the description, which tells how to use the page
+  const about = page.querySelector('.ml-legend[data-about]')?.dataset.about || '';
+  const said = page.querySelector('.ml-desc, .mapview > p, .map-desc'), parts = sentencesOf(text(said));
+  const desc = about ? '' : parts.slice(0, Math.max(1, parts.length - Number(said?.dataset.how || 0))).join(' ');
   // the credit starts at the word "Source:" of the page: what comes before it is the note of the map
   const all = text(meta), at = all.lastIndexOf(tr('Source: ').trim());
   let note = [desc, at > 0 ? all.slice(0, at).trim() : ''].filter(Boolean).join(' ').replace(/\s*[·•]\s*$/, ''), credit = at > 0 ? all.slice(at).trim() : all;
   // what a page lets the visitor choose (a region, a year) belongs in the subtitle
-  const chosen = [...page.querySelectorAll('.map-controls-row select, .mapview select, .ml-controls select')].filter((s) => s.value !== '' && !s.classList.contains('mv-ysel')).map((s) => text(s.selectedOptions[0])).filter(Boolean); // the years of two maps are written over each map
+  const chosen = about ? [] : [...page.querySelectorAll('.map-controls-row select, .mapview select, .ml-controls select')].filter((s) => s.value !== '' && !s.classList.contains('mv-ysel')).map((s) => text(s.selectedOptions[0])).filter(Boolean); // the years of two maps are written over each map
   const species = page.querySelector('.sp-search')?.dataset.chosen;
   if (species) chosen.push(species);
   // the date of the data: the years an indicator is from, or what a live map says it shows
@@ -85,11 +88,11 @@ export function readPage(page) {
   const stored = read && !page.querySelector('.ml-known, .ml-status, .ml-gate') && !state.length
     ? tr('Source data retrieved on {date}', { date: new Date(`${read}T00:00:00Z`).toLocaleDateString(dateLang(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) }) : '';
   const when = dated || reach || (live.length <= 100 ? live : '');
-  const facts = [...new Set([...state, year, ...chosen, when].filter(Boolean))];
+  const facts = [...new Set([about, ...state, year, ...chosen, when].filter(Boolean))];
   const named = [...facts]; // for the name of the file
   // with no year or place to name, the line under the title says what the map shows, and the date goes with the credit
   if (!facts.length && desc) {
-    const [first] = sentencesOf(desc);
+    const [first] = parts;
     facts.push(first);
     note = note.slice(first.length).trim();
   }
@@ -124,8 +127,9 @@ export function drawLegend(ctx, info, x0, y0, inner) {
     placeKeys(ctx, info.keys, inner).forEach((at, i) => {
       const k = info.keys[i], x = x0 + at.x, ky = y + at.row * ROW;
       ctx.fillStyle = k.color;
+      if (k.art) { ctx.save(); ctx.translate(x + DOT, ky + 21); ctx.scale((DOT * 2 + 12) / 32, (DOT * 2 + 12) / 32); ctx.fill(new Path2D(k.art)); ctx.restore(); }
       ctx.beginPath();
-      if (k.line) ctx.rect(x, ky + 17, DOT * 2, 7); else ctx.arc(x + DOT, ky + 20, k.size ? Math.max(5, (DOT * k.size) / largest) : DOT, 0, Math.PI * 2);
+      if (k.art) { /* drawn above */ } else if (k.dots) for (let i = 0; i < 3; i++) ctx.rect(x + (i * (DOT * 2 - 6)) / 2, ky + 17, 6, 7); else if (k.line) ctx.rect(x, ky + 17, DOT * 2, 7); else ctx.arc(x + DOT, ky + 20, k.size ? Math.max(5, (DOT * k.size) / largest) : DOT, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = COLORS.text;
       ctx.fillText(k.label, x + DOT * 2 + 14, ky + 31);

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "datasetVersion": "2026.12.22",
+ "datasetVersion": "2026.12.25",
  "retrievedFrom": "2026-11-29",
- "retrievedTo": "2026-12-22",
+ "retrievedTo": "2026-12-25",
  "versions": {
   "cldr": "48.0.0",
   "tz": "2026c",
@@ -16,6 +16,6 @@
  },
  "entities": 218,
  "sovereign": 195,
- "indicators": 238,
+ "indicators": 240,
  "factbookProfiles": 241
 }

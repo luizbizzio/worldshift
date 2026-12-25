@@ -9,7 +9,7 @@ import { createMap, project } from '../map.js';
 import { setQuery } from '../router.js';
 import { loadLayer, loadPoints, dayText } from '../maplayers.js';
 import { countryFocus } from './countrycard.js';
-import { metaLine, layerTip } from './layermap.js';
+import { metaLine, descLine, layerTip } from './layermap.js';
 import { number, compact, dateLang } from '../format.js';
 import { tr } from '../i18n.js';
 
@@ -109,7 +109,7 @@ export function covidMap(page, route, m) {
   function halt() { clearTimeout(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.innerHTML = icon('play'); }
   const save = () => setQuery({ w: data && at < data.weeks.length - 1 ? data.weeks[at] : '' });
 
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', what, look, period, scale, chooser),
+  page.append(descLine(m), h('div.ml-controls', what, look, period, scale, chooser),
     h('div.ml-timeline', h('div.mv-years.ml-months', play, first, h('div.cv-range', range, ticks), last, label)),
     figures, box, note, legend, charts, metaLine(m), after);
 

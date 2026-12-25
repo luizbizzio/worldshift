@@ -11545,6 +11545,4002 @@
    }
   ]
  },
+ "urban": {
+  "AE": [
+   [
+    "Dubai",
+    5284000
+   ],
+   [
+    "Abu Dhabi",
+    1016000
+   ],
+   [
+    "Al Ain",
+    874000
+   ],
+   [
+    "Ras Al Khaimah",
+    346000
+   ],
+   [
+    "Al Falah",
+    174000
+   ],
+   [
+    "Al Saja'a Industrial",
+    125000
+   ]
+  ],
+  "AF": [
+   [
+    "Kabul",
+    5636000
+   ],
+   [
+    "Herat",
+    1259000
+   ],
+   [
+    "Kandahar",
+    799000
+   ],
+   [
+    "Mazar i sharif",
+    651000
+   ],
+   [
+    "Jalalabad",
+    588000
+   ],
+   [
+    "Taloqan",
+    290000
+   ]
+  ],
+  "AL": [
+   [
+    "Tirana",
+    833000
+   ],
+   [
+    "Durrës",
+    129000
+   ],
+   [
+    "Shkoder",
+    81000
+   ],
+   [
+    "Vlora",
+    77000
+   ],
+   [
+    "Elbasan",
+    75000
+   ],
+   [
+    "Fier",
+    56000
+   ]
+  ],
+  "AM": [
+   [
+    "Yerevan",
+    1089000
+   ],
+   [
+    "Gyumri",
+    94000
+   ],
+   [
+    "Vanadzor",
+    55000
+   ]
+  ],
+  "AO": [
+   [
+    "Luanda",
+    11370000
+   ],
+   [
+    "Lubango",
+    1281000
+   ],
+   [
+    "Cabinda",
+    1157000
+   ],
+   [
+    "Malanje",
+    973000
+   ],
+   [
+    "Luena",
+    714000
+   ],
+   [
+    "Cuito",
+    690000
+   ]
+  ],
+  "AR": [
+   [
+    "Buenos Aires",
+    14018000
+   ],
+   [
+    "Cordoba",
+    1460000
+   ],
+   [
+    "Rosario",
+    1152000
+   ],
+   [
+    "Mendoza",
+    1028000
+   ],
+   [
+    "San Miguel de Tucumán",
+    960000
+   ],
+   [
+    "La Plata",
+    743000
+   ]
+  ],
+  "AT": [
+   [
+    "Vienna",
+    2031000
+   ],
+   [
+    "Graz",
+    298000
+   ],
+   [
+    "Linz",
+    239000
+   ],
+   [
+    "Salzburg",
+    145000
+   ],
+   [
+    "Innsbruck",
+    141000
+   ],
+   [
+    "Klagenfurt",
+    80000
+   ]
+  ],
+  "AU": [
+   [
+    "Sydney",
+    4151000
+   ],
+   [
+    "Melbourne",
+    3640000
+   ],
+   [
+    "Perth",
+    1079000
+   ],
+   [
+    "Brisbane",
+    1072000
+   ],
+   [
+    "Adelaide",
+    879000
+   ],
+   [
+    "Point Cook",
+    405000
+   ]
+  ],
+  "AZ": [
+   [
+    "Baku",
+    1978000
+   ],
+   [
+    "Sumgayit",
+    423000
+   ],
+   [
+    "Ganja",
+    387000
+   ],
+   [
+    "Nakhchivan",
+    162000
+   ],
+   [
+    "Mingachevir",
+    136000
+   ],
+   [
+    "Lankaran",
+    126000
+   ]
+  ],
+  "BA": [
+   [
+    "Sarajevo",
+    254000
+   ],
+   [
+    "Banja Luka",
+    99000
+   ],
+   [
+    "Zenica",
+    66000
+   ],
+   [
+    "Tuzla",
+    56000
+   ]
+  ],
+  "BB": [
+   [
+    "Bridgetown",
+    121000
+   ]
+  ],
+  "BD": [
+   [
+    "Dhaka",
+    36585000
+   ],
+   [
+    "Chattogram",
+    4984000
+   ],
+   [
+    "Savar",
+    3557000
+   ],
+   [
+    "Brahmanbaria",
+    2915000
+   ],
+   [
+    "Kishoreganj",
+    1324000
+   ],
+   [
+    "Sylhet",
+    1243000
+   ]
+  ],
+  "BE": [
+   [
+    "Brussels",
+    1406000
+   ],
+   [
+    "Antwerp",
+    653000
+   ],
+   [
+    "Liège",
+    375000
+   ],
+   [
+    "Ghent",
+    231000
+   ],
+   [
+    "Charleroi",
+    227000
+   ],
+   [
+    "La Louvière",
+    87000
+   ]
+  ],
+  "BF": [
+   [
+    "Ouagadougou",
+    3206000
+   ],
+   [
+    "Bobo-Dioulasso",
+    1125000
+   ],
+   [
+    "Koudougou",
+    183000
+   ],
+   [
+    "Banfora",
+    173000
+   ],
+   [
+    "Kaya",
+    143000
+   ],
+   [
+    "Fada N'Gourma",
+    139000
+   ]
+  ],
+  "BG": [
+   [
+    "Sofia",
+    1067000
+   ],
+   [
+    "Plovdiv",
+    330000
+   ],
+   [
+    "Varna",
+    291000
+   ],
+   [
+    "Burgas",
+    104000
+   ],
+   [
+    "Ruse",
+    89000
+   ],
+   [
+    "Stara Zagora",
+    84000
+   ]
+  ],
+  "BH": [
+   [
+    "Manama",
+    1539000
+   ]
+  ],
+  "BI": [
+   [
+    "Bujumbura",
+    1247000
+   ],
+   [
+    "Gitega",
+    198000
+   ],
+   [
+    "Ngozi",
+    167000
+   ],
+   [
+    "Kayanza",
+    131000
+   ],
+   [
+    "Muyinga",
+    115000
+   ],
+   [
+    "Rumonge",
+    108000
+   ]
+  ],
+  "BJ": [
+   [
+    "Cotonou",
+    2506000
+   ],
+   [
+    "Porto-Novo",
+    819000
+   ],
+   [
+    "Parakou",
+    396000
+   ],
+   [
+    "Bohicon",
+    294000
+   ],
+   [
+    "Djougou",
+    160000
+   ],
+   [
+    "Whydah",
+    134000
+   ]
+  ],
+  "BN": [
+   [
+    "Bandar Seri Begawan",
+    72000
+   ],
+   [
+    "Lambak",
+    64000
+   ]
+  ],
+  "BO": [
+   [
+    "La Paz",
+    2024000
+   ],
+   [
+    "Santa Cruz de la Sierra",
+    1980000
+   ],
+   [
+    "Cochabamba",
+    1347000
+   ],
+   [
+    "Oruro",
+    348000
+   ],
+   [
+    "Sucre",
+    286000
+   ],
+   [
+    "Potosí",
+    244000
+   ]
+  ],
+  "BR": [
+   [
+    "São Paulo",
+    18950000
+   ],
+   [
+    "Rio de Janeiro",
+    9500000
+   ],
+   [
+    "Belo Horizonte",
+    4163000
+   ],
+   [
+    "Recife",
+    3691000
+   ],
+   [
+    "Fortaleza",
+    3244000
+   ],
+   [
+    "Salvador",
+    3135000
+   ]
+  ],
+  "BS": [
+   [
+    "Nassau",
+    250000
+   ]
+  ],
+  "BT": [
+   [
+    "Phuntsholing",
+    77000
+   ],
+   [
+    "Thimphu",
+    65000
+   ]
+  ],
+  "BW": [
+   [
+    "Gaborone",
+    255000
+   ],
+   [
+    "Francistown",
+    101000
+   ],
+   [
+    "Molepolole",
+    94000
+   ],
+   [
+    "Lobatse",
+    89000
+   ]
+  ],
+  "BY": [
+   [
+    "Minsk",
+    1951000
+   ],
+   [
+    "Homel",
+    530000
+   ],
+   [
+    "Mahilioŭ",
+    381000
+   ],
+   [
+    "Hrodna",
+    374000
+   ],
+   [
+    "Brest",
+    369000
+   ],
+   [
+    "Vitsebsk",
+    361000
+   ]
+  ],
+  "BZ": [
+   [
+    "Belize City",
+    76000
+   ]
+  ],
+  "CA": [
+   [
+    "Toronto",
+    5494000
+   ],
+   [
+    "Montreal",
+    2669000
+   ],
+   [
+    "Vancouver",
+    1708000
+   ],
+   [
+    "Calgary",
+    1197000
+   ],
+   [
+    "Edmonton",
+    982000
+   ],
+   [
+    "Winnipeg",
+    679000
+   ]
+  ],
+  "CD": [
+   [
+    "Kinshasa",
+    10944000
+   ],
+   [
+    "Kasaï-Oriental",
+    3606000
+   ],
+   [
+    "Lubumbashi",
+    2833000
+   ],
+   [
+    "Beni",
+    1924000
+   ],
+   [
+    "Kananga",
+    1504000
+   ],
+   [
+    "Tshikapa",
+    1055000
+   ]
+  ],
+  "CF": [
+   [
+    "Bangui",
+    1057000
+   ],
+   [
+    "Carnot",
+    78000
+   ],
+   [
+    "Bouar",
+    63000
+   ],
+   [
+    "Badokwa",
+    61000
+   ],
+   [
+    "Bambari",
+    57000
+   ],
+   [
+    "Nola",
+    54000
+   ]
+  ],
+  "CG": [
+   [
+    "Brazzaville",
+    3656000
+   ],
+   [
+    "Pointe-Noire",
+    1663000
+   ],
+   [
+    "Dolisie",
+    132000
+   ],
+   [
+    "Nkayi",
+    58000
+   ]
+  ],
+  "CH": [
+   [
+    "Zurich",
+    690000
+   ],
+   [
+    "Geneva",
+    437000
+   ],
+   [
+    "Basel",
+    333000
+   ],
+   [
+    "Lausanne",
+    294000
+   ],
+   [
+    "Bern",
+    207000
+   ],
+   [
+    "Lucerne",
+    148000
+   ]
+  ],
+  "CI": [
+   [
+    "Abidjan",
+    6622000
+   ],
+   [
+    "Bouaké",
+    725000
+   ],
+   [
+    "Daloa",
+    361000
+   ],
+   [
+    "Korhogo",
+    358000
+   ],
+   [
+    "San-Pédro",
+    294000
+   ],
+   [
+    "Yamoussoukro",
+    246000
+   ]
+  ],
+  "CL": [
+   [
+    "Santiago",
+    6726000
+   ],
+   [
+    "Valparaíso",
+    861000
+   ],
+   [
+    "Concepción",
+    517000
+   ],
+   [
+    "La Serena",
+    473000
+   ],
+   [
+    "Antofagasta",
+    386000
+   ],
+   [
+    "Temuco",
+    352000
+   ]
+  ],
+  "CM": [
+   [
+    "Yaoundé",
+    5106000
+   ],
+   [
+    "Douala",
+    4105000
+   ],
+   [
+    "Garoua",
+    679000
+   ],
+   [
+    "Maroua",
+    527000
+   ],
+   [
+    "Bamenda",
+    394000
+   ],
+   [
+    "Ngaoundéré",
+    345000
+   ]
+  ],
+  "CN": [
+   [
+    "Shanghai",
+    29559000
+   ],
+   [
+    "Guangzhou",
+    27563000
+   ],
+   [
+    "Beijing",
+    17013000
+   ],
+   [
+    "Shenzhen",
+    13878000
+   ],
+   [
+    "Suzhou",
+    7731000
+   ],
+   [
+    "Hangzhou",
+    7500000
+   ]
+  ],
+  "CO": [
+   [
+    "Bogotá",
+    10624000
+   ],
+   [
+    "Medellín",
+    3350000
+   ],
+   [
+    "Cali",
+    2700000
+   ],
+   [
+    "Barranquilla",
+    2208000
+   ],
+   [
+    "Cartagena",
+    1009000
+   ],
+   [
+    "Bucaramanga",
+    939000
+   ]
+  ],
+  "CR": [
+   [
+    "San José",
+    2171000
+   ],
+   [
+    "Cartago",
+    190000
+   ],
+   [
+    "Barranca",
+    64000
+   ],
+   [
+    "San Isidro de El General",
+    53000
+   ],
+   [
+    "Limón",
+    52000
+   ],
+   [
+    "Liberia",
+    51000
+   ]
+  ],
+  "CU": [
+   [
+    "Havana",
+    1594000
+   ],
+   [
+    "Santiago de Cuba",
+    430000
+   ],
+   [
+    "Holguín",
+    312000
+   ],
+   [
+    "Camagüey",
+    279000
+   ],
+   [
+    "Santa Clara",
+    214000
+   ],
+   [
+    "Bayamo",
+    201000
+   ]
+  ],
+  "CV": [
+   [
+    "João Teves",
+    135000
+   ],
+   [
+    "Mindelo",
+    73000
+   ]
+  ],
+  "CW": [
+   [
+    "Sapate",
+    111000
+   ]
+  ],
+  "CY": [
+   [
+    "Nicosia",
+    333000
+   ],
+   [
+    "Limassol",
+    208000
+   ],
+   [
+    "Larnaca",
+    78000
+   ],
+   [
+    "Pafos",
+    65000
+   ]
+  ],
+  "CZ": [
+   [
+    "Prague",
+    1198000
+   ],
+   [
+    "Brno",
+    311000
+   ],
+   [
+    "Pilsen",
+    149000
+   ],
+   [
+    "Ostrava",
+    147000
+   ],
+   [
+    "České Budějovice",
+    85000
+   ],
+   [
+    "Liberec",
+    83000
+   ]
+  ],
+  "DE": [
+   [
+    "Berlin",
+    3561000
+   ],
+   [
+    "Essen",
+    2717000
+   ],
+   [
+    "Munich",
+    1815000
+   ],
+   [
+    "Hamburg",
+    1759000
+   ],
+   [
+    "Cologne",
+    1125000
+   ],
+   [
+    "Dusseldorf",
+    907000
+   ]
+  ],
+  "DJ": [
+   [
+    "Djibouti",
+    738000
+   ],
+   [
+    "Ali Sabieh",
+    89000
+   ],
+   [
+    "Tadjoura",
+    64000
+   ],
+   [
+    "Dikhil",
+    55000
+   ]
+  ],
+  "DK": [
+   [
+    "Copenhagen",
+    1229000
+   ],
+   [
+    "Aarhus",
+    234000
+   ],
+   [
+    "Odense",
+    130000
+   ],
+   [
+    "Aalborg",
+    101000
+   ],
+   [
+    "Greve Strand",
+    82000
+   ]
+  ],
+  "DO": [
+   [
+    "Santo Domingo",
+    4600000
+   ],
+   [
+    "Santiago de los Caballeros",
+    681000
+   ],
+   [
+    "La Romana",
+    250000
+   ],
+   [
+    "San Pedro de Macorís",
+    244000
+   ],
+   [
+    "Salvaleón de Higüey",
+    158000
+   ],
+   [
+    "San Francisco de Macorís",
+    149000
+   ]
+  ],
+  "DZ": [
+   [
+    "Algiers",
+    3246000
+   ],
+   [
+    "Oran",
+    1192000
+   ],
+   [
+    "Blida",
+    663000
+   ],
+   [
+    "Boumerdes",
+    551000
+   ],
+   [
+    "Djelfa",
+    542000
+   ],
+   [
+    "Constantine",
+    520000
+   ]
+  ],
+  "EC": [
+   [
+    "Guayaquil",
+    3158000
+   ],
+   [
+    "Quito",
+    2535000
+   ],
+   [
+    "Cuenca",
+    482000
+   ],
+   [
+    "Santo Domingo de los Tsachilas",
+    357000
+   ],
+   [
+    "Manta",
+    288000
+   ],
+   [
+    "Ambato",
+    275000
+   ]
+  ],
+  "EE": [
+   [
+    "Tallinn",
+    440000
+   ],
+   [
+    "Tartu",
+    82000
+   ]
+  ],
+  "EG": [
+   [
+    "Cairo",
+    25566000
+   ],
+   [
+    "Alexandria",
+    7267000
+   ],
+   [
+    "Luxor",
+    4188000
+   ],
+   [
+    "Banha",
+    2089000
+   ],
+   [
+    "El Mansura",
+    1713000
+   ],
+   [
+    "Al Zaqaziq",
+    1417000
+   ]
+  ],
+  "ER": [
+   [
+    "Massawa",
+    355000
+   ],
+   [
+    "Keren",
+    257000
+   ],
+   [
+    "Asmara",
+    228000
+   ],
+   [
+    "Ghinda",
+    157000
+   ],
+   [
+    "Barentu",
+    98000
+   ],
+   [
+    "Teseney",
+    96000
+   ]
+  ],
+  "ES": [
+   [
+    "Madrid",
+    5584000
+   ],
+   [
+    "Barcelona",
+    3983000
+   ],
+   [
+    "Valencia",
+    1390000
+   ],
+   [
+    "Bilbao",
+    742000
+   ],
+   [
+    "Seville",
+    700000
+   ],
+   [
+    "Zaragoza",
+    586000
+   ]
+  ],
+  "ET": [
+   [
+    "Addis Ababa",
+    6706000
+   ],
+   [
+    "Adama",
+    585000
+   ],
+   [
+    "Bahir Dar",
+    499000
+   ],
+   [
+    "Dire Dawa",
+    484000
+   ],
+   [
+    "Shashamane",
+    453000
+   ],
+   [
+    "Hawassa",
+    445000
+   ]
+  ],
+  "FI": [
+   [
+    "Helsingfors",
+    1014000
+   ],
+   [
+    "Tampere",
+    153000
+   ],
+   [
+    "Turku",
+    107000
+   ],
+   [
+    "Oulu",
+    81000
+   ],
+   [
+    "Lahti",
+    59000
+   ],
+   [
+    "Jyväskylä",
+    58000
+   ]
+  ],
+  "FJ": [
+   [
+    "Suva",
+    226000
+   ],
+   [
+    "Lautoka",
+    53000
+   ]
+  ],
+  "FR": [
+   [
+    "Paris",
+    9382000
+   ],
+   [
+    "Lyon",
+    1203000
+   ],
+   [
+    "Lille",
+    893000
+   ],
+   [
+    "Marseille",
+    891000
+   ],
+   [
+    "Toulouse",
+    642000
+   ],
+   [
+    "Bordeaux",
+    632000
+   ]
+  ],
+  "GA": [
+   [
+    "Libreville",
+    921000
+   ],
+   [
+    "Franceville",
+    295000
+   ],
+   [
+    "Moanda",
+    116000
+   ],
+   [
+    "Port-Gentil",
+    101000
+   ],
+   [
+    "Oyem",
+    90000
+   ],
+   [
+    "Point Denis",
+    63000
+   ]
+  ],
+  "GB": [
+   [
+    "London",
+    10416000
+   ],
+   [
+    "Birmingham",
+    2632000
+   ],
+   [
+    "Manchester",
+    2535000
+   ],
+   [
+    "Liverpool",
+    1227000
+   ],
+   [
+    "Leeds",
+    1066000
+   ],
+   [
+    "Glasgow",
+    970000
+   ]
+  ],
+  "GE": [
+   [
+    "Tbilisi",
+    907000
+   ],
+   [
+    "Batumi",
+    162000
+   ],
+   [
+    "Kutaisi",
+    137000
+   ],
+   [
+    "Gldani District",
+    81000
+   ],
+   [
+    "Rustavi",
+    52000
+   ]
+  ],
+  "GH": [
+   [
+    "Accra",
+    5593000
+   ],
+   [
+    "Kumasi",
+    4298000
+   ],
+   [
+    "Sekondi-Takoradi",
+    1127000
+   ],
+   [
+    "Tamale",
+    655000
+   ],
+   [
+    "Cape Coast",
+    282000
+   ],
+   [
+    "Koforidua",
+    247000
+   ]
+  ],
+  "GI": [
+   [
+    "Gibraltar",
+    89000
+   ]
+  ],
+  "GM": [
+   [
+    "Serrekunda",
+    1157000
+   ],
+   [
+    "Brikama",
+    184000
+   ],
+   [
+    "Farafenni",
+    73000
+   ],
+   [
+    "Basse Santa Su",
+    68000
+   ]
+  ],
+  "GN": [
+   [
+    "Conacry",
+    2728000
+   ],
+   [
+    "Siguiri",
+    297000
+   ],
+   [
+    "Kankan",
+    296000
+   ],
+   [
+    "Nzérékoré",
+    273000
+   ],
+   [
+    "Labé",
+    208000
+   ],
+   [
+    "Kindia",
+    207000
+   ]
+  ],
+  "GQ": [
+   [
+    "Bata",
+    863000
+   ],
+   [
+    "Malabo",
+    755000
+   ]
+  ],
+  "GR": [
+   [
+    "Athens",
+    3102000
+   ],
+   [
+    "Thessaloniki",
+    750000
+   ],
+   [
+    "Heraklion",
+    156000
+   ],
+   [
+    "Patras",
+    150000
+   ],
+   [
+    "Larissa",
+    121000
+   ],
+   [
+    "Volos",
+    100000
+   ]
+  ],
+  "GT": [
+   [
+    "Guatemala City",
+    2838000
+   ],
+   [
+    "Quetzaltenango",
+    291000
+   ],
+   [
+    "Cobán",
+    229000
+   ],
+   [
+    "Chimaltenango",
+    176000
+   ],
+   [
+    "Flores",
+    147000
+   ],
+   [
+    "San Pedro Sacatepéquez [San Marcos]",
+    116000
+   ]
+  ],
+  "GW": [
+   [
+    "Bissau",
+    613000
+   ],
+   [
+    "Gabu",
+    84000
+   ],
+   [
+    "Bafatá",
+    74000
+   ]
+  ],
+  "GY": [
+   [
+    "Georgetown",
+    135000
+   ],
+   [
+    "Paradise",
+    103000
+   ]
+  ],
+  "HK": [
+   [
+    "Hong Kong",
+    4750000
+   ],
+   [
+    "Tuen Mun",
+    1053000
+   ],
+   [
+    "Sha Tin",
+    674000
+   ],
+   [
+    "Fanling",
+    304000
+   ],
+   [
+    "Tai Po",
+    276000
+   ],
+   [
+    "Tung Chung",
+    69000
+   ]
+  ],
+  "HN": [
+   [
+    "Tegucigalpa",
+    1607000
+   ],
+   [
+    "San Pedro Sula",
+    1299000
+   ],
+   [
+    "La Ceiba",
+    286000
+   ],
+   [
+    "El Progreso",
+    142000
+   ],
+   [
+    "Choluteca",
+    136000
+   ],
+   [
+    "Villanueva",
+    110000
+   ]
+  ],
+  "HR": [
+   [
+    "Zagreb",
+    623000
+   ],
+   [
+    "Split",
+    190000
+   ],
+   [
+    "Rijeka",
+    116000
+   ],
+   [
+    "Osijek",
+    70000
+   ],
+   [
+    "Zadar",
+    66000
+   ]
+  ],
+  "HT": [
+   [
+    "Port-au-Prince",
+    1868000
+   ],
+   [
+    "Gonaïves",
+    367000
+   ],
+   [
+    "Cap-Haitien",
+    332000
+   ],
+   [
+    "Port-de-Paix",
+    326000
+   ],
+   [
+    "Saint-Marc",
+    221000
+   ],
+   [
+    "Léogâne",
+    146000
+   ]
+  ],
+  "HU": [
+   [
+    "Budapest",
+    1609000
+   ],
+   [
+    "Debrecen",
+    140000
+   ],
+   [
+    "Pécs",
+    118000
+   ],
+   [
+    "Szeged",
+    118000
+   ],
+   [
+    "Miskolc",
+    114000
+   ],
+   [
+    "Gyor",
+    79000
+   ]
+  ],
+  "ID": [
+   [
+    "Jakarta",
+    41914000
+   ],
+   [
+    "Bandung",
+    8909000
+   ],
+   [
+    "Surabaya",
+    6844000
+   ],
+   [
+    "Medan",
+    4246000
+   ],
+   [
+    "Tasikmalaya",
+    2827000
+   ],
+   [
+    "Yogyakarta",
+    2794000
+   ]
+  ],
+  "IE": [
+   [
+    "Dublin",
+    1143000
+   ],
+   [
+    "Cork",
+    154000
+   ],
+   [
+    "Blanchardstown",
+    109000
+   ],
+   [
+    "Galway",
+    76000
+   ],
+   [
+    "Swords",
+    72000
+   ]
+  ],
+  "IL": [
+   [
+    "Tel Aviv",
+    2643000
+   ],
+   [
+    "Jerusalem",
+    920000
+   ],
+   [
+    "Haifa",
+    485000
+   ],
+   [
+    "Ashdod",
+    286000
+   ],
+   [
+    "Modiin-Maccabim-Reut",
+    286000
+   ],
+   [
+    "Nazareth",
+    266000
+   ]
+  ],
+  "IN": [
+   [
+    "New Delhi",
+    30222000
+   ],
+   [
+    "Kolkata",
+    22550000
+   ],
+   [
+    "Mumbai",
+    20203000
+   ],
+   [
+    "Bengaluru",
+    13187000
+   ],
+   [
+    "Chennai",
+    11153000
+   ],
+   [
+    "Hajipur",
+    9942000
+   ]
+  ],
+  "IQ": [
+   [
+    "Baghdad",
+    6391000
+   ],
+   [
+    "Basra",
+    2034000
+   ],
+   [
+    "Mosul",
+    1665000
+   ],
+   [
+    "Erbil",
+    1583000
+   ],
+   [
+    "Al-Najaf",
+    1273000
+   ],
+   [
+    "Kirkuk",
+    1153000
+   ]
+  ],
+  "IR": [
+   [
+    "Tehran",
+    9175000
+   ],
+   [
+    "Mashhad",
+    5398000
+   ],
+   [
+    "Karaj",
+    3599000
+   ],
+   [
+    "Isfahan",
+    1844000
+   ],
+   [
+    "Ahwaz",
+    1639000
+   ],
+   [
+    "Tabriz",
+    1309000
+   ]
+  ],
+  "IS": [
+   [
+    "Reykjavík",
+    218000
+   ]
+  ],
+  "IT": [
+   [
+    "Naples",
+    2768000
+   ],
+   [
+    "Milan",
+    2599000
+   ],
+   [
+    "Rome",
+    2376000
+   ],
+   [
+    "Turin",
+    1151000
+   ],
+   [
+    "Palermo",
+    667000
+   ],
+   [
+    "Genoa",
+    533000
+   ]
+  ],
+  "JM": [
+   [
+    "Kingston",
+    598000
+   ],
+   [
+    "Portmore",
+    348000
+   ],
+   [
+    "Montego Bay",
+    119000
+   ],
+   [
+    "Mandeville",
+    102000
+   ],
+   [
+    "May Pen",
+    80000
+   ],
+   [
+    "Old Harbour",
+    60000
+   ]
+  ],
+  "JO": [
+   [
+    "Amman",
+    6404000
+   ],
+   [
+    "Irbid",
+    792000
+   ],
+   [
+    "Al Salt",
+    155000
+   ],
+   [
+    "Madaba",
+    153000
+   ],
+   [
+    "Ar Ramtha",
+    128000
+   ],
+   [
+    "Aqaba",
+    116000
+   ]
+  ],
+  "JP": [
+   [
+    "Tokyo",
+    33413000
+   ],
+   [
+    "Osaka",
+    12964000
+   ],
+   [
+    "Nagoya",
+    7146000
+   ],
+   [
+    "Fukuoka",
+    2225000
+   ],
+   [
+    "Sapporo",
+    1965000
+   ],
+   [
+    "Sendai",
+    1256000
+   ]
+  ],
+  "KE": [
+   [
+    "Nairobi",
+    6134000
+   ],
+   [
+    "Mombasa",
+    1456000
+   ],
+   [
+    "Nakuru",
+    574000
+   ],
+   [
+    "Kisumu",
+    431000
+   ],
+   [
+    "Eldoret",
+    418000
+   ],
+   [
+    "Garissa",
+    334000
+   ]
+  ],
+  "KG": [
+   [
+    "Bishkek",
+    1343000
+   ],
+   [
+    "Osh",
+    495000
+   ],
+   [
+    "Jalal-Abad",
+    128000
+   ],
+   [
+    "Özgön",
+    91000
+   ],
+   [
+    "Suzak",
+    88000
+   ],
+   [
+    "Nookat",
+    71000
+   ]
+  ],
+  "KH": [
+   [
+    "Phnom Penh",
+    2261000
+   ],
+   [
+    "Siem Reap",
+    353000
+   ],
+   [
+    "Battambang",
+    180000
+   ],
+   [
+    "Anlong Veng",
+    172000
+   ],
+   [
+    "Poipet",
+    128000
+   ],
+   [
+    "Sihanoukville",
+    105000
+   ]
+  ],
+  "KM": [
+   [
+    "Fomboni",
+    237000
+   ],
+   [
+    "Moroni",
+    171000
+   ]
+  ],
+  "KP": [
+   [
+    "Pyongyang",
+    2902000
+   ],
+   [
+    "Chŏngjin",
+    690000
+   ],
+   [
+    "Hamhung",
+    412000
+   ],
+   [
+    "Sariwon",
+    405000
+   ],
+   [
+    "Wonsan",
+    374000
+   ],
+   [
+    "Jakdo-dong",
+    363000
+   ]
+  ],
+  "KR": [
+   [
+    "Seoul",
+    22490000
+   ],
+   [
+    "Busan",
+    3263000
+   ],
+   [
+    "Daegu",
+    2334000
+   ],
+   [
+    "Daejeon",
+    1517000
+   ],
+   [
+    "Gwangju",
+    1441000
+   ],
+   [
+    "Ulsan",
+    882000
+   ]
+  ],
+  "KW": [
+   [
+    "Kuwait City",
+    4265000
+   ],
+   [
+    "Al Jahra",
+    209000
+   ]
+  ],
+  "KZ": [
+   [
+    "Almaty",
+    2368000
+   ],
+   [
+    "Shymkent",
+    1184000
+   ],
+   [
+    "Astana",
+    1065000
+   ],
+   [
+    "Aktobe",
+    416000
+   ],
+   [
+    "Karaganda",
+    314000
+   ],
+   [
+    "Aktau",
+    311000
+   ]
+  ],
+  "LA": [
+   [
+    "Vientiane",
+    216000
+   ],
+   [
+    "Pakse",
+    104000
+   ],
+   [
+    "Luang Prabang",
+    67000
+   ]
+  ],
+  "LB": [
+   [
+    "Beirut",
+    1794000
+   ],
+   [
+    "Tripoli",
+    378000
+   ],
+   [
+    "Sidon",
+    232000
+   ],
+   [
+    "Nabatieh",
+    124000
+   ],
+   [
+    "Zahle",
+    116000
+   ],
+   [
+    "Tyre",
+    96000
+   ]
+  ],
+  "LK": [
+   [
+    "Sri Jayawardenepura Kotte - Colombo",
+    5224000
+   ],
+   [
+    "Kandy",
+    786000
+   ],
+   [
+    "Galle",
+    346000
+   ],
+   [
+    "Matara",
+    292000
+   ],
+   [
+    "Jaffna",
+    201000
+   ],
+   [
+    "Kalmunai",
+    156000
+   ]
+  ],
+  "LR": [
+   [
+    "Monrovia",
+    1879000
+   ],
+   [
+    "Gbarnga",
+    86000
+   ],
+   [
+    "Kakata",
+    83000
+   ],
+   [
+    "Buchanan",
+    82000
+   ],
+   [
+    "Ganta",
+    76000
+   ],
+   [
+    "Voinjama",
+    67000
+   ]
+  ],
+  "LS": [
+   [
+    "Maseru",
+    287000
+   ]
+  ],
+  "LT": [
+   [
+    "Vilnius",
+    338000
+   ],
+   [
+    "Kaunas",
+    264000
+   ],
+   [
+    "Klaipėda",
+    116000
+   ],
+   [
+    "Panevėžys",
+    82000
+   ],
+   [
+    "Šiauliai",
+    59000
+   ]
+  ],
+  "LU": [
+   [
+    "Luxembourg-Ville",
+    156000
+   ]
+  ],
+  "LV": [
+   [
+    "Riga",
+    550000
+   ],
+   [
+    "Daugavpils",
+    58000
+   ],
+   [
+    "Liepaja",
+    55000
+   ]
+  ],
+  "LY": [
+   [
+    "Tripoli",
+    1240000
+   ],
+   [
+    "Benghazi",
+    630000
+   ],
+   [
+    "Misrata",
+    294000
+   ],
+   [
+    "Al Zawiyah",
+    214000
+   ],
+   [
+    "Sabha",
+    123000
+   ],
+   [
+    "Tubruq",
+    122000
+   ]
+  ],
+  "MA": [
+   [
+    "Casablanca",
+    4457000
+   ],
+   [
+    "Rabat",
+    2069000
+   ],
+   [
+    "Fez",
+    1360000
+   ],
+   [
+    "Tangier",
+    1218000
+   ],
+   [
+    "Marrakesh",
+    1022000
+   ],
+   [
+    "Agadir",
+    870000
+   ]
+  ],
+  "MC": [
+   [
+    "Monaco",
+    57000
+   ]
+  ],
+  "MD": [
+   [
+    "Chișinău",
+    422000
+   ],
+   [
+    "Tiraspol",
+    84000
+   ],
+   [
+    "Bender",
+    61000
+   ],
+   [
+    "Rybnitsa",
+    59000
+   ],
+   [
+    "Bălți",
+    53000
+   ]
+  ],
+  "ME": [
+   [
+    "Podgorica",
+    151000
+   ],
+   [
+    "Nikšić",
+    55000
+   ]
+  ],
+  "MG": [
+   [
+    "Antananarivo",
+    3916000
+   ],
+   [
+    "Antsiramandroso",
+    312000
+   ],
+   [
+    "Ambano",
+    270000
+   ],
+   [
+    "Mahajanga",
+    204000
+   ],
+   [
+    "Amparihimahitsy",
+    171000
+   ],
+   [
+    "Ambatolahy II",
+    159000
+   ]
+  ],
+  "MK": [
+   [
+    "Skopje",
+    353000
+   ],
+   [
+    "Kumanovo",
+    62000
+   ],
+   [
+    "Tetovo",
+    57000
+   ],
+   [
+    "Bitola",
+    52000
+   ]
+  ],
+  "ML": [
+   [
+    "Bamako",
+    4245000
+   ],
+   [
+    "Sikasso",
+    390000
+   ],
+   [
+    "Ségou",
+    296000
+   ],
+   [
+    "Koutiala",
+    283000
+   ],
+   [
+    "Kayes",
+    279000
+   ],
+   [
+    "Gao",
+    167000
+   ]
+  ],
+  "MM": [
+   [
+    "Yangon",
+    5618000
+   ],
+   [
+    "Mandalay",
+    1541000
+   ],
+   [
+    "Pegu",
+    394000
+   ],
+   [
+    "Myeik",
+    291000
+   ],
+   [
+    "Taunggyi",
+    277000
+   ],
+   [
+    "Myitkyina",
+    273000
+   ]
+  ],
+  "MN": [
+   [
+    "Ulaanbaatar",
+    1597000
+   ],
+   [
+    "Erdenet",
+    88000
+   ]
+  ],
+  "MO": [
+   [
+    "Macau - Zhuhai",
+    2203000
+   ]
+  ],
+  "MR": [
+   [
+    "Nouakchott",
+    1562000
+   ],
+   [
+    "Nouadhibou",
+    179000
+   ],
+   [
+    "Fassala",
+    105000
+   ],
+   [
+    "Kiffa",
+    81000
+   ],
+   [
+    "Kaédi",
+    59000
+   ],
+   [
+    "Zouérat",
+    55000
+   ]
+  ],
+  "MT": [
+   [
+    "Valletta",
+    373000
+   ]
+  ],
+  "MU": [
+   [
+    "Port Louis",
+    549000
+   ]
+  ],
+  "MV": [
+   [
+    "Malé",
+    236000
+   ]
+  ],
+  "MW": [
+   [
+    "Lilongwe",
+    961000
+   ],
+   [
+    "Blantyre",
+    909000
+   ],
+   [
+    "Mzuzu",
+    222000
+   ],
+   [
+    "Likuni",
+    152000
+   ],
+   [
+    "Zomba",
+    78000
+   ],
+   [
+    "Mangochi",
+    63000
+   ]
+  ],
+  "MX": [
+   [
+    "Mexico City",
+    17734000
+   ],
+   [
+    "Guadalajara",
+    4135000
+   ],
+   [
+    "Monterrey",
+    3938000
+   ],
+   [
+    "Puebla",
+    1948000
+   ],
+   [
+    "Tijuana",
+    1558000
+   ],
+   [
+    "Toluca",
+    1505000
+   ]
+  ],
+  "MY": [
+   [
+    "Kuala Lumpur",
+    8444000
+   ],
+   [
+    "Johor Bahru",
+    1696000
+   ],
+   [
+    "Ipoh",
+    823000
+   ],
+   [
+    "Kota Kinabalu",
+    790000
+   ],
+   [
+    "George Town",
+    766000
+   ],
+   [
+    "Kuching",
+    587000
+   ]
+  ],
+  "MZ": [
+   [
+    "Maputo",
+    3166000
+   ],
+   [
+    "Nampula",
+    886000
+   ],
+   [
+    "Beira",
+    608000
+   ],
+   [
+    "Chimoio",
+    454000
+   ],
+   [
+    "Quelimane",
+    439000
+   ],
+   [
+    "Tete",
+    421000
+   ]
+  ],
+  "NA": [
+   [
+    "Windhoek",
+    410000
+   ],
+   [
+    "Swakopmund",
+    90000
+   ],
+   [
+    "Kuisebmond",
+    87000
+   ],
+   [
+    "Rundu",
+    68000
+   ]
+  ],
+  "NC": [
+   [
+    "Nouméa",
+    124000
+   ]
+  ],
+  "NE": [
+   [
+    "Niamey",
+    1401000
+   ],
+   [
+    "Zinder",
+    740000
+   ],
+   [
+    "Maradi",
+    666000
+   ],
+   [
+    "Tahoua",
+    342000
+   ],
+   [
+    "Agadez",
+    335000
+   ],
+   [
+    "Dosso",
+    238000
+   ]
+  ],
+  "NG": [
+   [
+    "Lagos",
+    12792000
+   ],
+   [
+    "Onitsha",
+    5628000
+   ],
+   [
+    "Kano",
+    4840000
+   ],
+   [
+    "Owerri",
+    3833000
+   ],
+   [
+    "Ibadan",
+    3721000
+   ],
+   [
+    "Port Harcourt",
+    2341000
+   ]
+  ],
+  "NI": [
+   [
+    "Managua",
+    1316000
+   ],
+   [
+    "Masaya",
+    157000
+   ],
+   [
+    "León",
+    156000
+   ],
+   [
+    "Matagalpa",
+    132000
+   ],
+   [
+    "Esteli",
+    112000
+   ],
+   [
+    "Bilwi",
+    106000
+   ]
+  ],
+  "NL": [
+   [
+    "Amsterdam",
+    1236000
+   ],
+   [
+    "Rotterdam",
+    1024000
+   ],
+   [
+    "The Hague",
+    886000
+   ],
+   [
+    "Utrecht",
+    519000
+   ],
+   [
+    "Eindhoven",
+    289000
+   ],
+   [
+    "Leiden",
+    279000
+   ]
+  ],
+  "NO": [
+   [
+    "Oslo",
+    875000
+   ],
+   [
+    "Stavanger",
+    207000
+   ],
+   [
+    "Trondheim",
+    142000
+   ],
+   [
+    "Bergen",
+    135000
+   ],
+   [
+    "Drammen",
+    54000
+   ],
+   [
+    "Fredrikstad",
+    54000
+   ]
+  ],
+  "NP": [
+   [
+    "Kathmandu",
+    3232000
+   ],
+   [
+    "Biratnagar",
+    398000
+   ],
+   [
+    "Pokhara",
+    297000
+   ],
+   [
+    "Pokhariya",
+    243000
+   ],
+   [
+    "Bharatpur",
+    161000
+   ],
+   [
+    "Sitāpur",
+    156000
+   ]
+  ],
+  "NZ": [
+   [
+    "Auckland",
+    1123000
+   ],
+   [
+    "Glenfield",
+    275000
+   ],
+   [
+    "Christchurch",
+    261000
+   ],
+   [
+    "Hamilton",
+    166000
+   ],
+   [
+    "Papakura",
+    154000
+   ],
+   [
+    "Wellington",
+    149000
+   ]
+  ],
+  "OM": [
+   [
+    "Muscat",
+    781000
+   ],
+   [
+    "Seeb",
+    630000
+   ],
+   [
+    "Salalah",
+    279000
+   ],
+   [
+    "Sohar",
+    155000
+   ],
+   [
+    "Dahariz park",
+    100000
+   ],
+   [
+    "Al Amerat",
+    98000
+   ]
+  ],
+  "PA": [
+   [
+    "Panama City",
+    1527000
+   ],
+   [
+    "Arraiján",
+    257000
+   ],
+   [
+    "Colón",
+    187000
+   ],
+   [
+    "La Chorrera",
+    167000
+   ],
+   [
+    "David",
+    121000
+   ]
+  ],
+  "PE": [
+   [
+    "Lima",
+    10580000
+   ],
+   [
+    "Arequipa",
+    977000
+   ],
+   [
+    "Trujillo",
+    949000
+   ],
+   [
+    "Chiclayo",
+    621000
+   ],
+   [
+    "Caleta Sanitaria",
+    572000
+   ],
+   [
+    "Cusco",
+    491000
+   ]
+  ],
+  "PF": [
+   [
+    "Papeete",
+    92000
+   ]
+  ],
+  "PG": [
+   [
+    "Port Moresby",
+    413000
+   ],
+   [
+    "Mendi",
+    133000
+   ],
+   [
+    "Lae",
+    122000
+   ],
+   [
+    "Mount Hagen",
+    107000
+   ],
+   [
+    "Goroka",
+    95000
+   ],
+   [
+    "Madang",
+    93000
+   ]
+  ],
+  "PH": [
+   [
+    "Manila",
+    24735000
+   ],
+   [
+    "Cebu City",
+    3045000
+   ],
+   [
+    "Davao City",
+    1546000
+   ],
+   [
+    "Angeles",
+    1446000
+   ],
+   [
+    "Dagupan [Lingayen]",
+    953000
+   ],
+   [
+    "Cagayan de Oro",
+    870000
+   ]
+  ],
+  "PK": [
+   [
+    "Karachi",
+    21423000
+   ],
+   [
+    "Lahore",
+    15156000
+   ],
+   [
+    "Faisalabad",
+    5566000
+   ],
+   [
+    "Islāmābād",
+    4860000
+   ],
+   [
+    "Peshawar",
+    3554000
+   ],
+   [
+    "Gujranwala",
+    3121000
+   ]
+  ],
+  "PL": [
+   [
+    "Warsaw",
+    1883000
+   ],
+   [
+    "Katowice",
+    866000
+   ],
+   [
+    "Krakow",
+    699000
+   ],
+   [
+    "Lodz",
+    583000
+   ],
+   [
+    "Wrocław",
+    509000
+   ],
+   [
+    "Poznan",
+    495000
+   ]
+  ],
+  "PR": [
+   [
+    "San Juan",
+    681000
+   ],
+   [
+    "Ponce",
+    84000
+   ],
+   [
+    "Caguas",
+    82000
+   ],
+   [
+    "Cataño",
+    65000
+   ]
+  ],
+  "PS": [
+   [
+    "East Jerusalem",
+    1106000
+   ],
+   [
+    "Gaza",
+    1038000
+   ],
+   [
+    "Khan Yunis",
+    601000
+   ],
+   [
+    "Hebron",
+    405000
+   ],
+   [
+    "Deir el-Balah",
+    320000
+   ],
+   [
+    "Nablus",
+    206000
+   ]
+  ],
+  "PT": [
+   [
+    "Lisbon",
+    1914000
+   ],
+   [
+    "Porto",
+    990000
+   ],
+   [
+    "Almada",
+    213000
+   ],
+   [
+    "Barreiro",
+    142000
+   ],
+   [
+    "Funchal",
+    133000
+   ],
+   [
+    "Braga",
+    105000
+   ]
+  ],
+  "PY": [
+   [
+    "Asunción",
+    1315000
+   ],
+   [
+    "Ciudad del Este",
+    413000
+   ],
+   [
+    "Encarnacion",
+    171000
+   ],
+   [
+    "Coronel Oviedo",
+    112000
+   ],
+   [
+    "Caaguazú",
+    110000
+   ],
+   [
+    "Pedro Juan Caballero",
+    109000
+   ]
+  ],
+  "QA": [
+   [
+    "Doha",
+    2194000
+   ],
+   [
+    "Al Wakrah",
+    111000
+   ],
+   [
+    "Al Khor",
+    79000
+   ],
+   [
+    "Ras Laffan",
+    78000
+   ],
+   [
+    "Al Dhakira",
+    52000
+   ]
+  ],
+  "RO": [
+   [
+    "Bucharest",
+    1910000
+   ],
+   [
+    "Timișoara",
+    319000
+   ],
+   [
+    "Cluj-Napoca",
+    311000
+   ],
+   [
+    "Iași",
+    276000
+   ],
+   [
+    "Constanța",
+    269000
+   ],
+   [
+    "Craiova",
+    251000
+   ]
+  ],
+  "RS": [
+   [
+    "Belgrade",
+    1121000
+   ],
+   [
+    "Novi Sad",
+    262000
+   ],
+   [
+    "Niš",
+    199000
+   ],
+   [
+    "Kragujevac",
+    130000
+   ],
+   [
+    "Novi Pazar",
+    79000
+   ],
+   [
+    "Subotica",
+    77000
+   ]
+  ],
+  "RU": [
+   [
+    "Moscow",
+    14525000
+   ],
+   [
+    "Saint Petersburg",
+    4736000
+   ],
+   [
+    "Novosibirsk",
+    1331000
+   ],
+   [
+    "Nizhny Novgorod",
+    1197000
+   ],
+   [
+    "Yekaterinburg",
+    1148000
+   ],
+   [
+    "Kazan",
+    1133000
+   ]
+  ],
+  "RW": [
+   [
+    "Kigali",
+    1484000
+   ],
+   [
+    "Rubavu",
+    338000
+   ],
+   [
+    "Musanze",
+    156000
+   ],
+   [
+    "Muhanga",
+    75000
+   ],
+   [
+    "Kayonza",
+    50000
+   ]
+  ],
+  "SA": [
+   [
+    "Riyadh",
+    6916000
+   ],
+   [
+    "Jeddah",
+    4284000
+   ],
+   [
+    "Dammam",
+    2336000
+   ],
+   [
+    "Mecca",
+    1692000
+   ],
+   [
+    "Medina",
+    1432000
+   ],
+   [
+    "Al Ahsa",
+    726000
+   ]
+  ],
+  "SB": [
+   [
+    "Honiara",
+    131000
+   ]
+  ],
+  "SD": [
+   [
+    "Khartoum",
+    6809000
+   ],
+   [
+    "Nyala",
+    951000
+   ],
+   [
+    "Kebkabiya",
+    694000
+   ],
+   [
+    "Al-Ubayyid",
+    660000
+   ],
+   [
+    "Al-Fashir",
+    633000
+   ],
+   [
+    "Ad Da'ein",
+    582000
+   ]
+  ],
+  "SE": [
+   [
+    "Stockholm",
+    1500000
+   ],
+   [
+    "Gothenburg",
+    563000
+   ],
+   [
+    "Malmo",
+    318000
+   ],
+   [
+    "Uppsala",
+    134000
+   ],
+   [
+    "Handen",
+    130000
+   ],
+   [
+    "Västerås",
+    104000
+   ]
+  ],
+  "SG": [
+   [
+    "Singapore",
+    4964000
+   ],
+   [
+    "Sembawang",
+    879000
+   ]
+  ],
+  "SI": [
+   [
+    "Ljubljana",
+    247000
+   ],
+   [
+    "Maribor",
+    82000
+   ]
+  ],
+  "SK": [
+   [
+    "Bratislava",
+    289000
+   ],
+   [
+    "Košice",
+    217000
+   ],
+   [
+    "Prešov",
+    76000
+   ],
+   [
+    "Žilina",
+    65000
+   ],
+   [
+    "Banská Bystrica",
+    59000
+   ],
+   [
+    "Trnava",
+    56000
+   ]
+  ],
+  "SL": [
+   [
+    "Freetown",
+    1936000
+   ],
+   [
+    "Bo",
+    346000
+   ],
+   [
+    "Kenema",
+    249000
+   ],
+   [
+    "Makeni",
+    201000
+   ],
+   [
+    "Koidu Town",
+    141000
+   ],
+   [
+    "Mahera",
+    100000
+   ]
+  ],
+  "SN": [
+   [
+    "Dakar",
+    3852000
+   ],
+   [
+    "Touba",
+    1152000
+   ],
+   [
+    "M'bour",
+    553000
+   ],
+   [
+    "Thiès",
+    522000
+   ],
+   [
+    "Kaolack",
+    412000
+   ],
+   [
+    "Ziguinchor",
+    283000
+   ]
+  ],
+  "SO": [
+   [
+    "Mogadishu",
+    4399000
+   ],
+   [
+    "Hargeisa",
+    1594000
+   ],
+   [
+    "Kismayo",
+    461000
+   ],
+   [
+    "Burao",
+    427000
+   ],
+   [
+    "Baidoa",
+    420000
+   ],
+   [
+    "Borama",
+    364000
+   ]
+  ],
+  "SR": [
+   [
+    "Paramaribo",
+    253000
+   ]
+  ],
+  "SS": [
+   [
+    "Nimule",
+    581000
+   ],
+   [
+    "Torit",
+    425000
+   ],
+   [
+    "Juba",
+    391000
+   ],
+   [
+    "Riwoto",
+    330000
+   ],
+   [
+    "Kapoeta",
+    270000
+   ],
+   [
+    "Yei",
+    228000
+   ]
+  ],
+  "ST": [
+   [
+    "São Tomé",
+    148000
+   ]
+  ],
+  "SV": [
+   [
+    "San Salvador",
+    1615000
+   ],
+   [
+    "Santa Ana",
+    215000
+   ],
+   [
+    "Sonsonate",
+    178000
+   ],
+   [
+    "San Miguel",
+    166000
+   ],
+   [
+    "Lourdes",
+    128000
+   ],
+   [
+    "Ahuachapan",
+    85000
+   ]
+  ],
+  "SY": [
+   [
+    "Damascus",
+    4288000
+   ],
+   [
+    "Aleppo",
+    2922000
+   ],
+   [
+    "Homs",
+    940000
+   ],
+   [
+    "Latakia",
+    591000
+   ],
+   [
+    "Hama",
+    375000
+   ],
+   [
+    "Qamishli",
+    289000
+   ]
+  ],
+  "SZ": [
+   [
+    "Manzini",
+    94000
+   ]
+  ],
+  "TD": [
+   [
+    "N'Djaména",
+    1935000
+   ],
+   [
+    "Abéché",
+    444000
+   ],
+   [
+    "Moundou",
+    282000
+   ],
+   [
+    "Sarh",
+    277000
+   ],
+   [
+    "Mongo",
+    223000
+   ],
+   [
+    "Am Timan",
+    212000
+   ]
+  ],
+  "TG": [
+   [
+    "Lomé",
+    2415000
+   ],
+   [
+    "Dapaong",
+    243000
+   ],
+   [
+    "Blitta-Gare",
+    210000
+   ],
+   [
+    "Sokodé",
+    198000
+   ],
+   [
+    "Kara",
+    193000
+   ],
+   [
+    "Atakpamé",
+    184000
+   ]
+  ],
+  "TH": [
+   [
+    "Bangkok",
+    18180000
+   ],
+   [
+    "Chiang Mai",
+    627000
+   ],
+   [
+    "Hat Yai",
+    407000
+   ],
+   [
+    "Phuket",
+    389000
+   ],
+   [
+    "Lop Buri",
+    378000
+   ],
+   [
+    "Chon Buri",
+    297000
+   ]
+  ],
+  "TJ": [
+   [
+    "Dushanbe",
+    1441000
+   ],
+   [
+    "Khujand",
+    204000
+   ],
+   [
+    "Kulob",
+    185000
+   ],
+   [
+    "Ghafurov",
+    184000
+   ],
+   [
+    "Hisor",
+    125000
+   ],
+   [
+    "Vahdat",
+    121000
+   ]
+  ],
+  "TL": [
+   [
+    "Dili",
+    345000
+   ]
+  ],
+  "TM": [
+   [
+    "Ashgabat",
+    1218000
+   ],
+   [
+    "Mary",
+    280000
+   ],
+   [
+    "Turkmenabat",
+    247000
+   ],
+   [
+    "Dashoguz",
+    212000
+   ],
+   [
+    "Balkanabat",
+    97000
+   ],
+   [
+    "Andalyp",
+    87000
+   ]
+  ],
+  "TN": [
+   [
+    "Tunis",
+    2473000
+   ],
+   [
+    "Sfax",
+    608000
+   ],
+   [
+    "Sousse",
+    496000
+   ],
+   [
+    "Hammamet",
+    229000
+   ],
+   [
+    "Bizerte",
+    177000
+   ],
+   [
+    "Gabes",
+    161000
+   ]
+  ],
+  "TR": [
+   [
+    "Istanbul",
+    15015000
+   ],
+   [
+    "Ankara",
+    3612000
+   ],
+   [
+    "Izmir",
+    2650000
+   ],
+   [
+    "Bursa",
+    2282000
+   ],
+   [
+    "Gaziantep",
+    1613000
+   ],
+   [
+    "Antalya",
+    1274000
+   ]
+  ],
+  "TT": [
+   [
+    "Port of Spain",
+    478000
+   ],
+   [
+    "Chaguanas",
+    116000
+   ],
+   [
+    "San Fernando",
+    97000
+   ]
+  ],
+  "TW": [
+   [
+    "Taipei",
+    9137000
+   ],
+   [
+    "Taichung",
+    2269000
+   ],
+   [
+    "Kaohsiung",
+    2187000
+   ],
+   [
+    "Tainan",
+    980000
+   ],
+   [
+    "Hsinchu",
+    696000
+   ],
+   [
+    "Zhanghua City",
+    462000
+   ]
+  ],
+  "TZ": [
+   [
+    "Dar es Salaam",
+    7795000
+   ],
+   [
+    "Zanzibar City",
+    967000
+   ],
+   [
+    "Mwanza",
+    954000
+   ],
+   [
+    "Arusha",
+    796000
+   ],
+   [
+    "Mbeya",
+    539000
+   ],
+   [
+    "Morogoro",
+    462000
+   ]
+  ],
+  "UA": [
+   [
+    "Kiev",
+    2615000
+   ],
+   [
+    "Kharkiv",
+    1309000
+   ],
+   [
+    "Odesa",
+    899000
+   ],
+   [
+    "Dnipro",
+    792000
+   ],
+   [
+    "Donetsk",
+    706000
+   ],
+   [
+    "Lviv",
+    627000
+   ]
+  ],
+  "UG": [
+   [
+    "Kampala",
+    4881000
+   ],
+   [
+    "Mbale City",
+    381000
+   ],
+   [
+    "Bukalasi",
+    345000
+   ],
+   [
+    "Jinja",
+    262000
+   ],
+   [
+    "Mbarara",
+    232000
+   ],
+   [
+    "Arua",
+    226000
+   ]
+  ],
+  "US": [
+   [
+    "New York City",
+    13920000
+   ],
+   [
+    "Los Angeles",
+    12740000
+   ],
+   [
+    "Houston",
+    3955000
+   ],
+   [
+    "Chicago",
+    3683000
+   ],
+   [
+    "Washington, D.C.",
+    3270000
+   ],
+   [
+    "San Francisco",
+    3163000
+   ]
+  ],
+  "UY": [
+   [
+    "Montevideo",
+    1240000
+   ],
+   [
+    "Las Piedras",
+    104000
+   ],
+   [
+    "Maldonado",
+    102000
+   ],
+   [
+    "Salto",
+    94000
+   ],
+   [
+    "Ciudad de la Costa",
+    92000
+   ],
+   [
+    "Paysandú",
+    81000
+   ]
+  ],
+  "UZ": [
+   [
+    "Tashkent",
+    3936000
+   ],
+   [
+    "Namangan",
+    947000
+   ],
+   [
+    "Samarqand",
+    932000
+   ],
+   [
+    "Andijon",
+    804000
+   ],
+   [
+    "Fergana",
+    792000
+   ],
+   [
+    "Qarshi",
+    559000
+   ]
+  ],
+  "VE": [
+   [
+    "Caracas",
+    2577000
+   ],
+   [
+    "Maracaibo",
+    2031000
+   ],
+   [
+    "Valencia",
+    1436000
+   ],
+   [
+    "Maracay",
+    845000
+   ],
+   [
+    "Barquisimeto",
+    812000
+   ],
+   [
+    "Barcelona",
+    675000
+   ]
+  ],
+  "VN": [
+   [
+    "Ho Chi Minh City",
+    14053000
+   ],
+   [
+    "Hanoi",
+    5068000
+   ],
+   [
+    "Cần Thơ",
+    1328000
+   ],
+   [
+    "Đà Nẵng",
+    1143000
+   ],
+   [
+    "Hải Phòng",
+    1015000
+   ],
+   [
+    "Long Xuyên",
+    635000
+   ]
+  ],
+  "VU": [
+   [
+    "Port Vila",
+    58000
+   ]
+  ],
+  "XK": [
+   [
+    "Pristina",
+    215000
+   ],
+   [
+    "Prizren",
+    118000
+   ],
+   [
+    "Ferizaj",
+    68000
+   ],
+   [
+    "Mitrovica",
+    66000
+   ],
+   [
+    "Pejë",
+    63000
+   ],
+   [
+    "Gjakova",
+    57000
+   ]
+  ],
+  "YE": [
+   [
+    "Sana'a",
+    4019000
+   ],
+   [
+    "Ta'izz",
+    1587000
+   ],
+   [
+    "Hodeidah",
+    827000
+   ],
+   [
+    "Ibb",
+    827000
+   ],
+   [
+    "Bi'r Rubak",
+    712000
+   ],
+   [
+    "'Adan",
+    531000
+   ]
+  ],
+  "ZA": [
+   [
+    "Johannesburg",
+    7077000
+   ],
+   [
+    "Cape Town",
+    4509000
+   ],
+   [
+    "Durban",
+    3178000
+   ],
+   [
+    "Pretoria",
+    1836000
+   ],
+   [
+    "Klipgat",
+    1301000
+   ],
+   [
+    "Tembisa",
+    1299000
+   ]
+  ],
+  "ZM": [
+   [
+    "Lusaka",
+    3511000
+   ],
+   [
+    "Kitwe",
+    679000
+   ],
+   [
+    "Ndola",
+    535000
+   ],
+   [
+    "Mansa",
+    336000
+   ],
+   [
+    "Chingola",
+    294000
+   ],
+   [
+    "Kabwe",
+    268000
+   ]
+  ],
+  "ZW": [
+   [
+    "Harare",
+    2117000
+   ],
+   [
+    "Bulawayo",
+    493000
+   ],
+   [
+    "Ruwa",
+    185000
+   ],
+   [
+    "Mutare",
+    149000
+   ],
+   [
+    "Kwekwe",
+    136000
+   ],
+   [
+    "Masvingo",
+    122000
+   ]
+  ]
+ },
  "unesco": {
   "DK": [
    "Aasivissuit – Nipisat. Inuit Hunting Ground between Ice and Sea",
@@ -13272,6 +17268,30 @@
   ]
  },
  "advisories": {
+  "AE": {
+   "level": 3,
+   "label": "Reconsider Travel",
+   "updated": "2026-12-20",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html"
+  },
+  "TT": {
+   "level": 2,
+   "label": "Exercise Increased Caution",
+   "updated": "2026-12-17",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html"
+  },
+  "OM": {
+   "level": 3,
+   "label": "Reconsider Travel",
+   "updated": "2026-12-10",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html"
+  },
+  "BB": {
+   "level": 2,
+   "label": "Exercise Increased Caution",
+   "updated": "2026-12-10",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html"
+  },
   "AG": {
    "level": 1,
    "label": "Exercise Normal Precautions",
@@ -13380,12 +17400,6 @@
    "updated": "2026-10-22",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbn.html"
   },
-  "OM": {
-   "level": 3,
-   "label": "Reconsider Travel",
-   "updated": "2026-10-22",
-   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html"
-  },
   "SA": {
    "level": 3,
    "label": "Reconsider Travel",
@@ -13403,12 +17417,6 @@
    "label": "Do Not Travel",
    "updated": "2026-10-22",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html"
-  },
-  "AE": {
-   "level": 3,
-   "label": "Reconsider Travel",
-   "updated": "2026-10-22",
-   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html"
   },
   "QA": {
    "level": 3,
@@ -14088,18 +18096,6 @@
    "updated": "2026-04-14",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hun.html"
   },
-  "TT": {
-   "level": 3,
-   "label": "Reconsider Travel",
-   "updated": "2026-04-12",
-   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html"
-  },
-  "BB": {
-   "level": 1,
-   "label": "Exercise Normal Precautions",
-   "updated": "2026-04-09",
-   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html"
-  },
   "LU": {
    "level": 1,
    "label": "Exercise Normal Precautions",
@@ -14483,6 +18479,53 @@
    "label": "Exercise Normal Precautions",
    "updated": "2023-07-30",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zmb.html"
+  }
+ },
+ "visaRules": {
+  "checked": "2026-12-25",
+  "pages": {
+   "AT": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "BE": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "BG": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "HR": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "CZ": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "DK": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "EE": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "FI": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "FR": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "DE": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "GR": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "HU": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "IT": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "LV": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "LT": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "LU": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "MT": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "NL": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "PL": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "PT": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "RO": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "SK": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "SI": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "ES": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "SE": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "IS": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "LI": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "NO": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "CH": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "CY": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30",
+   "GB": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list",
+   "US": "https://www.dhs.gov/visa-waiver-program",
+   "SG": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+   "HK": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+   "TW": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
+   "ZA": "https://www.dha.gov.za/index.php/immigration-services/exempt-countries",
+   "TR": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "CA": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html",
+   "NZ": "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/visa-waiver-countries",
+   "CN": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+   "KR": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
+   "AE": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen"
   }
  },
  "laws": {

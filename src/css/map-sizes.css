@@ -180,6 +180,8 @@
 }
 /* an upright phone: the short choices of a page two to a row */
 @media (max-width: 760px) {
+  .ml-group { grid-template-columns: 1fr; gap: 0; }
+  .ml-kind { height: 26px; }
   .toolbar .field:not(.field-ind, .grow) { flex: 1 1 calc(50% - 8px); min-width: 0; }
 }
 

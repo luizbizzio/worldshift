@@ -27,7 +27,7 @@ export const ALLOWED_LICENSES = ['Copernicus free, full and open data', 'CC BY 4
   'Unicode License v3', 'Factual list', 'CC BY-SA 4.0', 'CC BY 4.0 (Copernicus / ECMWF)', 'ODC-By 1.0', 'ODbL 1.0', 'Free to use under the CelesTrak usage policy', 'Free to use with acknowledgment',
 ];
 /** Licences of the sources flagged `nc`: shown on the website, never served by the API (build-api.mjs). */
-export const NC_LICENSES = ['CC BY-NC 3.0 IGO', 'CC BY-NC 4.0', 'CC BY-NC-SA 4.0', 'CC BY 4.0 (free API: non-commercial only)'];
+export const NC_LICENSES = ['CC BY-NC 3.0 IGO', 'CC BY-NC 4.0', 'CC BY-NC-SA 4.0', 'CC BY 4.0 (free API: non-commercial only)', 'SIPRI terms (non-commercial, less than 10% of the database)'];
 const NOW = Number(meta.retrievedTo.slice(0, 4));
 
 // ── Entities ────────────────────────────────────────────────────────────────
@@ -133,6 +133,18 @@ for (const c of ids) {
 }
 
 // ── Series ───────────────────────────────────────────────────────────────────
+// Figures known to be wrong at their source stay out (data/curated/withheld.json)
+const { withheld } = readJSON(path.join(PROCESSED, '..', 'curated', 'withheld.json'));
+for (const w of withheld) {
+  if (!values[w.ind]) err(`withheld: unknown indicator ${w.ind}`);
+  if (w.id !== '*' && !ids.has(w.id)) err(`withheld: unknown country ${w.id}`);
+  if (!w.why || !/^https:/.test(w.url) || !(w.from <= w.to)) err(`withheld ${w.ind} ${w.id}: needs years, a reason and a link`);
+  for (const id of w.id === '*' ? Object.keys(values[w.ind]) : [w.id]) {
+    const [start, arr] = series[w.ind]?.[id] || [0, []];
+    const years = [values[w.ind][id]?.[1], ...arr.map((v, i) => (v === null ? null : start + i))];
+    if (years.some((y) => y && y >= w.from && y <= w.to)) err(`withheld ${w.ind} ${id}: a figure of ${w.from}-${w.to} is still there`);
+  }
+}
 for (const [ind, perCountry] of Object.entries(series)) {
   const def = indicators.find((i) => i.id === ind);
   if (!def?.ts) err(`series for non-timeseries indicator ${ind}`);

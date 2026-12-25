@@ -8,6 +8,7 @@ import { mapTool } from './maptools.js';
 import { liveMap } from './livemap.js';
 import { paleoMap } from './paleomap.js';
 import { historyMap } from './histmap.js';
+import { knownMap } from './knownmap.js';
 import { skyMap } from './skymap.js';
 import { planetMap } from './planet.js';
 import { threeMap } from './threed.js';
@@ -24,6 +25,16 @@ import { setTitle, regionSelect, zoomRegion as toRegion, indicatorPicker } from 
 import { weekendText } from './explore.js';
 import { resizer, countable } from './resized.js';
 import { tr, trn, td } from '../i18n.js';
+
+/** Hides every other figure under the colours of a legend while two of them would touch ("$100 milhões" in a narrow bar). */
+function roomy(ticks) {
+  new ResizeObserver(() => {
+    ticks.classList.remove('mv-thin');
+    const boxes = [...ticks.children].map((s) => s.getBoundingClientRect()).filter((b) => b.width).sort((a, b) => a.left - b.left);
+    ticks.classList.toggle('mv-thin', boxes.some((b, k) => k && b.left < boxes[k - 1].right + 6));
+  }).observe(ticks);
+  return ticks;
+}
 
 // Categorical layers built from everyday standards
 export const LAYERS = {
@@ -110,7 +121,7 @@ export function render(main, route) {
     // (special.ways: the same, where it is not a map at all: those stand in the switch between map and globe)
     const era = (special.eras?.slice(1) || special.ways)?.find(([k]) => k === route.query.era)?.[0];
     const shown = era ? { ...special, ...special[era], era } : special;
-    const stop = taleOf(special.id, era || '')?.(page, route, { ...shown, era: era || special.eras?.[0][0] }) || ({ tool: mapTool, live: liveMap, quakes: liveMap, paleo: paleoMap, history: historyMap, sky: skyMap, planet: planetMap, three: threeMap, sea: seaMap, covid: covidMap }[special.kind] || layerMap)(page, route, shown);
+    const stop = taleOf(special.id, era || '')?.(page, route, { ...shown, era: era || special.eras?.[0][0] }) || ({ tool: mapTool, live: liveMap, quakes: liveMap, paleo: paleoMap, history: historyMap, known: knownMap, sky: skyMap, planet: planetMap, three: threeMap, sea: seaMap, covid: covidMap }[special.kind] || layerMap)(page, route, shown);
     // the flat map and its globe get the third choice, once their switch is in place (this runs
     // after the task the map queued to place it)
     if (special.ways && era) viewSwitch(special, special.ways, era, page);
@@ -358,7 +369,7 @@ export function render(main, route) {
       good ? h('span.mv-end', good === 'high' ? tr('Worse') : tr('Better')) : null,
       h('div.mv-bar-wrap.mv-classes',
         h('div.mv-bar', { style: { background: scale.gradient } }),
-        h('div.mv-ticks', scale.ticks.map(([x], i) => h('span', { style: { left: `${x * 100}%` } }, labels[i])))),
+        roomy(h('div.mv-ticks', scale.ticks.map(([x], i) => h('span', { style: { left: `${x * 100}%` } }, labels[i]))))),
       good ? h('span.mv-end', good === 'high' ? tr('Better') : tr('Worse')) : null,
       unit ? h('span.mv-unit', unit) : null,
       ind.none ? h('span.mv-nodata', h('i.ml-sw', { style: { background: NONE } }), ind.none) : h('span.mv-nodata', { html: `<i class="hatch-sw"></i>${esc(tr('No data'))}` }),

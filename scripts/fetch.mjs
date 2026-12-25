@@ -352,6 +352,14 @@ const SOURCES = {
   async wbapi() {
     for (const { file, url } of WB_API) await get('wbapi', file, url);
   },
+  async ember() {
+    await get('ember', 'generation-yearly.csv', 'https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv');
+  },
+  // external debt: what countries report each quarter, and the yearly statistics for those that do not
+  async extdebt() {
+    await get('extdebt', 'qeds.json', 'https://api.worldbank.org/v2/sources/22/country/all/series/DT.DOD.DECT.CD.AR.US/time/all?format=json&per_page=30000');
+    await get('extdebt', 'ids.json', 'https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DECT.CD?format=json&per_page=30000&date=1998:2060');
+  },
   async cldr() {
     for (const f of CLDR_FILES) {
       await get('cldr', f.replace(/\//g, '__'), `https://raw.githubusercontent.com/unicode-org/cldr-json/${VERSIONS.cldr}/cldr-json/${f}`);
@@ -406,11 +414,10 @@ const SOURCES = {
   },
   async naturalearth() {
     await get('naturalearth', 'ne_50m_admin_0_countries.geojson', `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/ne_50m_admin_0_countries.geojson`);
-    for (const f of ['ne_50m_rivers_lake_centerlines', 'ne_50m_lakes', 'ne_10m_admin_1_states_provinces_lines', 'ne_10m_admin_0_countries', 'ne_10m_populated_places']) await get('naturalearth', `${f}.geojson`, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/${f}.geojson`);
+    for (const f of ['ne_50m_rivers_lake_centerlines', 'ne_50m_lakes', 'ne_50m_admin_1_states_provinces', 'ne_10m_admin_1_states_provinces_lines', 'ne_10m_admin_0_countries', 'ne_10m_populated_places']) await get('naturalearth', `${f}.geojson`, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${VERSIONS.naturalEarth}/geojson/${f}.geojson`);
   },
   async owid() {
     await get('owid', 'owid-co2-data.csv', 'https://nyc3.digitaloceanspaces.com/owid-public/data/co2/owid-co2-data.csv');
-    await get('owid', 'owid-energy-data.csv', 'https://nyc3.digitaloceanspaces.com/owid-public/data/energy/owid-energy-data.csv');
     for (const slug of OWID_GRAPHER) {
       const ok = await get('owid', `${slug}.csv`, `https://ourworldindata.org/grapher/${slug}.csv?v=1&csvType=full&useColumnShortNames=true`, {}, { optional: true });
       if (ok) await get('owid', `${slug}.metadata.json`, `https://ourworldindata.org/grapher/${slug}.metadata.json?v=1&csvType=full&useColumnShortNames=true`, {}, { optional: true });
@@ -738,6 +745,13 @@ const SOURCES = {
     // Cliopatria (Seshat project, CC BY 4.0): outlines of states and civilizations since 3400 BCE
     await get('cliopatria', 'cliopatria.geojson.zip', `https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/${VERSIONS.cliopatria}/cliopatria.geojson.zip`);
   },
+  // people and cropland since 10,000 BCE (HYDE 3.3, CC BY 4.0), from the copy its users keep for programs on Zenodo
+  async hyde() {
+    const made = fs.existsSync(path.join(PROCESSED, 'layers')) ? fs.readdirSync(path.join(PROCESSED, 'layers')).filter((f) => /^((people|fields)-.*\.webp|humanity\.json)$/.test(f)) : [];
+    if (made.length && keptBuilt('hyde', ['hyde/population.nc', 'hyde/cropland.nc'], { files: made })) return;
+    for (const f of ['population', 'cropland']) await get('hyde', `${f}.nc`, `https://zenodo.org/api/records/23208896/files/${f}.nc/content`);
+    run('build_people.py');
+  },
   async gbif() {
     const dir = path.join(RAW, 'gbif');
     if (!force && manifest['gbif/out/species.json']) return;
@@ -800,7 +814,7 @@ const SOURCES = {
     // USGS earthquakes of magnitude 6.5 and above since 1950 (public domain), NOAA NCEI/WDS volcanic
     // eruptions and tsunamis (U.S. Government work), Bird (2003) plate boundaries (ODC-By)
     await get('hazards', 'earthquakes.csv', 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&minmagnitude=6.5&starttime=1950-01-01&eventtype=earthquake&orderby=time');
-    for (const [name, kind] of [['eruptions', 'volcanoes'], ['tsunamis', 'tsunamis/events'], ['quakedeaths', 'earthquakes']]) {
+    for (const [name, kind] of [['eruptions', 'volcanoes'], ['tsunamis', 'tsunamis/events'], ['runups', 'tsunamis/runups'], ['quakedeaths', 'earthquakes']]) {
       const first = await get('hazards', `${name}-1.json`, `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/${kind}?itemsPerPage=200&page=1`);
       const n = readJSON(first).totalPages;
       for (let i = 2; i <= n; i++) await get('hazards', `${name}-${i}.json`, `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/${kind}?itemsPerPage=200&page=${i}`);

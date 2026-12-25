@@ -127,7 +127,7 @@ function drawBrand(ctx, right, y, draw = true) {
 }
 
 /** The sentences of a text ("magnitude 6.5" is not the end of one). */
-export const sentencesOf = (text) => text.split(/(?<=[.!?।])\s+|(?<=[。！？])\s*/u).filter(Boolean);
+export const sentencesOf = (text) => text.split(/(?<=[.!?।۔])\s+(?!\p{Ll})|(?<=[。！？])\s*/u).filter(Boolean);
 
 /** As many whole sentences of a text as fit in `max` lines (the first one always): the rest is on the page. */
 export function sentences(ctx, text, width, max) {

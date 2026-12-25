@@ -2,7 +2,7 @@
 // drawing only where it helps, plus cultural notes from Wikivoyage.
 import { DB, val, guide, visa, visaPassports } from '../data.js';
 import { h, esc, icon } from '../ui.js';
-import { fmt, number, minutesToOffset, hoursText, WEEKDAYS, MONTHS, list, clockText, stayText } from '../format.js';
+import { fmt, number, minutesToOffset, hoursText, WEEKDAYS, MONTHS, list, clockText, stayText, dateLang } from '../format.js';
 import { road, socket, week, dateParts, addressCard } from '../illustrations.js';
 import { climateChart, holidayStrip } from '../charts.js';
 import { routeMap, clockPair, worldStrips, religionBar, urbanPictogram, climateFigure } from '../infographics.js';
@@ -168,7 +168,8 @@ export function visaBlock(a, b) {
     h('div',
       h('b', title, v.stay ? ` · ${tr('up to {stay}', { stay: stayText(v.stay) })}` : ''),
       h('p', text),
-      h('p.visa-src', h('a', { href: `https://en.wikipedia.org/w/index.php?oldid=${v.rev}`, target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), tr(', CC BY-SA 4.0. Check official sources before you travel.'))));
+      v.rule ? h('p.visa-src', h('a', { href: v.rule, target: '_blank', rel: 'noopener noreferrer' }, tr('Official rule of this destination')), tr(', read on {date}. Rules change: confirm before you travel.', { date: new Date(`${DB.extras.visaRules.checked}T00:00:00Z`).toLocaleDateString(dateLang(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) }))
+        : h('p.visa-src', h('a', { href: `https://en.wikipedia.org/w/index.php?oldid=${v.rev}`, target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), tr(', CC BY-SA 4.0. Check official sources before you travel.'))));
 }
 
 export function advisoryBlock(id) {

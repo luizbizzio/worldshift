@@ -184,6 +184,7 @@ export function extract() {
   for (const a of Object.values(extras.advisories || {})) dataText(a.label, 'extras.json advisories.label');
   for (const [id, st] of Object.entries(readJSON(path.join(PROCESSED, 'standards.json')))) for (const f of st.governmentForms || []) dataText(f, `standards.json ${id}.governmentForms`);
   for (const a of readJSON(path.join(PROCESSED, 'layers', 'journeys.json')).species) dataText(a.name, `layers/journeys.json ${a.latin}`);
+  for (const [id, t] of Object.entries(readJSON(path.join(ROOT, 'data', 'curated', 'nuclear-accidents.json')).stories)) dataText(t, `layers/nuclearaccidents.json ${id}`);
   return { messages, dynamic, todo, problems };
 }
 

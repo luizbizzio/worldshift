@@ -78,7 +78,7 @@ function combine(ids) {
   return { best, fom, ...c };
 }
 
-const credit = () => h('p.pp-credit', tr('Visa rules: '), h('a', { href: 'https://en.wikipedia.org/wiki/Category:Visa_requirements_by_nationality', target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), ', ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY-SA 4.0'), tr('. Confirm with official sources before travelling.'));
+const credit = () => h('p.pp-credit', tr('Visa rules: '), h('a', { href: '#/sources?s=visarules' }, tr('governments of {n} destinations', { n: Object.keys(DB.extras.visaRules.pages).length })), '; ', tr('others: '), h('a', { href: 'https://en.wikipedia.org/wiki/Category:Visa_requirements_by_nationality', target: '_blank', rel: 'noopener noreferrer' }, citing('visas')), ', ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY-SA 4.0'), tr('. Confirm with official sources before travelling.'));
 
 /** The button that saves the map of a passport page, with the legend written under it on the page. `about()` gives title, subtitle, path and file name. */
 function mapImageButton(mapBox, about) {

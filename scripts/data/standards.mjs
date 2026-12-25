@@ -545,9 +545,6 @@ export function buildStandards(entities, standards, speakers) {
       if (ind) fact.industries = cut(ind, 220);
       const rel = t(ps.Religions);
       if (rel) { fact.religions = cut(rel, 260); fact.religionsYear = yearOf(rel); }
-      const urb = t(ps['Major urban areas - population']);
-      // Normalises an obvious unit typo in some Factbook entries ("872,000 million" → "872,000").
-      if (urb) fact.urbanAreas = cut(urb.replace(/(\d{1,3},\d{3}) million/g, '$1'), 220);
       // where the World Bank's area is not usable (see build-data.mjs)
       if (id === 'GL') { const m = /^([\d,]+) sq km/.exec(t(geo.Area?.['total ']) || ''); if (m) s.surface = Number(m[1].replace(/,/g, '')); }
       for (const k of Object.keys(fact)) if (fact[k] == null) delete fact[k];

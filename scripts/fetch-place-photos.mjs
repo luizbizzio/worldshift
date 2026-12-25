@@ -1,14 +1,15 @@
-// Photographs of the World Heritage sites, high dams, large stadiums and skyscrapers of the world map, from
+// Photographs of the World Heritage sites, high dams, large stadiums, skyscrapers and nuclear accidents of the world map, from
 // Wikimedia Commons, only under free licences (public domain, CC0, CC BY, CC BY-SA), with author and
 // licence kept for the credit shown beside each photo.
 //  1. the places are the Wikidata items of data/raw/places (heritage, dams, stadiums);
-//  2. Wikidata's image (P18) of each, at its best rank;
+//  2. Wikidata's image (P18) of each, at its best rank; those of the accidents are named one by one in
+//     data/curated/nuclear-accidents.json;
 //  3. Commons gives each file's licence, author and a thumbnail 500 px wide (one of the sizes it serves);
 //  4. photos with a restriction (personality, trademark…) or without a free licence are left out.
 // Thumbnails go to data/raw/place-photos/, meta.json keeps the credits.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAW, readJSON, writeJSON, log, stripTags } from './lib/util.mjs';
+import { ROOT, RAW, readJSON, writeJSON, log, stripTags } from './lib/util.mjs';
 import { FREE_LICENCE } from './fetch-passport-photos.mjs';
 
 const UA = { 'User-Agent': 'WorldShiftBuild/1.0 (open data pipeline; https://worldshift.org)' };
@@ -44,13 +45,14 @@ export async function fetchPlacePhotos({ force = false } = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const metaFile = path.join(dir, 'meta.json');
   const meta = fs.existsSync(metaFile) && !force ? readJSON(metaFile) : {};
-  const wanted = places().filter((q) => !(q in meta));
+  const chosen = readJSON(path.join(ROOT, 'data', 'curated', 'nuclear-accidents.json')).photos;
+  const wanted = [...places(), ...Object.keys(chosen)].filter((q) => !(q in meta));
   if (!wanted.length) { if (!fs.existsSync(metaFile)) fs.writeFileSync(metaFile, '{}\n'); log(`place photos: nothing new (${Object.values(meta).filter(Boolean).length} kept)`); return; }
 
   // 2. the image of each item
-  const image = {};
-  for (let i = 0; i < wanted.length; i += 250) {
-    const values = wanted.slice(i, i + 250).map((q) => `wd:${q}`).join(' ');
+  const image = Object.fromEntries(Object.entries(chosen).filter(([id]) => wanted.includes(id))), items = wanted.filter((q) => !(q in chosen));
+  for (let i = 0; i < items.length; i += 250) {
+    const values = items.slice(i, i + 250).map((q) => `wd:${q}`).join(' ');
     const query = `SELECT ?x ?img WHERE { VALUES ?x { ${values} } ?x wdt:P18 ?img }`;
     const j = await request('https://query.wikidata.org/sparql', { method: 'POST', headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query }).toString() });
     for (const b of j.results.bindings) {
@@ -79,7 +81,7 @@ export async function fetchPlacePhotos({ force = false } = {}) {
       if (!FREE_LICENCE.test(licence) || m.NonFree?.value === 'true' || (m.Restrictions?.value || '').trim() || !/^image\/(jpeg|png|webp)$/.test(info.mime || '') || !info.thumburl) continue;
       found[q] = {
         file: p.title, page: info.descriptionurl, thumb: info.thumburl, licence, licenceUrl: m.LicenseUrl?.value || '',
-        author: stripTags(m.Artist?.value || '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 110).replace('Unknown authorUnknown author', 'Unknown author') || 'Unknown author',
+        author: stripTags(m.Artist?.value || '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 110).replace('Unknown authorUnknown author', 'Unknown author').replace(/ \(talk\)$/, '') || 'Unknown author',
       };
     }
     await sleep(500);

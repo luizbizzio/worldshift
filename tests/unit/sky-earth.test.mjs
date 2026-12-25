@@ -91,7 +91,7 @@ test('site pages: links in the text, and no em dashes', () => {
   assert.deepEqual(inline('[email](MAIL)'), [{ mail: true }]);
   const [user, host] = mailbox().split(String.fromCharCode(64));
   assert.deepEqual([user, host.split('.')], ['contact', ['worldshift', 'org']]);
-  assert.ok(['about', 'contact', 'privacy', 'terms', 'accessibility'].every((p) => PAGES[p]));
+  assert.ok(['about', 'governance', 'changes', 'contact', 'privacy', 'terms', 'accessibility'].every((p) => PAGES[p]));
   assert.ok(!JSON.stringify(PAGES).includes('\u2014'));
 });
 

@@ -9,7 +9,7 @@ import { setQuery } from '../router.js';
 import { loadLayer, pictureURL, rasterOf, assetURL, loadTables } from '../maplayers.js';
 import { tileLayer } from './tiles.js';
 import { countryFocus } from './countrycard.js';
-import { layerTip, metaLine } from './layermap.js';
+import { layerTip, metaLine, descLine } from './layermap.js';
 import { number } from '../format.js';
 import { tr, trn } from '../i18n.js';
 
@@ -119,7 +119,7 @@ export function seaMap(page, route, m) {
     h('span', h('i.ml-sw', { style: { background: LAND[3][1] } }), tr('Higher land')),
     h('span.sea-wet', h('i.ml-sw', { style: { background: LAKE } }), tr('Lakes and inland seas')),
     h('span', h('i.ml-sw.sea-gone-sw'), tr('Country wholly under water')));
-  page.append(h('p.ml-desc', m.desc), h('div.ml-controls', water, quick),
+  page.append(descLine(m), h('div.ml-controls', water, quick),
     h('div.ml-timeline', h('div.mv-years.ml-months', play, h('span.mv-y0', tr('Today')), range, h('span.mv-y1.sea-top', `+${number(LEVELS[N])} m`), label)),
     box, note, key, metaLine(m), after);
 
