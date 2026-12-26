@@ -29,6 +29,6 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
-    "globals": "17.15.0"
+    "globals": "17.15.1"
   }
 }
