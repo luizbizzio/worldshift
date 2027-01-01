@@ -1,6 +1,6 @@
 name: Wrong figure or text
 description: Something shown on the site is wrong, outdated or unclear.
-labels: [data]
+labels: [bug]
 body:
   - type: input
     id: page

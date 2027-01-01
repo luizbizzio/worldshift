@@ -1,6 +1,6 @@
 name: Translation error
 description: A text on the site is badly translated, in the wrong language or still in English.
-labels: [translation]
+labels: [bug]
 body:
   - type: input
     id: page

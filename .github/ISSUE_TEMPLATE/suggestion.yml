@@ -1,6 +1,6 @@
 name: Suggestion
 description: Data, a map or a feature you would like to see.
-labels: [idea]
+labels: [enhancement]
 body:
   - type: textarea
     id: idea
